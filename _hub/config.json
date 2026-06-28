@@ -1,0 +1,22 @@
+{
+  "workspaceRoot": "",
+  "defaultBase": "main",
+  "branchOwner": "dev",
+  "services": [
+    {
+      "name": "service-a",
+      "remote": "FILL_REMOTE_URL",
+      "base": "main"
+    },
+    {
+      "name": "service-b",
+      "remote": "FILL_REMOTE_URL"
+    }
+  ],
+  "_templateNotes": [
+    "Replace service-a/service-b with the target project's repositories.",
+    "Set remote to an SSH or HTTPS git URL. init-mirrors.ps1 skips services whose remote contains FILL.",
+    "Per-service base overrides defaultBase.",
+    "New branches use <branchOwner>/yyyyMMdd/feature/<id>."
+  ]
+}

@@ -1,0 +1,37 @@
+# feature.yaml - single source of truth
+id: "{{ID}}"
+title: "<short title>"
+type: A
+status: active
+phase: propose
+base: "{{BASE}}"
+branch: "{{BRANCH}}"
+services: []
+
+# Optional: numbered resource ranges, such as database migrations.
+# migration_range:
+#   service: service-a
+#   range: "V001 .. V005"
+
+api_changes: []
+# api_changes:
+#   - service: service-a
+#     endpoint: "POST /example"
+#     kind: new
+#     compat: backward
+
+contract_changes: []
+# contract_changes:
+#   - service: service-b
+#     resource: ExampleResource
+#     change: modify
+#     tag: example-v1
+
+risk: "<main risk or low>"
+created: "{{DATE}}"
+links:
+  proposal: _hub/plans/{{ID}}/proposal.md
+  design: _hub/plans/{{ID}}/design.md
+  contract: _hub/plans/{{ID}}/contract.md
+  ops: _hub/plans/{{ID}}/ops.md
+  tasks: _hub/plans/{{ID}}/tasks.md

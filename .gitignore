@@ -1,0 +1,9 @@
+_mirrors/*
+!_mirrors/.gitkeep
+
+features/*
+!features/.gitkeep
+
+*.log
+Thumbs.db
+.DS_Store

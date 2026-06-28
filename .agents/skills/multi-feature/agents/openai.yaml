@@ -1,0 +1,4 @@
+interface:
+  display_name: Multi Feature
+  short_description: Choose the right multi-feature workspace workflow.
+  default_prompt: Choose the correct multi-feature skill for a feature workspace task.
