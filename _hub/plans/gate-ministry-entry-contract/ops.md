@@ -1,0 +1,54 @@
+# 运维 - gate-ministry-entry-contract
+
+记录必须在常规 code review 之外检查或执行的部署相关变更。
+
+## 需要部署或重启的 Services
+
+- `vul` 后端服务。
+
+## 配置变更
+
+需要确认，但实现前不直接改配置：
+
+| 配置 | 用途 | 当前风险 |
+| --- | --- | --- |
+| `SM2_PUBLIC_KEY` | 本平台公钥 | 不能当 caller public key 使用 |
+| `SM2_PRIVATE_KEY` | 本平台私钥 | 解密请求和签名需要 |
+| `SM2_GROUP_PUBLIC_KEY` | 集团公钥 | `X-Enc-Key-G` 应使用公钥 |
+| `SM2_GROUP_PRIVATE_KEY` | 集团私钥 | 不应传到 group public key 参数 |
+| caller public key 来源 | 对端公钥 | 需按 org/isp/ctx 或平台注册信息确认 |
+
+## 数据变更
+
+当前未分配 migration 号段。实现阶段若新增表，建议至少包含：
+
+```sql
+-- 示例字段，仅用于实现阶段参考，不在本阶段直接执行。
+-- ministry_message_audit:
+-- order_id, route_type, route_sub_type, outer_body, headers,
+-- inner_message, response_body, status, error_code, replay_count,
+-- created_at, updated_at
+```
+
+## Jobs / Schedules
+
+无新增定时任务。
+
+| Job | 变更 | 备注 |
+| --- | --- | --- |
+| 无 | 无 | 本 feature 不引入定时任务 |
+
+## 发布顺序
+
+1. 部署统一入口修复。
+2. 部署 contract test。
+3. 用测试环境规范样例验证 `/api/ministry/receive`。
+4. 用测试环境规范样例验证 `/api/ministry/file`。
+5. 再让后续郑宇飞接口 feature 接入 gate 验收。
+
+## 回滚清单
+
+- [ ] 保留 direct API 作为内部调试路径。
+- [ ] 如果统一入口修复失败，回滚 dispatcher/registry/handler 变更。
+- [ ] 如果新增表，回滚 SQL 需保留审计数据导出方案。
+- [ ] 回滚后标记后续接口 feature 的 unified entry 验收不可用。

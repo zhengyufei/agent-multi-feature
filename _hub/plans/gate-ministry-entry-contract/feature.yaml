@@ -1,0 +1,48 @@
+# feature.yaml - 单一事实来源
+id: "gate-ministry-entry-contract"
+title: "工信部统一入口与合同测试前置 gate"
+type: C
+status: active
+phase: propose
+base: "master"
+branch: "zheng/20260702/feature/gate-ministry-entry-contract"
+services:
+  - vul
+  - cheng-acceptance-tests
+  - cheng-mock-suite
+
+# 当前仓库未发现标准 migrations/versions 目录；若实现阶段新增原始报文、
+# 幂等或接口日志表，按项目 SQL 方式补充，并同步更新 ops.md。
+
+api_changes:
+  - service: vul
+    endpoint: "POST /api/ministry/receive"
+    kind: modify
+    compat: backward
+  - service: vul
+    endpoint: "POST /api/ministry/file"
+    kind: modify
+    compat: backward
+
+contract_changes:
+  - service: vul
+    resource: "MinistryEnvelope"
+    change: "规范化 reqMsgCnt/rspMsgCnt、加密响应头、错误 envelope"
+    tag: "ministry-envelope-v1"
+  - service: vul
+    resource: "MinistryRouting"
+    change: "同时支持 orderType/orderSubType 与 dataType/dataSubType 分发"
+    tag: "ministry-routing-v1"
+  - service: vul
+    resource: "MinistryFileTransfer"
+    change: "规范化 multipart 文件入口、X-Enc-Key-G、分片回执"
+    tag: "ministry-file-v1"
+
+risk: "P0 前置 gate；若不先修，郑宇飞接口类 feature 的联调与验收不可信。主要风险包括 dataSubType 分发、加密 key 语义、fallback 误路由、文件入口和合同测试覆盖。"
+created: "2026-07-02"
+links:
+  proposal: _hub/plans/gate-ministry-entry-contract/proposal.md
+  design: _hub/plans/gate-ministry-entry-contract/design.md
+  contract: _hub/plans/gate-ministry-entry-contract/contract.md
+  ops: _hub/plans/gate-ministry-entry-contract/ops.md
+  tasks: _hub/plans/gate-ministry-entry-contract/tasks.md

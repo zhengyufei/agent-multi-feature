@@ -1,20 +1,26 @@
 {
   "workspaceRoot": "",
-  "defaultBase": "main",
-  "branchOwner": "dev",
+  "defaultBase": "master",
+  "branchOwner": "zheng",
   "services": [
     {
-      "name": "service-a",
-      "remote": "FILL_REMOTE_URL",
+      "name": "vul",
+      "remote": "ssh://vul-git/soc/vul.git",
+      "base": "master"
+    },
+    {
+      "name": "cheng-acceptance-tests",
+      "remote": "git@github.com:zhengyufei/cheng-acceptance-tests.git",
       "base": "main"
     },
     {
-      "name": "service-b",
-      "remote": "FILL_REMOTE_URL"
+      "name": "cheng-mock-suite",
+      "remote": "git@github.com:zhengyufei/cheng-mock-suite.git",
+      "base": "main"
     }
   ],
   "_templateNotes": [
-    "Replace service-a/service-b with the target project's repositories.",
+    "This workspace is configured for G:\\work\\vul, upstream ssh://vul-git/soc/vul.git.",
     "Set remote to an SSH or HTTPS git URL. init-mirrors.ps1 skips services whose remote contains FILL.",
     "Per-service base overrides defaultBase.",
     "New branches use <branchOwner>/yyyyMMdd/feature/<id>."
