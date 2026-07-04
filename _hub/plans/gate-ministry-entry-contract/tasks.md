@@ -4,7 +4,7 @@
 
 ## 任务列表
 
-- [ ] T1（`vul/backend` / routing）：统一入口按规范字段分发。
+- [x] T1（`vul/backend` / routing）：统一入口按规范字段分发。
   - 文件：`app/integrations/ministry_conn/services/dispatcher.py`、`app/integrations/ministry_conn/handlers/registry.py`、`app/integrations/ministry_conn/handlers/register_handler.py`
   - 测试：新增或更新 unified entry routing contract tests。
   - 验证命令：后续实现阶段确定，至少运行相关 pytest contract tests。

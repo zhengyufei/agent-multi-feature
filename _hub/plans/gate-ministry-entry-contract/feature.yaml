@@ -3,7 +3,7 @@ id: "gate-ministry-entry-contract"
 title: "工信部统一入口与合同测试前置 gate"
 type: C
 status: active
-phase: propose
+phase: implement
 base: "master"
 branch: "zheng/20260702/feature/gate-ministry-entry-contract"
 services:
