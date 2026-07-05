@@ -1,0 +1,60 @@
+# feature.yaml - 单一事实来源
+id: "zheng-device-management"
+title: "设备管理与 307 测试数据交互闭环"
+type: B
+status: active
+phase: ready
+base: "zheng/20260702/feature/gate-ministry-entry-contract"
+branch: "zheng/20260705/feature/zheng-device-management"
+services:
+  - vul
+  - cheng-mock-suite
+  - cheng-acceptance-tests
+
+# 当前阶段优先复用既有表与 JSON 字段，不预留生产 DDL 号段。
+# 若 T1/T2 证明必须补表或补字段，应先更新 ops.md 与本 manifest。
+
+api_changes:
+  - service: vul
+    endpoint: "POST /api/ministry/receive#dataSubType=307"
+    kind: modify
+    compat: backward
+  - service: vul
+    endpoint: "POST /api/ministry/receive#device-management-303-309"
+    kind: modify
+    compat: backward
+  - service: vul
+    endpoint: "POST /api/ministry/file#307-file-linkage"
+    kind: modify
+    compat: backward
+  - service: vul
+    endpoint: "GET/POST /miit-report/device-management/*"
+    kind: modify
+    compat: backward
+
+contract_changes:
+  - service: vul
+    resource: "MinistryTestData307"
+    change: "dataSubType=307 按 tstType=1..6 固化请求、响应与错误语义"
+    tag: "ministry-test-data-307-v1"
+  - service: vul
+    resource: "DeviceManagementLocalModel"
+    change: "梳理设备、平台、状态、事件、日志、文件证据与本地模型映射"
+    tag: "device-management-local-v1"
+  - service: cheng-mock-suite
+    resource: "ProtocolMinistryPlatformFixtures"
+    change: "扩展 307 六类测试数据交互 fixture 与 contract runner 校验"
+    tag: "mock-307-fixtures-v1"
+  - service: cheng-acceptance-tests
+    resource: "Ministry307Acceptance"
+    change: "增加可收集或可运行的 307 smoke/contract 验收入口"
+    tag: "acceptance-307-smoke-v1"
+
+risk: "范围被用户合并为设备管理 + dataSubType=307，必须防止扩张成全部工信部接口联调。主要风险包括 307 只 ACK 无业务语义、文件通道追踪不足、设备字段 engHash/devHash 混用、本地数据库事实表不足、以及和前置 gate 的统一入口基础能力耦合。"
+created: "2026-07-05"
+links:
+  proposal: _hub/plans/zheng-device-management/proposal.md
+  design: _hub/plans/zheng-device-management/design.md
+  contract: _hub/plans/zheng-device-management/contract.md
+  ops: _hub/plans/zheng-device-management/ops.md
+  tasks: _hub/plans/zheng-device-management/tasks.md
