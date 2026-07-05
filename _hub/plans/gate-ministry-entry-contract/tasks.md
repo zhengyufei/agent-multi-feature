@@ -10,7 +10,7 @@
   - 验证命令：后续实现阶段确定，至少运行相关 pytest contract tests。
   - 完成标准：`orderType/orderSubType` 和 `dataType/dataSubType` 均能正确分发；未知 subtype 明确错误，不 fallback 误路由。
 
-- [ ] T2（`vul/backend` / response）：统一响应加密和 envelope。
+- [x] T2（`vul/backend` / response）：统一响应加密和 envelope。
   - 文件：`dispatcher.py`、`data_transfer_service.py`、`work_order_service.py`、`task_service.py`
   - 测试：响应可解密，`rspMsgCnt` 与 `X-Enc-*` 头字段匹配。
   - 验证命令：后续实现阶段确定。

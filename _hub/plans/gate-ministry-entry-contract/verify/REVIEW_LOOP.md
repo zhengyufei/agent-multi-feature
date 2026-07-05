@@ -69,3 +69,205 @@ Note: the full skill workflow calls for three subagents. This run did not spawn 
 ### Next Step
 
 Stop: no code changes required for current T1 routing review round. Continue with T2/T4 handler and response-envelope work.
+
+## Round 2 - 2026-07-05 07:37
+
+### Inputs
+
+- Feature: `gate-ministry-entry-contract`
+- Services reviewed: `vul`
+- Diff range: local worktree diff for T2 response envelope/encryption normalization
+- Plan docs read:
+  - `_hub/plans/gate-ministry-entry-contract/feature.yaml`
+  - `_hub/plans/gate-ministry-entry-contract/proposal.md`
+  - `_hub/plans/gate-ministry-entry-contract/design.md`
+  - `_hub/plans/gate-ministry-entry-contract/tasks.md`
+  - `_hub/plans/gate-ministry-entry-contract/contract.md`
+  - `_hub/plans/gate-ministry-entry-contract/ops.md`
+
+### Reviewer Findings
+
+- Reviewer A:
+  - Response encryption used the local platform public key instead of caller/group key.
+  - Successful inner signatures used `success` while outer envelopes returned `success.`.
+  - Data-transfer inner responses used legacy `orderType/orderSubType` fields.
+  - Statistics subtypes `201/202/203` were registered under the wrong route key.
+  - Outer envelope parse errors could bypass encrypted error responses.
+  - Final convergence review: no findings requiring code changes.
+- Reviewer B:
+  - Response encryption used the local platform public key instead of caller/group key.
+  - Unified task/work-order handlers returned outer ACK dictionaries as encrypted inner payloads.
+  - Password dictionary ACK could return before persistence commit.
+  - Malformed inner payloads could still dispatch after JSON parse failure.
+  - Data-transfer persistence could commit before response encryption succeeded.
+  - Final convergence review after fixes: no findings requiring code changes.
+- Reviewer C:
+  - Response encryption used the local platform public key instead of caller/group key.
+  - Successful inner signatures used `success` while outer envelopes returned `success.`.
+  - Caller-key lookup failure could bypass encrypted error envelopes.
+  - RegisterHandler non-happy paths returned outer ACK dictionaries.
+  - Decrypted ministry payloads were logged verbatim.
+  - Final convergence review: no findings requiring code changes.
+
+### Main-Agent Adjudication
+
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Response encryption used local `SM2_PUBLIC_KEY` | A/B/C | P1 | ACCEPT_CURRENT_FEATURE | T2 requires caller/group/platform key semantics to be correct. |
+| Success signature text mismatched outer `statusText` | A/C | P2 | ACCEPT_CURRENT_FEATURE | Inner `sign` must match returned envelope fields. |
+| Task/work-order handlers returned outer ACK dictionaries | B | P1 | ACCEPT_CURRENT_FEATURE | Dispatcher now encrypts handler output as inner payload. |
+| Data-transfer inner responses used `orderType/orderSubType` | A | P1 | ACCEPT_CURRENT_FEATURE | Contract requires `dataType/dataSubType` for data-transfer paths. |
+| Password dictionary ACK before commit | B | P2 | ACCEPT_CURRENT_FEATURE | Success ACK must not precede durable command persistence. |
+| Caller-key lookup failure bypassed encrypted errors | C | P2 | ACCEPT_CURRENT_FEATURE | Error envelope must survive DB lookup failures where group key is available. |
+| RegisterHandler non-happy paths returned outer ACK dictionaries | C | P2 | ACCEPT_CURRENT_FEATURE | Duplicate/unsupported paths must still return inner payloads. |
+| `201/202/203` registered under wrong route key | A/B/C | P1 | ACCEPT_CURRENT_FEATURE | Normative `dataType=1` stats messages must route to RegisterHandler. |
+| Malformed inner payloads still dispatched | B | P2 | ACCEPT_CURRENT_FEATURE | Bad decrypted payloads must return decode error without persistence. |
+| Decrypted payloads logged verbatim | C | P2 | ACCEPT_CURRENT_FEATURE | Logs should keep route metadata, not encrypted payload contents. |
+| Outer envelope parse errors bypassed encrypted errors | A | P2 | ACCEPT_CURRENT_FEATURE | Invalid outer JSON must return encrypted `param_decode_error`. |
+| Data-transfer commit before response encryption | B | P2 | ACCEPT_CURRENT_FEATURE | Moving encryption to dispatcher created a persistence/ACK ordering risk. |
+
+### Code Changes
+
+- Changed files:
+  - `features/gate-ministry-entry-contract/vul/backend/app/api/data_transfer.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/api/work_order.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/handlers/base.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/handlers/pwd_dict_sync_handler.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/handlers/register_handler.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/handlers/registry.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/handlers/task_handler.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/handlers/ticket_handler.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/handlers/vul_sync_handler.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/services/dispatcher.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/models/platform_extra.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/services/data_transfer_service.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/services/task_service.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/services/work_order_service.py`
+  - `features/gate-ministry-entry-contract/vul/backend/tests/test_ministry_dispatcher_routing.py`
+  - `features/gate-ministry-entry-contract/vul/backend/tests/test_ministry_response_payloads.py`
+- Summary:
+  - Dispatcher owns final response encryption for success and error envelopes.
+  - Response headers use `X-Enc-Key`, `X-Enc-Key-G`, `X-Enc-Nonce`, and `X-Enc-Auth-Tag`.
+  - Recipient key resolution uses `Platform.public_key` by `orgCode/ispCode`, falling back only to `SM2_GROUP_PUBLIC_KEY`.
+  - Service/handler outputs are plain inner payloads; data-transfer uses `dataType/dataSubType`, task/work-order uses `orderType/orderSubType`.
+  - `201/202/203` route as `dataType=1`; `301-309` route as `dataType=2`.
+  - Bad outer/inner payloads return encrypted `param_decode_error` without routing.
+  - Ministry logs no longer include decrypted payload bodies.
+  - Data-transfer persistence commits after response encryption succeeds, rolling back pending sessions on response construction failure.
+
+### Verification
+
+- Commands run:
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe -m ruff check <touched T2 files>`
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe -m py_compile <touched T2 Python modules>`
+  - `$env:PYTHONPATH='.'; D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe -m pytest tests\test_ministry_dispatcher_routing.py tests\test_ministry_response_payloads.py -q`
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe tools\send_case.py --case policy_302 --base-url http://127.0.0.1:8001 --plain`
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe tools\send_case.py --case unknown_subtype_399 --base-url http://127.0.0.1:8001 --plain`
+- Result:
+  - Ruff: `All checks passed!`
+  - Py compile: passed
+  - Pytest: `39 passed, 2 warnings`
+  - Backend restarted on port `8001`, latest observed PID `11904`
+  - `GET /api/ministry/receive`: `405`
+  - `policy_302`: HTTP `200`, `statusCode=0`, `statusText=success.`
+  - `unknown_subtype_399`: HTTP `200`, `statusCode=1`, `statusText=ID不存在`
+  - Header spot-check: `rspMsgCnt` plus all four `X-Enc-*` headers present
+
+### Deferred / Rejected
+
+- Deferred:
+  - Duplicate `orderID` idempotency/replay policy for real persisted business rows remains in T4 audit/idempotency scope.
+  - Formal outbound mock evidence remains limited because inbound receive cases do not trigger backend outbound calls.
+- Rejected:
+  - None.
+- Escalated:
+  - None.
+
+### Next Step
+
+Stop: no code changes required after final convergence review. Continue with the next task after committing T2.
+
+## Round 3 - 2026-07-05 08:20
+
+### Inputs
+
+- Feature: `gate-ministry-entry-contract`
+- Services reviewed: `vul`
+- Diff range: updated local worktree diff for T2 response envelope plus command ACK pending-commit follow-up
+- Plan docs read:
+  - `_hub/plans/gate-ministry-entry-contract/feature.yaml`
+  - `_hub/plans/gate-ministry-entry-contract/proposal.md`
+  - `_hub/plans/gate-ministry-entry-contract/design.md`
+  - `_hub/plans/gate-ministry-entry-contract/tasks.md`
+  - `_hub/plans/gate-ministry-entry-contract/contract.md`
+  - `_hub/plans/gate-ministry-entry-contract/ops.md`
+
+### Reviewer Findings
+
+- Reviewer A (Volta):
+  - Found that delayed scheduler callbacks for ticket/task ACK paths bypassed the old service-layer guard and would schedule non-scan task types.
+  - Final focused review after the guard fix: no findings requiring code changes.
+- Reviewer B (Laplace):
+  - Final focused review after command ACK pending-commit changes: no findings requiring code changes.
+- Reviewer C (Newton):
+  - Found that command ACK paths could commit before encrypted ACK construction.
+  - After pending-commit changes: no findings requiring code changes.
+  - Confirmed `Task.order_id` versus `DetectionTask.ministry_order_id` duplicate-check mismatch does not block T2 response-envelope safety and fits T4 idempotency scope.
+
+### Main-Agent Adjudication
+
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Command ACK paths could commit before encrypted ACK construction | Newton | P2 | ACCEPT_CURRENT_FEATURE | T2 moved response encryption to dispatcher, so persistence must not commit until encrypted response construction succeeds. |
+| Delayed scheduler callbacks bypassed task-type eligibility guard | Volta | P2 | ACCEPT_CURRENT_FEATURE | The pending-commit fix must preserve the previous domain behavior that only `VUL_SCAN` and `WEAK_PWD_SCAN` tasks are scheduler-registered. |
+| `Task.order_id` versus `DetectionTask.ministry_order_id` duplicate-check mismatch | Newton | P2 | DEFER_OUT_OF_SCOPE | This is a replay/idempotency policy issue, not a T2 response-envelope blocker; T4 owns audit/idempotency. |
+
+### Code Changes
+
+- Changed files:
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/handlers/base.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/handlers/pwd_dict_sync_handler.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/handlers/task_handler.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/handlers/ticket_handler.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/handlers/vul_sync_handler.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/services/dispatcher.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/services/task_service.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/services/ticket_service.py`
+  - `features/gate-ministry-entry-contract/vul/backend/tests/test_ministry_dispatcher_routing.py`
+  - `features/gate-ministry-entry-contract/vul/backend/tests/test_ministry_response_payloads.py`
+- Summary:
+  - Added `PendingCommitResponse` support for deferred session commit/rollback and optional after-commit callbacks.
+  - Dispatcher now encrypts pending ACK payloads before committing handler sessions, and rolls back if response construction fails.
+  - Ticket/task/pwd/vul handlers return pending responses instead of committing before the encrypted ACK exists.
+  - Ticket/task scheduler registration and vulnerability background sync run only after commit succeeds.
+  - Ticket/task delayed scheduler registration preserves the existing `VUL_SCAN`/`WEAK_PWD_SCAN` eligibility guard.
+
+### Verification
+
+- Commands run:
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe -m ruff check <all touched T2 backend files and tests>`
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe -m py_compile <all touched T2 backend modules>`
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe -m pytest backend\tests\test_ministry_dispatcher_routing.py backend\tests\test_ministry_response_payloads.py -q`
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe tools\send_case.py --case policy_302 --base-url http://127.0.0.1:8001`
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe tools\send_case.py --case unknown_subtype_399 --base-url http://127.0.0.1:8001`
+- Result:
+  - Ruff: `All checks passed!`
+  - Py compile: passed
+  - Pytest: `44 passed, 2 warnings`
+  - Backend restarted on port `8001`, latest observed PID `41968`
+  - `policy_302`: HTTP `200`, `statusCode=0`, `statusText=success.`, all four `X-Enc-*` headers present
+  - `unknown_subtype_399`: HTTP `200`, `statusCode=1`, `statusText=ID不存在`
+
+### Deferred / Rejected
+
+- Deferred:
+  - Duplicate `orderID` idempotency/replay policy for real persisted business rows remains in T4 audit/idempotency scope.
+  - Formal outbound mock evidence remains limited because inbound receive cases do not trigger backend outbound calls.
+- Rejected:
+  - None.
+- Escalated:
+  - None.
+
+### Next Step
+
+Stop: no findings requiring code changes after final focused convergence review. Commit T2, then continue with T3 `/api/ministry/file`.
