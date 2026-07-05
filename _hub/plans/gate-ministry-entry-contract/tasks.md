@@ -16,7 +16,7 @@
   - 验证命令：后续实现阶段确定。
   - 完成标准：不再二次加密；caller public key、group public key、platform private key 语义正确。
 
-- [ ] T3（`vul/backend` / file）：修复 `/api/ministry/file`。
+- [x] T3（`vul/backend` / file）：修复 `/api/ministry/file`。
   - 文件：`app/integrations/ministry_conn/routers/inbound.py`、`app/integrations/ministry_conn/services/file_services.py`
   - 测试：multipart 文件入口最小成功路径、分片待完成路径、错误路径。
   - 验证命令：后续实现阶段确定。

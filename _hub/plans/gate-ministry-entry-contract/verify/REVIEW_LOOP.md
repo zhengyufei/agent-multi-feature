@@ -271,3 +271,81 @@ Stop: no code changes required after final convergence review. Continue with the
 ### Next Step
 
 Stop: no findings requiring code changes after final focused convergence review. Commit T2, then continue with T3 `/api/ministry/file`.
+
+## Round 4 - 2026-07-05 08:55
+
+### Inputs
+
+- Feature: `gate-ministry-entry-contract`
+- Services reviewed: `vul`
+- Diff range: local worktree diff for T3 `/api/ministry/file`
+- Plan docs read:
+  - `_hub/plans/gate-ministry-entry-contract/feature.yaml`
+  - `_hub/plans/gate-ministry-entry-contract/proposal.md`
+  - `_hub/plans/gate-ministry-entry-contract/design.md`
+  - `_hub/plans/gate-ministry-entry-contract/tasks.md`
+  - `_hub/plans/gate-ministry-entry-contract/contract.md`
+  - `_hub/plans/gate-ministry-entry-contract/ops.md`
+
+### Reviewer Findings
+
+- Reviewer A (Volta):
+  - Found file metadata signature verification still used local `SM2_PUBLIC_KEY`; accepted and fixed.
+  - Final focused review: no findings requiring code changes.
+- Reviewer B (Laplace):
+  - No findings requiring code changes.
+  - Final focused review after caller-key fix: no findings requiring code changes.
+- Reviewer C (Newton):
+  - Found group-key fallback could be used for inbound file metadata signature verification; accepted and fixed.
+  - Final focused review: no findings requiring code changes.
+
+### Main-Agent Adjudication
+
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| File metadata signature used local platform public key | Volta | P1 | ACCEPT_CURRENT_FEATURE | Contract says inbound `sign` is verified with caller public key; local public key is not a caller key. |
+| Group-key fallback used for inbound metadata authentication | Newton | P1 | ACCEPT_CURRENT_FEATURE | Group key fallback is acceptable for encrypted error responses, not for authenticating inbound file metadata. |
+
+### Code Changes
+
+- Changed files:
+  - `features/gate-ministry-entry-contract/vul/backend/app/config.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/routers/inbound.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/services/dispatcher.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/services/file_services.py`
+  - `features/gate-ministry-entry-contract/vul/backend/tests/test_ministry_file_endpoint.py`
+- Summary:
+  - Added `/api/ministry/file` to JWT exempt URLs.
+  - File endpoint passes `X-Enc-Key-G` into the file service and returns encrypted envelopes with `X-Enc-*` response headers.
+  - File metadata decrypt uses ministry inbound crypto and file decrypt uses private-key paths, with group private-key fallback only for `X-Enc-Key-G`.
+  - Added exact caller-key lookup for inbound authentication; response fallback remains separate.
+  - File metadata signature verification uses exact caller public key and rejects processing when it is unavailable.
+
+### Verification
+
+- Commands run:
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe -m ruff check backend\app\config.py backend\app\integrations\ministry_conn\routers\inbound.py backend\app\integrations\ministry_conn\services\file_services.py backend\app\integrations\ministry_conn\services\dispatcher.py backend\tests\test_ministry_file_endpoint.py backend\tests\test_ministry_dispatcher_routing.py backend\tests\test_ministry_response_payloads.py`
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe -m pytest backend\tests\test_ministry_file_endpoint.py backend\tests\test_ministry_dispatcher_routing.py backend\tests\test_ministry_response_payloads.py -q`
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe -m py_compile backend\app\config.py backend\app\integrations\ministry_conn\routers\inbound.py backend\app\integrations\ministry_conn\services\file_services.py backend\app\integrations\ministry_conn\services\dispatcher.py backend\tests\test_ministry_file_endpoint.py`
+  - Multipart `POST http://127.0.0.1:8001/api/ministry/file` with invalid encrypted args
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe tools\send_case.py --case policy_302 --base-url http://127.0.0.1:8001`
+- Result:
+  - Ruff: `All checks passed!`
+  - Pytest: `49 passed, 2 warnings`
+  - Py compile: passed
+  - Backend restarted on port `8001`, latest observed PID `26140`
+  - `/api/ministry/file`: HTTP `200`, `statusCode=133`, `statusText=系统异常`, all four `X-Enc-*` response headers present
+  - `/api/ministry/receive` `policy_302`: HTTP `200`, `statusCode=0`, `statusText=success.`
+
+### Deferred / Rejected
+
+- Deferred:
+  - Full happy-path encrypted multipart fixture for reusable contract tests remains in T5 contract-test expansion.
+- Rejected:
+  - None.
+- Escalated:
+  - None.
+
+### Next Step
+
+Stop: no findings requiring code changes after final focused convergence review. Commit T3, then continue with T4 audit/idempotency.
