@@ -25,7 +25,7 @@ T4 新增 `ministry_message_audit`，用于统一入口原始报文、响应、�
 - 代码结构：`backend/app/models/ministry_audit.py`
 - SQL 结构：`backend/sql/vul.sql` 中 `17A. 工信部统一入口审计/幂等表`
 - 本机状态：已在本地 PostgreSQL `vul` 库执行新增表 DDL。
-- 迁移提醒：当前仓库没有 Alembic 版本目录；交付/部署时需按 `backend/sql/vul.sql` 中新增块补齐目标库结构。
+- 迁移提醒：当前仓库没有 Alembic 版本目录；生产/测试/其他环境必须手动应用 `backend/sql/vul.sql` 中新增的 `ministry_message_audit` DDL，否则 T4 审计和幂等保护只能降级或失败。
 
 ```sql
 -- ministry_message_audit:
