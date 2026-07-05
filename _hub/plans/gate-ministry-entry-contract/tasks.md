@@ -7,25 +7,25 @@
 - [x] T1（`vul/backend` / routing）：统一入口按规范字段分发。
   - 文件：`app/integrations/ministry_conn/services/dispatcher.py`、`app/integrations/ministry_conn/handlers/registry.py`、`app/integrations/ministry_conn/handlers/register_handler.py`
   - 测试：新增或更新 unified entry routing contract tests。
-  - 验证命令：后续实现阶段确定，至少运行相关 pytest contract tests。
+  - 验证命令：见 `verify/t1-routing-evidence-summary.md` 和 `verify/REVIEW_LOOP.md` Round 1。
   - 完成标准：`orderType/orderSubType` 和 `dataType/dataSubType` 均能正确分发；未知 subtype 明确错误，不 fallback 误路由。
 
 - [x] T2（`vul/backend` / response）：统一响应加密和 envelope。
   - 文件：`dispatcher.py`、`data_transfer_service.py`、`work_order_service.py`、`task_service.py`
   - 测试：响应可解密，`rspMsgCnt` 与 `X-Enc-*` 头字段匹配。
-  - 验证命令：后续实现阶段确定。
+  - 验证命令：见 `verify/t2-response-evidence-summary.md`、`verify/t2-contract-after-fix.md` 和 `verify/REVIEW_LOOP.md` Round 2-3。
   - 完成标准：不再二次加密；caller public key、group public key、platform private key 语义正确。
 
 - [x] T3（`vul/backend` / file）：修复 `/api/ministry/file`。
   - 文件：`app/integrations/ministry_conn/routers/inbound.py`、`app/integrations/ministry_conn/services/file_services.py`
   - 测试：multipart 文件入口最小成功路径、分片待完成路径、错误路径。
-  - 验证命令：后续实现阶段确定。
+  - 验证命令：见 `verify/t3-file-evidence-summary.md` 和 `verify/REVIEW_LOOP.md` Round 4。
   - 完成标准：处理 `X-Enc-Key-G`，不再把 public key 当 private key，返回规范回执。
 
 - [x] T4（`vul/backend` / audit）：原始报文、幂等、重放策略。
   - 文件：实现阶段按方案确定，可能涉及 models、services、sql。
   - 测试：重复 orderID 不重复写业务表；错误报文可定位。
-  - 验证命令：后续实现阶段确定。
+  - 验证命令：见 `verify/t4-audit-evidence-summary.md` 和 `verify/REVIEW_LOOP.md` Round 5。
   - 完成标准：至少对 301-309 和 201-203 有可验证幂等策略。
 
 - [x] T5（`vul/backend` / contract tests）：建立可复用合同测试模板。
@@ -63,6 +63,6 @@
 
 ## Gate 清单
 
-- [ ] 每个任务都有文件、测试、验证命令和完成标准
-- [ ] Runtime/config/data 任务与 `ops.md` 一致
-- [ ] 跨 service 任务与 `contract.md` 一致
+- [x] 每个任务都有文件、测试、验证命令和完成标准
+- [x] Runtime/config/data 任务与 `ops.md` 一致
+- [x] 跨 service 任务与 `contract.md` 一致
