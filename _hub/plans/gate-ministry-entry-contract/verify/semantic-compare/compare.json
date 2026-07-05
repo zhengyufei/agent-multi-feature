@@ -1,0 +1,275 @@
+{
+  "metadata": {
+    "generated_at": "2026-07-05 12:39:23",
+    "baseline": {
+      "title": "Baseline master semantic probe",
+      "generated_at": "2026-07-05 12:36:00",
+      "base_url": "http://127.0.0.1:8010",
+      "branch": "codex/verify-master-baseline",
+      "worktree": "D:\\work\\multi-feature_cheng\\features\\gate-ministry-entry-contract\\vul-master-baseline",
+      "mock_root": "D:\\work\\multi-feature_cheng\\ministry-mock-suite",
+      "run_id": "baseline-20260705",
+      "manifest": {
+        "cases": [
+          "policy_302",
+          "test_data_307_tst_type_1",
+          "device_cmd_309",
+          "platform_event_303",
+          "unknown_subtype_399"
+        ],
+        "expected_fix_cases": [
+          "policy_302",
+          "test_data_307_tst_type_1",
+          "device_cmd_309",
+          "platform_event_303",
+          "unknown_subtype_399"
+        ],
+        "expected_feature_status": {
+          "policy_302": 0,
+          "test_data_307_tst_type_1": 0,
+          "device_cmd_309": 0,
+          "platform_event_303": 0,
+          "unknown_subtype_399": 1
+        }
+      }
+    },
+    "feature": {
+      "title": "Feature semantic probe",
+      "generated_at": "2026-07-05 12:37:12",
+      "base_url": "http://127.0.0.1:8011",
+      "branch": "zheng/20260702/feature/gate-ministry-entry-contract",
+      "worktree": "D:\\work\\multi-feature_cheng\\features\\gate-ministry-entry-contract\\vul",
+      "mock_root": "D:\\work\\multi-feature_cheng\\ministry-mock-suite",
+      "run_id": "feature-20260705",
+      "manifest": {
+        "cases": [
+          "policy_302",
+          "test_data_307_tst_type_1",
+          "device_cmd_309",
+          "platform_event_303",
+          "unknown_subtype_399"
+        ],
+        "expected_fix_cases": [
+          "policy_302",
+          "test_data_307_tst_type_1",
+          "device_cmd_309",
+          "platform_event_303",
+          "unknown_subtype_399"
+        ],
+        "expected_feature_status": {
+          "policy_302": 0,
+          "test_data_307_tst_type_1": 0,
+          "device_cmd_309": 0,
+          "platform_event_303": 0,
+          "unknown_subtype_399": 1
+        }
+      }
+    },
+    "manifest": {
+      "cases": [
+        "policy_302",
+        "test_data_307_tst_type_1",
+        "device_cmd_309",
+        "platform_event_303",
+        "unknown_subtype_399"
+      ],
+      "expected_fix_cases": [
+        "policy_302",
+        "test_data_307_tst_type_1",
+        "device_cmd_309",
+        "platform_event_303",
+        "unknown_subtype_399"
+      ],
+      "expected_feature_status": {
+        "policy_302": 0,
+        "test_data_307_tst_type_1": 0,
+        "device_cmd_309": 0,
+        "platform_event_303": 0,
+        "unknown_subtype_399": 1
+      }
+    }
+  },
+  "verdict": "PASS",
+  "cases": [
+    {
+      "case": "policy_302",
+      "classification": "expected_fix",
+      "baseline": {
+        "case": "policy_302",
+        "path": "/api/ministry/receive",
+        "http_status": 200,
+        "http_status_family": "2xx",
+        "outer_status_code": 7,
+        "outer_status_text": "参数解码错误",
+        "has_rsp_msg_cnt": true,
+        "has_encryption_headers": false,
+        "body_keys": [
+          "orderID",
+          "rspMsgCnt",
+          "statusCode",
+          "statusText"
+        ]
+      },
+      "feature": {
+        "case": "policy_302",
+        "path": "/api/ministry/receive",
+        "http_status": 200,
+        "http_status_family": "2xx",
+        "outer_status_code": 0,
+        "outer_status_text": "success.",
+        "has_rsp_msg_cnt": true,
+        "has_encryption_headers": true,
+        "body_keys": [
+          "orderID",
+          "rspMsgCnt",
+          "statusCode",
+          "statusText"
+        ]
+      }
+    },
+    {
+      "case": "test_data_307_tst_type_1",
+      "classification": "expected_fix",
+      "baseline": {
+        "case": "test_data_307_tst_type_1",
+        "path": "/api/ministry/receive",
+        "http_status": 200,
+        "http_status_family": "2xx",
+        "outer_status_code": 7,
+        "outer_status_text": "参数解码错误",
+        "has_rsp_msg_cnt": true,
+        "has_encryption_headers": false,
+        "body_keys": [
+          "orderID",
+          "rspMsgCnt",
+          "statusCode",
+          "statusText"
+        ]
+      },
+      "feature": {
+        "case": "test_data_307_tst_type_1",
+        "path": "/api/ministry/receive",
+        "http_status": 200,
+        "http_status_family": "2xx",
+        "outer_status_code": 0,
+        "outer_status_text": "success.",
+        "has_rsp_msg_cnt": true,
+        "has_encryption_headers": true,
+        "body_keys": [
+          "orderID",
+          "rspMsgCnt",
+          "statusCode",
+          "statusText"
+        ]
+      }
+    },
+    {
+      "case": "device_cmd_309",
+      "classification": "expected_fix",
+      "baseline": {
+        "case": "device_cmd_309",
+        "path": "/api/ministry/receive",
+        "http_status": 200,
+        "http_status_family": "2xx",
+        "outer_status_code": 7,
+        "outer_status_text": "参数解码错误",
+        "has_rsp_msg_cnt": true,
+        "has_encryption_headers": false,
+        "body_keys": [
+          "orderID",
+          "rspMsgCnt",
+          "statusCode",
+          "statusText"
+        ]
+      },
+      "feature": {
+        "case": "device_cmd_309",
+        "path": "/api/ministry/receive",
+        "http_status": 200,
+        "http_status_family": "2xx",
+        "outer_status_code": 0,
+        "outer_status_text": "success.",
+        "has_rsp_msg_cnt": true,
+        "has_encryption_headers": true,
+        "body_keys": [
+          "orderID",
+          "rspMsgCnt",
+          "statusCode",
+          "statusText"
+        ]
+      }
+    },
+    {
+      "case": "platform_event_303",
+      "classification": "expected_fix",
+      "baseline": {
+        "case": "platform_event_303",
+        "path": "/api/ministry/receive",
+        "http_status": 200,
+        "http_status_family": "2xx",
+        "outer_status_code": 7,
+        "outer_status_text": "参数解码错误",
+        "has_rsp_msg_cnt": true,
+        "has_encryption_headers": false,
+        "body_keys": [
+          "orderID",
+          "rspMsgCnt",
+          "statusCode",
+          "statusText"
+        ]
+      },
+      "feature": {
+        "case": "platform_event_303",
+        "path": "/api/ministry/receive",
+        "http_status": 200,
+        "http_status_family": "2xx",
+        "outer_status_code": 0,
+        "outer_status_text": "success.",
+        "has_rsp_msg_cnt": true,
+        "has_encryption_headers": true,
+        "body_keys": [
+          "orderID",
+          "rspMsgCnt",
+          "statusCode",
+          "statusText"
+        ]
+      }
+    },
+    {
+      "case": "unknown_subtype_399",
+      "classification": "expected_fix",
+      "baseline": {
+        "case": "unknown_subtype_399",
+        "path": "/api/ministry/receive",
+        "http_status": 200,
+        "http_status_family": "2xx",
+        "outer_status_code": 7,
+        "outer_status_text": "参数解码错误",
+        "has_rsp_msg_cnt": true,
+        "has_encryption_headers": false,
+        "body_keys": [
+          "orderID",
+          "rspMsgCnt",
+          "statusCode",
+          "statusText"
+        ]
+      },
+      "feature": {
+        "case": "unknown_subtype_399",
+        "path": "/api/ministry/receive",
+        "http_status": 200,
+        "http_status_family": "2xx",
+        "outer_status_code": 1,
+        "outer_status_text": "ID不存在",
+        "has_rsp_msg_cnt": true,
+        "has_encryption_headers": true,
+        "body_keys": [
+          "orderID",
+          "rspMsgCnt",
+          "statusCode",
+          "statusText"
+        ]
+      }
+    }
+  ]
+}

@@ -518,3 +518,69 @@ Stop: no findings requiring code changes after final reviewer convergence. Commi
 ### Next Step
 
 Stop: T5 contract-test template has no remaining review blocker. Commit T5, then move to the next uncompleted phase after the project owner confirms the next scope.
+
+## Round 7 - 2026-07-05 12:39
+
+### Inputs
+
+- Feature: `gate-ministry-entry-contract`
+- Stable mock repo: `D:\work\multi-feature_cheng\ministry-mock-suite`
+- Stable mock commit: `114c488 test: add semantic compare case manifest`
+- Stable test repo: `D:\work\multi-feature_cheng\cheng-acceptance-tests`
+- Stable test commit: `737accd test: add ministry semantic compare harness`
+- Baseline backend worktree: `D:\work\multi-feature_cheng\features\gate-ministry-entry-contract\vul-master-baseline`
+- Baseline branch: `codex/verify-master-baseline`, created from `master`
+- Feature backend worktree: `D:\work\multi-feature_cheng\features\gate-ministry-entry-contract\vul`
+- Feature branch: `zheng/20260702/feature/gate-ministry-entry-contract`
+- Evidence directory: `D:\work\multi-feature_cheng\_hub\plans\gate-ministry-entry-contract\verify\semantic-compare`
+
+### Reviewer Findings
+
+- Two subagents ran the same fixed probe harness against different backend worktrees.
+- Baseline probe generated `semantic-compare/baseline.json` and `semantic-compare/baseline.md`.
+- Feature probe generated `semantic-compare/feature.json` and `semantic-compare/feature.md`.
+- Main thread compared both JSON reports and generated `semantic-compare/compare.json` and `semantic-compare/compare.md`.
+- No regression was detected by the semantic comparison gate.
+
+### Semantic Comparison
+
+| case | classification | baseline statusCode | feature statusCode |
+| --- | --- | ---: | ---: |
+| `policy_302` | `expected_fix` | 7 | 0 |
+| `test_data_307_tst_type_1` | `expected_fix` | 7 | 0 |
+| `device_cmd_309` | `expected_fix` | 7 | 0 |
+| `platform_event_303` | `expected_fix` | 7 | 0 |
+| `unknown_subtype_399` | `expected_fix` | 7 | 1 |
+
+### Verification
+
+- Commands run:
+  - `conda run -n vul-backend-py311 python -m pytest tests\test_semantic_compare_manifest.py -q` in the stable mock repo
+  - `conda run -n vul-backend-py311 python -m pytest -q` in the stable mock repo
+  - `conda run -n vul-backend-py311 python -m pytest tests\blackbox\ministry\test_semantic_compare.py -q` in the stable test repo
+  - `conda run -n vul-backend-py311 python -m pytest -q` in the stable test repo
+  - `conda run -n vul-backend-py311 python tools\run_ministry_semantic_probe.py ...` for baseline
+  - `conda run -n vul-backend-py311 python tools\run_ministry_semantic_probe.py ...` for feature
+  - `conda run -n vul-backend-py311 python tools\compare_ministry_semantic_reports.py --baseline-json ... --feature-json ... --output-json ... --output-md ...`
+- Result:
+  - Mock manifest focused pytest: `2 passed`
+  - Stable mock repo pytest: `8 passed`
+  - Semantic harness focused pytest: `4 passed`
+  - Stable test repo pytest: `15 passed, 4 skipped`
+  - Semantic compare CLI: exit code `0`
+  - Compare verdict: `PASS`
+
+### Deferred / Rejected
+
+- Deferred:
+  - Baseline `.env.dev` still contains old host values because the comparison run used process-level local PostgreSQL/Redis overrides instead of editing the baseline worktree.
+  - The `conda run` server wrapper emitted a Windows GBK `UnicodeEncodeError` while flushing backend output after probe completion; the JSON/MD evidence was written correctly.
+- Rejected:
+  - Directly testing on `master`; the baseline used `codex/verify-master-baseline`.
+  - Switching or modifying the stable mock/test repos during branch comparison.
+- Escalated:
+  - None.
+
+### Next Step
+
+Stop: baseline-vs-feature semantic comparison passed. The next development phase can use the fixed mock/test repos and the generated semantic-compare evidence as the branch-equivalence gate.

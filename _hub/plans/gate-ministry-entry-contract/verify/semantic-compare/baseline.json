@@ -1,0 +1,183 @@
+{
+  "metadata": {
+    "title": "Baseline master semantic probe",
+    "generated_at": "2026-07-05 12:36:00",
+    "base_url": "http://127.0.0.1:8010",
+    "branch": "codex/verify-master-baseline",
+    "worktree": "D:\\work\\multi-feature_cheng\\features\\gate-ministry-entry-contract\\vul-master-baseline",
+    "mock_root": "D:\\work\\multi-feature_cheng\\ministry-mock-suite",
+    "run_id": "baseline-20260705",
+    "manifest": {
+      "cases": [
+        "policy_302",
+        "test_data_307_tst_type_1",
+        "device_cmd_309",
+        "platform_event_303",
+        "unknown_subtype_399"
+      ],
+      "expected_fix_cases": [
+        "policy_302",
+        "test_data_307_tst_type_1",
+        "device_cmd_309",
+        "platform_event_303",
+        "unknown_subtype_399"
+      ],
+      "expected_feature_status": {
+        "policy_302": 0,
+        "test_data_307_tst_type_1": 0,
+        "device_cmd_309": 0,
+        "platform_event_303": 0,
+        "unknown_subtype_399": 1
+      }
+    }
+  },
+  "backend_calls": [
+    {
+      "case": "policy_302",
+      "path": "/api/ministry/receive",
+      "request_order_id": "2-302-baseline-20260705-2026070300000000001",
+      "status": 200,
+      "headers": {
+        "date": "Sun, 05 Jul 2026 04:35:59 GMT",
+        "server": "uvicorn",
+        "content-length": "217",
+        "content-type": "application/json"
+      },
+      "body": "{\"orderID\":\"2-302-baseline-20260705-2026070300000000001\",\"statusCode\":7,\"statusText\":\"参数解码错误\",\"rspMsgCnt\":\"WEQNrjwRjaFz1T8++Ikmw2ApV1uWX/LXP3VmI7r8RVVLMx7BXPOXE3AUT0gvitNGu+2XaP0HN2u6seVEgSkphjBHDBAIf/0=\"}"
+    },
+    {
+      "case": "test_data_307_tst_type_1",
+      "path": "/api/ministry/receive",
+      "request_order_id": "2-307-baseline-20260705-2026070300000000001",
+      "status": 200,
+      "headers": {
+        "date": "Sun, 05 Jul 2026 04:35:59 GMT",
+        "server": "uvicorn",
+        "content-length": "217",
+        "content-type": "application/json"
+      },
+      "body": "{\"orderID\":\"2-307-baseline-20260705-2026070300000000001\",\"statusCode\":7,\"statusText\":\"参数解码错误\",\"rspMsgCnt\":\"y3OOzsuOttNDu8rgbGCFFyaO9f6s19zQR3WoOGWALCHOvSHX7aWJXtQPF6iiSt3b/VAiP62SuqLVDQA2Aj9wcBME8beN8iI=\"}"
+    },
+    {
+      "case": "device_cmd_309",
+      "path": "/api/ministry/receive",
+      "request_order_id": "2-309-baseline-20260705-2026070300000000001",
+      "status": 200,
+      "headers": {
+        "date": "Sun, 05 Jul 2026 04:35:59 GMT",
+        "server": "uvicorn",
+        "content-length": "217",
+        "content-type": "application/json"
+      },
+      "body": "{\"orderID\":\"2-309-baseline-20260705-2026070300000000001\",\"statusCode\":7,\"statusText\":\"参数解码错误\",\"rspMsgCnt\":\"iTD4oZmjnBu4GsTAG/C1U/ucOxKX0DkT0TrgWHGHQQwnIMLj6J7QXs+I71Q6rdZzSi/Wsab/JvBIywXqVh8Y3ADl9WWBBI0=\"}"
+    },
+    {
+      "case": "platform_event_303",
+      "path": "/api/ministry/receive",
+      "request_order_id": "2-303-baseline-20260705-2026070300000000001",
+      "status": 200,
+      "headers": {
+        "date": "Sun, 05 Jul 2026 04:35:59 GMT",
+        "server": "uvicorn",
+        "content-length": "217",
+        "content-type": "application/json"
+      },
+      "body": "{\"orderID\":\"2-303-baseline-20260705-2026070300000000001\",\"statusCode\":7,\"statusText\":\"参数解码错误\",\"rspMsgCnt\":\"CyX8D01+PSR5r1Evt8CvjQcawWCn+MoUV9OxrTUlekDK2EcYvIvjM0Oc8s1L0kbhslzO36tNSuQ/JsNONeBGyfiECixbTSc=\"}"
+    },
+    {
+      "case": "unknown_subtype_399",
+      "path": "/api/ministry/receive",
+      "request_order_id": "2-399-baseline-20260705-2026070300000000001",
+      "status": 200,
+      "headers": {
+        "date": "Sun, 05 Jul 2026 04:35:59 GMT",
+        "server": "uvicorn",
+        "content-length": "217",
+        "content-type": "application/json"
+      },
+      "body": "{\"orderID\":\"2-399-baseline-20260705-2026070300000000001\",\"statusCode\":7,\"statusText\":\"参数解码错误\",\"rspMsgCnt\":\"lvJKWmX6AfIM2axyuBl+hoS8GAuR45Ayz0zAJNDhk/nfZCYSpA1ouGYCKZWFDIdwgK4ToHXUZ31+3h4AfwGRxnDwi/lDwH8=\"}"
+    }
+  ],
+  "normalized": [
+    {
+      "case": "policy_302",
+      "path": "/api/ministry/receive",
+      "http_status": 200,
+      "http_status_family": "2xx",
+      "outer_status_code": 7,
+      "outer_status_text": "参数解码错误",
+      "has_rsp_msg_cnt": true,
+      "has_encryption_headers": false,
+      "body_keys": [
+        "orderID",
+        "rspMsgCnt",
+        "statusCode",
+        "statusText"
+      ]
+    },
+    {
+      "case": "test_data_307_tst_type_1",
+      "path": "/api/ministry/receive",
+      "http_status": 200,
+      "http_status_family": "2xx",
+      "outer_status_code": 7,
+      "outer_status_text": "参数解码错误",
+      "has_rsp_msg_cnt": true,
+      "has_encryption_headers": false,
+      "body_keys": [
+        "orderID",
+        "rspMsgCnt",
+        "statusCode",
+        "statusText"
+      ]
+    },
+    {
+      "case": "device_cmd_309",
+      "path": "/api/ministry/receive",
+      "http_status": 200,
+      "http_status_family": "2xx",
+      "outer_status_code": 7,
+      "outer_status_text": "参数解码错误",
+      "has_rsp_msg_cnt": true,
+      "has_encryption_headers": false,
+      "body_keys": [
+        "orderID",
+        "rspMsgCnt",
+        "statusCode",
+        "statusText"
+      ]
+    },
+    {
+      "case": "platform_event_303",
+      "path": "/api/ministry/receive",
+      "http_status": 200,
+      "http_status_family": "2xx",
+      "outer_status_code": 7,
+      "outer_status_text": "参数解码错误",
+      "has_rsp_msg_cnt": true,
+      "has_encryption_headers": false,
+      "body_keys": [
+        "orderID",
+        "rspMsgCnt",
+        "statusCode",
+        "statusText"
+      ]
+    },
+    {
+      "case": "unknown_subtype_399",
+      "path": "/api/ministry/receive",
+      "http_status": 200,
+      "http_status_family": "2xx",
+      "outer_status_code": 7,
+      "outer_status_text": "参数解码错误",
+      "has_rsp_msg_cnt": true,
+      "has_encryption_headers": false,
+      "body_keys": [
+        "orderID",
+        "rspMsgCnt",
+        "statusCode",
+        "statusText"
+      ]
+    }
+  ]
+}

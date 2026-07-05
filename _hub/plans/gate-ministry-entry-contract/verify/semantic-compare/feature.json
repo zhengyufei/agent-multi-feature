@@ -1,0 +1,203 @@
+{
+  "metadata": {
+    "title": "Feature semantic probe",
+    "generated_at": "2026-07-05 12:37:12",
+    "base_url": "http://127.0.0.1:8011",
+    "branch": "zheng/20260702/feature/gate-ministry-entry-contract",
+    "worktree": "D:\\work\\multi-feature_cheng\\features\\gate-ministry-entry-contract\\vul",
+    "mock_root": "D:\\work\\multi-feature_cheng\\ministry-mock-suite",
+    "run_id": "feature-20260705",
+    "manifest": {
+      "cases": [
+        "policy_302",
+        "test_data_307_tst_type_1",
+        "device_cmd_309",
+        "platform_event_303",
+        "unknown_subtype_399"
+      ],
+      "expected_fix_cases": [
+        "policy_302",
+        "test_data_307_tst_type_1",
+        "device_cmd_309",
+        "platform_event_303",
+        "unknown_subtype_399"
+      ],
+      "expected_feature_status": {
+        "policy_302": 0,
+        "test_data_307_tst_type_1": 0,
+        "device_cmd_309": 0,
+        "platform_event_303": 0,
+        "unknown_subtype_399": 1
+      }
+    }
+  },
+  "backend_calls": [
+    {
+      "case": "policy_302",
+      "path": "/api/ministry/receive",
+      "request_order_id": "2-302-feature-20260705-2026070300000000001",
+      "status": 200,
+      "headers": {
+        "date": "Sun, 05 Jul 2026 04:37:12 GMT",
+        "server": "uvicorn",
+        "x-enc-key": "YTNlNjM0YTdiMTkyZGY2Mjk2NDRlZmU5ZTdiMzU0NDE1ODZjYmI4ZDU3ZGY4YTVhZmVlMzE0MWViODU4NjQ1MmViYWRiZjA5NjI4Mzc1ZTNmYzgyYjE4OTE3NzI5ZTliZjg2YWYzZDU0NjZiZWQ1M2E3NjhhNjBhYmQ4NTJiOWM4ODg0ZmJiMTYyNTlhOTIzMTg0MzExNWNkYmM4OTliYTc3NGMzNzAxOGUwMDU5Nzg4YWQ4MjA1MWRjNjYwNzYzZDUzOWZjNmEyOWZkZWY4N2JiMWViOGY2ZGQzNTY4ZmFlNzhjZDIxMDA4NTU0YzQ3Mzg3N2E4ZTAwZmNiM2I3OA==",
+        "x-enc-key-g": "ZTFmZDJkMjc3ZWJjYWZmYzJhYjZkMWI5MzE2ZWFhMTZlOTYzOGI1MzdmOThmZTEwZWNjMjA4NWNlMWY5N2NlMzU5ZjEzNTdkNjc3OGQwM2E0ZGY2OTUzZDYwMmMxNDUxMGUwM2M2NWM2ZjAwNGY1NGU1MzNmNmQzOGViMDMwN2QzNjY2OGY5MjcwYmVkNDAzZWJkNTk3NjEyMGQzOWIxMzkzMWNlMTRjY2Y2OWIwYTc4NjBiZjAxOTdiYjE0NDg3ODc1ZTliMjg2MDBjOTIyZWNmNWY4ZDY0ZDEyZTA5ZTliYmJhMDNmNmY2YjRmNDQ3ZGQ5NGRmNmRhODM1NGQ1YQ==",
+        "x-enc-nonce": "64w1a4gK9WR6yYpB",
+        "x-enc-auth-tag": "nLLyawsm53RImz+tt3HHOg==",
+        "content-length": "614",
+        "content-type": "application/json"
+      },
+      "body": "{\"orderID\":\"2-302-feature-20260705-2026070300000000001\",\"statusCode\":0,\"statusText\":\"success.\",\"rspMsgCnt\":\"57CZdVgISY30r7uO3moZSwUv3KXRc88FUuZWYh6y64/TvUcOreywds952hUsCoUDuZjyLal3OI0Ijs43c0OSVNDx3t47hNnGEfDAZPyYbw+/NFLGyzZTTsMkpskoZRlUd8gAfOeas0fFOurQMXcLkQHkKf9GJEbEvMun5lMRzFoyL7N65eY/gnKHpIUTsRWMLHGi//JjZJReFzUJVcGB2SVjJU5oHL3uo0QytA55DaZ5c7I4BJ+OQhTHTkYsfjAZzhPU9op59i+Sg3tWlBIAqayy2h06/CGNcB/1fqKxvqyrryk2on/7Rxe8IZcSJEBJfXUAEyU2jL8TwrJ1UaBR/kuNRRkpAQKuZwWCNAVYHG7U2fttYkUwStmjNrZbXKnyk7jkDd1k0XTGfCoXEMei5DDtQyLAmdrWgaUk6dCBWogBzM/VvNHscWjVqvV1o3OHvwT0uum8TOwBLc5UKfer2UqABsd2jkdZlZDsZGBe/DMYcyc3U4nh3DM=\"}"
+    },
+    {
+      "case": "test_data_307_tst_type_1",
+      "path": "/api/ministry/receive",
+      "request_order_id": "2-307-feature-20260705-2026070300000000001",
+      "status": 200,
+      "headers": {
+        "date": "Sun, 05 Jul 2026 04:37:12 GMT",
+        "server": "uvicorn",
+        "x-enc-key": "ZTU4NmE4ZmZkM2U0MTA3NzRhNDcwNGExMzE0MjZjYjRjNGMwYmZjN2Q5YTIxOTI4MmJjZmJhNTUzN2NjYWYyNTg0MDNmMmRmOTAzZWRhMzhhM2VmYzQ3ZWUxOTllMjhmMTUxZWQ3NzdiZmFkZDIxMjVkZDgwYTExY2YzMzA1MjE1Mzk3MWRhMjQ2YTg0MWM0OWU4MGQwZGRjMzgzMGZjMmZmMjAwYzQ0ZjQzYjE5ZDQzMzc0MDNhYWJhYTFlYmI5NTg0ZWUxMjMxOGJjMDc4NzY1N2RlZjAzYzFjNjE2OWVmMzQxZGJjMjY1MDEyYzhhNmMxODJjNTg5NWRkOWNmNA==",
+        "x-enc-key-g": "ZTc3YWQxNTRmY2EwMzBmMzljY2M5OWQzNDhkYmE3ZmM1Yzc2MDE1YWM2NmNmOTA0NTE3YzU1MGE2M2I4NjEyMjNmNTg1ZTc2MDk1MDg2ZDYwMmJlMDkwMmQ3ODY2MWFhMjIyZTgxZmNlN2YxYThlZmE2MmZlODJmNDFlZDYyYzc1OWViODFjZjFlZmQwZTdmZWIwMjU2N2JiMjk0NzU4YjA3NmY0MDhjNWZmMmM1YTFjOTc4Y2Y1ZWQ0ZjAwOTE0ZmJiODEzYTU3NzY2MTRjODBjYzUzNDUwOGM0ZjY5NGQwZmY3Mjc1OWU4NDVmMTFiYmNiZDA0ZDQ1ODM3YzM4MA==",
+        "x-enc-nonce": "CWRoUCwAb5GSfaXt",
+        "x-enc-auth-tag": "xo+wr/a1GAGwgQiA43bpAg==",
+        "content-length": "502",
+        "content-type": "application/json"
+      },
+      "body": "{\"orderID\":\"2-307-feature-20260705-2026070300000000001\",\"statusCode\":0,\"statusText\":\"success.\",\"rspMsgCnt\":\"zlwT2SPEIm5TPpDMJoviX2GnIPN9Xiqwb2trSgbtrY0sbEeamiOPFINcsjG7pPBa+BEW0XCve4Ycq77gDBevQ8lqbBwtOkBUjejCiukGSkip0BbP7rRIjpN6SR/NmArEq3UL/JNXeHXqFxOY3TXUZmfgEFaZe3dUpAbd/DJBVBfHZrCsVDOc+03XG/29gGvkK/vPebNqfBZhkr2w0/xwjROYSfLYliM0H+eQcf2zqi/ZZj/6881nlLp4EtmXoY1lIyoUXSBFiT23bJm+8+svlP+SLtjJ0UBWZdNsk5d0291WTT+8473HTVymT2KuVTSia2DbPfvHa6VjRVly/yiHsJ6qW/KPgt4IamkWIIceLmkwivhRqIjomBMY0RT93CPy9DM4jg==\"}"
+    },
+    {
+      "case": "device_cmd_309",
+      "path": "/api/ministry/receive",
+      "request_order_id": "2-309-feature-20260705-2026070300000000001",
+      "status": 200,
+      "headers": {
+        "date": "Sun, 05 Jul 2026 04:37:12 GMT",
+        "server": "uvicorn",
+        "x-enc-key": "ZTQyYmI4MTk2YTY1ZDE3ZGRjYjJjYjBjY2FlNTY5ZDM1YTNlZjcyYjBhN2EwMzQ1NTkwNDRiZjg4M2RiYjYzZjRkOGQwZTgzYmEwMDI5OGU1MmM5MTc0NjQyYzZiYzMzN2I0MzA2ZjZmMzgzN2Y2YThlYjY2MmMzZGVhMjQyNmUxMzlhNDNiNGRjMmVmZDE0ZTYwY2JjYjA4ODEzYzBkMTg1MTRlOTgwNGJlOTlmNGQ1MWRhOTk2ZTRmZTZmMGE2MDY2YzU5MGQ3OWIxZjZkZjdlMDNkMDhkZTc0OGM5OTMwMjM2YWUwM2VmN2EwYTA5MjQ2NTI0Yzk3ZDc0ZTI1NQ==",
+        "x-enc-key-g": "YzdmODAzMGVlMDMyNjMzODYxMWNmNjk2OTI3OTc4ZmZlNWE0YmNlMDBlMTJhNTVkYjc4YTcyN2UyYjRjNzNmODNkYjExMmFlNzljYjliZDg0ZWE3MDcyZDU2YjNmYTE3Y2ZhZTEwNmExYmVkZjRlNmQ5ODFjNGFhZWI2YTY4ZDc3NWY0YzNiMjQxNjhiYTM3ODkxMDI5ZDY2ODczZDRjOThiMDJjMGZmODcxNjI4YTYxOTQzNmEzZDg5NGZlZjZkNTMyNzlhMTljM2M4ZjU1YmMyNmMzZGUzMDk2NWI5MTc1YmUxMWRkMDUyMzg3OTRjZDJhMWJiZTQzN2JkMDg5Nw==",
+        "x-enc-nonce": "mkycPSUTc4iSc3Ib",
+        "x-enc-auth-tag": "9POtEHCcRVcucexB58aOZw==",
+        "content-length": "478",
+        "content-type": "application/json"
+      },
+      "body": "{\"orderID\":\"2-309-feature-20260705-2026070300000000001\",\"statusCode\":0,\"statusText\":\"success.\",\"rspMsgCnt\":\"L2kF2veAfvGvKHDP0UMmAxn/oN3nTbFLb0aMqLiSgvI9YZ3pcDR6qLn6/yd5RMm0qEFDP4CxXVRrC2Xd/LmeRU0wijKeqnHGJ5HM0vZ7Fene/vjhnRyfKjGi299EbjpoRjLtWtt6XceIt9fgbDLZjSq0yTDfSC/zimkZ3/Pa6KnbmcNZt659hflvCTAkyb+XG9L5qhLYTPDmq47p/CBkUND9vKG4PhJj3acW9ffxLe2b51CIIF9S/p371/KLGEu4sGji/mqlI4J4e68JjgBecSjmgkKPYv3dvSXKkzq+BInErlWLGkPU0tejRzfJ/ibZTaVPAPtidnt/RoIw3QlgLEo6cKong+Ppj8f0tGwebkBQIQ==\"}"
+    },
+    {
+      "case": "platform_event_303",
+      "path": "/api/ministry/receive",
+      "request_order_id": "2-303-feature-20260705-2026070300000000001",
+      "status": 200,
+      "headers": {
+        "date": "Sun, 05 Jul 2026 04:37:12 GMT",
+        "server": "uvicorn",
+        "x-enc-key": "OGMyYzgzZGU5ZGJkYzIzZmE0OTlkNDE2YmM5MjhhMzU2NWJjOTQwNGUxMDBmY2JjMjVlYzA4NWI5Y2QwNTI4NDdiM2MwMDkzMTdjMWU0MWIxYjUzZGFjMTBlODlkOWE4ZmIwODA4ZTFkNjM1N2Y0Zjc4MTFiNGI4MTk3ZWU5ZTNjYWNiYWE0MDkzNDEzZTcwYjg3ZjkzYWY0NDczNzcxYTM2NzI2NzMwZDNkNGI5OTE5OGY5N2Y0YWE4M2NjMzU4MTIzYzFmOTdhNmRiMDg0MWZmZjAyM2JlNDhmMjBhY2Q5OGNhMzQ1MmQ4NTk4ODU1ZTFjMzhkNmZkMGUyMGFhNA==",
+        "x-enc-key-g": "ODUyN2JlOTc0ODUzNzRjMzQ5MmU3ZGY4Zjc1YTgwNDEzOWYxOGQ5OGM5M2QwNzFkZTUyYjIwOGEzZmI3OWNjZDNhYTZjYmJkMjA3MDdjZWViOTFjNDI0NDcyYzlkNjQ5ZDAwOGI1MjkyMjNmMDg0MGUzMGJhMmQ1MDQ1MzBmZjVmNGEyY2M4ZTdiMjI5MjgwNzU0MmI4ZTE1YjgwMjJlNjUxN2M3ZDg3YTI4NzA0MTJkYTg4ZDMxNDg3MTVmMzBmMjllMzlhNTVkMDkzZjEzOWMyYTZjODAzNjZmZDk1YmRjMjQxNzM2ZDM2MTNjMzRjZDc1OThlNjEwMjZiYTg5Nw==",
+        "x-enc-nonce": "Lsq609FnoGxHIj60",
+        "x-enc-auth-tag": "ZTgl4HmiJvTjA3SvRuJC9Q==",
+        "content-length": "478",
+        "content-type": "application/json"
+      },
+      "body": "{\"orderID\":\"2-303-feature-20260705-2026070300000000001\",\"statusCode\":0,\"statusText\":\"success.\",\"rspMsgCnt\":\"IzdcLOE0xCFdLrOZL6OfigQhJ7CpYtbiDIG7Kue7ymiyX9rkZJWsJ6v3lvlav93Ec9er36QOrLTrDDzM22r2y0cyfPInQaCM5n5IL36bP8eX8tgfwLbkDjR4oAV350+UZ2vRQsPCL2naSgk2oMDDwYrmSJ7ExPtvAXffJLARftJ9G13/u9GMTQUkTH3QhYGt6foPV090TUoogSKUPjONBFaU+m6uU2CxRqxejfv1vdv/uX7EZQ63c6Vk7eAw2aEOWkTuMIv8lvdSVtDuGf9tnQHx5GrggKsOeyHGyHoJiqFsKC9fTKqDLXN6tcrZgDDWaObbX/k742Jvp9gQs19fgK1ADOQ04+GO6jaKmiBwQhyFJw==\"}"
+    },
+    {
+      "case": "unknown_subtype_399",
+      "path": "/api/ministry/receive",
+      "request_order_id": "2-399-feature-20260705-2026070300000000001",
+      "status": 200,
+      "headers": {
+        "date": "Sun, 05 Jul 2026 04:37:12 GMT",
+        "server": "uvicorn",
+        "x-enc-key": "YjEyNDM5OWNjZWU5OGRmZjIyNDE5NjMzM2M0NjE3ZDg0OTg2MzA4Mjg1OWMyNjFiMzllNzQ4YmJkZmVkNmE1ZThjYTk2NjdmNWI0NDZjM2ZiZGI2NTAyYTM2NzExNTY1ZWE0ZmZlOWNhZDJmMjBhNzJiYWVhZjY4ZTAxMzQ4NjFjYjNlYTJhNzg2Nzg0NmQxOTVkZGVlMWNlMTNlNDMyMGVkNDU5ZmM2MWQ1YzkyMjQ4YWI2NjZmYWZhNGU4NjQ1NmFkZmNjZmJkM2ZkN2E0MDg2NjA1NjE2MzgzMWZiYWY4NTVhZDc5MDRhODU2NDNmMTljYWJiMmQ4YTVhNWI3OA==",
+        "x-enc-key-g": "MTFhMDU3NWQ4ZjcxNWJmODFhNjMyNDMxZDM1YzZjY2UwYzgwYTBiYzkwZDUzZDg5MjExNjcwYTQ4MjIzODYxMDZiOWRhZmJiNGEwZGY5ZTRmNjI5MzRjN2ZlOTU2ZWM1YWRjMWUzYjZmMjIxMmViNjcxNzNkYWRiNmRkZTczOTFjNDgwYWJlYjA3MzQwZjcxYzJhYzU5ODkyOWVmMzYxMzZhNzBhZTViOWJiZjViYzhmOTgxYmIwZTI5NzQ4ZDZjYjUxMzlkYTc2NjMxZmE2ZTRmMDQxNTJlODFlMjMxMzQyZDJhYWE2YjY1YTUyOTMxMDQ1YWI2NjBmZWRhZDU5Yw==",
+        "x-enc-nonce": "N/UeW021SIOkIJ9F",
+        "x-enc-auth-tag": "xmGy6ttCOepp1lI7kGb/Sw==",
+        "content-length": "253",
+        "content-type": "application/json"
+      },
+      "body": "{\"orderID\":\"2-399-feature-20260705-2026070300000000001\",\"statusCode\":1,\"statusText\":\"ID不存在\",\"rspMsgCnt\":\"G5v0J3vMPrQ4wx7uCpU+K54XgzUhKBzf8i9+QhD9PJU2CdqgeSBf4gekcZF6qGTrSDmORiTCzUDbi2rdnK7G5EmTTRazODTQhfzhnx5DdcHzwZXvs7ey7ldC1dgI3paEDxNT6mjvjg==\"}"
+    }
+  ],
+  "normalized": [
+    {
+      "case": "policy_302",
+      "path": "/api/ministry/receive",
+      "http_status": 200,
+      "http_status_family": "2xx",
+      "outer_status_code": 0,
+      "outer_status_text": "success.",
+      "has_rsp_msg_cnt": true,
+      "has_encryption_headers": true,
+      "body_keys": [
+        "orderID",
+        "rspMsgCnt",
+        "statusCode",
+        "statusText"
+      ]
+    },
+    {
+      "case": "test_data_307_tst_type_1",
+      "path": "/api/ministry/receive",
+      "http_status": 200,
+      "http_status_family": "2xx",
+      "outer_status_code": 0,
+      "outer_status_text": "success.",
+      "has_rsp_msg_cnt": true,
+      "has_encryption_headers": true,
+      "body_keys": [
+        "orderID",
+        "rspMsgCnt",
+        "statusCode",
+        "statusText"
+      ]
+    },
+    {
+      "case": "device_cmd_309",
+      "path": "/api/ministry/receive",
+      "http_status": 200,
+      "http_status_family": "2xx",
+      "outer_status_code": 0,
+      "outer_status_text": "success.",
+      "has_rsp_msg_cnt": true,
+      "has_encryption_headers": true,
+      "body_keys": [
+        "orderID",
+        "rspMsgCnt",
+        "statusCode",
+        "statusText"
+      ]
+    },
+    {
+      "case": "platform_event_303",
+      "path": "/api/ministry/receive",
+      "http_status": 200,
+      "http_status_family": "2xx",
+      "outer_status_code": 0,
+      "outer_status_text": "success.",
+      "has_rsp_msg_cnt": true,
+      "has_encryption_headers": true,
+      "body_keys": [
+        "orderID",
+        "rspMsgCnt",
+        "statusCode",
+        "statusText"
+      ]
+    },
+    {
+      "case": "unknown_subtype_399",
+      "path": "/api/ministry/receive",
+      "http_status": 200,
+      "http_status_family": "2xx",
+      "outer_status_code": 1,
+      "outer_status_text": "ID不存在",
+      "has_rsp_msg_cnt": true,
+      "has_encryption_headers": true,
+      "body_keys": [
+        "orderID",
+        "rspMsgCnt",
+        "statusCode",
+        "statusText"
+      ]
+    }
+  ]
+}
