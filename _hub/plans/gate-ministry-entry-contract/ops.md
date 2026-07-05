@@ -20,13 +20,18 @@
 
 ## 数据变更
 
-当前未分配 migration 号段。实现阶段若新增表，建议至少包含：
+T4 新增 `ministry_message_audit`，用于统一入口原始报文、响应、错误和重复 `orderID` 审计/幂等记录。
+
+- 代码结构：`backend/app/models/ministry_audit.py`
+- SQL 结构：`backend/sql/vul.sql` 中 `17A. 工信部统一入口审计/幂等表`
+- 本机状态：已在本地 PostgreSQL `vul` 库执行新增表 DDL。
+- 迁移提醒：当前仓库没有 Alembic 版本目录；交付/部署时需按 `backend/sql/vul.sql` 中新增块补齐目标库结构。
 
 ```sql
--- 示例字段，仅用于实现阶段参考，不在本阶段直接执行。
 -- ministry_message_audit:
--- order_id, route_type, route_sub_type, outer_body, headers,
--- inner_message, response_body, status, error_code, replay_count,
+-- order_id, endpoint, request_id, route_type, route_sub_type,
+-- outer_body, headers, inner_message, response_body,
+-- status, error_code, error_text, replay_count,
 -- created_at, updated_at
 ```
 

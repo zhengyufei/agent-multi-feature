@@ -22,7 +22,7 @@
   - 验证命令：后续实现阶段确定。
   - 完成标准：处理 `X-Enc-Key-G`，不再把 public key 当 private key，返回规范回执。
 
-- [ ] T4（`vul/backend` / audit）：原始报文、幂等、重放策略。
+- [x] T4（`vul/backend` / audit）：原始报文、幂等、重放策略。
   - 文件：实现阶段按方案确定，可能涉及 models、services、sql。
   - 测试：重复 orderID 不重复写业务表；错误报文可定位。
   - 验证命令：后续实现阶段确定。

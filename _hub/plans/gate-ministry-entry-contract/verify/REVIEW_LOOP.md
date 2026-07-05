@@ -349,3 +349,101 @@ Stop: no findings requiring code changes after final focused convergence review.
 ### Next Step
 
 Stop: no findings requiring code changes after final focused convergence review. Commit T3, then continue with T4 audit/idempotency.
+
+## Round 5 - 2026-07-05 10:05
+
+### Inputs
+
+- Feature: `gate-ministry-entry-contract`
+- Services reviewed: `vul`
+- Diff range: local worktree diff for T4 audit/idempotency/replay
+- Plan docs read:
+  - `_hub/plans/gate-ministry-entry-contract/feature.yaml`
+  - `_hub/plans/gate-ministry-entry-contract/proposal.md`
+  - `_hub/plans/gate-ministry-entry-contract/design.md`
+  - `_hub/plans/gate-ministry-entry-contract/tasks.md`
+  - `_hub/plans/gate-ministry-entry-contract/contract.md`
+  - `_hub/plans/gate-ministry-entry-contract/ops.md`
+
+### Reviewer Findings
+
+- Reviewer A (Volta):
+  - Found business duplicate fallback used exact-one-row semantics, which could miss multi-row `305/306` duplicates.
+  - Final review: no findings requiring code changes.
+- Reviewer B (Laplace):
+  - Found in-flight `received` reservation stealing by duplicate requests.
+  - Found malformed retry could demote terminal audit rows to `failed`.
+  - Found in-flight duplicate could terminalize before the owner request succeeded.
+  - Found stale `received` audit plus existing business row should replay success instead of returning in-flight error.
+  - Final review: no findings requiring code changes.
+- Reviewer C (Newton):
+  - Found terminal audit `request_id` overwrite could bypass `308/309` replay.
+  - Found audit reservation fail-open could allow idempotent data routes to mutate business tables without audit state.
+  - Found in-flight duplicate should not receive success before the owner commits.
+  - Final review: no findings requiring code changes.
+
+### Main-Agent Adjudication
+
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Terminal audit `request_id` overwrite can bypass replay | Newton | P1 | ACCEPT_CURRENT_FEATURE | `308/309` rely on audit as the replay gate. |
+| Audit reservation fail-open for idempotent data routes | Newton | P1 | ACCEPT_CURRENT_FEATURE | T4 audit state is part of the idempotency gate. |
+| In-flight `received` reservation stealing | Laplace | P1 | ACCEPT_CURRENT_FEATURE | Duplicate requests must not become the owner reservation. |
+| Malformed retry demotes terminal audit rows | Laplace | P1 | ACCEPT_CURRENT_FEATURE | Terminal replay state must survive bad retries. |
+| In-flight duplicate terminalizes before owner succeeds | Laplace | P1 | ACCEPT_CURRENT_FEATURE | Non-owner duplicates must not mark owner work as successful. |
+| In-flight duplicate receives success before owner commits | Newton | P1 | ACCEPT_CURRENT_FEATURE | Duplicate callers must not receive success while durable owner work is unresolved. |
+| Stale `received` with existing business row returns in-flight error | Laplace | P1 | ACCEPT_CURRENT_FEATURE | If durable business state exists, fallback-capable routes should replay success. |
+| Business duplicate fallback uses exact-one-row semantics | Volta | P2 | ACCEPT_CURRENT_FEATURE | Multi-row routes such as `305/306` need existence checks, not exact-one checks. |
+
+### Code Changes
+
+- Changed files:
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/handlers/register_handler.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/services/audit.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/integrations/ministry_conn/services/dispatcher.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/models/ministry_audit.py`
+  - `features/gate-ministry-entry-contract/vul/backend/app/models/__init__.py`
+  - `features/gate-ministry-entry-contract/vul/backend/sql/vul.sql`
+  - `features/gate-ministry-entry-contract/vul/backend/tests/test_ministry_audit_replay.py`
+  - `features/gate-ministry-entry-contract/vul/backend/tests/test_ministry_dispatcher_routing.py`
+- Summary:
+  - Added `ministry_message_audit` model/table for raw outer body, headers, inner message, response body, status, error, route, and replay count.
+  - Dispatcher records received/failed/responded states and fails closed for idempotent data routes when audit reservation cannot be persisted.
+  - RegisterHandler checks audit and business-table fallback before invoking `DataTransferService`.
+  - `201-203` and `301-307` use business `order_id` fallback; `308/309` use audit reservation/replay state.
+  - Existing `received/responded/replayed` audit ownership cannot be stolen by later `received` writes.
+  - Terminal audit rows are not demoted by malformed retries.
+  - In-flight duplicates do not call service and receive non-success until the owner request reaches durable success; stale `received` with existing business row replays success.
+  - Business duplicate fallback now uses an existence query with `limit(1)`.
+  - Local PostgreSQL `vul` database was updated with the new audit table DDL.
+
+### Verification
+
+- Commands run:
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe -m ruff check <T4 touched modules and T1-T3 regression tests>`
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe -m pytest backend\tests\test_ministry_audit_replay.py backend\tests\test_ministry_dispatcher_routing.py backend\tests\test_ministry_response_payloads.py backend\tests\test_ministry_file_endpoint.py -q`
+  - `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe -m py_compile <T4 touched modules/tests>`
+  - Local PostgreSQL DDL apply/column verification for `ministry_message_audit` in database `vul`.
+  - Local PostgreSQL dispatcher spot for `dataSubType=307` audit write.
+  - Local PostgreSQL duplicate `dataSubType=308` spot with fake service.
+- Result:
+  - Ruff: `All checks passed!`
+  - Pytest: `74 passed, 2 warnings`
+  - Py compile: passed
+  - `ministry_message_audit` exists in local `vul` database with expected columns.
+  - `307` audit spot: HTTP `200`, status `responded`, route `[2, 307]`, inner subtype `307`, response status `0`.
+  - `308` replay spot: first HTTP `200`, second HTTP `200`, fake service calls `1`, audit status `responded`, replay count `1`, route `[2, 308]`.
+
+### Deferred / Rejected
+
+- Deferred:
+  - Full reusable contract-test template remains T5 scope.
+  - Production migration packaging remains project deployment scope because this repo has no Alembic versions directory.
+- Rejected:
+  - None.
+- Escalated:
+  - None.
+
+### Next Step
+
+Stop: no findings requiring code changes after final reviewer convergence. Commit T4, then continue with T5 contract tests.
