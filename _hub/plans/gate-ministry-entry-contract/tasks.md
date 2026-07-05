@@ -28,11 +28,15 @@
   - 验证命令：后续实现阶段确定。
   - 完成标准：至少对 301-309 和 201-203 有可验证幂等策略。
 
-- [ ] T5（`vul/backend` / contract tests）：建立可复用合同测试模板。
+- [x] T5（`vul/backend` / contract tests）：建立可复用合同测试模板。
   - 文件：`tests/` 或项目现有测试目录。
   - 测试：覆盖 15、17、24、29、33 的最小路径；为后续 5/6、7/8、17-22、29-32 扩展留模板。
-  - 验证命令：后续实现阶段确定。
+  - 验证命令：
+    - `conda run -n vul-backend-py311 python -m pytest tests\test_ministry_contract_templates.py tests\test_ministry_dispatcher_routing.py tests\test_ministry_file_endpoint.py tests\test_ministry_audit_replay.py tests\test_ministry_response_payloads.py -q`
+    - `conda run -n vul-backend-py311 ruff check tests\test_ministry_contract_templates.py tests\ministry_contract_templates.py`
+    - `conda run -n vul-backend-py311 python -m py_compile tests\test_ministry_contract_templates.py tests\ministry_contract_templates.py`
   - 完成标准：旧 `/ministry/receive` 路径不再作为验收依据，统一使用 `/api/ministry/receive`。
+  - 当前补充：已新增 `tests/ministry_contract_templates.py` 和 `tests/test_ministry_contract_templates.py`，作为当前入口重构的合同验证模板；本任务不包含郑宇飞新接口 feature 开发。
 
 - [x] T6（`cheng-acceptance-tests` / acceptance skeleton）：轻量化验收测试套。
   - 文件：`G:\work\multi-feature_cheng\cheng-acceptance-tests`

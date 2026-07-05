@@ -447,3 +447,74 @@ Stop: no findings requiring code changes after final focused convergence review.
 ### Next Step
 
 Stop: no findings requiring code changes after final reviewer convergence. Commit T4, then continue with T5 contract tests.
+
+## Round 6 - 2026-07-05 10:45
+
+### Inputs
+
+- Feature: `gate-ministry-entry-contract`
+- Services reviewed: `vul`
+- Diff range: local worktree diff for T5 reusable contract-test templates
+- Plan docs read:
+  - `_hub/plans/gate-ministry-entry-contract/feature.yaml`
+  - `_hub/plans/gate-ministry-entry-contract/proposal.md`
+  - `_hub/plans/gate-ministry-entry-contract/design.md`
+  - `_hub/plans/gate-ministry-entry-contract/tasks.md`
+  - `_hub/plans/gate-ministry-entry-contract/contract.md`
+  - `_hub/plans/gate-ministry-entry-contract/ops.md`
+  - `_hub/plans/gate-ministry-entry-contract/t5-contract-tests-plan.md`
+
+### Reviewer Findings
+
+- Local review only. The active tool rules require explicit user permission for subagent/parallel-agent work, so no subagents were spawned.
+- Found the first helper version carried endpoint metadata in a fake `_contract_endpoint` envelope field.
+- Found the path-contract test initially double-prefixed `APIRouter` route paths.
+- No remaining blocker after fixes.
+
+### Main-Agent Adjudication
+
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Fake `_contract_endpoint` field made the outer envelope less faithful to real ministry requests | Local | P2 | ACCEPT_CURRENT_FEATURE | Contract tests should keep the request body limited to real outer-envelope fields. |
+| Route-path assertion double-prefixed `/api/ministry` | Local | P3 | ACCEPT_CURRENT_FEATURE | `APIRouter.routes` already exposes full route paths in this app; the test needed to assert those directly. |
+
+### Code Changes
+
+- Changed files:
+  - `features/gate-ministry-entry-contract/vul/backend/tests/ministry_contract_templates.py`
+  - `features/gate-ministry-entry-contract/vul/backend/tests/test_ministry_contract_templates.py`
+- Summary:
+  - Added reusable `ReceiveContractCase` and `FileContractCase` templates.
+  - Added minimum success coverage for interfaces 15, 17, 24, 29, and 33.
+  - Added negative templates for unknown subtype and audit-reservation failure.
+  - Added explicit route-path assertions for `/api/ministry/receive` and `/api/ministry/file`.
+  - Kept the T5 scope to existing-entry contract verification; no Zheng Yufei new-interface feature implementation was added.
+
+### Verification
+
+- Commands run:
+  - `conda run -n vul-backend-py311 python -m pytest tests\test_ministry_contract_templates.py -q`
+  - `conda run -n vul-backend-py311 python -m pytest tests\test_ministry_contract_templates.py tests\test_ministry_dispatcher_routing.py tests\test_ministry_file_endpoint.py tests\test_ministry_audit_replay.py tests\test_ministry_response_payloads.py -q`
+  - `conda run -n vul-backend-py311 python -m pytest tests -q`
+  - `conda run -n vul-backend-py311 ruff check tests\test_ministry_contract_templates.py tests\ministry_contract_templates.py`
+  - `conda run -n vul-backend-py311 python -m py_compile tests\test_ministry_contract_templates.py tests\ministry_contract_templates.py`
+- Result:
+  - Focused T5 pytest: `9 passed, 1 warning`
+  - Related ministry regression pytest: `83 passed, 2 warnings`
+  - Broader backend tests: `91 passed, 2 warnings`
+  - Ruff: `All checks passed!`
+  - Py compile: passed
+
+### Deferred / Rejected
+
+- Deferred:
+  - Future rows for 5/6, 7/8, 17-22, and 29-32 remain simple case-table expansion.
+  - Full real-crypto multipart integration fixture remains outside this T5 unit contract-template scope.
+- Rejected:
+  - Adding production code for Zheng Yufei's new interfaces in T5.
+- Escalated:
+  - None.
+
+### Next Step
+
+Stop: T5 contract-test template has no remaining review blocker. Commit T5, then move to the next uncompleted phase after the project owner confirms the next scope.
