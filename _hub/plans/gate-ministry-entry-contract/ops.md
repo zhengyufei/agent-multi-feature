@@ -1,14 +1,12 @@
 # 运维 - gate-ministry-entry-contract
 
-记录必须在常规 code review 之外检查或执行的部署相关变更。
+记录需要在常规 code review 之外检查或执行的部署相关变更。
 
-## 需要部署或重启的 Services
+## 需要部署或重启的服务
 
 - `vul` 后端服务。
 
 ## 配置变更
-
-需要确认，但实现前不直接改配置：
 
 | 配置 | 用途 | 当前风险 |
 | --- | --- | --- |
@@ -34,6 +32,21 @@ T4 新增 `ministry_message_audit`，用于统一入口原始报文、响应、�
 -- status, error_code, error_text, replay_count,
 -- created_at, updated_at
 ```
+
+## Runtime Tunables
+
+| Setting | Default | Purpose |
+| --- | ---: | --- |
+| `MINISTRY_FILE_MAX_REQUEST_BYTES` | `12582912` | `/api/ministry/file` multipart 解析前的 ASGI 请求体上限 |
+| `MINISTRY_FILE_MAX_CHUNKS` | `100` | 单次文件传输声明分片数上限 |
+| `MINISTRY_FILE_MAX_CHUNK_BYTES` | `10485760` | 单个上传分片的加密字节数上限 |
+| `MINISTRY_FILE_MAX_TOTAL_BYTES` | `1073741824` | 由分片数和分片大小推导的加密传输总量上限 |
+| `MINISTRY_FILE_MAX_EXTRACTED_FILES` | `100` | 解密后 tar.gz 内允许的文件条目数上限 |
+| `MINISTRY_FILE_MAX_EXTRACTED_ENTRY_BYTES` | `104857600` | 解密后单个 tar entry 的解压字节数上限 |
+| `MINISTRY_FILE_MAX_EXTRACTED_TOTAL_BYTES` | `1073741824` | 解密后 tar.gz 总解压字节数上限 |
+| `MINISTRY_AUDIT_RECEIVED_LEASE_SECONDS` | `600` | `ministry_message_audit.status=received` 的租约时间；仅在存在安全业务 fallback 时允许 stale row 被重占 |
+
+部署时应在运行环境或 env file 中调整这些值，并重启 `vul` 后端服务。
 
 ## Jobs / Schedules
 

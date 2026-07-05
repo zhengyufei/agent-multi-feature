@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Review Loop"
+  short_description: "Iterative PlanX feature review loop"
+  default_prompt: "Use $feature-review-loop to run iterative independent review for the current PlanX feature before handoff."
