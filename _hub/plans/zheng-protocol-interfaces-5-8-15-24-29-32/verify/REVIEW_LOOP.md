@@ -1932,3 +1932,66 @@ Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
 
 ### Next Step
 - Stop: no unresolved P0/P1/P2 issues. Round 27 only had P3 findings, and both current-feature P3 items were fixed and verified.
+
+## Round 28 - 2026-07-06 18:13
+
+### Inputs
+- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
+- Services reviewed: `vul`, `cheng-mock-suite`, `cheng-acceptance-tests`
+- Diff range: uncommitted feature worktree diff after resolving all previously deferred/manual P3 items
+- Plan docs read: `feature.yaml`, `proposal.md`, `design.md`, `tasks.md`, `contract.md`, `ops.md`, `manual-review-notes.md`, prior `verify/REVIEW_LOOP.md`
+
+### Reviewer Findings
+- Reviewer A: no findings requiring code changes.
+- Reviewer B: no findings requiring code changes.
+- Reviewer C: 1 P3 current-feature finding: opt-in acceptance integration could false-green on business error ACKs.
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Previously deferred mock negative expectations are not executed by runner | prior loop | P3 | ACCEPT_CURRENT_FEATURE | User requested all P3 resolved; negative mutations now live in `mock_ministry.negative_cases` and `run_protocol_refactor_check` can send `--negative-case` with expected business status checks. |
+| Previously deferred acceptance integration tests are placeholder-gated | prior loop | P3 | ACCEPT_CURRENT_FEATURE | User requested all P3 resolved; receive/file integration tests now have real request builders and default skip remains only for opt-in live dependency gates. |
+| Manual TaskHandler unused stale-audit helper | manual review | P3 | ACCEPT_CURRENT_FEATURE | Removed the unused helper from `task_handler.py`. |
+| Manual TaskHandler direct nonnumeric `orderSubType` can raise `ValueError` | manual review | P3 | ACCEPT_CURRENT_FEATURE | `TaskHandler._validation_error` now returns `param_decode_error` for nonnumeric/bool `orderSubType` without opening a DB session. |
+| Manual interface8 orphan callback can create callback-only evidence | manual review | P3 | ACCEPT_CURRENT_FEATURE | Interface8 callbacks now require an existing or late-visible interface7 task; otherwise they return `id_not_found`. |
+| Opt-in acceptance integration can false-green on error ACKs | C | P3 | ACCEPT_CURRENT_FEATURE | `assert_ministry_response_contract` now defaults to expected business `statusCode=0`; file live integration explicitly skips unless real encrypted file fixture env vars are present. |
+
+### Code Changes
+- Changed files:
+  - `D:\work\multi-feature_cheng\features\zheng-protocol-interfaces-5-8-15-24-29-32\vul\backend\app\integrations\ministry_conn\handlers\task_handler.py`
+  - `D:\work\multi-feature_cheng\features\zheng-protocol-interfaces-5-8-15-24-29-32\vul\backend\tests\test_zheng_protocol_business_minimum.py`
+  - `D:\work\multi-feature_cheng\features\zheng-protocol-interfaces-5-8-15-24-29-32\cheng-mock-suite\mock_ministry\negative_cases.py`
+  - `D:\work\multi-feature_cheng\features\zheng-protocol-interfaces-5-8-15-24-29-32\cheng-mock-suite\mock_ministry\mocks\protocol_ministry_platform\runner.py`
+  - `D:\work\multi-feature_cheng\features\zheng-protocol-interfaces-5-8-15-24-29-32\cheng-mock-suite\tools\run_protocol_refactor_check.py`
+  - `D:\work\multi-feature_cheng\features\zheng-protocol-interfaces-5-8-15-24-29-32\cheng-mock-suite\tests\test_cases.py`
+  - `D:\work\multi-feature_cheng\features\zheng-protocol-interfaces-5-8-15-24-29-32\cheng-mock-suite\tests\test_protocol_refactor_runner.py`
+  - `D:\work\multi-feature_cheng\features\zheng-protocol-interfaces-5-8-15-24-29-32\cheng-acceptance-tests\tests\common\ministry\live_requests.py`
+  - `D:\work\multi-feature_cheng\features\zheng-protocol-interfaces-5-8-15-24-29-32\cheng-acceptance-tests\tests\blackbox\ministry\test_receive_contract.py`
+  - `D:\work\multi-feature_cheng\features\zheng-protocol-interfaces-5-8-15-24-29-32\cheng-acceptance-tests\tests\blackbox\ministry\test_file_contract.py`
+  - `D:\work\multi-feature_cheng\_hub\plans\zheng-protocol-interfaces-5-8-15-24-29-32\manual-review-notes.md`
+- Summary:
+  - Promoted mock negative mutations into package code and made the mock runner execute them with expected business status validation.
+  - Replaced acceptance integration placeholders with real receive/file request builders, success status assertions, evidence writes, and explicit encrypted-file fixture gating.
+  - Tightened TaskHandler interface8 and direct-call boundaries.
+
+### Verification
+- Commands run:
+  - `conda run --no-capture-output -n vul-backend-py311 python -m pytest backend/tests -q`
+  - `conda run --no-capture-output -n vul-backend-py311 python -m pytest -q` in `cheng-mock-suite`
+  - `conda run --no-capture-output -n vul-backend-py311 python -m pytest -q` in `cheng-acceptance-tests`
+  - `conda run --no-capture-output -n vul-backend-py311 python -m ruff check backend/app/integrations/ministry_conn/handlers/task_handler.py backend/tests/test_zheng_protocol_business_minimum.py`
+  - `conda run --no-capture-output -n vul-backend-py311 python -m ruff check mock_ministry/negative_cases.py mock_ministry/mocks/protocol_ministry_platform/runner.py tools/run_protocol_refactor_check.py tests/test_cases.py tests/test_protocol_refactor_runner.py`
+  - `conda run --no-capture-output -n vul-backend-py311 python -m ruff check .` in `cheng-acceptance-tests`
+- Result:
+  - `vul`: 358 passed, 2 third-party deprecation warnings.
+  - `cheng-mock-suite`: 55 passed.
+  - `cheng-acceptance-tests`: 24 passed, 4 explicitly skipped integration/PG-gated tests.
+  - Ruff: all listed checks passed.
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Escalated: none.
+
+### Next Step
+- Stop: no unresolved P0/P1/P2/P3 issues found in Round 28.
