@@ -1,5 +1,5 @@
 # sync-feature.ps1 - rebase feature worktrees onto the latest base
-# Usage: .\sync-feature.ps1 -Name example-feature [-Base main]
+# Usage: .\sync-feature.ps1 -Name example-feature [-Base master]
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Name,

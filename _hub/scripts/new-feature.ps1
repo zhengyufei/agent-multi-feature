@@ -1,5 +1,5 @@
 # new-feature.ps1 - create a feature branch, worktrees, and plan skeleton
-# Usage: .\new-feature.ps1 -Name example-feature [-Only service-a,service-b] [-Base main]
+# Usage: .\new-feature.ps1 -Name example-feature [-Only vul] [-Base master]
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Name,
@@ -14,6 +14,7 @@ if ($Name -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$') {
 }
 
 $cfg = Get-Config
+$explicitBase = -not [string]::IsNullOrWhiteSpace($Base)
 if (-not $Base) { $Base = $cfg.defaultBase }
 $branch = Get-FeatureBranch -Name $Name -ForNew
 
@@ -35,11 +36,26 @@ foreach ($svc in $services) {
         Write-Warning "Mirror missing for $($svc.name): $mirror. Run init-mirrors.ps1 first. Skipping worktree."
         continue
     }
-    $svcBase = if ($svc.base) { $svc.base } else { $Base }
+    $svcBase = if ($explicitBase) { $Base } elseif ($svc.base) { $svc.base } else { $Base }
+    $baseRef = "origin/$svcBase"
     $wt = Get-FeatureWorktree -Name $Name -Service $svc.name
     Write-Host "  worktree: $($svc.name) -> $wt" -ForegroundColor DarkGray
     git -C $mirror fetch origin --quiet
-    git -C $mirror worktree add -b $branch $wt "origin/$svcBase"
+    if ($explicitBase) {
+        git -C $mirror rev-parse --verify --quiet "refs/heads/$svcBase" | Out-Null
+        if ($LASTEXITCODE -eq 0) {
+            $baseRef = $svcBase
+        }
+    } else {
+        git -C $mirror rev-parse --verify --quiet "refs/remotes/$baseRef" | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            git -C $mirror rev-parse --verify --quiet "refs/heads/$svcBase" | Out-Null
+            if ($LASTEXITCODE -eq 0) {
+                $baseRef = $svcBase
+            }
+        }
+    }
+    git -C $mirror worktree add -b $branch $wt $baseRef
     if ($LASTEXITCODE -ne 0) { Write-Warning "worktree add failed: $($svc.name)" }
 }
 

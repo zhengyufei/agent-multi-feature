@@ -1,14 +1,14 @@
-# Contract - {{ID}}
+# 契约 - {{ID}}
 
-Keep this file even when there are no cross-service contracts. Write "None" where a section does not apply.
+即使没有跨 service 契约，也保留本文件。不适用的章节写“无”。
 
-## Data Structures
+## 数据结构
 
-None
+无
 
-## Service Interfaces
+## Service 接口
 
-| Interface | Provider | Consumer | Request / Response | Compatibility |
+| 接口 | Provider | Consumer | Request / Response | 兼容性 |
 |---|---|---|---|---|
 | | | | | |
 
@@ -18,15 +18,15 @@ None
 |---|---|---|---|
 | | | | |
 
-## Shared Fields
+## 共享字段
 
-| Field | Object | Producer | Consumer | Default behavior |
+| 字段 | Object | Producer | Consumer | 默认行为 |
 |---|---|---|---|---|
 | | | | | |
 
-## Compatibility Notes
+## 兼容性备注
 
-- New fields:
-- Dual-write / dual-read:
-- Versioning:
-- Behavior before all services are upgraded:
+- 新字段：
+- Dual-write / dual-read：
+- Versioning：
+- 所有 service 升级前的行为：

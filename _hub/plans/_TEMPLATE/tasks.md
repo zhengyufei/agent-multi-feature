@@ -1,22 +1,22 @@
-# Tasks - {{ID}}
+# 任务 - {{ID}}
 
-Tasks should be independently verifiable and roughly commit-sized.
-Each implementation task should name files, tests, verification commands, and completion criteria.
+任务应该可以独立验证，并尽量接近一次 commit 的大小。
+每个实现任务都应该写明文件、测试、验证命令和完成标准。
 
-## Task List
+## 任务列表
 
-- [ ] T1 (`service` / component): short outcome.
-  - Files:
-  - Tests:
-  - Verification command:
-  - Completion:
+- [ ] T1（`service` / component）：简短结果。
+  - 文件：
+  - 测试：
+  - 验证命令：
+  - 完成标准：
 
-## Dependencies
+## 依赖关系
 
-List tasks that must be serial and tasks that can run in parallel.
+列出必须串行执行的任务，以及可以并行执行的任务。
 
-## Gate Checklist
+## Gate 清单
 
-- [ ] Every task has files, tests, verification command, and completion criteria
-- [ ] Runtime/config/data tasks match `ops.md`
-- [ ] Cross-service tasks match `contract.md`
+- [ ] 每个任务都有文件、测试、验证命令和完成标准
+- [ ] Runtime/config/data 任务与 `ops.md` 一致
+- [ ] 跨 service 任务与 `contract.md` 一致

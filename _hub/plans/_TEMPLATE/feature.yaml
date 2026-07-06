@@ -1,6 +1,6 @@
-# feature.yaml - single source of truth
+# feature.yaml - 单一事实来源
 id: "{{ID}}"
-title: "<short title>"
+title: "<简短标题>"
 type: A
 status: active
 phase: propose
@@ -8,26 +8,26 @@ base: "{{BASE}}"
 branch: "{{BRANCH}}"
 services: []
 
-# Optional: numbered resource ranges, such as database migrations.
+# 可选：带编号的资源范围，例如 database migrations。
 # migration_range:
-#   service: service-a
+#   service: vul
 #   range: "V001 .. V005"
 
 api_changes: []
 # api_changes:
-#   - service: service-a
+#   - service: vul
 #     endpoint: "POST /example"
 #     kind: new
 #     compat: backward
 
 contract_changes: []
 # contract_changes:
-#   - service: service-b
+#   - service: vul
 #     resource: ExampleResource
 #     change: modify
 #     tag: example-v1
 
-risk: "<main risk or low>"
+risk: "<主要风险或低风险>"
 created: "{{DATE}}"
 links:
   proposal: _hub/plans/{{ID}}/proposal.md

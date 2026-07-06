@@ -1,34 +1,34 @@
-# Proposal - {{ID}}
+# 提案 - {{ID}}
 
-## Problem / Motivation
+## 问题 / 动机
 
-- Current state:
-- Pain point:
-- Trigger:
+- 当前状态：
+- 痛点：
+- 触发原因：
 
-## Goals
-
--
-
-## Non-Goals / Boundaries
+## 目标
 
 -
 
-## User or Operator Impact
+## 非目标 / 边界
 
-- User-visible change:
-- Internal/operator change:
-- Compatibility strategy:
+-
 
-## Scope
+## 用户或运维影响
 
-| Item | Detail |
+- 用户可见变更：
+- 内部 / 运维变更：
+- 兼容策略：
+
+## 范围
+
+| 项目 | 详情 |
 |---|---|
-| Type | A single service / B cross-service / C infrastructure or platform |
-| Changed services |  |
-| Data / API / runtime resources |  |
-| Main risk |  |
+| 类型 | A 单 service / B 跨 service / C 基础设施或平台 |
+| 变更 services |  |
+| Data / API / runtime 资源 |  |
+| 主要风险 |  |
 
-## Completion Criteria
+## 完成标准
 
 - [ ]

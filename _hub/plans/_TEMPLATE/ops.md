@@ -1,15 +1,15 @@
-# Ops - {{ID}}
+# 运维 - {{ID}}
 
-Record deployment-adjacent changes that must be checked or applied outside normal code review.
-Write "None" for sections that do not apply.
+记录必须在常规 code review 之外检查或执行的部署相关变更。
+不适用的章节写“无”。
 
-## Services to Deploy or Restart
+## 需要部署或重启的 Services
 
 - <service>
 
-## Configuration Changes
+## 配置变更
 
-None
+无
 
 ### <service>
 
@@ -17,23 +17,23 @@ None
 key: value
 ```
 
-## Data Changes
+## 数据变更
 
-None
+无
 
 ```sql
--- Example placeholder. Replace or delete.
+-- 示例占位。使用时替换或删除。
 SELECT 1;
 ```
 
 ## Jobs / Schedules
 
-None
+无
 
-| Job | Change | Notes |
+| Job | 变更 | 备注 |
 |---|---|---|
 | | | |
 
-## Rollback Checklist
+## 回滚清单
 
 - [ ]

@@ -1,37 +1,37 @@
-# Design - {{ID}}
+# 设计 - {{ID}}
 
-## Summary
-
--
-
-## Rules / Flow
+## 摘要
 
 -
 
-## Data and State Changes
+## 规则 / 流程
 
-- Data model:
-- Cache / queue / external state:
-- State transitions:
+-
 
-## Service Changes
+## 数据和状态变化
 
-| Service | Change | Notes |
+- 数据模型：
+- Cache / queue / external state：
+- 状态流转：
+
+## Service 变更
+
+| Service | 变更 | 备注 |
 |---|---|---|
 | | | |
 
-## Decisions
+## 决策
 
-Record major decisions in `decisions/` when useful.
+必要时把重要决策记录到 `decisions/`。
 
-## Risks and Rollback
+## 风险和回滚
 
-- Risk:
-- Rollback:
+- 风险：
+- 回滚：
 
-## Gate Checklist
+## Gate 清单
 
-- [ ] Matches `proposal.md`
-- [ ] Cross-service contracts are reflected in `contract.md`
-- [ ] Runtime/config/deployment changes are reflected in `ops.md`
-- [ ] Tasks are listed in `tasks.md`
+- [ ] 与 `proposal.md` 一致
+- [ ] 跨 service 契约已反映到 `contract.md`
+- [ ] Runtime/config/deployment 变更已反映到 `ops.md`
+- [ ] 任务已列入 `tasks.md`

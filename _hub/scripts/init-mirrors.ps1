@@ -1,5 +1,5 @@
 # init-mirrors.ps1 - clone configured repositories as bare mirrors
-# Usage: .\init-mirrors.ps1 [-Only service-a,service-b]
+# Usage: .\init-mirrors.ps1 [-Only vul]
 [CmdletBinding()]
 param([string[]]$Only)
 
