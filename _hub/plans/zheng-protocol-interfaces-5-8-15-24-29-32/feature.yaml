@@ -1,0 +1,61 @@
+# feature.yaml - 单一事实来源
+id: "zheng-protocol-interfaces-5-8-15-24-29-32"
+title: "郑宇飞工信部接口 5/6/7/8/15/24/29-32 最小闭环"
+type: C
+status: active
+phase: ready
+base: "zheng/20260702/feature/gate-ministry-entry-contract"
+branch: "zheng/20260705/feature/zheng-protocol-interfaces-5-8-15-24-29-32"
+services:
+  - vul
+  - cheng-acceptance-tests
+  - cheng-mock-suite
+
+api_changes:
+  - service: vul
+    endpoint: "POST /api/ministry/receive"
+    kind: modify
+    compat: backward
+  - service: vul
+    endpoint: "POST /api/ministry/file"
+    kind: modify
+    compat: backward
+  - service: cheng-mock-suite
+    endpoint: "protocol-ministry-platform send/receive fixtures"
+    kind: modify
+    compat: backward
+  - service: cheng-acceptance-tests
+    endpoint: "ministry protocol acceptance suites"
+    kind: modify
+    compat: backward
+
+contract_changes:
+  - service: vul
+    resource: "MinistryWorkOrderTaskInterfaces"
+    change: "接口5/6 产品漏洞工单与接口7/8 预警任务统一入口合同、状态落库和回传证据"
+    tag: "ministry-workorder-task-5-8-v1"
+  - service: vul
+    resource: "MinistryPolicyAndCommandInterfaces"
+    change: "接口15 策略协商与接口24 安全设备指令注册字段、响应和最小业务状态"
+    tag: "ministry-policy-command-15-24-v1"
+  - service: vul
+    resource: "MinistryRuntimeEvidenceInterfaces"
+    change: "接口29/30/31/32 事件、状态、日志、文件上报合同与文件通道关联"
+    tag: "ministry-runtime-evidence-29-32-v1"
+  - service: cheng-mock-suite
+    resource: "ProtocolMinistryPlatformFixtures"
+    change: "增加接口5/6/7/8/15/24/29/30/31/32 的 send/receive cases 和合同校验"
+    tag: "mock-ministry-interfaces-5-8-15-24-29-32-v1"
+  - service: cheng-acceptance-tests
+    resource: "MinistryProtocolAcceptance"
+    change: "新增郑宇飞接口最小闭环验收套件，默认可收集，需外部依赖的用例显式标记"
+    tag: "acceptance-ministry-zheng-core-v1"
+
+risk: "P0 聚合型协议 feature，覆盖工单/任务、策略/指令、运行证据三条链路。主要风险是接口号与 orderSubType/dataSubType 混淆、29-32 出入站方向混淆、接口24 被误扩展为完整设备管理、以及文件32/33关联不完整。"
+created: "2026-07-05"
+links:
+  proposal: _hub/plans/zheng-protocol-interfaces-5-8-15-24-29-32/proposal.md
+  design: _hub/plans/zheng-protocol-interfaces-5-8-15-24-29-32/design.md
+  contract: _hub/plans/zheng-protocol-interfaces-5-8-15-24-29-32/contract.md
+  ops: _hub/plans/zheng-protocol-interfaces-5-8-15-24-29-32/ops.md
+  tasks: _hub/plans/zheng-protocol-interfaces-5-8-15-24-29-32/tasks.md
