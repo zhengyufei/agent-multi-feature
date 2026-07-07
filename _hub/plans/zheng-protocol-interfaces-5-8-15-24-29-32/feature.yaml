@@ -4,7 +4,7 @@ title: "郑宇飞工信部接口 5/6/7/8/15/24/29-32 最小闭环"
 type: C
 status: active
 phase: ready
-base: "zheng/20260702/feature/gate-ministry-entry-contract"
+base: "zheng/20260707/feature/gate-ministry-entry-contract"
 branch: "zheng/20260705/feature/zheng-protocol-interfaces-5-8-15-24-29-32"
 services:
   - vul
