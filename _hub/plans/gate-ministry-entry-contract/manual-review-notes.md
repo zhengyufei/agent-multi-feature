@@ -28,6 +28,7 @@
 | R17 | `backend/app/models/ministry_audit.py` | 这是新增表吗？ | 是，新增 SQLModel 表 `ministry_message_audit`，用于统一入口审计和幂等 replay。字段包括 `order_id` 唯一键、入口路径、请求跟踪 ID、路由类型、脱敏请求/响应 JSON、状态、错误信息、重放次数和时间戳。 | [查看详细解释](#r17-ministrymessageaudit-统一入口审计表) |
 | R18 | `backend/app/services/data_transfer_service.py` | 数据传输 service 改了什么？ | 主要把响应加密职责移出 service，改为返回明文 inner payload，由 API/dispatcher 统一加密；同时 ACK 字段改为 `dataType/dataSubType`，sign 文本统一为 `success.`，并增强 308 设备注册 upsert、303 事件兼容、306 文件记录 ID 生成和事务 flush 边界。 | [查看详细解释](#r18-datatransferservice-数据传输业务落库和响应职责收敛) |
 | R19 | `backend/app/services/work_order_service.py` | 工单 service 改了什么？TODO 为什么还在？ | 同样是协议边界收敛：移除 service 内响应加密，改为返回明文 inner ACK，由 API 统一加密；sign 文本统一为 `success.`。`product_vul_id=0` 的 TODO 是旧逻辑遗留，本次只显式标注，没有展开 vulID 到产品漏洞主键的匹配规则。 | [查看详细解释](#r19-workorderservice-工单响应职责收敛和-vulid-关联-todo) |
+| R20 | `backend/app/integrations/ministry_conn/handlers/vul_sync_handler.py` | 相对 base 改了什么？协议数字是否仍散落？ | 相对 base 主要改为 PendingCommitResponse、replay ACK 和 after_commit 后台同步；本轮已把 `orderType=2/orderSubType=102` 和 Task.status `"1"/"2"/"3"` 收敛到语义常量，并加保护测试。 | [查看详细解释](#r20-vulsynchandler-协议数字收敛) |
 
 ## 详细解释
 
@@ -1099,6 +1100,13 @@ _build_error_response(order_id, system_exception, label, response_public_key)
 ```
 
 并同样补 `X-Request-ID` 和 `X-Enc-Auth-Tag-File`。这样错误响应也保持加密 envelope 和 header 一致。
+
+本次复核补充：
+
+- 当前工作区里 `inbound.py` 本身没有未提交改动；这里看的变化来自当前 feature 相对 `origin/master` 的差异。
+- `/receive` 路由仍是薄入口，继续直接调用 `dispatch(request)`。
+- `/file` 从“调用 FileService 后返回旧 `_exception_response`”改成“先确定调用方公钥，再让 FileService 完成文件处理，最后统一返回加密响应或加密错误响应”。
+- 这个改动的核心目的不是重写文件业务处理，而是把文件上传通道也纳入同一套部级加密 envelope、caller key、group key fallback 和文件认证标签规则。
 
 Review 判断：
 
@@ -2662,3 +2670,69 @@ Review 判断：
 2. 确认 `vulID` 应匹配本地 `ProductVulnerability.vul_id`、`org_vul_id`，还是其他旧系统字段。
 3. 确认找不到产品漏洞时的策略：返回错误、创建占位产品漏洞、还是允许 `SysVulnerability.product_vul_id=None`。
 4. 补充接口 4 回传测试：已有产品漏洞时正确关联；找不到产品漏洞时按确认策略处理。
+
+### R20 VulSyncHandler 协议数字收敛
+
+代码位置：
+
+- `D:\work\multi-feature_cheng\features\gate-ministry-entry-contract\vul\backend\app\integrations\ministry_conn\handlers\vul_sync_handler.py`
+
+人工 review 疑问：
+
+1. 这个文件相对 base 到底改了什么？
+2. `payload.get("orderType", 2)`、`payload.get("orderSubType", 102)` 里的协议数字是否应该收敛？
+3. 后台同步里 `Task.status` 的 `"1"/"2"/"3"` 是否也应该避免散落？
+
+相对 base 的改动：
+
+1. 文档说明从简单 `orderSubType=102` 扩展为“先记录 task 并 ACK，后台同步放到 after_commit”。
+2. handler import 新增 `PendingCommitResponse`、`build_plain_ack_response`、`replay_ack_response`。
+3. 新增 `_ack()`，返回统一 plain inner ACK，由 dispatcher 统一加密和审计。
+4. 重复 `orderID` 不再直接返回普通 dict，而是构造 ACK 后走 `replay_ack_response()`。
+5. 新请求不再在 handler 内部直接 commit，而是 `create_ministry_task()` 后 `flush()`，返回 `PendingCommitResponse`。
+6. 后台 `sync_ministry_vul()` 从立即 `asyncio.create_task()` 改为 dispatcher commit 成功后的 `after_commit` 回调，避免响应审计失败但后台同步已经启动。
+
+本轮整改：
+
+1. 在 `app.core.constants` 中新增本地 Task 状态语义常量：
+
+   ```python
+   LOCAL_TASK_STATUS_RUNNING = "1"
+   LOCAL_TASK_STATUS_COMPLETED = "2"
+   LOCAL_TASK_STATUS_FAILED = "3"
+   ```
+
+2. `vul_sync_handler.py` 新增模块常量：
+
+   ```python
+   _TASK_ORDER_TYPE = OrderType.TASK
+   _PROD_SYNC_TASK_SUBTYPE = OrderSubType.PROD_SYNC_TASK
+   ```
+
+3. `_ack()` 和 duplicate replay route 默认值改为引用上述协议枚举，不再手写 `2/102`。
+4. 后台同步状态更新改为引用 `LOCAL_TASK_STATUS_*`，不再手写 `"1"/"2"/"3"`。
+5. 新增保护测试：
+
+   ```text
+   test_vul_sync_handler_route_defaults_use_protocol_constants
+   test_vul_sync_handler_has_no_protocol_magic_number_fallbacks
+   ```
+
+TDD/验证记录：
+
+```text
+新增测试红灯：
+test_vul_sync_handler_route_defaults_use_protocol_constants -> failed，_TASK_ORDER_TYPE 不存在
+test_vul_sync_handler_has_no_protocol_magic_number_fallbacks -> failed，列出 2/102 和 status 字符串裸值
+
+修复后：
+两个测试均 passed
+相关行为回归：VulSync PendingCommit + duplicate ACK handler 参数化测试 -> 7 passed
+ruff check constants.py/vul_sync_handler.py/test_ministry_response_payloads.py -> All checks passed
+python -m py_compile constants.py/vul_sync_handler.py -> passed
+git diff --check -> 通过，仅 LF/CRLF 提示
+```
+
+review 结论：
+
+这条反馈成立，已修复。`VulSyncHandler` 当前仍表达产品漏洞同步 `orderType=2/orderSubType=102` 的协议语义，但生产逻辑不再散落协议裸数字；本地 Task 状态字符串也集中到常量，避免和部委 `statusCode` 混淆。

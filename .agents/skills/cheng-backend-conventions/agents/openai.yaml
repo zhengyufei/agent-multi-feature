@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cheng Backend Conventions"
+  short_description: "Backend coding rules for Cheng feature work."
+  default_prompt: "Use $cheng-backend-conventions when editing or reviewing Cheng backend Python code."
