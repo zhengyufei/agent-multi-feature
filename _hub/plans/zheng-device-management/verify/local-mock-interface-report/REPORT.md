@@ -2,7 +2,7 @@
 
 - Feature: `zheng-device-management`
 - Latest live-service frontend acceptance evidence: [docs/local-service-frontend-acceptance-20260709.md](docs/local-service-frontend-acceptance-20260709.md). Result: live-only `3 passed`; full acceptance with live and PG paths `70 passed, 1 skipped`.
-- DB DDL handoff: `features/zheng-device-management/vul/backend/sql/vul.sql` now contains the required `ministry_message_audit` and `file_transfer_record` incremental DDL; ops instructions are in `_hub/plans/zheng-device-management/ops.md`.
+- DB DDL handoff: `features/zheng-device-management/vul/backend/sql/zheng_device_management_handoff.sql` contains the required `ministry_message_audit`, `file_transfer_record`, and `key_value_store` incremental DDL; ops instructions are in `_hub/plans/zheng-device-management/ops.md`.
 - 验证日期: `2026-07-09`
 - 验证性质: 本地 mock / contract / fixture / pytest 自证，不等同生产部委联调。
 - 主交付范围: 设备管理协议族 `303-309`、307 测试数据交互六类 case、本地设备管理 direct API 评审。
@@ -49,7 +49,7 @@
 - mock-suite full: `58 passed`。
 - acceptance-tests full: `64 passed, 4 skipped`。
 - scoped ruff: backend、mock-suite、acceptance-tests 均 `All checks passed!`。
-- direct API pytest: 启动临时 `127.0.0.1:54321 -> 127.0.0.1:5432` 代理后，`97 passed, 2 warnings`，详见 [run-results.md](run-results.md)。
+- direct API pytest: 启动临时 `127.0.0.1:54321 -> 127.0.0.1:5432` 代理后，review-fix 复跑结果为 `97 passed, 3 skipped, 2 warnings`；3 个 skip 是迁移后唯一约束阻止 legacy duplicate 种子插入的预期结果，旧库状态下这 3 个 legacy duplicate 用例已单独跑过并通过。
 
 ## 前端接口结论
 

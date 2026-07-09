@@ -1,12 +1,43 @@
 # 设备管理与 307 测试数据交互验证证据
 
+## 2026-07-10 Review Loop Fix Verification
+
+- Backend scoped ruff:
+  - `python -m ruff check app/api/miit_report_device_management_api.py app/models/key_value_store.py app/tests/api/miit_report_device_management/test_key_value_singletons.py`
+  - Result: `All checks passed!`
+- Acceptance scoped ruff:
+  - `python -m ruff check tests/common/device_management/live_api.py tests/common/device_management/test_live_api.py`
+  - Result: `All checks passed!`
+- SQL handoff safety:
+  - `rg "\bDROP\b|DROP TABLE|DROP COLUMN|DROP CONSTRAINT" sql/zheng_device_management_handoff.sql`
+  - Result: no matches.
+  - `sql/zheng_device_management_handoff.sql` applied twice to `127.0.0.1:5432/dev_test_vul`; both runs returned `migration run 1: ok`, `migration run 2: ok`.
+- Backend default collection:
+  - `python -m pytest --collect-only -q`
+  - Result: `testpaths: app/tests, tests`; `711 tests collected`.
+- Device-management direct API:
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+  - Result: `97 passed, 3 skipped, 2 warnings`.
+  - Skips are expected after `uk_key_value_store_key` exists; the three legacy-duplicate tests were run before the migration and passed (`3 passed, 2 warnings`).
+- Restored/replaced vulnerability regression coverage:
+  - `python -m pytest app/tests/api/vulnerability/test_delete_product_vulnerability.py app/tests/api/vulnerability/test_get_product_vulnerability_full.py -q`
+  - Result: `6 passed, 2 warnings`.
+- 307/gate focused backend tests:
+  - `python -m pytest tests/test_ministry_audit_replay.py tests/test_ministry_file_endpoint.py tests/test_ministry_test_data_307_service.py -q`
+  - Result: `131 passed, 2 warnings`.
+- Live frontend acceptance with explicit JWT secret:
+  - Backend service: `http://127.0.0.1:8000`, PID `47812`, `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
+  - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_JWT_SECRET=cheng-acceptance-local-secret-20260710`, `CHENG_ACCEPT_PGHOST=127.0.0.1`, `CHENG_ACCEPT_PGPORT=5432`, `CHENG_ACCEPT_PGUSER=postgres`, `CHENG_ACCEPT_PGPASSWORD=postgres`, `CHENG_ACCEPT_PGDATABASE=dev_test_vul`.
+  - Result: `5 passed in 0.94s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_063007/summary.md`.
+
 ## 2026-07-09 本地服务前端联调验收增量
 
 - 执行计划：`_hub/plans/zheng-device-management/local-service-frontend-acceptance-plan.md`。
 - 详细证据：`_hub/plans/zheng-device-management/verify/local-mock-interface-report/docs/local-service-frontend-acceptance-20260709.md`。
 - 本地服务：`http://127.0.0.1:8000`，PID `30196`，使用 PostgreSQL `127.0.0.1:5432/dev_test_vul`，关闭 scheduler。
 - DB 准备：`tools/prepare_device_management_local_pg.py` 已确保 SQLModel 表、gate/file audit 唯一约束、`received_chunks` JSONB 和 replay seed。
-- 正式 DDL：`features/zheng-device-management/vul/backend/sql/vul.sql` 已补充对应旧库增量 ALTER/DO block，`ops.md` 已记录运维执行和回滚说明。
+- 正式 DDL：`features/zheng-device-management/vul/backend/sql/zheng_device_management_handoff.sql` 已补充对应旧库增量 ALTER/DO block，`ops.md` 已记录运维执行和回滚说明；全量 `vul.sql` 不作为本 feature 运维执行交付件。
 - PG placeholder 探针准备后结果：`2 passed in 1.01s`。
 - Live-only 前端黑盒验收：`tests/blackbox/device_management/test_live_frontend_api.py`，结果 `3 passed in 1.41s`。
 - 开启 live 与 PG 的完整 acceptance：`70 passed, 1 skipped in 2.45s`。

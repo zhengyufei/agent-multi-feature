@@ -17,14 +17,14 @@
 - PostgreSQL 可用。
 - Redis 可用。
 - 工信部加解密相关 settings 与 `gate-ministry-entry-contract` 保持一致。
-- `ministry_message_audit`、`file_transfer_record` 的本 feature 必要增量 DDL 已固化到 `features/zheng-device-management/vul/backend/sql/vul.sql`，由运维按目标环境流程执行。
+- `ministry_message_audit`、`file_transfer_record`、`key_value_store` 的本 feature 必要增量 DDL 已固化到 `features/zheng-device-management/vul/backend/sql/zheng_device_management_handoff.sql`，由运维按目标环境流程执行；不要把全量 `vul.sql` 当作本 feature 运维交付件执行。
 
 ## 数据变更
 
 本 feature 需要交付生产 DDL，已写入：
 
 ```text
-features/zheng-device-management/vul/backend/sql/vul.sql
+features/zheng-device-management/vul/backend/sql/zheng_device_management_handoff.sql
 ```
 
 影响表：
@@ -56,6 +56,12 @@ WHERE order_id IS NOT NULL
   AND file_chunk_id IS NOT NULL
 GROUP BY order_id, file_id, file_chunk_id
 HAVING count(*) > 1;
+
+-- If rows are returned, clean duplicate singleton keys before adding uk_key_value_store_key.
+SELECT key, count(*)
+FROM key_value_store
+GROUP BY key
+HAVING count(*) > 1;
 ```
 
 幂等验证：
@@ -63,7 +69,7 @@ HAVING count(*) > 1;
 ```sql
 SELECT conname
 FROM pg_constraint
-WHERE conname IN ('uk_mma_order', 'uk_file_chunk');
+WHERE conname IN ('uk_mma_order', 'uk_file_chunk', 'uk_key_value_store_key');
 
 SELECT column_name, data_type
 FROM information_schema.columns

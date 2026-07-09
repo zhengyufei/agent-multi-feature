@@ -390,7 +390,7 @@ git diff --check: no whitespace errors; only existing Windows LF-to-CRLF warning
 The DB requirements discovered by the PG placeholder probes are now written to:
 
 ```text
-D:\work\multi-feature_cheng\features\zheng-device-management\vul\backend\sql\vul.sql
+D:\work\multi-feature_cheng\features\zheng-device-management\vul\backend\sql\zheng_device_management_handoff.sql
 ```
 
 DDL coverage:
@@ -413,6 +413,52 @@ Local verification:
 migration snippet run 1: ok
 migration snippet run 2: ok
 PG placeholder probe after SQL handoff update: 2 passed in 1.22s
+```
+
+## Review Loop Fix Rerun - 2026-07-10
+
+Backend DDL handoff path:
+
+```text
+D:\work\multi-feature_cheng\features\zheng-device-management\vul\backend\sql\zheng_device_management_handoff.sql
+```
+
+Safety and idempotency:
+
+```text
+DROP scan: no matches in sql/zheng_device_management_handoff.sql
+migration run 1: ok
+migration run 2: ok
+```
+
+Backend verification:
+
+```text
+python -m pytest --collect-only -q
+testpaths: app/tests, tests
+711 tests collected
+
+python -m pytest app/tests/api/miit_report_device_management -q
+97 passed, 3 skipped, 2 warnings
+
+python -m pytest app/tests/api/vulnerability/test_delete_product_vulnerability.py app/tests/api/vulnerability/test_get_product_vulnerability_full.py -q
+6 passed, 2 warnings
+
+python -m pytest tests/test_ministry_audit_replay.py tests/test_ministry_file_endpoint.py tests/test_ministry_test_data_307_service.py -q
+131 passed, 2 warnings
+```
+
+Acceptance verification with explicit JWT secret:
+
+```text
+Backend service: http://127.0.0.1:8000
+Backend PID: 47812
+JWT_SECRET_KEY: cheng-acceptance-local-secret-20260710
+CHENG_ACCEPT_JWT_SECRET: cheng-acceptance-local-secret-20260710
+
+python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q
+5 passed in 0.94s
+acceptance report: D:\work\multi-feature_cheng\features\zheng-device-management\cheng-acceptance-tests\reports\20260710_063007\summary.md
 ```
 
 Skip interpretation: the remaining skipped case is the pre-existing ministry encrypted file integration path requiring real `CHENG_ACCEPT_FILE_REQ_MSG_CNT` and `CHENG_ACCEPT_X_ENC_*` fixtures. Device-management live HTTP, PG placeholder, and default acceptance paths were explicitly executed.

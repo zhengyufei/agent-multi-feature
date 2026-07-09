@@ -64,3 +64,80 @@
 ## Final Verdict
 
 Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P2。
+
+## Round 4 - 2026-07-10 06:35
+
+### Inputs
+- Feature: `zheng-device-management`
+- Services reviewed: `vul`, `cheng-acceptance-tests`, `_hub/plans/zheng-device-management`
+- Diff range: committed feature state after `c861963`, `51b6cf6`, `6c161db`, `b797c812`
+- Plan docs read: `feature.yaml`, `proposal.md`, `design.md`, `tasks.md`, `ops.md`, `verify/EVIDENCE.md`, `verify/local-mock-interface-report/*`
+
+### Reviewer Findings
+- Reviewer A: 1 current-feature P2. The previous backend commit removed two vulnerability API regression tests.
+- Reviewer B: 2 current-feature findings. P1/P2 around full-schema `vul.sql` handoff and P2 around duplicate `key_value_store` singleton rows causing `scalar_one_or_none()` failures.
+- Reviewer C: 4 current-feature findings. P1 unsafe DDL handoff through full `vul.sql`; P2 `pytest.ini` default collection missing top-level `tests`; P2 live acceptance JWT helper silently using backend default secret; P3 summary still said no production DDL.
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Full `vul.sql` referenced as feature DDL handoff | B/C | P1 | ACCEPT_CURRENT_FEATURE | Current handoff docs pointed ops at a full schema file containing unrelated destructive statements. |
+| `pytest.ini` only collected `app/tests` | C | P2 | ACCEPT_CURRENT_FEATURE | Current feature tests under backend `tests/` must be part of default collection. |
+| Live acceptance JWT defaulted to backend default secret | C | P2 | ACCEPT_CURRENT_FEATURE | Local frontend acceptance should prove explicit test configuration, not implicit production-like defaults. |
+| `key_value_store` duplicate singleton rows can 500 | B | P2 | ACCEPT_CURRENT_FEATURE | Device info, monitor data, and policy keys are current frontend-facing device-management state. |
+| Two vulnerability regression tests deleted | A | P2 | ACCEPT_CURRENT_FEATURE | Deleting unrelated regression coverage weakened the feature branch. Replaced with runnable same-endpoint regressions after restored blobs reproduced file-system Bad FD. |
+| Summary says no production DDL | C | P3 | ACCEPT_CURRENT_FEATURE | Not a stop-condition issue, but misleading for new sessions and ops. |
+
+### Code Changes
+- Changed files:
+  - `vul/backend/app/api/miit_report_device_management_api.py`
+  - `vul/backend/app/models/key_value_store.py`
+  - `vul/backend/app/tests/api/miit_report_device_management/test_key_value_singletons.py`
+  - `vul/backend/app/tests/api/miit_report_device_management/test_query_policy_history.py`
+  - `vul/backend/app/tests/api/vulnerability/test_delete_product_vulnerability.py`
+  - `vul/backend/app/tests/api/vulnerability/test_get_product_vulnerability_full.py`
+  - `vul/backend/pytest.ini`
+  - `vul/backend/sql/operation.sql`
+  - `vul/backend/sql/vul.sql`
+  - `vul/backend/sql/zheng_device_management_handoff.sql`
+  - `cheng-acceptance-tests/tests/common/device_management/live_api.py`
+  - `cheng-acceptance-tests/tests/common/device_management/test_live_api.py`
+  - `_hub/plans/zheng-device-management/*` handoff/evidence docs
+- Summary:
+  - Isolated feature DDL in `zheng_device_management_handoff.sql`, restored `vul.sql` as a non-handoff full schema, and documented ops prechecks.
+  - Added `key_value_store.key` uniqueness plus API duplicate cleanup/serialization for legacy rows.
+  - Made backend default pytest collect both `app/tests` and `tests`.
+  - Required explicit `CHENG_ACCEPT_JWT_SECRET` for live frontend acceptance.
+  - Replaced removed vulnerability regression files with small runnable endpoint regressions.
+
+### Verification
+- Commands run:
+  - `python -m py_compile app/api/miit_report_device_management_api.py app/models/key_value_store.py app/tests/api/miit_report_device_management/test_key_value_singletons.py`
+  - `python -m ruff check app/api/miit_report_device_management_api.py app/models/key_value_store.py app/tests/api/miit_report_device_management/test_key_value_singletons.py`
+  - `python -m ruff check tests/common/device_management/live_api.py tests/common/device_management/test_live_api.py`
+  - `rg "\bDROP\b|DROP TABLE|DROP COLUMN|DROP CONSTRAINT" sql/zheng_device_management_handoff.sql`
+  - Apply `sql/zheng_device_management_handoff.sql` twice to `127.0.0.1:5432/dev_test_vul`
+  - `python -m pytest --collect-only -q`
+  - `python -m pytest app/tests/api/miit_report_device_management/test_key_value_singletons.py -q`
+  - `python -m pytest app/tests/api/vulnerability/test_delete_product_vulnerability.py app/tests/api/vulnerability/test_get_product_vulnerability_full.py -q`
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+  - `python -m pytest tests/test_ministry_audit_replay.py tests/test_ministry_file_endpoint.py tests/test_ministry_test_data_307_service.py -q`
+  - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
+- Result:
+  - Scoped ruff: pass.
+  - DDL DROP scan: no matches.
+  - DDL idempotency: run 1 ok, run 2 ok.
+  - Collect-only: `711 tests collected`, `testpaths: app/tests, tests`.
+  - Legacy duplicate pre-migration tests: `3 passed`.
+  - Device-management direct API after migration: `97 passed, 3 skipped, 2 warnings`.
+  - Vulnerability endpoint regressions: `6 passed, 2 warnings`.
+  - 307/gate focused backend tests: `131 passed, 2 warnings`.
+  - Live frontend acceptance with explicit JWT and PG: `5 passed`.
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Escalated: none.
+
+### Next Step
+- Continue to round 5: ask three reviewers for a fresh full review of the updated feature.

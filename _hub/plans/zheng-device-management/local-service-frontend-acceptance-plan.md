@@ -142,7 +142,7 @@ def platform_event_payload(run_id: str) -> dict:
     return {"dev_hash": f"acceptance-{run_id}", "event_id": 1001, "event_source": ..., "event_description": ...}
 ```
 
-The JWT builder must use HS256 with `CHENG_ACCEPT_JWT_SECRET` defaulting to the backend default `F1W2CdDd22JkD7252bFdx111LGzxNLyn`.
+The JWT builder must use HS256 with an explicit `CHENG_ACCEPT_JWT_SECRET`; start the local backend with the matching `JWT_SECRET_KEY` and do not rely on the backend default secret.
 
 - [x] **Step 2: Write failing live tests**
 

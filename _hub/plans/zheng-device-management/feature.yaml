@@ -11,7 +11,7 @@ services:
   - cheng-mock-suite
   - cheng-acceptance-tests
 
-# 本 feature 的必要 DDL 已固化在 vul/backend/sql/vul.sql，并在 ops.md 记录运维执行说明。
+# 本 feature 的必要 DDL 已固化在 vul/backend/sql/zheng_device_management_handoff.sql，并在 ops.md 记录运维执行说明；不要将全量 vul.sql 当作本 feature 运维交付件执行。
 # 当前未使用独立 migration number，由运维按对应 SQL 文件处理。
 
 api_changes:

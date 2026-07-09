@@ -26,7 +26,7 @@ $env:CHENG_ACCEPT_PGDATABASE='dev_test_vul'
 
 The helper is idempotent. It runs SQLModel metadata creation, ensures the gate/file audit constraints required by the PG placeholder tests, normalizes `file_transfer_record.received_chunks` to JSONB, and seeds one replay-audit row for the replay-count probe.
 
-The production handoff DDL for the same schema requirements is recorded in `D:\work\multi-feature_cheng\features\zheng-device-management\vul\backend\sql\vul.sql`; ops notes are in `D:\work\multi-feature_cheng\_hub\plans\zheng-device-management\ops.md`.
+The production handoff DDL for the same schema requirements is recorded in `D:\work\multi-feature_cheng\features\zheng-device-management\vul\backend\sql\zheng_device_management_handoff.sql`; ops notes are in `D:\work\multi-feature_cheng\_hub\plans\zheng-device-management\ops.md`.
 
 PG placeholder probe after preparation:
 
