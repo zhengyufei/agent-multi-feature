@@ -31,6 +31,23 @@
   - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_JWT_SECRET=cheng-acceptance-local-secret-20260710`, `CHENG_ACCEPT_PGHOST=127.0.0.1`, `CHENG_ACCEPT_PGPORT=5432`, `CHENG_ACCEPT_PGUSER=postgres`, `CHENG_ACCEPT_PGPASSWORD=postgres`, `CHENG_ACCEPT_PGDATABASE=dev_test_vul`.
   - Result: `5 passed in 0.94s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_063007/summary.md`.
 
+## 2026-07-10 Review Loop Round 5 Fix Verification
+
+- Targeted review-loop regressions:
+  - Initial red run failed on duplicate KV read-side deletion, missing 307 request `fileInfoLst`, loose `tstType` coercion, and audit unique-race recovery.
+  - Fixed run: `python -m pytest app/tests/api/miit_report_device_management/test_key_value_singletons.py::test_singleton_lookup_reports_duplicates_without_deleting_rows tests/test_ministry_contract_templates.py::test_ministry_contract_test_data_routes_cover_tst_types tests/test_ministry_test_data_307_service.py::test_test_data_307_rejects_non_integer_tst_type tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_rejects_db_typed_metadata tests/test_ministry_audit_replay.py::test_received_audit_unique_race_rechecks_existing_audit -q`
+  - Result: `13 passed, 2 warnings`.
+- Backend scoped ruff:
+  - `python -m ruff check app/api/miit_report_device_management_api.py app/services/data_transfer_service.py app/integrations/ministry_conn/services/audit.py app/tests/api/miit_report_device_management/test_key_value_singletons.py tests/test_ministry_test_data_307_service.py tests/test_ministry_contract_templates.py tests/test_ministry_audit_replay.py tests/ministry_contract_templates.py`
+  - Result: `All checks passed!`
+- 307, file, dispatcher, and audit focused backend set:
+  - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py -q`
+  - Result: `240 passed, 2 warnings`.
+- Device-management direct API:
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+  - Result: `98 passed, 3 skipped, 2 warnings`.
+  - Skip reason: current local PG already has `uk_key_value_store_key`, so three legacy duplicate-insert tests skip; the helper regression still verifies read paths report duplicates without deleting rows.
+
 ## 2026-07-09 本地服务前端联调验收增量
 
 - 执行计划：`_hub/plans/zheng-device-management/local-service-frontend-acceptance-plan.md`。

@@ -141,3 +141,64 @@ Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P
 
 ### Next Step
 - Continue to round 5: ask three reviewers for a fresh full review of the updated feature.
+
+## Round 5 - 2026-07-10 07:35
+
+### Inputs
+- Feature: `zheng-device-management`
+- Services reviewed: `vul`, `_hub/plans/zheng-device-management`
+- Diff range: committed feature state after backend `81c26b7`, acceptance `bd37497`, mock `6c161db`, root `d317b4da`
+- Plan docs read: `feature.yaml`, `proposal.md`, `design.md`, `tasks.md`, `ops.md`, `verify/EVIDENCE.md`, `verify/REVIEW_LOOP.md`
+
+### Reviewer Findings
+- Reviewer A: 2 current-feature P2 findings. File-type 307 contract templates for interfaces 17/18/20 omitted request `data.fileInfoLst`, and `tstType` coercion accepted non-integer values such as strings/floats/bools.
+- Reviewer B: 2 current-feature P2 findings. `ministry_message_audit.uk_mma_order` insert races could fail instead of replaying the winning audit, and the 307 file-template issue duplicated Reviewer A.
+- Reviewer C: 2 current-feature P2 findings. Device-management read paths silently deleted duplicate `key_value_store` rows, and 307 file metadata validation did not protect DB-typed/length-limited `FileTransferRecord` fields.
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 307 file-type success templates omit request `fileInfoLst` | A/B | P2 | ACCEPT_CURRENT_FEATURE | Interfaces 17/18/20 are current delivery matrix items, and the service correctly requires file metadata for those `tstType` values. |
+| 307 `tstType` accepts non-integer values through coercion | A | P2 | ACCEPT_CURRENT_FEATURE | Protocol contract should reject non-integer wire values instead of silently treating `"2"` or `1.9` as valid. |
+| Audit unique race on `order_id` can return write failure | B | P2 | ACCEPT_CURRENT_FEATURE | Current feature depends on `uk_mma_order` idempotency; losing insert races must re-read the winning audit. |
+| Device-management GET paths silently delete duplicate KV rows | C | P2 | ACCEPT_CURRENT_FEATURE | Round 4 introduced duplicate handling, but read-side data deletion conflicts with ops fail-fast handoff. |
+| 307 file metadata only validates required names, not DB-typed fields | C | P2 | ACCEPT_CURRENT_FEATURE | Current feature writes metadata into typed/length-limited DB columns and must reject unsafe values before creating placeholders. |
+
+### Code Changes
+- Changed files:
+  - `vul/backend/app/api/miit_report_device_management_api.py`
+  - `vul/backend/app/integrations/ministry_conn/services/audit.py`
+  - `vul/backend/app/services/data_transfer_service.py`
+  - `vul/backend/app/tests/api/miit_report_device_management/test_key_value_singletons.py`
+  - `vul/backend/tests/ministry_contract_templates.py`
+  - `vul/backend/tests/test_ministry_audit_replay.py`
+  - `vul/backend/tests/test_ministry_contract_templates.py`
+  - `vul/backend/tests/test_ministry_test_data_307_service.py`
+- Summary:
+  - Device-management singleton helpers now report duplicate `key_value_store` rows and API handlers return explicit `409` operational errors; read paths no longer delete data.
+  - 307 handling now rejects non-int `tstType` values, validates file metadata integer/string types and length/range boundaries, and keeps DB placeholder writes bounded.
+  - 307 contract success templates for file-based cases now include request-side `fileInfoLst` metadata using existing protocol constants.
+  - Ministry audit received writes now recover from unique insert races by re-reading the existing audit before returning failure.
+
+### Verification
+- Commands run:
+  - Red check before implementation: targeted review tests failed on duplicate deletion, missing 307 `fileInfoLst`, and loose `tstType` coercion.
+  - `python -m pytest app/tests/api/miit_report_device_management/test_key_value_singletons.py::test_singleton_lookup_reports_duplicates_without_deleting_rows tests/test_ministry_contract_templates.py::test_ministry_contract_test_data_routes_cover_tst_types tests/test_ministry_test_data_307_service.py::test_test_data_307_rejects_non_integer_tst_type tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_rejects_db_typed_metadata tests/test_ministry_audit_replay.py::test_received_audit_unique_race_rechecks_existing_audit -q`
+  - `python -m ruff check app/api/miit_report_device_management_api.py app/services/data_transfer_service.py app/integrations/ministry_conn/services/audit.py app/tests/api/miit_report_device_management/test_key_value_singletons.py tests/test_ministry_test_data_307_service.py tests/test_ministry_contract_templates.py tests/test_ministry_audit_replay.py tests/ministry_contract_templates.py`
+  - `python -m pytest tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py -q`
+  - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py -q`
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+- Result:
+  - Targeted review tests: `13 passed, 2 warnings`.
+  - Scoped ruff: `All checks passed!`.
+  - 307/contract/audit focused set: `122 passed, 2 warnings`.
+  - Protocol response/dispatcher/file/307/audit set: `240 passed, 2 warnings`.
+  - Device-management direct API: `98 passed, 3 skipped, 2 warnings`; skips are expected where current PG already has `uk_key_value_store_key`, while the helper test still verifies duplicate rows are not deleted.
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Escalated: none.
+
+### Next Step
+- Continue to round 6: ask three reviewers for a fresh full review of the updated feature.
