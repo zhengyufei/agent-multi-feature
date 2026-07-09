@@ -1,0 +1,67 @@
+# 本地接口模拟测试运行结果
+
+本文件只记录真实执行过的命令和输出。不要用口头总结替代命令证据；不要写裸 `python` 或裸 `pytest`，应使用 `docs/local-python-env.md` 中记录的解释器路径。
+
+## 命令 1：{{SUITE_NAME_1}}
+
+```powershell
+cd {{ABSOLUTE_WORKDIR_1}}
+{{ABSOLUTE_PYTHON}} -m pytest {{PYTEST_TARGET_1}} -q
+```
+
+结果：
+
+```text
+{{EXACT_OUTPUT_1}}
+```
+
+## 命令 2：{{SUITE_NAME_2}}
+
+```powershell
+cd {{ABSOLUTE_WORKDIR_2}}
+{{ABSOLUTE_PYTHON}} -m pytest {{PYTEST_TARGET_2}} -q
+```
+
+结果：
+
+```text
+{{EXACT_OUTPUT_2}}
+```
+
+## 命令 3：{{SUITE_NAME_3}}
+
+```powershell
+cd {{ABSOLUTE_WORKDIR_3}}
+{{ABSOLUTE_PYTHON}} -m pytest {{PYTEST_TARGET_3}} -q
+```
+
+结果：
+
+```text
+{{EXACT_OUTPUT_3}}
+```
+
+## 命令 4：historical-apifox-replay 独立线
+
+仅在报告包包含 `historical-apifox-replay/` 时保留本节。
+
+```powershell
+cd {{WORKSPACE_ROOT}}
+{{ABSOLUTE_PYTHON}} -m pytest _hub\plans\{{FEATURE_ID}}\verify\local-mock-interface-report\historical-apifox-replay\tests -q
+```
+
+结果：
+
+```text
+{{EXACT_APIFOX_OUTPUT_OR_NOT_APPLICABLE}}
+```
+
+## Review 记录
+
+- 本地报告范围分为 delivery / refactor-regression / negative，避免把回归 ACK 覆盖描述成完整业务闭环。
+- 当前 feature 主矩阵不与历史 Apifox 数据混用；历史线只用于解释外部资料和路由兼容性。
+- `requests/` 与 `responses/` 同名配对数量: {{REQUEST_COUNT}} / {{RESPONSE_COUNT}}。
+- 静态扫描 authored docs/scripts: {{STATIC_SCAN_RESULT}}。
+- cache 扫描: {{CACHE_SCAN_RESULT}}。
+- zip 说明: {{ZIP_STATUS_OR_NOT_PACKAGED}}。
+

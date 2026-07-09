@@ -1,0 +1,35 @@
+{
+  "case_id": "test_data_307_tst_type_5",
+  "interface_no": 21,
+  "endpoint": "/api/ministry/receive",
+  "coverage_scope": "delivery",
+  "coverage_level": "L3 business evidence",
+  "verification_type": "local pytest contract/fixture verification",
+  "expected_status_code": 0,
+  "actual_status": "passed",
+  "response_body": {
+    "orderID": "2-307-2026070500000000005",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "cipher-response"
+  },
+  "decrypted_inner_expected": {
+    "dataType": 2,
+    "dataSubType": 307,
+    "tstResParams": {
+      "tstProcRslt": 0,
+      "responseFileInfoLst": [
+        {
+          "fileID": "c2b645bdc10a0e5d086fe268f9c443e9",
+          "fileName": "tst-type-5-response.json",
+          "fileMD5": "c2b645bdc10a0e5d086fe268f9c443e9"
+        }
+      ],
+      "degradation": "fixture-backed metadata; source facts unavailable"
+    }
+  },
+  "local_business_evidence": [
+    "TestDataInteraction status=1",
+    "FileTransferRecord direction=SEND placeholder for generated response file metadata"
+  ]
+}

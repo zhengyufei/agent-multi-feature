@@ -1,0 +1,85 @@
+# 运维接口说明
+
+本文档面向运维联调、上线核对和交接复核。完整测试结论见 [REPORT.md](REPORT.md)，执行命令和输出见 [run-results.md](run-results.md)。
+
+## 1. 交付范围
+
+| 类型 | 接口 | 说明 | 证据等级 |
+| --- | --- | --- | --- |
+| 本次开发交付 | {{DELIVERY_INTERFACE_LIST}} | {{DELIVERY_SCOPE_DESCRIPTION}} | {{L2/L3/L4/LIVE}} |
+| 本次回归复测 | {{REGRESSION_INTERFACE_LIST_OR_NONE}} | {{REGRESSION_SCOPE_DESCRIPTION_OR_NONE}} | {{L1/L2/L3}} |
+| 负向保护 | {{NEGATIVE_CASE_LIST_OR_NONE}} | {{NEGATIVE_SCOPE_DESCRIPTION_OR_NONE}} | {{L1}} |
+
+## 2. 接口入口
+
+### 2.1 普通报文入口
+
+- Endpoint: `{{RECEIVE_ENDPOINT}}`
+- Method: `{{HTTP_METHOD}}`
+- Content-Type: `{{CONTENT_TYPE}}`
+- 外层信封字段:
+  - `orderID`: {{ORDER_ID_DESCRIPTION}}
+  - `reqMsgCnt`: {{REQ_MSG_CNT_DESCRIPTION}}
+- 加密相关请求头:
+  - `{{HEADER_1}}`: {{HEADER_1_DESCRIPTION}}
+  - `{{HEADER_2}}`: {{HEADER_2_DESCRIPTION}}
+  - `{{HEADER_3}}`: {{HEADER_3_DESCRIPTION}}
+- 内层路由字段:
+  - `{{ROUTE_FIELD_1}}`: {{ROUTE_FIELD_1_DESCRIPTION}}
+  - `{{ROUTE_FIELD_2}}`: {{ROUTE_FIELD_2_DESCRIPTION}}
+
+### 2.2 文件传输入口
+
+- Endpoint: `{{FILE_ENDPOINT_OR_NONE}}`
+- Method: `{{FILE_HTTP_METHOD_OR_NONE}}`
+- 表单文件字段: `{{FILE_FORM_FIELD_OR_NONE}}`
+- 文件通道补充请求头: `{{FILE_EXTRA_HEADERS_OR_NONE}}`
+- 与 metadata 的关联规则: {{FILE_CORRELATION_RULE_OR_NONE}}
+
+## 3. 响应格式
+
+所有成功或失败都返回部侧响应信封：
+
+```json
+{
+  "orderID": "原请求 orderID",
+  "rspMsgCnt": "加密后的内层响应"
+}
+```
+
+内层响应关键字段：
+
+| 字段 | 说明 |
+| --- | --- |
+| `statusCode` | `0` 表示本地合同定义的成功；非 `0` 表示业务或协议拒绝。 |
+| `statusMsg` | 本地合同定义的业务说明。 |
+| `{{BUSINESS_RESPONSE_FIELD_OR_NONE}}` | {{BUSINESS_RESPONSE_FIELD_DESCRIPTION_OR_NONE}} |
+
+## 4. 本次开发接口
+
+| 接口 | 路由字段 | 入口 | 覆盖等级 | 请求样例 | 响应样例 | 协议依据 |
+| --- | --- | --- | --- | --- | --- | --- |
+| {{INTERFACE_NAME}} | `{{ROUTE_FIELDS}}` | `{{ENTRYPOINT}}` | {{L2/L3/L4/LIVE}} | [request](requests/{{CASE_NAME}}.json) | [response](responses/{{CASE_NAME}}.json) | [line {{LINE_NUMBER}}](docs/{{SOURCE_DOC_NAME}}) |
+
+## 5. 本次复测回归接口
+
+| 接口 | 路由字段 | 入口 | 覆盖等级 | 请求样例 | 响应样例 | 协议依据 |
+| --- | --- | --- | --- | --- | --- | --- |
+| {{REGRESSION_INTERFACE_OR_NONE}} | `{{REGRESSION_ROUTE_FIELDS_OR_NONE}}` | `{{REGRESSION_ENTRYPOINT_OR_NONE}}` | {{L1/L2/L3}} | {{REGRESSION_REQUEST_LINK_OR_NONE}} | {{REGRESSION_RESPONSE_LINK_OR_NONE}} | {{REGRESSION_SOURCE_LINK_OR_NONE}} |
+
+## 6. 运维核对清单
+
+1. 确认当前环境部署了本 feature 对应分支或制品。
+2. 确认请求入口、HTTP method、网关路由和认证配置与本文一致。
+3. 确认加密、签名、nonce、auth tag 等请求头未被代理层吞掉。
+4. 确认外层 `orderID` 与内层路由字段一致；如协议允许多个路由字段别名，冲突时必须失败。
+5. 确认 success 响应符合信封格式，`statusCode=0` 且返回业务响应字段。
+6. 确认 failure 响应也可被对端验签或解析，不被误写成系统异常。
+7. 确认报告中的 `L1/L2/L3/L4/LIVE` 等级与现场验收口径一致。
+
+## 7. 说明
+
+- `requests/` 中是本地 mock 明文样例；真实联调时仍需按项目加密、签名和传输流程处理。
+- `responses/` 中是本地 contract / fixture 验证期望或观测响应，不代表生产对端真实回包。
+- 本文档和 [REPORT.md](REPORT.md) 一起使用：本文档看接口怎么对，主报告看本地测试结论和证据。
+

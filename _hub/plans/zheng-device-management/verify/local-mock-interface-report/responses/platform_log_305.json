@@ -1,0 +1,20 @@
+{
+  "case_id": "platform_log_305",
+  "interface_no": 31,
+  "endpoint": "/api/ministry/receive",
+  "coverage_scope": "delivery",
+  "coverage_level": "L3 business evidence",
+  "verification_type": "local pytest contract/fixture verification",
+  "expected_status_code": 0,
+  "actual_status": "passed",
+  "response_body": {
+    "orderID": "2-305-2026070500000000001",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "cipher-response"
+  },
+  "local_business_evidence": [
+    "platform log request metadata is accepted by the shared receive route",
+    "ledger log service path is covered by backend contract tests"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "device_cmd_309",
+  "interface_no": 24,
+  "endpoint": "/api/ministry/receive",
+  "coverage_scope": "delivery",
+  "coverage_level": "L3 business evidence",
+  "verification_type": "local pytest contract/fixture verification",
+  "expected_status_code": 0,
+  "actual_status": "passed",
+  "response_body": {
+    "orderID": "2-309-2026070500000000001",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "cipher-response"
+  }
+}

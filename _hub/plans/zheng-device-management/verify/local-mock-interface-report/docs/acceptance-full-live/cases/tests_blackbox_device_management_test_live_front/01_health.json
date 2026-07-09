@@ -1,0 +1,8 @@
+{
+ "status_code": 200,
+ "body": {
+  "status": "ok",
+  "platform": "SD-PROV-01",
+  "version": "1.0.0"
+ }
+}

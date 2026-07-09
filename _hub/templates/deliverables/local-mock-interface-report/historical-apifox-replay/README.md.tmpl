@@ -1,0 +1,42 @@
+# Historical Apifox Replay
+
+本目录只用于保存和解释外部提供的历史 Apifox 数据。它是独立证据线，不自动并入当前 feature 的 delivery matrix。
+
+## 数据来源
+
+- 原始来源: {{SOURCE_DESCRIPTION}}
+- 接收日期: {{YYYY-MM-DD}}
+- 原始文件保留策略: 外部原始文件不改动；本目录仅保存一份英文文件名副本。
+- 本地副本: [source/raw-apifox-export.json](source/raw-apifox-export.json)
+
+## 提取统计
+
+| 项目 | 数量 | 说明 |
+| --- | --- | --- |
+| API definitions | {{API_DEFINITION_COUNT}} | Apifox 中定义的接口数量。 |
+| Real executed cases | {{REAL_EXECUTED_CASE_COUNT}} | 带真实执行记录的历史 case 数量。 |
+| Common scripts | {{COMMON_SCRIPT_COUNT}} | 公共前置、后置、签名或加密脚本数量。 |
+| Environments | {{ENVIRONMENT_COUNT}} | Apifox 环境数量。 |
+
+不要把 pytest 的断言数量写成 Apifox case 数量。
+
+## 当前项目解释
+
+- 与当前 feature 相关的历史 case: {{RELATED_CASES_OR_NONE}}
+- 已转换成本地 receive envelope 的 case: {{CONVERTED_CASES_OR_NONE}}
+- 未转换原因: {{UNCONVERTED_REASON_OR_NONE}}
+
+## 文件说明
+
+- `source/raw-apifox-export.json`: 原始导出副本。
+- `extracted/index.json`: 提取索引和统计。
+- `extracted/APIFOX_IMPORT_NOTES.md`: 导入、提取和过滤说明。
+- `extracted/<case>.json`: 单个历史 case 的结构化摘要。
+- `extracted/<script>.js`: 提取出的公共脚本。
+- `current-ministry-receive-envelopes/<case>.json`: 转换后的当前项目调试信封。
+- `tests/test_historical_apifox_replay.py`: 回放线自检测试。
+
+## 运行结果
+
+见 [run-results.md](run-results.md)。
+

@@ -1,0 +1,64 @@
+{
+ "status_code": 200,
+ "body": {
+  "code": 200,
+  "msg": "获取成功",
+  "data": {
+   "device_info": {
+    "device_mac": "00:11:22:33:44:55",
+    "device_hash": "29f71e12de7490bdad3c0650e1622ca6479888af3f17e672b66e789de2187eac",
+    "device_ip": "127.0.0.1",
+    "device_type": 1,
+    "device_status": 0,
+    "product_vuln_version": "V1.1.1",
+    "device_name": "acceptance-device-802399b2c866",
+    "product_name": "Cheng Vulnerability Platform",
+    "hardware_virtual": 2,
+    "factory_version": "V1.0.0",
+    "platform_current_version": "V1.1.1",
+    "device_management_url": "http://127.0.0.1:8000",
+    "install_time": "2026-07-09 00:00:00",
+    "last_update_time": "2026-07-09 00:00:00",
+    "version_type": "release",
+    "device_hardware_model": "acceptance-vm"
+   },
+   "monitor_data": {
+    "device_status": "online",
+    "cpu_info": 35.5,
+    "cf_card_info": 56.2,
+    "flow_info": 1000000.0,
+    "device_type": "vul-platform",
+    "memory_info": 56.8,
+    "disk_info": 78.3,
+    "other_info": "acceptance-monitor-802399b2c866"
+   },
+   "interface_flows": [
+    {
+     "nic_name": "eth0",
+     "avg_rx_packets": 100.5,
+     "avg_tx_packets": 80.2,
+     "stat_time_period": "2026-07-09T00:00:00/2026-07-09T00:05:00",
+     "interval_rx_bytes": null,
+     "interval_tx_bytes": null,
+     "interval_rx_packets": null,
+     "interval_tx_packets": null,
+     "avg_rx_bits": null,
+     "avg_tx_bits": null
+    },
+    {
+     "nic_name": "eth1",
+     "avg_rx_packets": 120.5,
+     "avg_tx_packets": 90.2,
+     "stat_time_period": null,
+     "interval_rx_bytes": null,
+     "interval_tx_bytes": null,
+     "interval_rx_packets": null,
+     "interval_tx_packets": null,
+     "avg_rx_bits": null,
+     "avg_tx_bits": null
+    }
+   ],
+   "last_report_time": "2026-07-09 20:59:02"
+  }
+ }
+}

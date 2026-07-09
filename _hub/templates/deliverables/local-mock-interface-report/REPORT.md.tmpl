@@ -1,0 +1,46 @@
+# 本地接口模拟测试报告
+
+- Feature: `{{FEATURE_ID}}`
+- 验证日期: {{YYYY-MM-DD}}
+- 验证性质: 本地 mock / contract / fixture 自证，不等同生产部委联调。
+- 当前 feature 交付接口: {{DELIVERY_INTERFACE_LIST}}
+- 回归影响接口: {{REGRESSION_INTERFACE_LIST_OR_NONE}}
+- 负向保护用例: {{NEGATIVE_CASE_LIST_OR_NONE}}
+- 明确非目标: {{NON_GOALS}}
+- 打包说明: 本目录已包含引用文档副本，见 [运维接口说明](OPS_INTERFACE_GUIDE.md)、[运行结果](run-results.md)、[本地 Python 测试环境](docs/local-python-env.md){{OPTIONAL_PROTOCOL_DOC_LINK}}{{OPTIONAL_ACCEPTANCE_SUMMARY_LINK}}{{OPTIONAL_APIFOX_LINK}}。
+
+## 简说
+
+| 接口 | 范围 | 等级 | mock case | 预期 statusCode | 实测 | 证据 |
+| --- | --- | --- | --- | --- | --- | --- |
+| {{INTERFACE_ID}} | {{delivery/refactor-regression/negative}} | {{L1 route/L2 ACK/L3 business evidence/L4 closed loop/LIVE}} | [{{CASE_NAME}}](#case-{{CASE_ANCHOR}}) | {{STATUS_CODE}} | {{passed/failed/skipped}} | [output](responses/{{CASE_NAME}}.json) |
+
+### 测试结论
+
+- {{SERVICE_OR_SUITE_1}}: `{{EXACT_RESULT_1}}`。
+- {{SERVICE_OR_SUITE_2}}: `{{EXACT_RESULT_2}}`。
+- {{SERVICE_OR_SUITE_3}}: `{{EXACT_RESULT_3}}`。
+- 跳过项说明: {{SKIP_REASON_OR_NONE}}。
+- 警告说明: {{WARNING_REASON_OR_NONE}}。
+- 本报告中的本地 success 用例只证明本地 fixture / contract / mock 矩阵通过；真实生产或部委联调结果必须单独列为 `LIVE`。
+
+## 详细解释
+
+<a id="case-{{CASE_ANCHOR}}"></a>
+### 接口{{INTERFACE_ID}} - `{{CASE_NAME}}`
+
+- 协议依据: [{{SOURCE_DOC_NAME}}](docs/{{SOURCE_DOC_NAME}}) line {{LINE_NUMBER}}，摘录: `{{SHORT_SOURCE_QUOTE}}`
+- 本地影响原因: {{WHY_THIS_CASE_IS_IN_SCOPE}}
+- 证据等级: `{{L1/L2/L3/L4/LIVE}}`，原因: {{WHY_THIS_LEVEL_IS_JUSTIFIED}}
+- mock 输入: [requests/{{CASE_NAME}}.json](requests/{{CASE_NAME}}.json)
+- 输出证据: [responses/{{CASE_NAME}}.json](responses/{{CASE_NAME}}.json)
+- 执行命令: 见 [run-results.md](run-results.md)
+- 预期 / 实测: `statusCode={{STATUS_CODE}}` / {{passed/failed/skipped}}
+- 结论: {{CASE_CONCLUSION_WITH_NO_OVERCLAIM}}
+
+## 边界和后续
+
+- 已证明: {{WHAT_IS_PROVEN}}
+- 未证明: {{WHAT_IS_NOT_PROVEN}}
+- 后续建议: {{FOLLOW_UP_OR_NONE}}
+

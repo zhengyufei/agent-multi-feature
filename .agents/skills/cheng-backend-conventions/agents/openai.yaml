@@ -1,4 +1,4 @@
 interface:
   display_name: "Cheng Backend Conventions"
-  short_description: "Backend coding rules for Cheng feature work."
-  default_prompt: "Use $cheng-backend-conventions when editing or reviewing Cheng backend Python code."
+  short_description: "Backend coding, DB SQL handoff, and Python environment rules for Cheng feature work."
+  default_prompt: "Use $cheng-backend-conventions when editing, reviewing, testing, or handing off Cheng backend DB/SQL changes."

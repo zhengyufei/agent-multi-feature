@@ -11,8 +11,8 @@ services:
   - cheng-mock-suite
   - cheng-acceptance-tests
 
-# 当前阶段优先复用既有表与 JSON 字段，不预留生产 DDL 号段。
-# 若 T1/T2 证明必须补表或补字段，应先更新 ops.md 与本 manifest。
+# 本 feature 的必要 DDL 已固化在 vul/backend/sql/vul.sql，并在 ops.md 记录运维执行说明。
+# 当前未使用独立 migration number，由运维按对应 SQL 文件处理。
 
 api_changes:
   - service: vul

@@ -1,0 +1,23 @@
+{
+  "name": "platform_event_303",
+  "description": "平台事件 dataSubType=303 样例",
+  "outer": {
+    "orderID": "2-303-2026070500000000001",
+    "orgCode": "MIIT",
+    "ispCode": "CMCC",
+    "ctxCode": 0
+  },
+  "inner": {
+    "dataType": 2,
+    "dataSubType": 303,
+    "timeStamp": "20260705100300",
+    "eventInfoReqParams": {
+      "eventID": "event-001",
+      "eventType": 1001,
+      "eventSource": "mock-platform",
+      "eventDescription": "platform_registered",
+      "devHash": "platform-dev-001"
+    },
+    "sign": ""
+  }
+}

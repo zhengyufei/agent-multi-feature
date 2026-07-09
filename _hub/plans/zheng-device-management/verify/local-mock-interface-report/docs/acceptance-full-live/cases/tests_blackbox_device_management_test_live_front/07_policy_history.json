@@ -1,0 +1,62 @@
+{
+ "status_code": 200,
+ "body": {
+  "code": 200,
+  "msg": "success",
+  "data": {
+   "items": [
+    {
+     "id": 4,
+     "type": 2,
+     "negotiation_time": "2026-07-09 20:59:20",
+     "syc_perd": 24,
+     "syc_num": 1000,
+     "rept_perd": 12,
+     "rept_num": 500,
+     "perd_type": 1,
+     "order_id": "local-policy-20260709205920-4cb124c5ae71",
+     "create_time": "2026-07-09 20:59:20"
+    },
+    {
+     "id": 3,
+     "type": 2,
+     "negotiation_time": "2026-07-09 20:59:02",
+     "syc_perd": 24,
+     "syc_num": 1000,
+     "rept_perd": 12,
+     "rept_num": 500,
+     "perd_type": 1,
+     "order_id": "local-policy-20260709205902-ef79abccd846",
+     "create_time": "2026-07-09 20:59:02"
+    },
+    {
+     "id": 2,
+     "type": 2,
+     "negotiation_time": "2026-07-09 20:54:15",
+     "syc_perd": 24,
+     "syc_num": 1000,
+     "rept_perd": 12,
+     "rept_num": 500,
+     "perd_type": 1,
+     "order_id": "local-policy-20260709205415-cf30e5850d83",
+     "create_time": "2026-07-09 20:54:15"
+    },
+    {
+     "id": 1,
+     "type": 2,
+     "negotiation_time": "2026-07-09 20:53:59",
+     "syc_perd": 24,
+     "syc_num": 1000,
+     "rept_perd": 12,
+     "rept_num": 500,
+     "perd_type": 1,
+     "order_id": "local-policy-20260709205359-18c4ff7e47f1",
+     "create_time": "2026-07-09 20:53:59"
+    }
+   ],
+   "total": 4,
+   "page_no": 1,
+   "page_size": 10
+  }
+ }
+}

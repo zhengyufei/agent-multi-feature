@@ -1,0 +1,74 @@
+{
+ "status_code": 200,
+ "body": {
+  "code": 200,
+  "msg": "success",
+  "data": {
+   "items": [
+    {
+     "id": 1,
+     "dev_hash": "e2f4b7324a467aeeef0eb75554542cb0bbc1c4e524648b32004591a5e3eb2b2f",
+     "event_id": 1001,
+     "event_source": "acceptance-source-75a3d358a0ac",
+     "event_description": "acceptance device reboot start",
+     "event_args": "{\"run_id\":\"75a3d358a0ac\"}",
+     "status": 0,
+     "order_id": "local-event-20260709205359-a3832c1a831d",
+     "report_time": null,
+     "reporter_id": "acceptance-user",
+     "reporter_name": "Acceptance Frontend",
+     "create_time": null,
+     "update_time": null
+    },
+    {
+     "id": 2,
+     "dev_hash": "27e788812ea2b1c94f034f9a8c0fd08bc638f459db26d3881299adb846fc66ab",
+     "event_id": 1001,
+     "event_source": "acceptance-source-4e765f429f84",
+     "event_description": "acceptance device reboot start",
+     "event_args": "{\"run_id\":\"4e765f429f84\"}",
+     "status": 0,
+     "order_id": "local-event-20260709205415-231edfea7d90",
+     "report_time": null,
+     "reporter_id": "acceptance-user",
+     "reporter_name": "Acceptance Frontend",
+     "create_time": null,
+     "update_time": null
+    },
+    {
+     "id": 3,
+     "dev_hash": "90b7adaad6907774f0cf275a4d88bcd44d68dbf6f077dcd238056585ed68b65c",
+     "event_id": 1001,
+     "event_source": "acceptance-source-b2afa6047df8",
+     "event_description": "acceptance device reboot start",
+     "event_args": "{\"run_id\":\"b2afa6047df8\"}",
+     "status": 0,
+     "order_id": "local-event-20260709205903-af8a6abb3c12",
+     "report_time": null,
+     "reporter_id": "acceptance-user",
+     "reporter_name": "Acceptance Frontend",
+     "create_time": null,
+     "update_time": null
+    },
+    {
+     "id": 4,
+     "dev_hash": "c0450980c5e65b08874aec242c27bbe82d03413558f7d3f7a4044a4c49205e7a",
+     "event_id": 1001,
+     "event_source": "acceptance-source-cd281822b041",
+     "event_description": "acceptance device reboot start",
+     "event_args": "{\"run_id\":\"cd281822b041\"}",
+     "status": 0,
+     "order_id": "local-event-20260709205920-e5090019c2d9",
+     "report_time": null,
+     "reporter_id": "acceptance-user",
+     "reporter_name": "Acceptance Frontend",
+     "create_time": null,
+     "update_time": null
+    }
+   ],
+   "total": 4,
+   "page_no": 1,
+   "page_size": 10
+  }
+ }
+}

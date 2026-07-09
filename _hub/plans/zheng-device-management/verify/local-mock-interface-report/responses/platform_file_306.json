@@ -1,0 +1,20 @@
+{
+  "case_id": "platform_file_306",
+  "interface_no": 32,
+  "endpoint": "/api/ministry/receive",
+  "coverage_scope": "delivery",
+  "coverage_level": "L3 business evidence",
+  "verification_type": "local pytest contract/fixture verification",
+  "expected_status_code": 0,
+  "actual_status": "passed",
+  "response_body": {
+    "orderID": "2-306-2026070500000000001",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "cipher-response"
+  },
+  "local_business_evidence": [
+    "fileInfoLst metadata is accepted by the shared receive route",
+    "FileTransferRecord placeholder path is covered by backend contract tests"
+  ]
+}

@@ -17,19 +17,61 @@
 - PostgreSQL 可用。
 - Redis 可用。
 - 工信部加解密相关 settings 与 `gate-ministry-entry-contract` 保持一致。
-- `ministry_message_audit` DDL 已按前置 feature 的 `ops.md` 应用到目标环境。
+- `ministry_message_audit`、`file_transfer_record` 的本 feature 必要增量 DDL 已固化到 `features/zheng-device-management/vul/backend/sql/vul.sql`，由运维按目标环境流程执行。
 
 ## 数据变更
 
-默认无新增生产 DDL。
+本 feature 需要交付生产 DDL，已写入：
 
-如果 T1/T2 证明 `TestDataInteraction`、`FileTransferRecord` 或设备管理模型缺少必要字段，必须先补充本文件，写明：
+```text
+features/zheng-device-management/vul/backend/sql/vul.sql
+```
+
+影响表：
+
+- `ministry_message_audit`
+  - 补齐旧库可能缺失的审计/幂等字段。
+  - 设置 `endpoint`、`status`、`replay_count`、`created_at`、`updated_at` 默认值。
+  - 确保 `uk_mma_order(order_id)`，用于统一入口 orderID 幂等/重放审计。
+- `file_transfer_record`
+  - 补齐旧库可能缺失的 307/文件通道追踪字段。
+  - 确保 `received_chunks` 为 `JSONB`。
+  - 确保 `uk_file_chunk(order_id, file_id, file_chunk_id)`，避免不同 orderID 的同名分片互相冲突。
+
+运维执行前置检查：
 
 ```sql
--- 当前无计划内 DDL。
--- 如后续补充，需包含 apply SQL、rollback SQL、影响表、幂等检查方式。
-SELECT 1;
+-- 若返回记录，需先清洗重复 order_id，否则 uk_mma_order 会拒绝添加。
+SELECT order_id, count(*)
+FROM ministry_message_audit
+WHERE order_id IS NOT NULL
+GROUP BY order_id
+HAVING count(*) > 1;
+
+-- 若返回记录，需先清洗重复分片键，否则 uk_file_chunk 会拒绝添加。
+SELECT order_id, file_id, file_chunk_id, count(*)
+FROM file_transfer_record
+WHERE order_id IS NOT NULL
+  AND file_id IS NOT NULL
+  AND file_chunk_id IS NOT NULL
+GROUP BY order_id, file_id, file_chunk_id
+HAVING count(*) > 1;
 ```
+
+幂等验证：
+
+```sql
+SELECT conname
+FROM pg_constraint
+WHERE conname IN ('uk_mma_order', 'uk_file_chunk');
+
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_name = 'file_transfer_record'
+  AND column_name = 'received_chunks';
+```
+
+本地验证结果：上述增量迁移片段已在 `127.0.0.1:5432/dev_test_vul` 连续执行两次，均成功。
 
 ## Jobs / Schedules
 
@@ -64,7 +106,15 @@ conda run --no-capture-output -n vul-backend-py311 python -m pytest -q
 
 ## 回滚清单
 
-- [ ] 确认无新增 DDL；如新增过 DDL，执行本文件后续补充的 rollback SQL。
+- [ ] 如需回滚本 feature DDL，先确认业务是否已依赖 orderID 幂等和文件分片追踪字段；默认建议通过代码回滚后保留兼容字段与唯一约束。
+- [ ] 若运维确认必须回滚约束，可执行：
+
+```sql
+ALTER TABLE file_transfer_record DROP CONSTRAINT IF EXISTS uk_file_chunk;
+ALTER TABLE ministry_message_audit DROP CONSTRAINT IF EXISTS uk_mma_order;
+```
+
+- [ ] 字段级回滚不建议自动执行，避免删除已产生的审计与文件追踪数据；如必须回滚字段，需由 DBA 基于备份单独评估。
 - [ ] 回滚 `vul` feature branch 代码即可撤销 307 和设备管理语义变更。
 - [ ] 回滚 `cheng-mock-suite` fixtures/runner 只影响验证，不影响生产。
 - [ ] 回滚 `cheng-acceptance-tests` skeleton 只影响验收，不影响生产。

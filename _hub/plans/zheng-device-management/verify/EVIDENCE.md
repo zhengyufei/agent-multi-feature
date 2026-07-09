@@ -1,5 +1,18 @@
 # 设备管理与 307 测试数据交互验证证据
 
+## 2026-07-09 本地服务前端联调验收增量
+
+- 执行计划：`_hub/plans/zheng-device-management/local-service-frontend-acceptance-plan.md`。
+- 详细证据：`_hub/plans/zheng-device-management/verify/local-mock-interface-report/docs/local-service-frontend-acceptance-20260709.md`。
+- 本地服务：`http://127.0.0.1:8000`，PID `30196`，使用 PostgreSQL `127.0.0.1:5432/dev_test_vul`，关闭 scheduler。
+- DB 准备：`tools/prepare_device_management_local_pg.py` 已确保 SQLModel 表、gate/file audit 唯一约束、`received_chunks` JSONB 和 replay seed。
+- 正式 DDL：`features/zheng-device-management/vul/backend/sql/vul.sql` 已补充对应旧库增量 ALTER/DO block，`ops.md` 已记录运维执行和回滚说明。
+- PG placeholder 探针准备后结果：`2 passed in 1.01s`。
+- Live-only 前端黑盒验收：`tests/blackbox/device_management/test_live_frontend_api.py`，结果 `3 passed in 1.41s`。
+- 开启 live 与 PG 的完整 acceptance：`70 passed, 1 skipped in 2.45s`。
+- 剩余 skip：既有 ministry 加密文件集成路径需要真实 `CHENG_ACCEPT_FILE_REQ_MSG_CNT` 与 `CHENG_ACCEPT_X_ENC_*` fixture，不属于设备管理 direct API 通过条件。
+- 前端结论：现有 `/api/miit-report/device-management/*` 接口足够本次模拟前端场景，本 feature 不需要新增前端-facing 接口。
+
 日期：2026-07-06
 
 ## 实现范围
@@ -14,7 +27,7 @@
 - `cheng-mock-suite/tests/test_fixtures.py tests/test_cases.py tests/test_protocol_ministry_platform_manifest.py`：新增 307 六类 fixture/manifest 断言后失败，暴露 fixture 仅有 type 1 且 manifest 307 仍是单字符串。
 - `vul/backend/tests/test_ministry_test_data_307_service.py`：新增服务行为断言后失败，暴露服务没有嵌套 `tstResParams`、没有缺字段校验、没有文件占位记录。
 - `cheng-acceptance-tests/tests/blackbox/ministry/test_receive_contract.py`：新增 307 六类 acceptance 合同断言后失败，暴露 acceptance 仅有旧版 type 1 平铺样例。
-- `vul/backend/tests/test_device_management_local_reporting.py`：新增无 TODO/占位、本地 `order_id`、不误报外联成功的断言后失败，暴露设备管理 API 内存在 `todo`、`xxx`、`xxxx` 占位和“已上报/上报成功”误导文案。
+- `vul/backend/tests/test_device_management_local_reporting.py`：新增无占位词、本地 `order_id`、不误报外联成功的断言后失败，暴露设备管理 API 内存在占位词和“已上报/上报成功”误导文案。
 - Review Round 1 后新增红灯：
   - 文件类 307 metadata 缺字段必须业务失败并落 `TestDataInteraction(status=2)`。
   - `tstType=3/5/6` 响应必须携带 `responseFileInfoLst` 与 `degradation`。
@@ -52,3 +65,32 @@
 - Round 2 仍发现 1 个 P2：direct API/OpenAPI/Schema 文案残留会误导为真实外联成功；已修复为本地语义并新增静态断言。
 - Round 3 复核无 P0/P1/P2，满足 review loop stop 条件。
 - 最终结论：PASS。
+
+## 2026-07-09 交付包与复核增量
+
+- 新增当前 feature 交付包：`_hub/plans/zheng-device-management/verify/local-mock-interface-report/`。
+- 新增流程计划与执行记录：`_hub/plans/zheng-device-management/local-mock-interface-report-plan.md`。
+- 将 307 六类测试数据交互从历史回归矩阵提升为当前交付矩阵：
+  - `cheng-mock-suite/fixtures/protocol_ministry_platform/manifest.json` 中 `test_data_307_tst_type_1..6` 已移入 `delivery_send_cases`。
+  - `cheng-acceptance-tests/tests/common/ministry/cases.py` 中接口 17-22 已标为 `delivery` / `L3 business evidence`。
+  - TDD 红灯：mock manifest 1 failed，acceptance 分类 2 failed，失败原因均为 307 仍在 regression。
+  - TDD 绿灯：mock manifest 1 passed，acceptance 分类 2 passed。
+- 最新验证结果：
+  - `vul/backend` focused：`128 passed, 2 warnings`。
+  - `vul/backend` full：`410 passed, 2 warnings`。
+  - `cheng-mock-suite` full：`58 passed`。
+  - `cheng-acceptance-tests` full：`64 passed, 4 skipped`。
+  - scoped ruff：backend、mock-suite、acceptance-tests 均 `All checks passed!`。
+- direct API 复核：
+  - 首次运行时 `app/tests/.env.local` 指向 `localhost:54321/dev_test_vul`，而本机 PostgreSQL 监听在 `localhost:5432`，因此 setup 阶段连接拒绝。
+  - 确认 `dev_test_vul` 在 `localhost:5432` 可用后，启动临时 `127.0.0.1:54321 -> 127.0.0.1:5432` 代理复跑。
+  - 复跑结果：`97 passed, 2 warnings`。
+  - 代码评审结论：现有 `/miit-report/device-management/*` direct API 足够当前前端对接；本 feature 不需要新增前端接口。
+- acceptance PG placeholder 复核：
+  - 默认 `64 passed, 4 skipped` 中有 2 个 `requires_pg` 白盒探针，需显式 `CHENG_ACCEPT_RUN_PG=1` 才会运行。
+  - 首次显式运行时探针按默认发现逻辑指向 `192.168.1.201:5432` 并超时。
+  - 显式覆盖到本地 `127.0.0.1:5432/dev_test_vul` 后能连接，但 2 个用例失败：本地库缺少 `ministry_message_audit.uk_mma_order(order_id)` 与 `file_transfer_record.uk_file_chunk(order_id,file_id,file_chunk_id)` 前置 DDL 约束。
+  - 该失败属于前置 gate/file DDL 准备问题，不是本次 direct API 97 个测试的问题。
+- 功能边界：
+  - 307 的 `tstType=1..6` 已完成协议/本地 contract/mock/acceptance 覆盖。
+  - 307 尚未声明真实文件解析、真实漏洞数据导入、真实日志查询导出、真实系统漏洞导出或生产部委联调闭环。

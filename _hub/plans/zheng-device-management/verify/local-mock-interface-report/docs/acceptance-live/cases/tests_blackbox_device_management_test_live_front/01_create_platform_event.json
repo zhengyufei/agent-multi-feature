@@ -1,0 +1,22 @@
+{
+ "status_code": 200,
+ "body": {
+  "code": 200,
+  "msg": "平台事件添加成功",
+  "data": {
+   "id": 3,
+   "dev_hash": "90b7adaad6907774f0cf275a4d88bcd44d68dbf6f077dcd238056585ed68b65c",
+   "event_id": 1001,
+   "event_source": "acceptance-source-b2afa6047df8",
+   "event_description": "acceptance device reboot start",
+   "event_args": "{\"run_id\":\"b2afa6047df8\"}",
+   "status": 0,
+   "order_id": "local-event-20260709205903-af8a6abb3c12",
+   "report_time": null,
+   "reporter_id": "acceptance-user",
+   "reporter_name": "Acceptance Frontend",
+   "create_time": null,
+   "update_time": null
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "status_code": 200,
+ "body": {
+  "code": 200,
+  "msg": "获取成功",
+  "data": {
+   "basic_info": {
+    "isp_code": "CM",
+    "org_code": "SD",
+    "parent_platform_address": "http://127.0.0.1:8000/api/ministry/receive"
+   },
+   "device_info": {
+    "device_mac": "00:11:22:33:44:55",
+    "device_hash": "07f425e0464879b38067996f171ccdd73992ff88a864f17f8b2d0c2f9441062d",
+    "device_ip": "127.0.0.1",
+    "device_type": 1,
+    "device_status": 0,
+    "product_vuln_version": "V1.1.1",
+    "device_name": "acceptance-device-b114408fdf60",
+    "product_name": "Cheng Vulnerability Platform",
+    "hardware_virtual": 2,
+    "factory_version": "V1.0.0",
+    "platform_current_version": "V1.1.1",
+    "device_management_url": "http://127.0.0.1:8000",
+    "install_time": "2026-07-09 00:00:00",
+    "last_update_time": "2026-07-09 00:00:00",
+    "version_type": "release",
+    "device_hardware_model": "acceptance-vm"
+   },
+   "last_register_time": "2026-07-09 20:59:20"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "platform_status_304",
+  "interface_no": 30,
+  "endpoint": "/api/ministry/receive",
+  "coverage_scope": "delivery",
+  "coverage_level": "L3 business evidence",
+  "verification_type": "local pytest contract/fixture verification",
+  "expected_status_code": 0,
+  "actual_status": "passed",
+  "response_body": {
+    "orderID": "2-304-2026070500000000001",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "cipher-response"
+  },
+  "local_business_evidence": [
+    "DeviceStatus can be created from devInfoReqParams",
+    "device and monitor payloads are retained as local JSON evidence"
+  ]
+}

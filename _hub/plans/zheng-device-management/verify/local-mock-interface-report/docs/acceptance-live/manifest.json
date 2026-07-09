@@ -1,0 +1,56 @@
+{
+ "meta": {
+  "started": "20260709_205902",
+  "suite": "(direct pytest)",
+  "select": "",
+  "env": "local",
+  "backend_base_url": "http://127.0.0.1:8000",
+  "mock_base_url": "http://127.0.0.1:18080",
+  "exitstatus": 0
+ },
+ "counts": {
+  "passed": 3
+ },
+ "results": [
+  {
+   "nodeid": "tests/blackbox/device_management/test_live_frontend_api.py::test_device_management_rejects_missing_token",
+   "outcome": "passed",
+   "duration": 0.03,
+   "markers": [
+    "blackbox",
+    "domain_device_management",
+    "feature",
+    "feature_device_management_live_api",
+    "integration"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/device_management/test_live_frontend_api.py::test_device_management_frontend_registration_policy_monitor_flow",
+   "outcome": "passed",
+   "duration": 0.18,
+   "markers": [
+    "blackbox",
+    "domain_device_management",
+    "feature",
+    "feature_device_management_live_api",
+    "integration"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/device_management/test_live_frontend_api.py::test_device_management_frontend_event_and_file_boundaries",
+   "outcome": "passed",
+   "duration": 0.92,
+   "markers": [
+    "blackbox",
+    "domain_device_management",
+    "feature",
+    "feature_device_management_live_api",
+    "integration",
+    "requires_pg"
+   ],
+   "note": ""
+  }
+ ]
+}

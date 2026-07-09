@@ -1,0 +1,8 @@
+{
+ "status_code": 200,
+ "body": {
+  "code": 200,
+  "msg": "设备信息更新成功",
+  "data": null
+ }
+}

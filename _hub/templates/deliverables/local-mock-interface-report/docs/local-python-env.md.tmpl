@@ -1,0 +1,55 @@
+# Local Python Test Environment
+
+本文档记录本报告包使用的长期维护测试环境。该环境应位于当前 feature worktree 根目录，供 `vul/backend`、`cheng-mock-suite`、`cheng-acceptance-tests` 和可选历史回放线共享。
+
+## 环境位置
+
+- Feature root: `{{FEATURE_ROOT_ABSOLUTE_PATH}}`
+- Python: `{{ABSOLUTE_PYTHON}}`
+- Python version: `{{PYTHON_VERSION}}`
+- Environment manager: `{{ENV_MANAGER_ABSOLUTE_PATH_AND_VERSION}}`
+
+## 背景
+
+{{WHY_THIS_ENVIRONMENT_IS_USED}}
+
+## 重建命令
+
+```powershell
+cd {{WORKSPACE_ROOT}}
+{{ENV_INSTALL_OR_DISCOVERY_COMMANDS}}
+
+cd {{FEATURE_ROOT_ABSOLUTE_PATH}}
+{{ENV_CREATE_COMMANDS}}
+{{DEPENDENCY_INSTALL_COMMANDS}}
+```
+
+## 最小健康检查
+
+```powershell
+cd {{WORKSPACE_ROOT}}
+& '{{ABSOLUTE_PYTHON}}' -c "{{HEALTH_CHECK_PYTHON_SNIPPET}}"
+```
+
+本机结果：
+
+```text
+{{HEALTH_CHECK_OUTPUT}}
+```
+
+## 运行入口
+
+所有 pytest 命令均使用：
+
+```powershell
+{{ABSOLUTE_PYTHON}} -m pytest
+```
+
+不要使用裸 `python`、裸 `pytest`，也不要使用已知会被系统策略、依赖冲突或路径污染影响的旧环境作为本报告正式测试入口。
+
+## 已拒绝环境
+
+| 环境 | 原因 |
+| --- | --- |
+| {{REJECTED_ENV_OR_NONE}} | {{REJECTED_REASON_OR_NONE}} |
+

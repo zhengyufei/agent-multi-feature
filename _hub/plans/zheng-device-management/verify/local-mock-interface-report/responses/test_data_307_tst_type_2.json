@@ -1,0 +1,27 @@
+{
+  "case_id": "test_data_307_tst_type_2",
+  "interface_no": 18,
+  "endpoint": "/api/ministry/receive",
+  "coverage_scope": "delivery",
+  "coverage_level": "L3 business evidence",
+  "verification_type": "local pytest contract/fixture verification",
+  "expected_status_code": 0,
+  "actual_status": "passed",
+  "response_body": {
+    "orderID": "2-307-2026070500000000002",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "cipher-response"
+  },
+  "decrypted_inner_expected": {
+    "dataType": 2,
+    "dataSubType": 307,
+    "tstResParams": {
+      "tstProcRslt": 0
+    }
+  },
+  "local_business_evidence": [
+    "TestDataInteraction status=1",
+    "FileTransferRecord direction=RECEIVE placeholder for input file metadata"
+  ]
+}

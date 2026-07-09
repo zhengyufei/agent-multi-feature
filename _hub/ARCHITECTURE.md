@@ -35,6 +35,8 @@ L1  Physical workspace
         tasks.md
         decisions/
         verify/
+    templates/
+      deliverables/
     scripts/
       lib.ps1
       init-mirrors.ps1
