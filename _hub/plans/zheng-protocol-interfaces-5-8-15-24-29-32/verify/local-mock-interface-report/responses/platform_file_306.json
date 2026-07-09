@@ -1,0 +1,22 @@
+{
+  "case_id": "platform_file_306",
+  "interface_no": 32,
+  "endpoint": "/api/ministry/receive",
+  "coverage_scope": "delivery",
+  "coverage_level": "L3 business evidence",
+  "verification_type": "local pytest contract/fixture verification",
+  "expected_status_code": 0,
+  "actual_status": "passed",
+  "response_body": {
+    "orderID": "2-306-2026070500000000001",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "cipher-response"
+  },
+  "response_headers": {
+    "X-Enc-Key": "key-b",
+    "X-Enc-Key-G": "key-c",
+    "X-Enc-Nonce": "nonce",
+    "X-Enc-Auth-Tag": "tag"
+  }
+}

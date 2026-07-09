@@ -1,0 +1,21 @@
+{
+  "name": "case-system-workorder-check-3.receive-envelope",
+  "description": "historical system workorder check order",
+  "verificationLine": "historical-apifox-replay",
+  "sourceCase": "../extracted/case-system-workorder-check-3.json",
+  "targetPath": "/api/ministry/receive",
+  "mode": "local DEBUG plaintext reqMsgCnt; production reqMsgCnt must be encrypted",
+  "outer": {
+    "orderID": "1-3-1690657581837721600",
+    "orgCode": "150000",
+    "ispCode": "CM",
+    "ctxCode": 1,
+    "reqMsgCnt": "{\"orderID\":\"1-3-1690657581837721600\",\"vulInfoRange\":\" ewoJInZ1bEtleXMiOiJ2dWxOYW1lIGxpa2UgJyUlMSUlJyIsCgkiYXNzZXRJbmZvUmFuZ2UiOiJhc3NldE5hbWUgbGlrZSAnJSUxJSUnIiwKCSJ2dWxJbmZvU3RhdCI6InZ1bEluZm9TdGF0ID0gMCIsCgkiYXNzZXRPd25lcmluZm8iOiJ2dWxJbmZvU3RhdCA9IDAiCn0=\",\"orderSubType\":3,\"procTime\":\"20230803181859-20230810181859\",\"pwDictRange\":\"cHdEaWNUeXBlID0xCiA=\",\"orderType\":1,\"sign\":\"74f33d6e7f0c88108f3139186b6874ed23b59c2a0413c60dd59125ebb53ca47f\",\"timePerd\":{\"unit\":1,\"perd\":1},\"orgCode\":\"150000\",\"vulInfoTktReqParams\":{\"srcTktRole\":6,\"dstTktRole\":6,\"srcvulInfoStat\":3,\"dstVulInfoStat\":[-1,-1,2,3,4,5,6,7,8,9,10],\"procMethod\":0,\"tktPriority\":3,\"tktVulNum\":2,\"tktAstNum\":1,\"tktSLA\":\"30,70\",\"tktInfo\":\"附加说明\"},\"ispCode\":\"CM\",\"timeStamp\":\"1691058006\",\"data\":{\"name\":\"filename.json\",\"dataType\":\"json\",\"objectID\":\"1-3-1690657581837721600\",\"svcType\":2,\"data\":\"UEsDBBQACAAIAIFop1QAAAAAAAAAAAMAAAAFACAAYS50eHRVVA0AB8P9dWLN/XViw/11YnV4CwABBPUBAAAEUAAAADM0MgYAUEsHCNJjSIgFAAAAAwAAAFBLAQIUAxQACAAIAIFop1TSY0iIBQAAAAMAAAAFACAAAAAAAAAAAACkgQAAAABhLnR4dFVUDQAHw/11Ys39dWLD/XVidXgLAAEE9QEAAARQAAAAUEsFBgAAAAABAAEAUwAAAFgAAAAAAA==\"}}"
+  },
+  "route": {
+    "orderType": 1,
+    "orderSubType": 3,
+    "dataType": null,
+    "dataSubType": null
+  }
+}

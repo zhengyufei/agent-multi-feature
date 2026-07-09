@@ -1,0 +1,22 @@
+{
+  "case_id": "test_data_307_tst_type_1",
+  "interface_no": 17,
+  "endpoint": "/api/ministry/receive",
+  "coverage_scope": "refactor-regression",
+  "coverage_level": "L2 ACK",
+  "verification_type": "local pytest contract/fixture verification",
+  "expected_status_code": 0,
+  "actual_status": "passed",
+  "response_body": {
+    "orderID": "2-307-2026070300000000001",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "cipher-response"
+  },
+  "response_headers": {
+    "X-Enc-Key": "key-b",
+    "X-Enc-Key-G": "key-c",
+    "X-Enc-Nonce": "nonce",
+    "X-Enc-Auth-Tag": "tag"
+  }
+}

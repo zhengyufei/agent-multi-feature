@@ -1,0 +1,22 @@
+{
+  "case_id": "file_103",
+  "interface_no": 33,
+  "endpoint": "/api/ministry/file",
+  "coverage_scope": "refactor-regression",
+  "coverage_level": "L2 ACK",
+  "verification_type": "local pytest contract/fixture verification",
+  "expected_status_code": 0,
+  "actual_status": "passed",
+  "response_body": {
+    "orderID": "0-0-2026070500000000001",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "cipher-file-response"
+  },
+  "response_headers": {
+    "X-Enc-Key": "file-key",
+    "X-Enc-Key-G": "file-key-g",
+    "X-Enc-Nonce": "file-nonce",
+    "X-Enc-Auth-Tag": "file-tag"
+  }
+}

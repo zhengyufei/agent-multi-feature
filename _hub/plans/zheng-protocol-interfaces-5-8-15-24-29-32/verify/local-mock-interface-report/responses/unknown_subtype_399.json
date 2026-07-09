@@ -1,0 +1,17 @@
+{
+  "case_id": "unknown_subtype_399",
+  "interface_no": 399,
+  "endpoint": "/api/ministry/receive",
+  "coverage_scope": "negative",
+  "coverage_level": "L1 route",
+  "verification_type": "local pytest contract/fixture verification",
+  "expected_status_code": 1,
+  "actual_status": "passed",
+  "response_body": {
+    "orderID": "2-399-2026070500000000001",
+    "statusCode": 1,
+    "statusText": "id_not_found",
+    "rspMsgCnt": ""
+  },
+  "response_headers": {}
+}

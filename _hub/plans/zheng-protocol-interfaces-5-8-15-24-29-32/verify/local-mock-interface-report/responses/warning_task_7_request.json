@@ -1,0 +1,22 @@
+{
+  "case_id": "warning_task_7_request",
+  "interface_no": 7,
+  "endpoint": "/api/ministry/receive",
+  "coverage_scope": "delivery",
+  "coverage_level": "L4 closed loop",
+  "verification_type": "local pytest contract/fixture verification",
+  "expected_status_code": 0,
+  "actual_status": "passed",
+  "response_body": {
+    "orderID": "2-101-2026070500000000001",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "cipher-response"
+  },
+  "response_headers": {
+    "X-Enc-Key": "key-b",
+    "X-Enc-Key-G": "key-c",
+    "X-Enc-Nonce": "nonce",
+    "X-Enc-Auth-Tag": "tag"
+  }
+}

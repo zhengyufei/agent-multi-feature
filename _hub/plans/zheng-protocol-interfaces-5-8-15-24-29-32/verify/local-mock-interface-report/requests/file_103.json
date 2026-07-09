@@ -1,0 +1,16 @@
+{
+  "name": "file_103",
+  "description": "interface 33 file channel contract case",
+  "endpoint": "/api/ministry/file",
+  "outer": {
+    "orderID": "0-0-2026070500000000001",
+    "orgCode": "MIIT",
+    "ispCode": "CMCC",
+    "ctxCode": "0",
+    "reqMsgCnt": "cipher-file-metadata"
+  },
+  "multipart": {
+    "field": "fileChunk",
+    "filename": "contract_file001_payload_2_1.tar.gz.bin"
+  }
+}
