@@ -118,6 +118,7 @@ conda run --no-capture-output -n vul-backend-py311 python -m pytest -q
 ```sql
 ALTER TABLE file_transfer_record DROP CONSTRAINT IF EXISTS uk_file_chunk;
 ALTER TABLE ministry_message_audit DROP CONSTRAINT IF EXISTS uk_mma_order;
+ALTER TABLE key_value_store DROP CONSTRAINT IF EXISTS uk_key_value_store_key;
 ```
 
 - [ ] 字段级回滚不建议自动执行，避免删除已产生的审计与文件追踪数据；如必须回滚字段，需由 DBA 基于备份单独评估。

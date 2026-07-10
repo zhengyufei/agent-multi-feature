@@ -282,3 +282,54 @@
   - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
     - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, local PG env, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, report dir `reports/round9_live_frontend_final`.
     - Result: `5 passed in 0.92s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/round9_live_frontend_final/summary.md`.
+
+## 2026-07-10 Review Loop Round 10 Fix Verification
+
+- Accepted reviewer issues:
+  - Conflicting top-level `tstType` and nested `tstReqParams.tstType` were accepted for 307.
+  - `.env.dev` and `app/tests/.env.local` still routed upstream ministry calls to the now-disabled in-app mock upload endpoint.
+  - 307 `reserved` metadata accepted non-string object/list values and could persist unbounded JSON.
+  - 307 negative contract/mock evidence was incomplete (P3, fixed).
+  - Ops rollback docs omitted `uk_key_value_store_key` (P3, fixed).
+- Backend changes:
+  - 307 rejects non-integer top-level `tstType` and rejects conflicts with nested `tstReqParams.tstType`.
+  - 307 validates `reserved` as a string with max length 256 before persistence.
+  - `.env.dev` and `app/tests/.env.local` use empty `UPSTREAM_BASE_URL` plus real upstream path defaults instead of `http://localhost:8001/api/ministry/upload`.
+  - Added config tests for checked-in env fail-closed behavior.
+  - Added backend 307 negative contract boundary evidence.
+- Mock/ops changes:
+  - Added 307 negative mock mutations for missing `tstReqParams.tstType`, invalid `tstType`, and missing file metadata.
+  - Added `ALTER TABLE key_value_store DROP CONSTRAINT IF EXISTS uk_key_value_store_key;` to the rollback snippet.
+- Red checks:
+  - Backend red run failed on conflicting `tstType`, `reserved` object/overlong string, and env files targeting disabled mock upload.
+  - Mock red run failed because 307 negative mutations were missing.
+- Verification:
+  - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_rejects_conflicting_top_level_tst_type tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_rejects_db_typed_metadata tests/test_ministry_config.py -q`
+    - Result: `20 passed, 2 warnings`.
+  - `python -m pytest tests/test_cases.py::test_negative_mutations_cover_feature_interface_groups tests/test_cases.py::test_build_test_data_307_negative_cases -q`
+    - Result: `2 passed`.
+  - `python -m pytest tests/test_ministry_test_data_307_service.py tests/test_ministry_config.py tests/test_ministry_contract_templates.py -q`
+    - Result: `80 passed, 2 warnings`.
+  - `python -m pytest tests/test_cases.py -q` in `cheng-mock-suite`
+    - Result: `6 passed`.
+  - `python -m ruff check app/services/data_transfer_service.py tests/test_ministry_test_data_307_service.py tests/test_ministry_config.py tests/test_ministry_contract_templates.py`
+    - Result: `All checks passed!`.
+  - `python -m ruff check mock_ministry/negative_cases.py tests/test_cases.py`
+    - Result: `All checks passed!`.
+  - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py tests/test_ministry_config.py -q`
+    - Result: `265 passed, 2 warnings`.
+  - `python -m pytest tests -q` in `cheng-mock-suite`
+    - Result: `59 passed`.
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+    - Result: `98 passed, 3 skipped, 2 warnings`.
+  - Live DB preparation:
+    - `python tools/prepare_device_management_local_pg.py` with local PG env: `uk_file_chunk`, `uk_mma_order`, and replay seed verified.
+    - Applied `vul/backend/sql/zheng_device_management_handoff.sql` to `127.0.0.1:5432/dev_test_vul`.
+  - Live service:
+    - Backend restarted on `http://127.0.0.1:8000`, PID `38852`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
+    - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, local PG env, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, report dir `reports/round10_receive_final`.
+    - Result: `36 passed in 1.23s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/round10_receive_final/summary.md`.
+  - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
+    - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, local PG env, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, report dir `reports/round10_live_frontend_final`.
+    - Result: `5 passed in 1.31s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/round10_live_frontend_final/summary.md`.

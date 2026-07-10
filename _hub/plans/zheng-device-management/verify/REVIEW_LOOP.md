@@ -486,3 +486,90 @@ Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P
 
 ### Next Step
 - Continue to round 10: accepted current-feature P2 findings were fixed and verified, so the loop needs one fresh round with no unresolved P0/P1/P2 before stopping.
+
+## Round 10 - 2026-07-10 11:14
+
+### Inputs
+- Feature: `zheng-device-management`
+- Services reviewed: `vul`, `cheng-mock-suite`, `cheng-acceptance-tests`, `_hub/plans/zheng-device-management`
+- Diff range: committed feature state after backend `8a1ae4f`, acceptance `0ec9345`, mock `6c161db`, root evidence `0a290b13`
+- Plan docs read: `feature.yaml`, `proposal.md`, `design.md`, `tasks.md`, `ops.md`, `verify/EVIDENCE.md`, `verify/REVIEW_LOOP.md`
+
+### Reviewer Findings
+- Reviewer A: 1 current-feature P2 and 1 current-feature P3.
+  - P2: 307 accepted conflicting top-level `tstType` and nested `tstReqParams.tstType`.
+  - P3: 307 negative contract/mock coverage was incomplete.
+- Reviewer B: 1 current-feature P2.
+  - P2: checked-in dev/test env routed upstream ministry calls to `/api/ministry/upload`, which Round 9 disabled unless `TEST_MODE=true`.
+- Reviewer C: 2 current-feature P2 findings and 1 current-feature P3.
+  - P2: duplicate of Reviewer B, default dev env still targeted local mock upload.
+  - P2: 307 `reserved` metadata allowed non-string object/list payloads to persist into JSON columns.
+  - P3: rollback docs omitted `uk_key_value_store_key`.
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Conflicting 307 `tstType` fields are accepted | A | P2 | ACCEPT_CURRENT_FEATURE | Contract fixtures carry both top-level and nested `tstType`; if both are present they must agree or the request can advertise one interface and execute another. |
+| Default dev/test env targets disabled mock upload | B/C | P2 | ACCEPT_CURRENT_FEATURE | Round 9 intentionally disabled the in-app mock unless `TEST_MODE=true`; checked-in `.env.dev` and `app/tests/.env.local` must not silently point normal startup at that disabled path. |
+| 307 `reserved` metadata remains unbounded for non-string values | C | P2 | ACCEPT_CURRENT_FEATURE | The current feature persists normalized 307 metadata; `reserved` must be bounded and typed before JSON persistence. |
+| 307 negative contract/mock coverage is incomplete | A | P3 | ACCEPT_CURRENT_FEATURE | Non-blocking, but narrow to add 307 negative mock and backend contract evidence. |
+| Rollback docs omit key-value constraint | C | P3 | ACCEPT_CURRENT_FEATURE | Non-blocking, but ops rollback should list every feature-added named constraint. |
+
+### Code Changes
+- Changed files:
+  - `vul/backend/.env.dev`
+  - `vul/backend/app/services/data_transfer_service.py`
+  - `vul/backend/app/tests/.env.local`
+  - `vul/backend/tests/test_ministry_config.py`
+  - `vul/backend/tests/test_ministry_contract_templates.py`
+  - `vul/backend/tests/test_ministry_test_data_307_service.py`
+  - `cheng-mock-suite/mock_ministry/negative_cases.py`
+  - `cheng-mock-suite/tests/test_cases.py`
+  - `_hub/plans/zheng-device-management/ops.md`
+- Summary:
+  - 307 now rejects top-level `tstType` when it is non-integer or conflicts with nested `tstReqParams.tstType`.
+  - 307 file metadata validation now requires `reserved` to be a string of at most 256 chars before persistence.
+  - `.env.dev` and `app/tests/.env.local` no longer point upstream calls at `http://localhost:8001/api/ministry/upload`; they use fail-closed empty base URL plus real upstream path defaults.
+  - Added backend config tests for fail-closed env behavior and backend contract/mock negative 307 evidence.
+  - Ops rollback snippet now includes `uk_key_value_store_key`.
+
+### Verification
+- Commands run:
+  - Red checks before implementation:
+    - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_rejects_conflicting_top_level_tst_type tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_rejects_db_typed_metadata tests/test_ministry_config.py -q`
+    - `python -m pytest tests/test_cases.py::test_negative_mutations_cover_feature_interface_groups tests/test_cases.py::test_build_test_data_307_negative_cases -q`
+  - Targeted green:
+    - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_rejects_conflicting_top_level_tst_type tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_rejects_db_typed_metadata tests/test_ministry_config.py -q`
+    - `python -m pytest tests/test_cases.py::test_negative_mutations_cover_feature_interface_groups tests/test_cases.py::test_build_test_data_307_negative_cases -q`
+  - `python -m pytest tests/test_ministry_test_data_307_service.py tests/test_ministry_config.py tests/test_ministry_contract_templates.py -q`
+  - `python -m pytest tests/test_cases.py -q`
+  - `python -m ruff check app/services/data_transfer_service.py tests/test_ministry_test_data_307_service.py tests/test_ministry_config.py tests/test_ministry_contract_templates.py`
+  - `python -m ruff check mock_ministry/negative_cases.py tests/test_cases.py`
+  - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py tests/test_ministry_config.py -q`
+  - `python -m pytest tests -q` in `cheng-mock-suite`
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+  - Prepared live DB with `tools/prepare_device_management_local_pg.py` and applied `vul/backend/sql/zheng_device_management_handoff.sql`.
+  - Restarted backend on `http://127.0.0.1:8000`, PID `38852`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
+  - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
+- Result:
+  - Backend red checks failed for expected reasons: conflict `tstType` created a file placeholder, `reserved` object/string overflow was accepted, and env files still targeted disabled mock upload.
+  - Mock red checks failed because 307 negative mutations were missing.
+  - Backend targeted green: `20 passed, 2 warnings`.
+  - Mock 307 negative green: `2 passed`.
+  - Backend 307/config/contract set: `80 passed, 2 warnings`.
+  - Mock-suite `tests/test_cases.py`: `6 passed`.
+  - Scoped ruff: backend and mock-suite both `All checks passed!`.
+  - Backend protocol focused set: `265 passed, 2 warnings`.
+  - Mock-suite full: `59 passed`.
+  - Device-management direct API: `98 passed, 3 skipped, 2 warnings`.
+  - Live receive with integration and PG: `36 passed in 1.23s`; report `features/zheng-device-management/cheng-acceptance-tests/reports/round10_receive_final/summary.md`.
+  - Live frontend acceptance with integration and PG: `5 passed in 1.31s`; report `features/zheng-device-management/cheng-acceptance-tests/reports/round10_live_frontend_final/summary.md`.
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Escalated: none.
+
+### Next Step
+- Continue to round 11: accepted current-feature P2 findings were fixed and verified, so the loop needs one fresh round with no unresolved P0/P1/P2 before stopping.
