@@ -656,3 +656,71 @@ Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P
 
 ### Next Step
 - Continue to round 12: accepted current-feature P2 findings were fixed and verified, so the loop needs one fresh round with no unresolved P0/P1/P2 before stopping.
+
+## Round 12 - 2026-07-10 12:03
+
+### Inputs
+- Feature: `zheng-device-management`
+- Services reviewed: `vul`, `cheng-mock-suite`, `cheng-acceptance-tests`, `_hub/plans/zheng-device-management`
+- Diff range: committed feature state after backend `c5d928b`, acceptance `9f4d017`, mock `bb235f7`, root evidence `c4dbbead`
+- Plan docs read: `feature.yaml`, `proposal.md`, `design.md`, `tasks.md`, `contract.md`, `ops.md`, `verify/EVIDENCE.md`, `verify/REVIEW_LOOP.md`
+
+### Reviewer Findings
+- Reviewer A: 1 current-feature P3.
+  - P3: mock 307 negative cases recorded expected inner business failure but runner only validated outer `statusCode`.
+- Reviewer B: 1 current-feature P3.
+  - P3: acceptance PG prep helper omitted `file_transfer_record.reserved`, while live 307 helper queries that column.
+- Reviewer C: No findings requiring code changes.
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Mock 307 negatives do not validate inner business failure | A | P3 | ACCEPT_CURRENT_FEATURE | Non-blocking for stop condition, but narrow and directly improves 307 negative evidence quality. |
+| Acceptance PG prep omits `reserved` column | B | P3 | ACCEPT_CURRENT_FEATURE | Non-blocking because handoff SQL already covers it, but the local prep helper should match the live helper and handoff SQL. |
+
+### Code Changes
+- Changed files:
+  - `cheng-mock-suite/mock_ministry/negative_cases.py`
+  - `cheng-mock-suite/mock_ministry/mocks/protocol_ministry_platform/runner.py`
+  - `cheng-mock-suite/tests/test_protocol_refactor_runner.py`
+  - `cheng-acceptance-tests/tools/prepare_device_management_local_pg.py`
+  - `cheng-acceptance-tests/tests/whitebox/ministry/test_prepare_device_management_pg.py`
+- Summary:
+  - Negative 307 mock cases now preserve `expected_business_result` and the contract runner validates plain JSON `rspMsgCnt.tstResParams.tstProcRslt` when that expectation is present.
+  - Local acceptance PG preparation now adds `file_transfer_record.reserved varchar(256)` idempotently, matching the 307 live assertion and handoff SQL.
+
+### Verification
+- Commands run:
+  - Red checks before implementation:
+    - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests/test_protocol_refactor_runner.py::test_contract_runner_rejects_307_negative_inner_business_success -q`
+    - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests/whitebox/ministry/test_prepare_device_management_pg.py -q`
+  - Targeted green:
+    - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests/test_protocol_refactor_runner.py::test_contract_runner_rejects_307_negative_inner_business_success tests/test_cases.py::test_build_test_data_307_negative_cases -q`
+    - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests/whitebox/ministry/test_prepare_device_management_pg.py -q`
+  - `conda run --no-capture-output -n vul-backend-py311 python -m ruff check mock_ministry/negative_cases.py mock_ministry/mocks/protocol_ministry_platform/runner.py tests/test_protocol_refactor_runner.py tests/test_cases.py`
+  - `conda run --no-capture-output -n vul-backend-py311 python -m ruff check tools/prepare_device_management_local_pg.py tests/whitebox/ministry/test_prepare_device_management_pg.py`
+  - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py tests/test_ministry_config.py tests/test_ministry_client_logging.py -q`
+  - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests -q` in `cheng-mock-suite`
+  - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests -q` in `cheng-acceptance-tests`
+  - `conda run --no-capture-output -n vul-backend-py311 python tools/prepare_device_management_local_pg.py`
+  - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests/blackbox/ministry/test_receive_contract.py -q` with integration/PG.
+- Result:
+  - Mock red check failed for expected reason: the report stayed OK when a 307 negative case returned inner `tstProcRslt=0`.
+  - Acceptance red check failed for expected reason: PG prep statements did not include `reserved`.
+  - Mock targeted green: `2 passed`.
+  - Acceptance prep targeted green: `1 passed`.
+  - Scoped ruff: mock-suite and acceptance both `All checks passed!`.
+  - Backend protocol focused set: `277 passed, 2 warnings`.
+  - Mock-suite full: `60 passed`.
+  - Acceptance default full: `69 passed, 11 skipped`.
+  - Local PG prep: verified `uk_file_chunk`, `uk_mma_order`, `seeded_replay_rows=1`, `file_transfer_record=true`, `ministry_message_audit=true`.
+  - Live receive with integration and PG: `37 passed in 0.90s`; report `features/zheng-device-management/cheng-acceptance-tests/reports/round12_receive_final/summary.md`.
+  - Full mock-suite ruff including existing `tools/*.py` still reports 5 E402 issues in legacy tool entrypoints; scoped changed-file ruff is clean and the existing full-ruff issue is tracked separately as repository lint debt.
+
+### Deferred / Rejected
+- Deferred: full mock-suite ruff legacy `tools/*.py` E402 issues, not introduced by this feature.
+- Rejected: none.
+- Escalated: none.
+
+### Next Step
+- Stop: no unresolved P0/P1/P2 issues in Round 12. P3 findings were fixed and verified; no further review round is required by the loop stop condition.

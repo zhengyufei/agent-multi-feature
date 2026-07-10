@@ -384,3 +384,46 @@
     - Result: `5 passed in 0.99s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/round11_live_frontend_final/summary.md`.
   - `python -m pytest tests -q` in `cheng-acceptance-tests`
     - Result: `68 passed, 11 skipped`.
+
+## 2026-07-10 Review Loop Round 12 Fix Verification
+
+- Reviewer outcome:
+  - Reviewer A reported 1 current-feature P3: mock 307 negative cases did not validate inner `tstResParams.tstProcRslt`.
+  - Reviewer B reported 1 current-feature P3: acceptance PG prep helper omitted `file_transfer_record.reserved`.
+  - Reviewer C reported no findings requiring code changes.
+  - No reviewer reported P0/P1/P2.
+- Mock-suite changes:
+  - `build_negative_case()` now preserves `expected_business_result` for 307 negative cases.
+  - Protocol refactor runner validates plain JSON `rspMsgCnt.tstResParams.tstProcRslt` when a negative case declares `expected_business_result`.
+  - Added a regression test proving contract mode fails when a 307 negative case returns outer ACK success but inner business success.
+- Acceptance changes:
+  - `tools/prepare_device_management_local_pg.py` now adds `file_transfer_record.reserved varchar(256)` idempotently.
+  - Added a unit test proving the local PG prep helper emits the `reserved` DDL.
+- Red checks:
+  - Mock red check failed because contract report remained OK when inner `tstProcRslt` was `0` instead of expected `1`.
+  - Acceptance red check failed because PG prep statements did not include `reserved`.
+- Verification:
+  - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests/test_protocol_refactor_runner.py::test_contract_runner_rejects_307_negative_inner_business_success tests/test_cases.py::test_build_test_data_307_negative_cases -q`
+    - Result: `2 passed`.
+  - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests/whitebox/ministry/test_prepare_device_management_pg.py -q`
+    - Result: `1 passed`.
+  - `conda run --no-capture-output -n vul-backend-py311 python -m ruff check mock_ministry/negative_cases.py mock_ministry/mocks/protocol_ministry_platform/runner.py tests/test_protocol_refactor_runner.py tests/test_cases.py`
+    - Result: `All checks passed!`.
+  - `conda run --no-capture-output -n vul-backend-py311 python -m ruff check tools/prepare_device_management_local_pg.py tests/whitebox/ministry/test_prepare_device_management_pg.py`
+    - Result: `All checks passed!`.
+  - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py tests/test_ministry_config.py tests/test_ministry_client_logging.py -q`
+    - Result: `277 passed, 2 warnings`.
+  - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests -q` in `cheng-mock-suite`
+    - Result: `60 passed`.
+  - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests -q` in `cheng-acceptance-tests`
+    - Result: `69 passed, 11 skipped`.
+  - `conda run --no-capture-output -n vul-backend-py311 python tools/prepare_device_management_local_pg.py`
+    - Result: verified `uk_file_chunk`, `uk_mma_order`, `seeded_replay_rows=1`, `file_transfer_record=true`, `ministry_message_audit=true` on `127.0.0.1:5432/dev_test_vul`.
+  - `conda run --no-capture-output -n vul-backend-py311 python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
+    - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, local PG env, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, report dir `reports/round12_receive_final`.
+    - Result: `37 passed in 0.90s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/round12_receive_final/summary.md`.
+- Known non-blocking lint debt:
+  - Full mock-suite ruff including legacy `tools/*.py` still reports 5 existing E402 import-order issues in tool entrypoints.
+  - Scoped changed-file ruff is clean, and this repository-level lint debt is tracked separately for a future feature.
+- Review loop result:
+  - Stop condition met: Round 12 has no unresolved P0/P1/P2 issues.
