@@ -409,3 +409,80 @@ Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P
 
 ### Next Step
 - Continue to round 9: ask three reviewers for a fresh full review of the updated feature.
+
+## Round 9 - 2026-07-10 10:38
+
+### Inputs
+- Feature: `zheng-device-management`
+- Services reviewed: `vul`, `cheng-acceptance-tests`, `_hub/plans/zheng-device-management`
+- Diff range: committed feature state after backend `30dc425`, acceptance `0ec9345`, root `59764f63`, mock `6c161db`
+- Plan docs read: `feature.yaml`, `proposal.md`, `design.md`, `tasks.md`, `ops.md`, `verify/EVIDENCE.md`, `verify/REVIEW_LOOP.md`
+
+### Reviewer Findings
+- Reviewer A: No findings requiring code changes.
+- Reviewer B: No findings requiring code changes.
+- Reviewer C: 2 current-feature P2 findings and 1 current-feature P3 finding:
+  - P2: mock upstream endpoint `/api/ministry/upload` was exposed in normal runtime and JWT-exempt.
+  - P2: 307 persisted raw unknown metadata into `file_data` and `data_content`.
+  - P3: token refresh debug logging included upstream response bodies that can contain `accessToken`.
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Mock upstream endpoint exposed in runtime | C | P2 | ACCEPT_CURRENT_FEATURE | Current feature added the mock receiver under production app routing and made it JWT-exempt; production runtime should fail closed unless `TEST_MODE=true`. |
+| 307 persists raw unknown metadata | C | P2 | ACCEPT_CURRENT_FEATURE | Current feature writes 307 payload audit rows; unknown and oversized metadata should not be copied wholesale into JSON columns. |
+| Token refresh logs upstream token bodies | C | P3 | ACCEPT_CURRENT_FEATURE | Non-blocking for loop stop, but current code logged response text containing `accessToken`; fixed because the change is narrow and improves ops safety. |
+
+### Code Changes
+- Changed files:
+  - `vul/backend/app/config.py`
+  - `vul/backend/app/integrations/ministry_conn/routers/inbound.py`
+  - `vul/backend/app/integrations/ministry_conn/token_manager.py`
+  - `vul/backend/app/middleware/jwt_middleware.py`
+  - `vul/backend/app/services/data_transfer_service.py`
+  - `vul/backend/tests/test_ministry_dispatcher_routing.py`
+  - `vul/backend/tests/test_ministry_test_data_307_service.py`
+  - `vul/backend/tests/test_ministry_token_manager.py`
+- Summary:
+  - `/api/ministry/upload` is no longer in static JWT exemptions and returns 404 unless `settings.TEST_MODE` is true.
+  - Default `UPSTREAM_BASE_URL` now fails closed with an empty value instead of silently targeting localhost.
+  - 307 persistence now stores normalized file metadata, drops unknown source keys, truncates only the known `reserved` field audit value, and records bounded error context on business failures.
+  - Token refresh debug logs now omit request and response bodies.
+
+### Verification
+- Commands run:
+  - Red checks before implementation:
+    - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_persists_normalized_metadata_without_unknown_keys tests/test_ministry_test_data_307_service.py::test_test_data_307_failure_persists_bounded_error_context_without_unknown_payload -q`
+    - `python -m pytest tests/test_ministry_dispatcher_routing.py::test_ministry_upload_mock_is_not_public_when_test_mode_false tests/test_ministry_dispatcher_routing.py::test_ministry_upload_mock_endpoint_disabled_when_test_mode_false -q`
+    - `python -m pytest tests/test_ministry_token_manager.py::test_refresh_token_debug_log_omits_upstream_access_token -q`
+  - Targeted green checks:
+    - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_persists_normalized_metadata_without_unknown_keys tests/test_ministry_test_data_307_service.py::test_test_data_307_failure_persists_bounded_error_context_without_unknown_payload -q`
+    - `python -m pytest tests/test_ministry_dispatcher_routing.py::test_ministry_upload_mock_is_not_public_when_test_mode_false tests/test_ministry_dispatcher_routing.py::test_ministry_upload_mock_endpoint_disabled_when_test_mode_false -q`
+    - `python -m pytest tests/test_ministry_token_manager.py -q`
+  - `python -m pytest tests/test_ministry_test_data_307_service.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_token_manager.py -q`
+  - `python -m ruff check app/config.py app/middleware/jwt_middleware.py app/integrations/ministry_conn/routers/inbound.py app/integrations/ministry_conn/token_manager.py app/services/data_transfer_service.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_test_data_307_service.py tests/test_ministry_token_manager.py`
+  - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py -q`
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+  - Prepared live DB with `tools/prepare_device_management_local_pg.py` and applied `vul/backend/sql/zheng_device_management_handoff.sql`.
+  - Restarted backend on `http://127.0.0.1:8000`, PID `33124`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
+  - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
+- Result:
+  - Red checks failed for the expected reasons before implementation: raw 307 sentinel keys persisted, `/api/ministry/upload` was public/enabled with `TEST_MODE=false`, and token debug logs contained the upstream `accessToken`.
+  - Targeted 307 green: `2 passed, 2 warnings`.
+  - Targeted mock upload green: `2 passed, 2 warnings`.
+  - Token manager green: `2 passed, 2 warnings`.
+  - Combined Round 9 backend tests: `84 passed, 2 warnings`.
+  - Scoped ruff: `All checks passed!`.
+  - Protocol response/dispatcher/file/contract/307/audit/token set: `259 passed, 2 warnings`.
+  - Device-management direct API: `98 passed, 3 skipped, 2 warnings`.
+  - Live receive with integration and PG: `36 passed in 1.08s`; report `features/zheng-device-management/cheng-acceptance-tests/reports/round9_receive_final/summary.md`.
+  - Live frontend acceptance with integration and PG: `5 passed in 0.92s`; report `features/zheng-device-management/cheng-acceptance-tests/reports/round9_live_frontend_final/summary.md`.
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Escalated: none.
+
+### Next Step
+- Continue to round 10: accepted current-feature P2 findings were fixed and verified, so the loop needs one fresh round with no unresolved P0/P1/P2 before stopping.

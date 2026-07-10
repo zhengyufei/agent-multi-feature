@@ -239,3 +239,46 @@
 - 功能边界：
   - 307 的 `tstType=1..6` 已完成协议/本地 contract/mock/acceptance 覆盖。
   - 307 尚未声明真实文件解析、真实漏洞数据导入、真实日志查询导出、真实系统漏洞导出或生产部委联调闭环。
+
+## 2026-07-10 Review Loop Round 9 Fix Verification
+
+- Accepted reviewer issues:
+  - `/api/ministry/upload` mock receiver was exposed in normal runtime and JWT-exempt.
+  - 307 persisted raw unknown metadata into `file_data` and `data_content`.
+  - Token refresh debug logs included upstream response bodies that may contain `accessToken` (P3, fixed as narrow safety cleanup).
+- Backend changes:
+  - Removed `/api/ministry/upload` from static exempt URL config and made JWT exemption conditional on `TEST_MODE`.
+  - Mock upload endpoint now returns 404 unless `settings.TEST_MODE` is true.
+  - `UPSTREAM_BASE_URL` default now fails closed with an empty value instead of localhost.
+  - 307 persistence now stores normalized file metadata and bounded audit/error context instead of raw unknown payload keys.
+  - Token refresh debug logging omits request and response bodies.
+- Red checks:
+  - 307 unknown sentinel metadata persisted before implementation.
+  - Mock upload endpoint was public and callable with `TEST_MODE=false` before implementation.
+  - Token debug log contained `super-secret-access-token` before implementation.
+- Verification:
+  - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_persists_normalized_metadata_without_unknown_keys tests/test_ministry_test_data_307_service.py::test_test_data_307_failure_persists_bounded_error_context_without_unknown_payload -q`
+    - Result: `2 passed, 2 warnings`.
+  - `python -m pytest tests/test_ministry_dispatcher_routing.py::test_ministry_upload_mock_is_not_public_when_test_mode_false tests/test_ministry_dispatcher_routing.py::test_ministry_upload_mock_endpoint_disabled_when_test_mode_false -q`
+    - Result: `2 passed, 2 warnings`.
+  - `python -m pytest tests/test_ministry_token_manager.py -q`
+    - Result: `2 passed, 2 warnings`.
+  - `python -m pytest tests/test_ministry_test_data_307_service.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_token_manager.py -q`
+    - Result: `84 passed, 2 warnings`.
+  - `python -m ruff check app/config.py app/middleware/jwt_middleware.py app/integrations/ministry_conn/routers/inbound.py app/integrations/ministry_conn/token_manager.py app/services/data_transfer_service.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_test_data_307_service.py tests/test_ministry_token_manager.py`
+    - Result: `All checks passed!`.
+  - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py -q`
+    - Result: `259 passed, 2 warnings`.
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+    - Result: `98 passed, 3 skipped, 2 warnings`.
+  - Live DB preparation:
+    - `python tools/prepare_device_management_local_pg.py` with local PG env: `uk_file_chunk`, `uk_mma_order`, and replay seed verified.
+    - Applied `vul/backend/sql/zheng_device_management_handoff.sql` to `127.0.0.1:5432/dev_test_vul`.
+  - Live service:
+    - Backend restarted on `http://127.0.0.1:8000`, PID `33124`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
+    - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, local PG env, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, report dir `reports/round9_receive_final`.
+    - Result: `36 passed in 1.08s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/round9_receive_final/summary.md`.
+  - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
+    - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, local PG env, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, report dir `reports/round9_live_frontend_final`.
+    - Result: `5 passed in 0.92s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/round9_live_frontend_final/summary.md`.
