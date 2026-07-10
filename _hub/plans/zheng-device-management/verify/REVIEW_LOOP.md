@@ -333,3 +333,79 @@ Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P
 
 ### Next Step
 - Continue to round 8: ask three reviewers for a fresh full review of the updated feature.
+
+## Round 8 - 2026-07-10 09:50
+
+### Inputs
+- Feature: `zheng-device-management`
+- Services reviewed: `vul`, `cheng-acceptance-tests`, `_hub/plans/zheng-device-management`
+- Diff range: committed feature state after backend `11abb30`, acceptance `d1269f2`, root `a40e1d4d`, mock `6c161db`
+- Plan docs read: `feature.yaml`, `proposal.md`, `design.md`, `tasks.md`, `ops.md`, `verify/EVIDENCE.md`, `verify/REVIEW_LOOP.md`
+
+### Reviewer Findings
+- Reviewer A: 1 current-feature P2. Live 307 receive smoke only validated the outer ACK envelope and did not prove inner 307 business success.
+- Reviewer B: No findings requiring code changes.
+- Reviewer C: 1 current-feature P2. 307 `fileInfoLst` accepted unbounded item counts and oversized source `fileID/fileMD5` metadata before placeholder writes.
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Live 307 smoke does not validate the inner business ACK | A | P2 | ACCEPT_CURRENT_FEATURE | Real `/api/ministry/receive` responses encrypt `rspMsgCnt`, so outer `statusCode=0` alone does not prove `TestDataInteraction.status=1` and `tst_proc_rslt=0`. Current delivery needs live PG-backed 307 business evidence. |
+| Unbounded 307 file metadata fan-out | C | P2 | ACCEPT_CURRENT_FEATURE | Current feature writes one `FileTransferRecord` per 307 file metadata item; count and source identity lengths must be bounded before DB writes. |
+
+### Code Changes
+- Changed files:
+  - `vul/backend/app/services/data_transfer_service.py`
+  - `vul/backend/tests/test_ministry_test_data_307_service.py`
+  - `cheng-acceptance-tests/tests/common/ministry/live_requests.py`
+  - `cheng-acceptance-tests/tests/blackbox/ministry/test_receive_contract.py`
+- Summary:
+  - 307 file metadata now rejects `fileInfoLst` longer than `settings.MINISTRY_FILE_MAX_CHUNKS` and rejects source `fileID/fileMD5` longer than 64 chars before creating placeholders.
+  - Acceptance live receive now has a PG-backed 307 business helper that asserts one `test_data_interaction` row, expected `tst_type`, `tst_proc_rslt=0`, `status=1`, and type-specific file metadata.
+  - Live receive suite now includes two 307 business integration cases with unique order IDs, in addition to the existing outer-envelope smoke.
+
+### Verification
+- Commands run:
+  - Red checks before implementation:
+    - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_file_metadata_rejects_too_many_file_infos tests/test_ministry_test_data_307_service.py::test_test_data_307_file_metadata_rejects_oversized_source_identity -q`
+    - `python -m pytest tests/blackbox/ministry/test_receive_contract.py::test_receive_307_persistence_contract_rejects_inner_business_failure -q`
+  - Targeted green checks:
+    - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_file_metadata_rejects_too_many_file_infos tests/test_ministry_test_data_307_service.py::test_test_data_307_file_metadata_rejects_oversized_source_identity -q`
+    - `python -m pytest tests/blackbox/ministry/test_receive_contract.py::test_receive_307_persistence_contract_rejects_inner_business_failure tests/blackbox/ministry/test_receive_contract.py::test_receive_307_persistence_contract_requires_response_file_for_query_type -q`
+  - Scoped ruff:
+    - `python -m ruff check app/services/data_transfer_service.py tests/test_ministry_test_data_307_service.py`
+    - `python -m ruff check tests/common/ministry/live_requests.py tests/blackbox/ministry/test_receive_contract.py`
+  - Backend focused set:
+    - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py -q`
+  - Acceptance:
+    - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
+    - `python -m pytest tests -q`
+  - Direct API:
+    - `python -m pytest app/tests/api/miit_report_device_management -q`
+  - Live service:
+    - Prepared `127.0.0.1:5432/dev_test_vul` with `tools/prepare_device_management_local_pg.py` plus `vul/backend/sql/zheng_device_management_handoff.sql`.
+    - Restarted backend on `http://127.0.0.1:8000`, PID `14132`, with explicit local PG/Redis/JWT env and scheduler disabled.
+    - Verified live DB tables `platform`, `ministry_message_audit`, `key_value_store`, `platform_event`, `test_data_interaction`.
+    - Verified constraints `uk_file_chunk`, `uk_key_value_store_key`, `uk_mma_order`.
+    - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
+    - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
+- Result:
+  - Red checks failed for the expected reasons: excessive 307 file entries and oversized source identity created placeholder rows; acceptance helper was missing before implementation.
+  - Targeted backend green: `3 passed, 2 warnings`.
+  - Targeted acceptance green: `2 passed`.
+  - Scoped ruff: both `All checks passed!`.
+  - Backend focused set: `254 passed, 2 warnings`.
+  - Acceptance receive contract default: `31 passed, 5 skipped`.
+  - Acceptance default full: `67 passed, 11 skipped`.
+  - Device-management direct API: `98 passed, 3 skipped, 2 warnings`.
+  - Live receive with integration and PG: `36 passed in 1.13s`; report `features/zheng-device-management/cheng-acceptance-tests/reports/round8_receive_307_business_final/summary.md`.
+  - Live frontend acceptance with integration and PG: `5 passed in 1.06s`; report `features/zheng-device-management/cheng-acceptance-tests/reports/round8_live_frontend_final/summary.md`.
+  - Environment note: `app/tests/conftest.py` runs `SQLModel.metadata.drop_all()` at direct API session teardown, so live service verification must prepare PG again after direct API tests if both use `dev_test_vul`.
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Escalated: none.
+
+### Next Step
+- Continue to round 9: ask three reviewers for a fresh full review of the updated feature.

@@ -98,6 +98,49 @@
 - Device-management direct and live frontend:
   - `python -m pytest app/tests/api/miit_report_device_management -q`
   - Result: `98 passed, 3 skipped, 2 warnings`.
+
+## 2026-07-10 Review Loop Round 8 Fix Verification
+
+- Accepted reviewer issues:
+  - Live 307 smoke only proved the encrypted outer ACK, not the inner 307 business result.
+  - 307 file metadata accepted unbounded `fileInfoLst` fan-out and oversized source `fileID/fileMD5` values before DB placeholder writes.
+- Backend changes:
+  - `DataTransferService` now rejects `fileInfoLst` longer than `settings.MINISTRY_FILE_MAX_CHUNKS`.
+  - 307 source `fileID` and `fileMD5` are bounded to 64 chars before `FileTransferRecord` creation.
+- Acceptance changes:
+  - Added PG-backed `assert_test_data_307_persistence_contract(...)` for live receive verification.
+  - Added 307 live business integration checks for `tstType=1` and `tstType=3`; these assert `test_data_interaction.tst_proc_rslt=0`, `status=1`, expected `tst_type`, and type-specific file metadata.
+- Red checks:
+  - Backend 307 fan-out/source identity tests failed before implementation by creating placeholder rows.
+  - Acceptance 307 persistence helper test failed before implementation because the helper did not exist.
+- Verification:
+  - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_file_metadata_rejects_too_many_file_infos tests/test_ministry_test_data_307_service.py::test_test_data_307_file_metadata_rejects_oversized_source_identity -q`
+    - Result: `3 passed, 2 warnings`.
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py::test_receive_307_persistence_contract_rejects_inner_business_failure tests/blackbox/ministry/test_receive_contract.py::test_receive_307_persistence_contract_requires_response_file_for_query_type -q`
+    - Result: `2 passed`.
+  - `python -m ruff check app/services/data_transfer_service.py tests/test_ministry_test_data_307_service.py`
+    - Result: `All checks passed!`.
+  - `python -m ruff check tests/common/ministry/live_requests.py tests/blackbox/ministry/test_receive_contract.py`
+    - Result: `All checks passed!`.
+  - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py -q`
+    - Result: `254 passed, 2 warnings`.
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
+    - Default result: `31 passed, 5 skipped`.
+    - With `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, local PG env, and report dir `reports/round8_receive_307_business_final`: `36 passed in 1.13s`.
+  - `python -m pytest tests -q` in `cheng-acceptance-tests`
+    - Result: `67 passed, 11 skipped`.
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+    - Result: `98 passed, 3 skipped, 2 warnings`.
+  - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
+    - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, explicit local PG env, `CHENG_ACCEPT_JWT_SECRET=cheng-acceptance-local-secret-20260710`, report dir `reports/round8_live_frontend_final`.
+    - Result: `5 passed in 1.06s`.
+- Live service and DB:
+  - Backend restarted on `http://127.0.0.1:8000`, PID `14132`.
+  - DB prepared with `cheng-acceptance-tests/tools/prepare_device_management_local_pg.py` plus `vul/backend/sql/zheng_device_management_handoff.sql`.
+  - Verified tables: `platform`, `ministry_message_audit`, `key_value_store`, `platform_event`, `test_data_interaction`.
+  - Verified constraints: `uk_file_chunk`, `uk_key_value_store_key`, `uk_mma_order`.
+- Environment note:
+  - `vul/backend/app/tests/conftest.py` drops all SQLModel tables at direct API session teardown. When direct API and live service tests share `dev_test_vul`, run direct API first, then re-prepare PG and restart the live service before final live acceptance.
   - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
   - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_JWT_SECRET=cheng-acceptance-local-secret-20260710`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, `CHENG_ACCEPT_PGHOST=127.0.0.1`, `CHENG_ACCEPT_PGPORT=5432`, `CHENG_ACCEPT_PGUSER=postgres`, `CHENG_ACCEPT_PGPASSWORD=postgres`, `CHENG_ACCEPT_PGDATABASE=dev_test_vul`.
   - Result: `5 passed in 1.12s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_084410/summary.md`.
