@@ -10,7 +10,7 @@
 
 ## 配置变更
 
-无新增配置。
+生产服务无新增配置键。设备管理 direct API 已收敛为本地事实操作，不触发部委外联；任何保留的部委 outbound 流程都必须显式配置已有的 `UPSTREAM_BASE_URL`，空值会在发请求前明确失败。验收工具对所有 PostgreSQL SQL（包括查询）执行目标保护：默认只允许 loopback 测试库；物理隔离的其他目标需要显式设置 `CHENG_ACCEPT_ALLOW_PG_WRITES=1`。该开关不属于生产服务配置。
 
 需要沿用前置 gate 已验证的本地配置：
 
@@ -36,6 +36,7 @@ features/zheng-device-management/vul/backend/sql/zheng_device_management_handoff
 - `file_transfer_record`
   - 补齐旧库可能缺失的 307/文件通道追踪字段。
   - 确保 `received_chunks` 为 `JSONB`。
+  - 将 `object_id` 扩展为 `VARCHAR(1024)`，并确保 `file_id/order_id/file_name` 非空；存在空身份行时 SQL 会失败并要求运维先处理。
   - 确保 `uk_file_chunk(order_id, file_id, file_chunk_id)`，避免不同 orderID 的同名分片互相冲突。
 
 运维执行前置检查：
@@ -57,6 +58,11 @@ WHERE order_id IS NOT NULL
 GROUP BY order_id, file_id, file_chunk_id
 HAVING count(*) > 1;
 
+-- 若返回记录，需先补齐或清理文件身份，否则 NOT NULL 收紧会拒绝执行。
+SELECT id, file_id, order_id, file_name
+FROM file_transfer_record
+WHERE file_id IS NULL OR order_id IS NULL OR file_name IS NULL;
+
 -- If rows are returned, clean duplicate singleton keys before adding uk_key_value_store_key.
 SELECT key, count(*)
 FROM key_value_store
@@ -67,17 +73,27 @@ HAVING count(*) > 1;
 幂等验证：
 
 ```sql
-SELECT conname
-FROM pg_constraint
-WHERE conname IN ('uk_mma_order', 'uk_file_chunk', 'uk_key_value_store_key');
+SELECT
+    c.conname,
+    t.relname AS table_name,
+    string_agg(a.attname, ',' ORDER BY u.ordinality) AS columns
+FROM pg_constraint c
+JOIN pg_class t ON t.oid = c.conrelid
+JOIN pg_namespace n ON n.oid = t.relnamespace
+JOIN unnest(c.conkey) WITH ORDINALITY AS u(attnum, ordinality) ON TRUE
+JOIN pg_attribute a ON a.attrelid = t.oid AND a.attnum = u.attnum
+WHERE n.nspname = 'public'
+  AND c.conname IN ('uk_mma_order', 'uk_file_chunk', 'uk_key_value_store_key')
+GROUP BY c.conname, t.relname
+ORDER BY c.conname;
 
-SELECT column_name, data_type
+SELECT column_name, data_type, character_maximum_length, is_nullable
 FROM information_schema.columns
 WHERE table_name = 'file_transfer_record'
-  AND column_name = 'received_chunks';
+  AND column_name IN ('received_chunks', 'object_id', 'file_id', 'order_id', 'file_name');
 ```
 
-本地验证结果：上述增量迁移片段已在 `127.0.0.1:5432/dev_test_vul` 连续执行两次，均成功。
+本地验证结果：上述增量迁移片段已在 `localhost:54321/dev_test_vul` 连续执行两次，均成功。
 
 ## Jobs / Schedules
 

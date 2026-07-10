@@ -6,6 +6,11 @@ status: active
 phase: ready
 base: "zheng/20260702/feature/gate-ministry-entry-contract"
 branch: "zheng/20260705/feature/zheng-device-management"
+# `base` records the feature's creation base. Current review/diff bases after rebase are service-specific.
+verification_bases:
+  vul: "master"
+  cheng-mock-suite: "main"
+  cheng-acceptance-tests: "main"
 services:
   - vul
   - cheng-mock-suite
@@ -28,9 +33,9 @@ api_changes:
     kind: modify
     compat: backward
   - service: vul
-    endpoint: "GET/POST /miit-report/device-management/*"
+    endpoint: "GET/POST /api/miit-report/device-management/*"
     kind: modify
-    compat: backward
+    compat: breaking
 
 contract_changes:
   - service: vul

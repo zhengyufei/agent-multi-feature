@@ -3,8 +3,8 @@
   "interface_no": 22,
   "endpoint": "/api/ministry/receive",
   "coverage_scope": "delivery",
-  "coverage_level": "L3 business evidence",
-  "verification_type": "local pytest contract/fixture verification",
+  "coverage_level": "L3 explicit-unavailable evidence",
+  "verification_type": "local contract plus live HTTP/PostgreSQL persistence verification",
   "expected_status_code": 0,
   "actual_status": "passed",
   "response_body": {
@@ -17,19 +17,13 @@
     "dataType": 2,
     "dataSubType": 307,
     "tstResParams": {
-      "tstProcRslt": 0,
-      "responseFileInfoLst": [
-        {
-          "fileID": "c8dc07174ca2f6a3b6151d64b9db1c0e",
-          "fileName": "tst-type-6-response.json",
-          "fileMD5": "c8dc07174ca2f6a3b6151d64b9db1c0e"
-        }
-      ],
-      "degradation": "fixture-backed metadata; source facts unavailable"
+      "tstProcRslt": -1,
+      "errMsg": "test data query export is unavailable"
     }
   },
   "local_business_evidence": [
-    "TestDataInteraction status=1",
-    "FileTransferRecord direction=SEND placeholder for generated response file metadata"
+    "TestDataInteraction tst_proc_rslt=-1 and status=2",
+    "procTime and vulInfoRange are preserved in data_content",
+    "no FileTransferRecord SEND placeholder is generated"
   ]
 }

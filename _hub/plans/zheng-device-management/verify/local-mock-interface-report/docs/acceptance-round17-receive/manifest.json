@@ -1,0 +1,585 @@
+{
+ "meta": {
+  "started": "20260710_181417",
+  "suite": "(direct pytest)",
+  "select": "",
+  "env": "local",
+  "backend_base_url": "http://127.0.0.1:8000",
+  "mock_base_url": "http://127.0.0.1:18080",
+  "exitstatus": 0
+ },
+ "counts": {
+  "passed": 47
+ },
+ "results": [
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[command_stat_201-case0]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[device_cmd_309-case1]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[device_register_308-case2]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[platform_event_303-case3]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[platform_file_306-case4]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[platform_log_305-case5]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[platform_register_301-case6]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[platform_status_304-case7]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[policy_302-case8]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[policy_302_interface_16-case9]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[prod_vul_workorder_5_request-case10]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[prod_vul_workorder_6_callback-case11]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[sys_vul_stat_203-case12]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[tas_stat_202-case13]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[test_data_307_tst_type_1-case14]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[test_data_307_tst_type_2-case15]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[test_data_307_tst_type_3-case16]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[test_data_307_tst_type_4-case17]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[test_data_307_tst_type_5-case18]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[test_data_307_tst_type_6-case19]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[unknown_subtype_399-case20]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[warning_task_7_request-case21]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_metadata_matches_outer_contract[warning_task_8_callback-case22]",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_case_set_covers_ministry_routing_examples",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_test_data_307_cases_cover_all_tst_types",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "feature",
+    "feature_device_management_307"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_request_run_id_preserves_protocol_order_id_shape",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_request_run_id_keeps_cases_unique",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_response_header_contract_is_named",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_integration_request_builder_uses_plain_debug_envelope",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_live_integration_cases_include_307_smoke",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "feature",
+    "feature_device_management_307"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_integration_response_contract_rejects_business_error_ack",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_307_persistence_contract_rejects_inner_business_failure",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "feature",
+    "feature_device_management_307"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_307_persistence_contract_accepts_truthful_query_unavailable_failure",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "feature",
+    "feature_device_management_307"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_307_persistence_contract_requires_completed_file_transfer_link",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "feature",
+    "feature_device_management_307"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_integration[policy_302]",
+   "outcome": "passed",
+   "duration": 0.41,
+   "markers": [
+    "blackbox",
+    "domain_ministry",
+    "integration",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_integration[test_data_307_tst_type_1]",
+   "outcome": "passed",
+   "duration": 0.09,
+   "markers": [
+    "blackbox",
+    "domain_ministry",
+    "integration",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_integration[test_data_307_tst_type_2]",
+   "outcome": "passed",
+   "duration": 0.08,
+   "markers": [
+    "blackbox",
+    "domain_ministry",
+    "integration",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_integration[test_data_307_tst_type_3]",
+   "outcome": "passed",
+   "duration": 0.07,
+   "markers": [
+    "blackbox",
+    "domain_ministry",
+    "integration",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_integration[test_data_307_tst_type_4]",
+   "outcome": "passed",
+   "duration": 0.09,
+   "markers": [
+    "blackbox",
+    "domain_ministry",
+    "integration",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_integration[test_data_307_tst_type_5]",
+   "outcome": "passed",
+   "duration": 0.07,
+   "markers": [
+    "blackbox",
+    "domain_ministry",
+    "integration",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_integration[test_data_307_tst_type_6]",
+   "outcome": "passed",
+   "duration": 0.09,
+   "markers": [
+    "blackbox",
+    "domain_ministry",
+    "integration",
+    "parametrize"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_307_business_integration[test_data_307_tst_type_1]",
+   "outcome": "passed",
+   "duration": 0.44,
+   "markers": [
+    "blackbox",
+    "domain_ministry",
+    "integration",
+    "parametrize",
+    "requires_pg"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_307_business_integration[test_data_307_tst_type_2]",
+   "outcome": "passed",
+   "duration": 0.46,
+   "markers": [
+    "blackbox",
+    "domain_ministry",
+    "integration",
+    "parametrize",
+    "requires_pg"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_307_business_integration[test_data_307_tst_type_3]",
+   "outcome": "passed",
+   "duration": 0.34,
+   "markers": [
+    "blackbox",
+    "domain_ministry",
+    "integration",
+    "parametrize",
+    "requires_pg"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_307_business_integration[test_data_307_tst_type_4]",
+   "outcome": "passed",
+   "duration": 0.44,
+   "markers": [
+    "blackbox",
+    "domain_ministry",
+    "integration",
+    "parametrize",
+    "requires_pg"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_307_business_integration[test_data_307_tst_type_5]",
+   "outcome": "passed",
+   "duration": 0.27,
+   "markers": [
+    "blackbox",
+    "domain_ministry",
+    "integration",
+    "parametrize",
+    "requires_pg"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_307_business_integration[test_data_307_tst_type_6]",
+   "outcome": "passed",
+   "duration": 0.3,
+   "markers": [
+    "blackbox",
+    "domain_ministry",
+    "integration",
+    "parametrize",
+    "requires_pg"
+   ],
+   "note": ""
+  }
+ ]
+}

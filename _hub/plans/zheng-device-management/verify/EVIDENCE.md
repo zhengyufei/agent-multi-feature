@@ -26,9 +26,9 @@
   - `python -m pytest tests/test_ministry_audit_replay.py tests/test_ministry_file_endpoint.py tests/test_ministry_test_data_307_service.py -q`
   - Result: `131 passed, 2 warnings`.
 - Live frontend acceptance with explicit JWT secret:
-  - Backend service: `http://127.0.0.1:8000`, PID `47812`, `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - Backend service: `http://127.0.0.1:8000`, PID `47812`, `JWT_SECRET_KEY=[redacted]`.
   - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
-  - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_JWT_SECRET=cheng-acceptance-local-secret-20260710`, `CHENG_ACCEPT_PGHOST=127.0.0.1`, `CHENG_ACCEPT_PGPORT=5432`, `CHENG_ACCEPT_PGUSER=postgres`, `CHENG_ACCEPT_PGPASSWORD=postgres`, `CHENG_ACCEPT_PGDATABASE=dev_test_vul`.
+  - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_JWT_SECRET=[redacted]`, `CHENG_ACCEPT_PGHOST=127.0.0.1`, `CHENG_ACCEPT_PGPORT=5432`, `CHENG_ACCEPT_PGUSER=postgres`, `CHENG_ACCEPT_PGPASSWORD=[redacted]`, `CHENG_ACCEPT_PGDATABASE=dev_test_vul`.
   - Result: `5 passed in 0.94s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_063007/summary.md`.
 
 ## 2026-07-10 Review Loop Round 5 Fix Verification
@@ -64,10 +64,10 @@
   - `python -m pytest app/tests/api/miit_report_device_management -q`
   - Result: `98 passed, 3 skipped, 2 warnings`.
 - Live frontend acceptance:
-  - Backend service restarted on `http://127.0.0.1:8000`, PID `5712`, with local PG `127.0.0.1:5432/dev_test_vul`, local Redis host override, scheduler disabled, and explicit `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - Backend service restarted on `http://127.0.0.1:8000`, PID `5712`, with local PG `127.0.0.1:5432/dev_test_vul`, local Redis host override, scheduler disabled, and explicit `JWT_SECRET_KEY=[redacted]`.
   - Live DB prepared with `SQLModel.metadata.create_all()` plus `sql/zheng_device_management_handoff.sql`; verified `uk_file_chunk`, `uk_key_value_store_key`, and `uk_mma_order`.
   - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
-  - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_JWT_SECRET=cheng-acceptance-local-secret-20260710`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, `CHENG_ACCEPT_PGHOST=127.0.0.1`, `CHENG_ACCEPT_PGPORT=5432`, `CHENG_ACCEPT_PGUSER=postgres`, `CHENG_ACCEPT_PGPASSWORD=postgres`, `CHENG_ACCEPT_PGDATABASE=dev_test_vul`.
+  - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_JWT_SECRET=[redacted]`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, `CHENG_ACCEPT_PGHOST=127.0.0.1`, `CHENG_ACCEPT_PGPORT=5432`, `CHENG_ACCEPT_PGUSER=postgres`, `CHENG_ACCEPT_PGPASSWORD=[redacted]`, `CHENG_ACCEPT_PGDATABASE=dev_test_vul`.
   - Result: `5 passed in 0.97s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_081819/summary.md`.
 
 ## 2026-07-10 Review Loop Round 7 Fix Verification
@@ -93,7 +93,7 @@
 - Live receive 307 smoke:
   - Backend service restarted on `http://127.0.0.1:8000`, PID `39604`, with local PG/Redis overrides and scheduler disabled.
   - `python -m pytest tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_integration -q`
-  - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_JWT_SECRET=cheng-acceptance-local-secret-20260710`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`.
+  - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_JWT_SECRET=[redacted]`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`.
   - Result: `3 passed`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_084357/summary.md`.
 - Device-management direct and live frontend:
   - `python -m pytest app/tests/api/miit_report_device_management -q`
@@ -132,7 +132,7 @@
   - `python -m pytest app/tests/api/miit_report_device_management -q`
     - Result: `98 passed, 3 skipped, 2 warnings`.
   - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
-    - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, explicit local PG env, `CHENG_ACCEPT_JWT_SECRET=cheng-acceptance-local-secret-20260710`, report dir `reports/round8_live_frontend_final`.
+    - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, explicit local PG env, `CHENG_ACCEPT_JWT_SECRET=[redacted]`, report dir `reports/round8_live_frontend_final`.
     - Result: `5 passed in 1.06s`.
 - Live service and DB:
   - Backend restarted on `http://127.0.0.1:8000`, PID `14132`.
@@ -142,7 +142,7 @@
 - Environment note:
   - `vul/backend/app/tests/conftest.py` drops all SQLModel tables at direct API session teardown. When direct API and live service tests share `dev_test_vul`, run direct API first, then re-prepare PG and restart the live service before final live acceptance.
   - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
-  - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_JWT_SECRET=cheng-acceptance-local-secret-20260710`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, `CHENG_ACCEPT_PGHOST=127.0.0.1`, `CHENG_ACCEPT_PGPORT=5432`, `CHENG_ACCEPT_PGUSER=postgres`, `CHENG_ACCEPT_PGPASSWORD=postgres`, `CHENG_ACCEPT_PGDATABASE=dev_test_vul`.
+  - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_JWT_SECRET=[redacted]`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, `CHENG_ACCEPT_PGHOST=127.0.0.1`, `CHENG_ACCEPT_PGPORT=5432`, `CHENG_ACCEPT_PGUSER=postgres`, `CHENG_ACCEPT_PGPASSWORD=[redacted]`, `CHENG_ACCEPT_PGDATABASE=dev_test_vul`.
   - Result: `5 passed in 1.12s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_084410/summary.md`.
 
 ## 2026-07-09 本地服务前端联调验收增量
@@ -275,7 +275,7 @@
     - `python tools/prepare_device_management_local_pg.py` with local PG env: `uk_file_chunk`, `uk_mma_order`, and replay seed verified.
     - Applied `vul/backend/sql/zheng_device_management_handoff.sql` to `127.0.0.1:5432/dev_test_vul`.
   - Live service:
-    - Backend restarted on `http://127.0.0.1:8000`, PID `33124`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+    - Backend restarted on `http://127.0.0.1:8000`, PID `33124`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=[redacted]`.
   - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
     - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, local PG env, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, report dir `reports/round9_receive_final`.
     - Result: `36 passed in 1.08s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/round9_receive_final/summary.md`.
@@ -326,7 +326,7 @@
     - `python tools/prepare_device_management_local_pg.py` with local PG env: `uk_file_chunk`, `uk_mma_order`, and replay seed verified.
     - Applied `vul/backend/sql/zheng_device_management_handoff.sql` to `127.0.0.1:5432/dev_test_vul`.
   - Live service:
-    - Backend restarted on `http://127.0.0.1:8000`, PID `38852`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+    - Backend restarted on `http://127.0.0.1:8000`, PID `38852`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=[redacted]`.
   - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
     - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, local PG env, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, report dir `reports/round10_receive_final`.
     - Result: `36 passed in 1.23s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/round10_receive_final/summary.md`.
@@ -375,7 +375,7 @@
     - `python tools/prepare_device_management_local_pg.py` with local PG env verified `uk_file_chunk`, `uk_mma_order`, and replay seed.
     - Applied `vul/backend/sql/zheng_device_management_handoff.sql` to `127.0.0.1:5432/dev_test_vul`.
   - Live service:
-    - Backend restarted on `http://127.0.0.1:8000`, PID `8688`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+    - Backend restarted on `http://127.0.0.1:8000`, PID `8688`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=[redacted]`.
   - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
     - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, local PG env, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, report dir `reports/round11_receive_final_retry`.
     - Result: `37 passed in 0.91s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/round11_receive_final_retry/summary.md`.
@@ -427,3 +427,121 @@
   - Scoped changed-file ruff is clean, and this repository-level lint debt is tracked separately for a future feature.
 - Review loop result:
   - Stop condition met: Round 12 has no unresolved P0/P1/P2 issues.
+
+## 2026-07-10 Round 13 Remediation Verification
+
+- Protocol compatibility:
+  - Interfaces 17-22 are current delivery cases in backend, mock, acceptance, and report metadata.
+  - File-backed 307 accepts protocol `name/dataType/objectID/svcType/reserved`; optional `fileID/fileMD5` is separately covered as a file-channel linkage extension.
+  - Strict `svcType` mapping is `1->9`, `2->10`, `4->5`.
+- Persistence and query semantics:
+  - Placeholder insertion uses savepoint race recovery and rejects immutable transfer metadata conflicts.
+  - Chunk count and total size use the same configured limits as the file endpoint.
+  - Query types 3/5/6 persist bounded `procTime/vulInfoRange`, return `tstProcRslt=1`, and create no synthetic SEND records.
+- Product/API semantics:
+  - Existing `/api/miit-report/device-management/*` endpoints remain sufficient; no new frontend API was added.
+  - API descriptions now state local save or record behavior where no external ministry call occurs. Frontend presentation is not part of this feature.
+- Database safety and handoff:
+  - Shared acceptance write guard rejects remote/non-test targets unless `CHENG_ACCEPT_ALLOW_PG_WRITES=1` explicitly declares physical isolation.
+  - PG preparation calls the guard before engine creation.
+  - `zheng_device_management_handoff.sql` ran twice consecutively on `localhost:54321/dev_test_vul` with `ON_ERROR_STOP=1`.
+- Fresh verification results:
+  - Backend protocol focused: `295 passed, 2 warnings`.
+  - Device-management direct API: `98 passed, 3 skipped, 2 warnings`.
+  - Vulnerability relation regression: `8 passed, 2 warnings`.
+  - Mock full: `61 passed`.
+  - Acceptance default full: `99 passed, 19 skipped`.
+  - PG guard/prep and frontend copy: `31 passed`.
+  - Live receive/PG: `45 passed`; `features/zheng-device-management/cheng-acceptance-tests/reports/round13_final_receive/summary.md`.
+  - Live frontend API: `5 passed`; `features/zheng-device-management/cheng-acceptance-tests/reports/round13_final_frontend/summary.md`.
+  - Frontend `npm run build`: passed, `1916 modules transformed`.
+  - Scoped Ruff and `git diff --check`: passed in every affected worktree.
+- Broad-suite note:
+  - `backend/tests` produced `472 passed` and four failures in legacy `test_task_commands.py`; one was its inactive default port `8001`, and three use random non-empty signatures without a registered caller public key, which the hardened receive path rejects with `statusCode=133`.
+  - Those legacy interfaces are outside this feature. Current 307/device-management protocol, PG, direct API, mock, and live acceptance gates are green.
+
+## 2026-07-10 Round 14 Remediation Evidence
+
+- File-backed 307 delivery:
+  - Requires `numFiles`, `numTgzs`, and `fileInfoLst`, with protocol-aligned type, range, and length limits.
+  - Requires a completed RECEIVE `FileTransferRecord` whose orderID has the same 19-digit sequence and whose file identity/name matches the business metadata.
+  - Preserves file orderID, completion state, file path, and chunks; no PENDING placeholder is created under the 307 business orderID.
+  - Validates all files before one nested savepoint updates metadata, preventing partial mutation on later conflicts.
+- Safety and operations:
+  - PostgreSQL acceptance probes guard every SQL statement on unsafe targets, including side-effecting SELECT expressions.
+  - Outbound ministry helpers fail clearly when `UPSTREAM_BASE_URL` is empty.
+  - ORM and handoff DDL align on `object_id VARCHAR(1024)` and non-null file identity columns; the SQL fails loudly if legacy null identity rows exist.
+- Fresh verification:
+  - Backend protocol focused: `311 passed, 2 warnings`.
+  - Device-management direct API: `98 passed, 3 skipped, 2 warnings`.
+  - Vulnerability relation regression: `8 passed, 2 warnings`.
+  - Mock full: `61 passed`.
+  - Acceptance default full: `101 passed, 19 skipped`.
+  - Live receive/PG: `46 passed`; `features/zheng-device-management/cheng-acceptance-tests/reports/round14_final_receive/summary.md`.
+  - Live frontend direct API: `5 passed`; `features/zheng-device-management/cheng-acceptance-tests/reports/round14_final_frontend/summary.md`.
+  - Handoff SQL executed twice consecutively on `localhost:54321/dev_test_vul`.
+  - Scoped Ruff passed in all three worktrees; all affected worktree `git diff --check` commands passed. Frontend source was read only as a consumer-contract reference.
+- Running local service:
+  - `http://127.0.0.1:8000`, PID `51840`, local PG `localhost:54321/dev_test_vul`, local Redis, scheduler disabled, and explicit acceptance JWT secret.
+
+## 2026-07-10 Round 15 Remediation Evidence
+
+- 307 protocol result semantics:
+  - Authoritative schema `TstResParams.tstProcRslt` allows `-1..0`; enum SQL maps `0` to success and `-1` to failure.
+  - Backend persistence/response, mock fixtures/negative cases, acceptance probes, and report JSON now use `-1` for failure.
+- Durable and unambiguous file linkage:
+  - One exact query targets `0-0-<business order 19-digit sequence>` instead of broad suffix scans.
+  - A successful link requires a complete chunk set, completed RECEIVE state, successful unpack, durable path, and complete `received_chunks` evidence.
+  - Conflicting protocol/channel aliases are rejected before mutation.
+- Local API semantics:
+  - Platform event `report_time` is set to the accepted local timestamp and used for filtering/ordering.
+  - Router and OpenAPI/schema describe local facts and do not imply ministry registration, negotiation, or reporting success. Frontend source is only a read-only consumer-contract reference.
+- Configuration and DDL safety:
+  - Empty `UPSTREAM_BASE_URL` fails before token lookup, encryption, token-refresh database access, or HTTP calls.
+  - The team-owned `.env.dev` file was not modified.
+  - PG prep and production handoff SQL align on `file_transfer_record.object_id VARCHAR(1024)`.
+- Fresh verification:
+  - Backend 307/contract/config/direct API focused: `246 passed, 3 skipped, 2 warnings`.
+  - Mock full: `61 passed`.
+  - Acceptance default full: `102 passed, 19 skipped`.
+  - Live receive/PG: `47 passed`; `features/zheng-device-management/cheng-acceptance-tests/reports/round15_fixed_receive/summary.md`.
+  - Live frontend direct API: `5 passed`; `features/zheng-device-management/cheng-acceptance-tests/reports/round15_fixed_frontend/summary.md`.
+  - Handoff SQL executed twice consecutively on `localhost:54321/dev_test_vul`.
+  - Changed Python files pass Ruff check/format check in all three worktrees.
+  - Frontend source remains a read-only consumer-contract reference. No frontend build, UI change, or UI acceptance belongs to this feature.
+- Running local service for the live evidence:
+  - `http://127.0.0.1:8000`, PID `22852`, local PG `localhost:54321/dev_test_vul`, local Redis, scheduler disabled, and explicit acceptance JWT secret.
+
+## 2026-07-10 Round 16 Remediation Verification
+
+- File-backed 307 durability:
+  - A completed DB flag is insufficient: the extracted artifact path must be an existing directory contained by the backend file storage root.
+  - Live acceptance creates real temporary extracted-artifact directories under that root, checks them through HTTP/PostgreSQL, and cleans them after each case.
+  - One normalized non-empty value is reused for each alias family, including blank-primary/valid-legacy alias combinations.
+- Protocol schema alignment:
+  - Authoritative `FileInfo.svcType` uses A.20 `FileType`, including test-data values `5/9/10`.
+  - Authoritative and exported 307 models use `dataType/dataSubType` and nested `tstResParams.tstProcRslt`.
+  - All six delivery contract fixtures instantiate through the authoritative request model.
+- Local/API/operations behavior:
+  - `compress_and_upload()` rejects empty `UPSTREAM_BASE_URL` before reading files, creating archives, calling OSS, or encrypting.
+  - Event queries use `coalesce(report_time, create_time)`, NULLS LAST, and stable ID ordering. No frontend display behavior is modified or certified by this feature.
+  - Bootstrap and handoff SQL both use `file_transfer_record.object_id VARCHAR(1024)`.
+  - Policy read routes and operations docs describe local configuration/history rather than negotiation success.
+- Fresh verification:
+  - Backend protocol/307/event/DDL focused: `364 passed, 2 dependency warnings`.
+  - Acceptance default full: `102 passed, 19 environment-gated skips`.
+  - Live receive/PG with real artifacts: `47 passed`; tracked [summary](local-mock-interface-report/docs/acceptance-round17-receive/summary.md), manifest, and per-case JSON.
+  - Live device-management API consumer scenarios: `3 passed`; tracked [summary](local-mock-interface-report/docs/acceptance-round17-frontend/summary.md), manifest, and per-case JSON.
+  - Handoff SQL executed twice consecutively on `localhost:54321/dev_test_vul`.
+  - Real encrypted multipart `/api/ministry/file -> 307` linkage: `1 passed`; tracked [summary](local-mock-interface-report/docs/acceptance-round17-file-to-307/summary.md), manifest, and per-case JSON.
+- Running local service:
+  - `http://127.0.0.1:8000`, PID `27476`, local PG `localhost:54321/dev_test_vul`, local Redis, scheduler disabled, and explicit acceptance JWT secret.
+
+## 2026-07-10 Round 18 Verification
+
+- The authoritative 307 `FileInfo` schema preserves `fileID`/`fileId` and `fileMD5`/`fileMd5`/`md5` extensions and rejects conflicting non-empty aliases.
+- The file entrypoint accepts the unified encrypted payload format and retains the legacy file-format fallback.
+- Live encrypted `/api/ministry/file -> 307` acceptance passed: `1 passed`; tracked report: `local-mock-interface-report/docs/acceptance-round18-file-to-307/summary.md`.
+- Backend file/307/schema regression: `188 passed, 2 dependency warnings`.
+- Default acceptance: `100 passed, 20 environment-gated skips`; the new file-to-307 test is explicitly enabled in the live command.
+- Verification evidence contains no concrete JWT or PostgreSQL password values. Frontend source remains read-only consumer-contract context; this feature does not certify frontend UI behavior.

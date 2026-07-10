@@ -18,7 +18,7 @@
 2. 术语收敛：产出 `device-management-term-map.md`，明确 `devHash`、`engHash`、`device_hash`、平台编码、设备类型、状态、事件、日志、文件证据之间的映射。
 3. Contract first：先扩展后端 contract templates 和 `cheng-mock-suite` fixtures，让 `tstType=1..6` 的期望行为可被测试表达。
 4. 最小实现：`handle_test_data_interaction()` 从单一 ACK 改为按 `tstType` 分发，返回 `tstResParams.tstProcRslt`，并将请求、文件 metadata、降级原因写入 `TestDataInteraction`。
-5. 文件关联：复用 `/api/ministry/file`、`FileTransferRecord`、`ministry_message_audit`，让 307 中的 `data.fileInfoLst` 或响应文件说明能追踪到 orderID、fileID、方向和处理状态。
+5. 文件关联：复用 `/api/ministry/file`、`FileTransferRecord`、`ministry_message_audit`。文件入口先完成真实 RECEIVE 记录，307 文件下发类再按业务 orderID 末尾 19 位序列与文件标识/名称关联并补充业务 metadata；关联缺失、未完成或不唯一时失败，绝不创建 PENDING 占位。查询类未生成真实文件时不创建发送记录。
 6. 设备管理稳定化：只修设备管理 direct API 与 service 层暴露出的本地语义问题，不新增真实设备 agent 或生产联调逻辑。
 
 ## 数据和状态变化
@@ -26,10 +26,9 @@
 - 数据模型：优先复用 `TestDataInteraction.file_data/data_content/status/tst_proc_rslt`、`FileTransferRecord`、`ReportFileRecord`、`DetectionTool`、`DeviceStatus`、`PlatformEvent`、`KeyValueStore`。不默认新增表。
 - Cache / queue / external state：无新增 Redis key、MQ、外部平台状态。
 - 状态流转：
-  - 307 收到请求后记录 `TestDataInteraction(status=0)`。
-  - 参数合法且本地可处理时写 `tst_proc_rslt=0`，响应 `tstResParams.tstProcRslt=0`。
-  - 参数非法、缺少文件 metadata、事实表不足时不伪造完整成功；记录错误/降级原因，并通过统一入口错误语义或明确的业务处理结果返回。
-  - 文件型场景使用 `FileTransferRecord.direction` 区分接收/发送，使用 `order_id` 关联 307 orderID。
+  - 文件下发类参数合法且同序列文件通道已完成时写 `tst_proc_rslt=0,status=1`，响应 `tstResParams.tstProcRslt=0`。
+  - 参数非法、缺少文件 metadata 或查询导出器不可用时写 `tst_proc_rslt=-1,status=2`，记录原因并返回明确业务失败。
+  - 文件型场景使用 `FileTransferRecord.direction=RECEIVE`；业务单和文件单以 orderID 末尾 19 位序列关联，再由 `fileID`（若提供）与协议 `name` 锁定文件，原文件 orderID、完成状态、路径和分片信息保持不变。
 
 ## Service 变更
 
@@ -63,10 +62,10 @@
 
 ## 风险和回滚
 
-- 风险：307 业务语义依赖本地系统漏洞、资产、台账日志等事实表，当前数据库可能没有足够数据。处理方式是 fixture-backed 输出或在 evidence 中写明降级。
+- 风险：307 查询语义依赖本地系统漏洞、台账日志等事实表和导出器。当前导出器不可用时返回可追踪业务失败；不得以 fixture metadata 冒充成功导出。
 - 风险：设备管理字段 `engHash`、`devHash`、`device_hash` 混用。处理方式是先写映射表，再写测试。
 - 风险：在同一 feature 中合并两个主题后范围变大。处理方式是禁止真实设备接入和生产联调，所有任务必须能独立验证。
-- 回滚：代码层回滚本 feature 分支；无新增配置或 DDL 时无需数据回滚。若后续增加 DDL，必须先补充 `ops.md` 的回滚 SQL。
+- 回滚：代码层回滚本 feature 分支；数据库按 `ops.md` 评估约束依赖后处理，兼容字段默认保留，禁止直接执行全量 `vul.sql` 回滚。
 
 ## Gate 清单
 

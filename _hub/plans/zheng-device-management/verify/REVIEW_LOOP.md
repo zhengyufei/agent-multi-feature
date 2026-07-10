@@ -248,7 +248,7 @@ Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P
   - `python -m pytest tests/test_ministry_test_data_307_service.py tests/test_ministry_contract_templates.py tests/test_ministry_token_manager.py -q`
   - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py -q`
   - `python -m pytest app/tests/api/miit_report_device_management -q`
-  - Restarted local backend service with `DB_HOST=127.0.0.1`, `DB_PORT=5432`, `DB_NAME=dev_test_vul`, `REDIS_HOST=127.0.0.1`, `SCHEDULER_ENABLED=false`, `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - Restarted local backend service with `DB_HOST=127.0.0.1`, `DB_PORT=5432`, `DB_NAME=dev_test_vul`, `REDIS_HOST=127.0.0.1`, `SCHEDULER_ENABLED=false`, `JWT_SECRET_KEY=[redacted]`.
   - Prepared live DB with `SQLModel.metadata.create_all()` and `sql/zheng_device_management_handoff.sql`; verified `uk_file_chunk`, `uk_key_value_store_key`, and `uk_mma_order`.
   - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
 - Result:
@@ -464,7 +464,7 @@ Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P
   - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py -q`
   - `python -m pytest app/tests/api/miit_report_device_management -q`
   - Prepared live DB with `tools/prepare_device_management_local_pg.py` and applied `vul/backend/sql/zheng_device_management_handoff.sql`.
-  - Restarted backend on `http://127.0.0.1:8000`, PID `33124`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - Restarted backend on `http://127.0.0.1:8000`, PID `33124`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=[redacted]`.
   - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
   - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
 - Result:
@@ -549,7 +549,7 @@ Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P
   - `python -m pytest tests -q` in `cheng-mock-suite`
   - `python -m pytest app/tests/api/miit_report_device_management -q`
   - Prepared live DB with `tools/prepare_device_management_local_pg.py` and applied `vul/backend/sql/zheng_device_management_handoff.sql`.
-  - Restarted backend on `http://127.0.0.1:8000`, PID `38852`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - Restarted backend on `http://127.0.0.1:8000`, PID `38852`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=[redacted]`.
   - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
   - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
 - Result:
@@ -629,7 +629,7 @@ Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P
   - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py tests/test_ministry_config.py tests/test_ministry_client_logging.py -q`
   - `python -m pytest app/tests/api/miit_report_device_management -q`
   - Prepared live DB with `tools/prepare_device_management_local_pg.py` and applied `vul/backend/sql/zheng_device_management_handoff.sql`.
-  - Restarted backend on `http://127.0.0.1:8000`, PID `8688`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - Restarted backend on `http://127.0.0.1:8000`, PID `8688`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=[redacted]`.
   - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q` with integration/PG.
   - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q` with integration/PG.
   - `python -m pytest tests -q` in `cheng-acceptance-tests`.
@@ -724,3 +724,199 @@ Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P
 
 ### Next Step
 - Stop: no unresolved P0/P1/P2 issues in Round 12. P3 findings were fixed and verified; no further review round is required by the loop stop condition.
+
+## Round 13 - 2026-07-10 14:22
+
+### Inputs
+- Feature: `zheng-device-management`
+- Services reviewed: `vul`, `cheng-mock-suite`, `cheng-acceptance-tests`, `_hub/plans/zheng-device-management`
+- Diff bases: `vul/master`, `cheng-mock-suite/main`, `cheng-acceptance-tests/main`
+- Reviewers: exactly three independent read-only reviewers covering protocol/product semantics, persistence/regression, and security/operations.
+
+### Reviewer Findings And Adjudication
+| Finding | Severity | Scope | Decision |
+| --- | --- | --- | --- |
+| Interfaces 17/18/20 rejected protocol examples without `fileID/fileMD5` | P1 | current feature | ACCEPT; make channel IDs optional extensions and use protocol fields in delivery contracts. |
+| Frontend claimed registration, negotiation, or report success for local-only writes | P1 | current feature | ACCEPT; rename affected actions, timestamps, and messages as local saves/marks/records. |
+| Delivery package retained obsolete query-type synthetic success files | P1 | current feature | ACCEPT; regenerate 3/5/6 evidence as explicit unavailable failures. |
+| 307 did not require the `tstType -> svcType` mapping `1->9, 2->10, 4->5` | P2 | current feature | ACCEPT; enforce one shared mapping. |
+| Backend still classified interfaces 17-22 as refactor regression | P2 | current feature | ACCEPT; promote all six to delivery. |
+| Manifest did not record post-rebase per-service comparison bases | P2 | current feature | ACCEPT; preserve creation `base` and add `verification_bases`. |
+| Placeholder insertion had a select-then-insert unique-key race | P2 | current feature | ACCEPT; use a savepoint, catch `IntegrityError`, re-query, and merge. |
+| 307 accepted chunk and size limits the file endpoint could not receive | P2 | current feature | ACCEPT; share configured file-channel bounds. |
+| Existing file records silently accepted immutable metadata conflicts | P2 | current feature | ACCEPT; reject direction, total-chunk, service-type, and object conflicts. |
+| PG preparation script bypassed the acceptance write-target guard | P2 | current feature | ACCEPT; expose one shared guard and call it before engine creation. |
+| Device-management upload reads an unbounded file into memory | P2 | baseline | DEFER_OUT_OF_SCOPE; unchanged baseline endpoint, not introduced by this feature. |
+| Middleware returns raw internal exception text | P2 | baseline | DEFER_OUT_OF_SCOPE; shared baseline middleware, not introduced by this feature. |
+| ORM omitted `uk_file_chunk`; ops/API-prefix/status docs were inconsistent | P3 | current feature | ACCEPT; align ORM, docs, and status metadata. |
+| Encrypted mock business result is delegated rather than locally decrypted | P3 | current feature | ACCEPT_AS_DISCLOSED_LIMIT; report warning and require linked live PG evidence. |
+
+### Remediation
+- Backend accepts protocol `name/dataType/objectID/svcType/reserved`; `fileID/fileMD5` are optional channel extensions.
+- Backend delivery contract, mock fixtures, and report requests use the protocol example shape; live acceptance retains optional IDs to prove file-channel linkage.
+- Query types 3/5/6 persist bounded criteria and return `tstProcRslt=1` with `test data query export is unavailable`, without synthetic SEND files.
+- File placeholder merge now uses savepoint conflict recovery, channel-compatible bounds, strict service mapping, and immutable metadata conflict checks.
+- Frontend and FastAPI descriptions explicitly distinguish local records from external ministry success.
+- PG preparation and `PsqlProbe` share the same loopback-test/explicit-isolation write guard.
+- Delivery report package, API prefix, per-service bases, and DDL/ORM metadata were aligned.
+
+### Verification
+- Backend protocol focused: `295 passed, 2 warnings`.
+- Device-management direct API: `98 passed, 3 skipped, 2 warnings`.
+- Vulnerability relation regression: `8 passed, 2 warnings`.
+- Mock full: `61 passed`.
+- Acceptance default full: `99 passed, 19 skipped`.
+- PG/frontend focused acceptance: `31 passed`.
+- Live receive + PostgreSQL: `45 passed`; `reports/round13_final_receive/summary.md`.
+- Live frontend API: `5 passed`; `reports/round13_final_frontend/summary.md`.
+- A frontend build was run during an earlier boundary-crossing check, but it is excluded from this feature's evidence and no frontend change is delivered.
+- Handoff SQL: two consecutive successful executions on `localhost:54321/dev_test_vul`.
+- Scoped Ruff and all worktree `git diff --check` commands: passed.
+- Broad `backend/tests`: `472 passed`; four legacy live-command failures were narrowed to one inactive default port and three random non-empty signatures without a registered caller public key. They are outside this feature's interfaces and do not reproduce in the current protocol/live acceptance gates.
+
+### Next Step
+- Round 13 does not stop because it originally contained current-feature P1/P2 findings. Start a fresh Round 14 with exactly three read-only reviewers over the remediated diff.
+
+## 2026-07-10 Review Loop Round 14
+
+### Reviewers
+- Reviewer A: 307 protocol/file-channel correctness and evidence consistency.
+- Reviewer B: validation limits, transaction atomicity, and DDL/ORM alignment.
+- Reviewer C: direct API compatibility, configuration safety, and operations handoff.
+
+### Findings
+- P1: file-backed 307 used the business orderID to create or update a PENDING placeholder instead of linking the already completed `/api/ministry/file` record whose orderID has the same 19-digit sequence.
+- P1: protocol field limits and required file envelope counts diverged from the schema (`orderIDLst`, `procTime`, `name`, `dataType`, `objectID`, `reserved`, `numFiles`, `numTgzs`).
+- P2: multi-file validation could mutate earlier records before a later conflict was found.
+- P2: 307 did not enforce the file channel's configured chunk-count product bound.
+- P2: PostgreSQL target protection inspected only obvious mutating SQL and could be bypassed by side-effecting SELECT expressions.
+- P2: the direct API's intentional local-only behavior was still documented as backward compatible, and an empty `UPSTREAM_BASE_URL` produced an invalid relative outbound URL instead of a clear failure.
+- P3: handoff DDL nullability/object length, evidence levels, contract paths, and local PG port documentation were stale.
+
+### Remediation
+- File-backed 307 now requires a completed RECEIVE file record with the same 19-digit order sequence and matching file identity/name. It enriches that record without changing its file orderID, completion state, path, or chunk evidence and never creates a PENDING business placeholder.
+- All candidate files are queried and validated before a single nested savepoint applies metadata updates, so a later conflict leaves earlier records unchanged.
+- Protocol counts and field bounds are strict and normalized into persisted `file_data`; file-channel total-size bounds are shared.
+- `FileTransferRecord.object_id` and handoff SQL use length 1024; file identity columns are non-null with fail-fast operator checks.
+- Acceptance guards every PostgreSQL statement on unsafe targets, including SELECT; isolated non-default targets still require the explicit override.
+- Device-management direct APIs are documented as intentionally local-only. Retained outbound helpers require a non-empty `UPSTREAM_BASE_URL` and fail clearly before network I/O.
+- Backend, mock, acceptance, feature manifest, contract, ops guide, and report evidence levels were aligned.
+
+### Verification
+- Backend protocol suite: `311 passed, 2 warnings`.
+- Device-management direct API: `98 passed, 3 skipped, 2 warnings`.
+- Vulnerability relation regression: `8 passed, 2 warnings`.
+- Mock full: `61 passed`.
+- Acceptance default full: `101 passed, 19 skipped`; all relevant live/PG skips were separately enabled.
+- Live receive + PostgreSQL: `46 passed`; `reports/round14_final_receive/summary.md`.
+- Live frontend direct API: `5 passed`; `reports/round14_final_frontend/summary.md`.
+- Handoff SQL ran twice consecutively on `localhost:54321/dev_test_vul`.
+- Scoped Ruff and all affected worktree `git diff --check` commands passed. A frontend build from an earlier boundary-crossing check is excluded from this feature evidence.
+
+### Result
+- Round 14 found current-feature P1/P2 issues and therefore does not satisfy the stop condition. Start a fresh Round 15 with exactly three independent read-only reviewers over the remediated diff.
+
+## 2026-07-10 Review Loop Round 15
+
+### Reviewers
+- Reviewer A: 307 protocol correctness, file correlation, and validation limits.
+- Reviewer B: persistence durability, query behavior, event/API semantics, and operations safety.
+- Reviewer C: mock/acceptance/report consistency and delivery evidence levels.
+
+### Findings
+- P1: 307 business failures used `tstProcRslt=1`, while the authoritative protocol schema and enum SQL define `-1` as failure and allow only `-1..0`.
+- P2: file-backed 307 accepted a weak completed flag without requiring a RECEIVE direction, complete chunk set, durable path, and successful unpack state.
+- P2: file correlation performed one suffix query per metadata item and could update ambiguous records from unrelated file transactions sharing a sequence.
+- P2: conflicting aliases such as `name/fileName`, `fileID/fileId`, and MD5 aliases were silently resolved instead of rejected.
+- P2: optional protocol metadata did not enforce the schema bounds for `timeStamp` and `sign`, and `opCode` accepted values outside `AuditAction`.
+- P2: locally created platform events left `report_time` null even though the frontend displays and filters the accepted event time.
+- P2: direct APIs are intentionally local-only, but router tags, OpenAPI descriptions, schema labels, and top-level frontend tabs still used registration/negotiation/report wording.
+- P2: acceptance classified query cases 3/5/6 as successful business evidence instead of explicit-unavailable evidence.
+- P3: generic 307 acceptance IDs could collide across the six cases; local PG prep retained `object_id VARCHAR(256)`; empty upstream configuration was checked only after token/encryption side effects.
+
+### Remediation
+- Production, mock, acceptance, and report evidence now use `0` for success and `-1` for every 307 business failure.
+- File-backed 307 performs one exact locked query for `0-0-<19-digit sequence>`, then matches in memory. It requires all expected chunks, completed RECEIVE state, non-empty durable path, successful unpack, and complete received-chunk evidence before any metadata update.
+- Conflicting file aliases, overlong timestamp/sign values, and non-enum audit actions are rejected before persistence.
+- Platform event creation records one accepted timestamp in `report_time`; event filtering and ordering use that field, and live frontend acceptance asserts it is present.
+- Direct API router/OpenAPI/schema wording now consistently describes local saves, records, strategies, and information views. Frontend wording is outside this feature and was reverted.
+- Query cases 3/5/6 are `L3 explicit-unavailable evidence`; acceptance IDs include the source order ID; PG prep and handoff DDL align on `object_id VARCHAR(1024)`.
+- Empty `UPSTREAM_BASE_URL` now fails before token lookup, encryption, database lookup for token refresh, or network I/O. The team-owned `.env.dev` file itself is unchanged.
+
+### Verification
+- Backend 307/contract/config/direct API focused: `246 passed, 3 skipped, 2 dependency warnings`.
+- Mock full: `61 passed`.
+- Acceptance default full: `102 passed, 19 environment-gated skips`.
+- Local PG preparation verified the expected tables and constraints on `127.0.0.1:54321/dev_test_vul`.
+- Live receive + PostgreSQL: `47 passed`; `reports/round15_fixed_receive/summary.md`.
+- Live frontend direct API: `5 passed`; `reports/round15_fixed_frontend/summary.md`.
+- Handoff SQL executed twice consecutively on `localhost:54321/dev_test_vul`.
+- Changed Python files in all three worktrees pass Ruff check and Ruff format check.
+- No frontend build, UI change, or UI acceptance is claimed by this feature; frontend source is retained only as a read-only consumer-contract reference.
+
+### Result
+- Round 15 found current-feature P1/P2 issues and therefore does not satisfy the stop condition. Start a fresh Round 16 with exactly three independent read-only reviewers over the remediated diff.
+
+## 2026-07-10 Review Loop Round 16
+
+### Reviewers
+- Reviewer A: protocol/business correctness and authoritative schema alignment.
+- Reviewer B: persistence durability, ordering, SQL alignment, and operations safety.
+- Reviewer C: frontend compatibility and handoff evidence integrity.
+
+### Findings And Adjudication
+| Finding | Severity | Decision |
+| --- | --- | --- |
+| A non-empty synthetic `file_path` satisfied the completed-file gate | P2 | ACCEPT; require an existing extracted directory under the configured file storage root and use real temporary artifacts in live acceptance. |
+| Blank canonical aliases could discard a valid legacy alias value | P2 | ACCEPT; resolve one normalized non-empty value per alias family and reuse it everywhere. |
+| Public 307 request/response schema retained `orderType/orderSubType` and flat `tstProcRslt` | P2/P3 | ACCEPT; align the exported schema and authoritative model with `dataType/dataSubType/tstResParams`. |
+| Authoritative `FileInfo.svcType` used A.27 instead of A.20 `FileType` | P2 | ACCEPT; use `FileType` and model all six delivery fixtures through the authoritative request schema. |
+| File outbound checked empty upstream configuration after archive/OSS/encryption side effects | P2 | ACCEPT; fail at `compress_and_upload()` entry and add a no-side-effect regression. |
+| Frontend local-event display wording used legacy external status | P2 | DEFER_OUT_OF_SCOPE; frontend is not owned by this feature and the temporary UI change was reverted. Backend query ordering remains covered here. |
+| Legacy null `report_time` rows sort before new events under PostgreSQL descending order | P2 | ACCEPT; filter/order by `coalesce(report_time, create_time)`, use NULLS LAST and stable ID ordering. |
+| Latest live reports were linked from an ignored reports directory and run-results called Round 13 current | P2 | ACCEPT; copy the final fresh summaries/manifests/case evidence into the tracked report package and make the latest round current. |
+| New safety tests were untracked | P2 process observation | ACCEPT_AS_HANDOFF_STEP; stage new test files before the next review so they are part of the visible feature diff. |
+| Bootstrap `vul.sql` retained `object_id VARCHAR(256)` | P3 | ACCEPT; align it to 1024 and test bootstrap plus handoff SQL. |
+| Read-side policy wording retained negotiation semantics | P3 | ACCEPT; rename API and ops descriptions to local policy configuration/history. |
+
+### Remediation
+- Added real filesystem durability and storage-root containment checks for file-backed 307 linkage.
+- Acceptance creates and later removes real extracted-artifact directories under the backend file storage root; persistence assertions verify the path exists during the request.
+- Alias families now share one normalized resolver, preventing blank-primary alias fallback errors.
+- Public and authoritative 307 schemas now model `dataType/dataSubType` and nested `tstResParams`; `FileInfo.svcType` uses `FileType`.
+- File outbound configuration is checked before reading, archiving, OSS upload, or encryption.
+- Event queries use effective local record time for legacy compatibility. Frontend presentation is not modified or certified by this feature.
+- Bootstrap and handoff SQL agree on `object_id VARCHAR(1024)`; policy wording is local-only throughout API/ops surfaces.
+
+### Result
+- Round 16 contains current-feature P2 findings and does not satisfy the stop condition. Complete verification/evidence packaging, then start a fresh Round 17 with exactly three independent read-only reviewers.
+
+## 2026-07-10 Review Loop Round 18
+
+### Inputs
+- Feature: `zheng-device-management`.
+- Services reviewed: `vul`, `cheng-mock-suite`, `cheng-acceptance-tests`, and tracked verification evidence.
+- Diff bases: `vul/master`, `cheng-mock-suite/main`, `cheng-acceptance-tests/main`.
+- Boundary: backend, SQL handoff, mock, acceptance, and evidence only; frontend source is read-only consumer context.
+
+### Prior Findings Remediated
+- The authoritative 307 `FileInfo` model now retains and validates file-channel IDs and MD5 aliases.
+- `/api/ministry/file` now supports the unified encrypted payload format with legacy-compatible fallback, and a live encrypted `/file -> 307` acceptance case proves the completed file record is linked.
+- Evidence is redacted and states that frontend UI was neither changed nor certified by this feature.
+
+### Verification
+- Backend file/307/schema suite: `188 passed, 2 dependency warnings`.
+- Default acceptance: `100 passed, 20 expected environment-gated skips`.
+- Live encrypted `/api/ministry/file -> 307`: `1 passed`.
+- Tracked verification evidence sensitive-value scan: clean.
+- Scoped Ruff and staged diff whitespace checks: passed.
+
+### Reviewer Findings And Adjudication
+| Reviewer | Lens | Result |
+| --- | --- | --- |
+| A | protocol/schema/file linkage | No findings requiring code changes. |
+| B | persistence/crypto/regression | No findings requiring code changes. |
+| C | security/operations/evidence | No findings requiring code changes. |
+
+### Result
+- Stop: no unresolved current-feature P0/P1/P2 issues.

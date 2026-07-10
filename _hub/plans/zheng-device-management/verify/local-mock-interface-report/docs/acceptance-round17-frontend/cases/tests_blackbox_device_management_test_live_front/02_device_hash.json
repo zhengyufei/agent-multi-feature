@@ -1,0 +1,8 @@
+{
+ "status_code": 200,
+ "body": {
+  "code": 200,
+  "msg": "设备Hash生成成功",
+  "data": "62e0dd61db02a7797c7bb1eb06306034114ae961cf546979cf9388526087a51b"
+ }
+}

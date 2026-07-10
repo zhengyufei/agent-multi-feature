@@ -22,6 +22,7 @@
   },
   "local_business_evidence": [
     "TestDataInteraction status=1",
-    "FileTransferRecord direction=RECEIVE placeholder for input file metadata"
+    "protocol example without fileID/fileMD5 is accepted",
+    "optional fileID extension is covered separately by live PostgreSQL linkage evidence"
   ]
 }

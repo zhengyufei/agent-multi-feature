@@ -1,35 +1,24 @@
-# Local Python Test Environment
+# 本地 Python 验证环境
 
-- Feature: `zheng-device-management`
-- Date: `2026-07-09`
-- Workspace: `D:\work\multi-feature_cheng`
-- Python entry: `conda run --no-capture-output -n vul-backend-py311 python`
-- Python executable: `D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe`
-- Python version: `3.11.15`
-- pytest version: `9.1.1`
+- Feature：`zheng-device-management`
+- 工作区：`D:\work\multi-feature_cheng`
+- Python：`D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe`
+- Python 版本：`3.11.15`
+- pytest 版本：`9.1.1`
 
-## Environment Check
+本 feature 工作区没有共享 `.venv`。复现本包证据时，不要使用裸 `python` 或 `pytest`，应明确使用上述解释器或等价的 `conda run --no-capture-output -n vul-backend-py311 python`。
 
-Command:
+## 环境检查
 
 ```powershell
 cd D:\work\multi-feature_cheng
-conda run --no-capture-output -n vul-backend-py311 python -c "import sys, select, pytest; print(sys.executable); print(sys.version.split()[0]); print(select.__file__); print(pytest.__version__)"
+& 'D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe' -c "import sys, select, pytest; print(sys.executable); print(sys.version.split()[0]); print(select.__file__); print(pytest.__version__)"
 ```
 
-Observed output:
+预期输出包含解释器路径、`3.11.15`、`select.pyd` 和 `9.1.1`。
 
-```text
-D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe
-3.11.15
-D:\Programs\Miniconda3\envs\vul-backend-py311\DLLs\select.pyd
-9.1.1
-```
+## 数据库说明
 
-## Notes
-
-- This feature worktree does not contain a local `.venv`.
-- All commands in this report use `conda run --no-capture-output -n vul-backend-py311 ...`.
-- Do not use bare `python` or bare `pytest` when reproducing the evidence.
-- Direct API tests under `vul/backend/app/tests/api/miit_report_device_management` require a local PostgreSQL-compatible test database endpoint at `localhost:54321`.
-- On this machine PostgreSQL is available at `localhost:5432`; direct API verification used a temporary local TCP proxy `127.0.0.1:54321 -> 127.0.0.1:5432`.
+- direct API 旧测试环境使用 `localhost:54321/dev_test_vul`。
+- 本机 PostgreSQL 实际监听 `localhost:5432` 时，需按验收准备流程提供 `54321 -> 5432` 的临时 TCP 代理，或显式覆盖测试连接配置。
+- 运行真实服务验收前，先执行包内 [可运行 DDL](../sql/device_management_handoff.sql) 或 feature 运维流程中的等效准备步骤。

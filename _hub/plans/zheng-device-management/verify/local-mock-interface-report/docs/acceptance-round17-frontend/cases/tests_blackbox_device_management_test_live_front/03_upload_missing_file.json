@@ -1,0 +1,20 @@
+{
+ "status_code": 422,
+ "body": {
+  "code": 422,
+  "msg": "请求参数校验失败",
+  "data": {
+   "errors": [
+    {
+     "type": "missing",
+     "loc": [
+      "body",
+      "file"
+     ],
+     "msg": "Field required",
+     "input": null
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "status_code": 200,
+ "body": {
+  "code": 200,
+  "msg": "监控数据保存成功并已生成本地上报记录",
+  "data": {
+   "device_info": null,
+   "monitor_data": {
+    "device_status": "online",
+    "cpu_info": 35.5,
+    "cf_card_info": 56.2,
+    "flow_info": 1000000.0,
+    "device_type": "vul-platform",
+    "memory_info": 56.8,
+    "disk_info": 78.3,
+    "other_info": "acceptance-monitor-e8c826ed4805"
+   },
+   "interface_flows": [
+    {
+     "nic_name": "eth0",
+     "avg_rx_packets": 100.5,
+     "avg_tx_packets": 80.2,
+     "stat_time_period": "2026-07-09T00:00:00/2026-07-09T00:05:00",
+     "interval_rx_bytes": null,
+     "interval_tx_bytes": null,
+     "interval_rx_packets": null,
+     "interval_tx_packets": null,
+     "avg_rx_bits": null,
+     "avg_tx_bits": null
+    },
+    {
+     "nic_name": "eth1",
+     "avg_rx_packets": 120.5,
+     "avg_tx_packets": 90.2,
+     "stat_time_period": null,
+     "interval_rx_bytes": null,
+     "interval_tx_bytes": null,
+     "interval_rx_packets": null,
+     "interval_tx_packets": null,
+     "avg_rx_bits": null,
+     "avg_tx_bits": null
+    }
+   ],
+   "last_report_time": "2026-07-10 18:14:21"
+  }
+ }
+}

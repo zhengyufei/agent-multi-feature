@@ -1,0 +1,15 @@
+{
+ "status_code": 200,
+ "body": {
+  "code": 200,
+  "msg": "策略保存成功",
+  "data": {
+   "perd_type": 1,
+   "syc_perd": 24,
+   "syc_num": 1000,
+   "rept_perd": 12,
+   "rept_num": 500,
+   "last_negociation_time": "2026-07-10T18:14:21.344532"
+  }
+ }
+}

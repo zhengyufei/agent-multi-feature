@@ -1,0 +1,30 @@
+{
+ "status_code": 200,
+ "body": {
+  "code": 200,
+  "msg": "success",
+  "data": {
+   "items": [
+    {
+     "id": 1,
+     "svc_type": 1,
+     "uploader": "acceptance_frontend",
+     "reporter_id": null,
+     "file_id": 900001,
+     "reserved": "acceptance-live",
+     "create_time": "2026-07-10T18:14:21.714967",
+     "object_id": "acceptance-live-object-583cd5343621",
+     "uploader_id": "acceptance-user",
+     "upload_time": "2026-07-10T18:14:21.714967",
+     "reporter": null,
+     "report_time": null,
+     "file_name": "acceptance-live-583cd5343621.txt",
+     "order_id": null
+    }
+   ],
+   "total": 1,
+   "page_no": 1,
+   "page_size": 10
+  }
+ }
+}

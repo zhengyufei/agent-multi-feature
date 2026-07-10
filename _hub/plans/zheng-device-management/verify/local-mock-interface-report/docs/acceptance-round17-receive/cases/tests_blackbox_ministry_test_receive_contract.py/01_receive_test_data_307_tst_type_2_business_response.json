@@ -1,0 +1,14 @@
+{
+ "status": 200,
+ "headers": {
+  "date": "Fri, 10 Jul 2026 10:14:18 GMT",
+  "server": "uvicorn",
+  "x-enc-key": "MTMwNTM1MWMxMjAwYWNlZTc3NzAwNDZhN2VmZTlhODU4NDM1MDcyMWFiOTJjOWUwY2RiOWNjZmQzMjg4NjMzZDM4NDc0YTI0NmFmNDNkMGY2OGMyMTcwNjcyMGI5MDVhZDkxNmI4Y2UzZGExOGVmMGYxNjhiOGVjM2YyMjc2ZjEyNzZiZGFlZDhkNTZmYzAyMWRiNWQ3YmRmNDVlZGNiMjQ5ODcwOTFhZDE1MmQ2MDFhZDRmZmIwMGRiOGExYjUxNWM5NGFiYjJlMjAwMzlkOTY4Mzk5YTAxZDk4ZWE0NzAwNDBkYTRhMGZmODBmYzkxM2YxNjBkMDBlYzZkYTdkZg==",
+  "x-enc-key-g": "YjljNzRiOWMxODE4ZTEyZjRkNzNmZDk2NGY2ZDMxYjY3NzdjZWJjYTM4YWMyYmNkMmJkMGRkYjE1NWNiZjA1ZTViYzA5MGEyZGVjN2EwOTlhNTdkNjczYmFmYWU5ZGIxMWM3YWM2NTNhMGY1YzMxMmI1MDI5YzBhNTcyZmMwMjg3OWU5NWQ2Y2M3YmRjYTBiZmFlMTU1YTU4Nzk5MzI0NWEyZGIwMDU1NTQyNWE1YTJiNGRhYzhjYzQ5YmRjZjU5YWRkZjkwNDkwNzhhZDUzNGQ1MTdmY2U5NDMzYmJkZDk5NThiNGUyYzg1ZTIyNTk2MTU2ODNiOGYzMThjZGEzZg==",
+  "x-enc-nonce": "jzYP8a+850Lii+HI",
+  "x-enc-auth-tag": "gyTXW7M6IcqcXE+LE0a34g==",
+  "content-length": "481",
+  "content-type": "application/json"
+ },
+ "body": "{\"orderID\":\"2-307-7873290470965974411\",\"statusCode\":0,\"statusText\":\"success.\",\"rspMsgCnt\":\"068aocP1954+QAkqqbGPw8Af43fvh0pmqf+enfIgHboegaW/aXp663wwlIt8MU2gnre9pJBBZpS9+ZBw0+H/XyJOuwq+z2nw/dqQcFFWIsodOJ1N3GDMn4fShkUaNwYSJAbqFYI37ONn7QyUPB3SV7mT/v5oveVL4e+uXJmbiqGICcTnLawGikTt8+agPj2VCkBv84sLEKnzzeQdYrrZ66CfI+IfFKOUubEvGv3o74lVehr+m25eQVUqaLTiT1OhmdXEofSshuCijB7Ug5/BxuZhcqtxns+30fzE3Ds+fv7R0sVwcnRvvbt7cPxNE1rl2AEEXnlZOdMNmzppBz2VFlujL+ZSK1L5xLOcs3AhtlET1E8UiKa/HtSLFuj5ECbrDJo=\"}"
+}

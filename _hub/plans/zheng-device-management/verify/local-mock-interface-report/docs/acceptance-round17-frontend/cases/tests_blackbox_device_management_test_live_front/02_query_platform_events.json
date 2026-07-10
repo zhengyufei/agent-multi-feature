@@ -1,0 +1,29 @@
+{
+ "status_code": 200,
+ "body": {
+  "code": 200,
+  "msg": "success",
+  "data": {
+   "items": [
+    {
+     "id": 1,
+     "dev_hash": "3b1f874466b2044fef2a64299956b0a49f87c5030f3699ec291c411b659c4cf9",
+     "event_id": 1001,
+     "event_source": "acceptance-source-583cd5343621",
+     "event_description": "acceptance device reboot start",
+     "event_args": "{\"run_id\":\"583cd5343621\"}",
+     "status": 0,
+     "order_id": "local-event-20260710181421-00c5bd3c2d30",
+     "report_time": "2026-07-10T18:14:21.557518",
+     "reporter_id": "acceptance-user",
+     "reporter_name": "Acceptance Frontend",
+     "create_time": null,
+     "update_time": null
+    }
+   ],
+   "total": 1,
+   "page_no": 1,
+   "page_size": 10
+  }
+ }
+}

@@ -1,120 +1,40 @@
-# Local Service Frontend Acceptance - 2026-07-09
+# 本地服务调用方契约验收
 
-## Verification Target
+## 验收目标
 
-This evidence covers a real local backend service started from the current feature worktree, backed by local PostgreSQL `dev_test_vul`, and exercised through HTTP routes that the frontend would call:
+本证据针对当前 feature worktree 启动的真实本地后端服务，通过 HTTP 调用设备管理 API，并使用本地 PostgreSQL `dev_test_vul` 验证后端调用方契约。它不证明前端 UI 行为。
 
-- Base URL: `http://127.0.0.1:8000`
-- API prefix: `/api/miit-report/device-management`
-- Backend worktree: `D:\work\multi-feature_cheng\features\zheng-device-management\vul\backend`
-- Acceptance worktree: `D:\work\multi-feature_cheng\features\zheng-device-management\cheng-acceptance-tests`
-- Report evidence: `docs\acceptance-live` and `docs\acceptance-full-live`
+- 服务地址：`http://127.0.0.1:8000`
+- API 前缀：`/api/miit-report/device-management`
+- 后端：`features/zheng-device-management/vul/backend`
+- 验收仓：`features/zheng-device-management/cheng-acceptance-tests`
 
-## Database Preparation
+## 数据库准备
 
-Local PG was prepared with the feature acceptance helper:
+验收准备程序会创建所需 SQLModel 表、检查审计/文件约束、将 `received_chunks` 规范为 JSONB，并准备 replay 探针数据。生产环境应执行 [包内 DDL](../sql/device_management_handoff.sql)，不要把全量 `vul.sql` 当作本 feature 的运维脚本。
 
-```powershell
-cd D:\work\multi-feature_cheng\features\zheng-device-management\cheng-acceptance-tests
-$env:CHENG_ACCEPT_PGHOST='127.0.0.1'
-$env:CHENG_ACCEPT_PGPORT='5432'
-$env:CHENG_ACCEPT_PGUSER='postgres'
-$env:CHENG_ACCEPT_PGPASSWORD='postgres'
-$env:CHENG_ACCEPT_PGDATABASE='dev_test_vul'
-& 'D:\Programs\Miniconda3\condabin\conda.bat' run --no-capture-output -n vul-backend-py311 python tools\prepare_device_management_local_pg.py
-```
-
-The helper is idempotent. It runs SQLModel metadata creation, ensures the gate/file audit constraints required by the PG placeholder tests, normalizes `file_transfer_record.received_chunks` to JSONB, and seeds one replay-audit row for the replay-count probe.
-
-The production handoff DDL for the same schema requirements is recorded in `D:\work\multi-feature_cheng\features\zheng-device-management\vul\backend\sql\zheng_device_management_handoff.sql`; ops notes are in `D:\work\multi-feature_cheng\_hub\plans\zheng-device-management\ops.md`.
-
-PG placeholder probe after preparation:
-
-```text
-2 passed in 1.01s
-```
-
-## Service Startup
-
-The backend service was started with local DB settings and scheduler disabled:
+## 服务启动示例
 
 ```powershell
 cd D:\work\multi-feature_cheng\features\zheng-device-management\vul\backend
-$env:ENV_FILE='D:\work\multi-feature_cheng\features\zheng-device-management\vul\backend\app\tests\.env.local'
 $env:DB_HOST='127.0.0.1'
 $env:DB_PORT='5432'
-$env:DB_USER='postgres'
-$env:DB_PASSWORD='postgres'
 $env:DB_NAME='dev_test_vul'
 $env:SCHEDULER_ENABLED='false'
 & 'D:\Programs\Miniconda3\envs\vul-backend-py311\python.exe' -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Observed runtime:
+## 场景与结果
 
-```text
-PID 30196
-Listening: 127.0.0.1:8000
-Health: 200 {"status":"ok","platform":"SD-PROV-01","version":"1.0.0"}
-stdout: docs\live-service-stdout.log
-stderr: docs\live-service-stderr.log
-```
-
-## Frontend API Scenarios
-
-The live blackbox tests exercise these frontend-facing behaviors over HTTP:
-
-| Area | Scenario |
+| 场景 | 覆盖内容 |
 | --- | --- |
-| Auth boundary | Missing bearer token returns HTTP 401. |
-| Health | `/health` returns status, platform, and version. |
-| Device identity | `GET /device-hash`, `POST /device-info`, `GET /device-info`. |
-| Policy | `POST /policy`, `GET /policy`, `GET /policy/history`. |
-| Monitor data | `POST /monitor-data`, `GET /monitor-data`. |
-| Platform events | `POST /platform-event`, `GET /platform-events`. |
-| Report files | `GET /report-files`, local DB seeded file, `POST /report-files/{id}/report`, `DELETE /report-files/{id}`. |
-| Negative boundaries | Missing upload file returns 422; missing report-file IDs return business 404. |
+| 鉴权边界 | 缺失 bearer token 返回 401 |
+| 设备与策略 | 设备 hash、登记、策略保存/读取/历史 |
+| 监控与事件 | 监控保存/读取、平台事件创建/查询 |
+| 文件边界 | 列表、生成本地记录、删除、不存在文件和缺失上传文件 |
 
-The positive upload path still depends on the real OSS implementation and is not a local closed-loop pass condition for this feature.
+最新调用方契约套件结果为 `5 passed`，原始逐用例结果见 [acceptance-round17-frontend](acceptance-round17-frontend/summary.md)。正向 OSS 上传依赖真实 OSS，不作为本 feature 本地闭环成功条件。
 
-## Test Results
+## 结论
 
-Live-only frontend acceptance:
-
-```powershell
-cd D:\work\multi-feature_cheng\features\zheng-device-management\cheng-acceptance-tests
-$env:CHENG_ACCEPT_RUN_INTEGRATION='1'
-$env:CHENG_ACCEPT_RUN_PG='1'
-$env:CHENG_ACCEPT_BACKEND_URL='http://127.0.0.1:8000'
-$env:CHENG_ACCEPT_REPORT_DIR='D:\work\multi-feature_cheng\_hub\plans\zheng-device-management\verify\local-mock-interface-report\docs\acceptance-live'
-& 'D:\Programs\Miniconda3\condabin\conda.bat' run --no-capture-output -n vul-backend-py311 python -m pytest tests\blackbox\device_management\test_live_frontend_api.py -q
-```
-
-Observed result:
-
-```text
-3 passed in 1.41s
-```
-
-Full acceptance with live and PG paths enabled:
-
-```powershell
-cd D:\work\multi-feature_cheng\features\zheng-device-management\cheng-acceptance-tests
-$env:CHENG_ACCEPT_RUN_INTEGRATION='1'
-$env:CHENG_ACCEPT_RUN_PG='1'
-$env:CHENG_ACCEPT_BACKEND_URL='http://127.0.0.1:8000'
-$env:CHENG_ACCEPT_REPORT_DIR='D:\work\multi-feature_cheng\_hub\plans\zheng-device-management\verify\local-mock-interface-report\docs\acceptance-full-live'
-& 'D:\Programs\Miniconda3\condabin\conda.bat' run --no-capture-output -n vul-backend-py311 python -m pytest tests -q
-```
-
-Observed result:
-
-```text
-70 passed, 1 skipped in 2.45s
-```
-
-The remaining skipped case is the pre-existing ministry file integration path that requires real encrypted file fixtures through `CHENG_ACCEPT_FILE_REQ_MSG_CNT` and `CHENG_ACCEPT_X_ENC_*`. It is unrelated to the device-management direct API flow.
-
-## Conclusion
-
-The current master/feature direct API surface is enough for frontend integration under the tested local scenarios. This feature does not need to add extra frontend-facing endpoints. A follow-up API would only be justified if product asks for a dedicated 307 evidence/replay screen, OSS-independent local upload simulation, or an auth bootstrap endpoint for local acceptance automation.
+当前 direct API 已满足本 feature 的后端调用方契约。前端源代码未被修改；只有产品需要 307 查询、文件 metadata 查看或 replay 操作时，才应另起 feature 设计新的 direct API。
