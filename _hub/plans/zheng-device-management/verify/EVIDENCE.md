@@ -333,3 +333,54 @@
   - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
     - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, local PG env, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, report dir `reports/round10_live_frontend_final`.
     - Result: `5 passed in 1.31s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/round10_live_frontend_final/summary.md`.
+
+## 2026-07-10 Review Loop Round 11 Fix Verification
+
+- Accepted reviewer issues:
+  - 307 optional metadata (`logType`, `orderIDLst`, `opCode`, `timeStamp`, `sign`) could bypass validation and reach ORM/DB persistence.
+  - Live 307 acceptance checked `test_data_interaction` rows but did not assert linked `file_transfer_record` placeholders.
+  - `client2` debug logs referenced raw HTTP response text and decrypted ministry response bodies.
+- Backend changes:
+  - 307 now validates optional metadata before success or failure persistence.
+  - `TestDataInteraction` success and failure rows use sanitized optional metadata only.
+  - 307 audit JSON omits invalid raw known optional fields and keeps only sanitized values.
+  - `client2` debug logging records status/protocol status without raw or decrypted bodies.
+- Acceptance changes:
+  - 307 live PG persistence helper now checks `file_transfer_record` rows for file-backed and generated-response flows.
+  - Added a contract guard that fails when a 307 success row has no corresponding file-transfer placeholder.
+- Red checks:
+  - Backend optional metadata red run failed because unsafe optional metadata was accepted and created file placeholders.
+  - Acceptance red run failed because the live helper did not require a `file_transfer_record` row.
+  - Client logging red run failed because debug lines referenced `resp.text` and decrypted `rb.rspMsgCnt`.
+- Verification:
+  - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_rejects_unsafe_optional_metadata tests/test_ministry_test_data_307_service.py::test_test_data_307_persists_sanitized_optional_metadata -q`
+    - Result: `11 passed, 2 warnings`.
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py::test_receive_307_persistence_contract_requires_file_transfer_placeholder -q`
+    - Result: `1 passed`.
+  - `python -m pytest tests/test_ministry_client_logging.py -q`
+    - Result: `1 passed`.
+  - `python -m ruff check app/services/data_transfer_service.py app/integrations/ministry_conn/client2.py tests/test_ministry_test_data_307_service.py tests/test_ministry_client_logging.py`
+    - Result: `All checks passed!`.
+  - `python -m ruff check tests/common/ministry/live_requests.py tests/blackbox/ministry/test_receive_contract.py`
+    - Result: `All checks passed!`.
+  - `python -m pytest tests/test_ministry_test_data_307_service.py tests/test_ministry_client_logging.py -q`
+    - Result: `59 passed, 2 warnings`.
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
+    - Default result: `32 passed, 5 skipped`.
+  - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py tests/test_ministry_config.py tests/test_ministry_client_logging.py -q`
+    - Result: `277 passed, 2 warnings`.
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+    - Result: `98 passed, 3 skipped, 2 warnings`.
+  - Live DB preparation:
+    - `python tools/prepare_device_management_local_pg.py` with local PG env verified `uk_file_chunk`, `uk_mma_order`, and replay seed.
+    - Applied `vul/backend/sql/zheng_device_management_handoff.sql` to `127.0.0.1:5432/dev_test_vul`.
+  - Live service:
+    - Backend restarted on `http://127.0.0.1:8000`, PID `8688`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
+    - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, local PG env, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, report dir `reports/round11_receive_final_retry`.
+    - Result: `37 passed in 0.91s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/round11_receive_final_retry/summary.md`.
+  - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
+    - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, local PG env, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, report dir `reports/round11_live_frontend_final`.
+    - Result: `5 passed in 0.99s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/round11_live_frontend_final/summary.md`.
+  - `python -m pytest tests -q` in `cheng-acceptance-tests`
+    - Result: `68 passed, 11 skipped`.

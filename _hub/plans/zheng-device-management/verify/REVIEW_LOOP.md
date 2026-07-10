@@ -573,3 +573,86 @@ Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P
 
 ### Next Step
 - Continue to round 11: accepted current-feature P2 findings were fixed and verified, so the loop needs one fresh round with no unresolved P0/P1/P2 before stopping.
+
+## Round 11 - 2026-07-10 11:40
+
+### Inputs
+- Feature: `zheng-device-management`
+- Services reviewed: `vul`, `cheng-acceptance-tests`, `_hub/plans/zheng-device-management`
+- Diff range: committed feature state after backend `d3ee211`, mock `bb235f7`, acceptance `0ec9345`, root evidence `244411f2`
+- Plan docs read: `feature.yaml`, `proposal.md`, `design.md`, `tasks.md`, `ops.md`, `verify/EVIDENCE.md`, `verify/REVIEW_LOOP.md`
+
+### Reviewer Findings
+- Reviewer A: No findings requiring code changes.
+- Reviewer B: 1 current-feature P2 and 1 current-feature P3.
+  - P2: 307 optional params `logType`, `opCode`, and `timeStamp` could bypass validation and fail at DB persistence.
+  - P3: live 307 acceptance did not check `file_transfer_record` placeholders.
+- Reviewer C: 1 current-feature P2 and 1 unclear/current-feature P3.
+  - P2: duplicate/expanded optional metadata issue covering `logType`, `orderIDLst`, `opCode`, `timeStamp`, and `sign`.
+  - P3: outbound `client2` debug logs referenced raw/decrypted ministry response bodies.
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 307 optional metadata can bypass validation before persistence | B/C | P2 | ACCEPT_CURRENT_FEATURE | Current feature persists 307 rows; known optional metadata must be typed and bounded before ORM/DB writes, including failure rows and audit JSON. |
+| Live 307 acceptance misses file placeholder persistence | B | P3 | ACCEPT_CURRENT_FEATURE | Non-blocking, but it is narrow and strengthens the live evidence required for 307 file-backed/generated-response flows. |
+| Outbound client logs decrypted ministry responses | C | P3 | ACCEPT_CURRENT_FEATURE | `client2.py` is in current feature diff and logging raw/decrypted bodies is a data-safety risk if wired later; fixed narrowly. |
+
+### Code Changes
+- Changed files:
+  - `vul/backend/app/services/data_transfer_service.py`
+  - `vul/backend/app/integrations/ministry_conn/client2.py`
+  - `vul/backend/tests/test_ministry_test_data_307_service.py`
+  - `vul/backend/tests/test_ministry_client_logging.py`
+  - `cheng-acceptance-tests/tests/common/ministry/live_requests.py`
+  - `cheng-acceptance-tests/tests/blackbox/ministry/test_receive_contract.py`
+- Summary:
+  - 307 optional metadata now rejects non-int/out-of-range `logType` and `opCode`, non-string/overlong `orderIDLst`, non-string/overlong `timeStamp`, and non-string/overlong `sign`.
+  - Success and failure `TestDataInteraction` rows now use sanitized optional metadata only; audit JSON omits invalid raw known fields.
+  - Live 307 PG helper now checks corresponding `file_transfer_record` rows for order ID, direction, pending status, and file/generated-response metadata.
+  - `client2` debug logging no longer references `resp.text` or decrypted `rb.rspMsgCnt`.
+
+### Verification
+- Commands run:
+  - Red checks before implementation:
+    - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_rejects_unsafe_optional_metadata tests/test_ministry_test_data_307_service.py::test_test_data_307_persists_sanitized_optional_metadata -q`
+    - `python -m pytest tests/blackbox/ministry/test_receive_contract.py::test_receive_307_persistence_contract_requires_file_transfer_placeholder -q`
+    - `python -m pytest tests/test_ministry_client_logging.py -q`
+  - Targeted green:
+    - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_rejects_unsafe_optional_metadata tests/test_ministry_test_data_307_service.py::test_test_data_307_persists_sanitized_optional_metadata -q`
+    - `python -m pytest tests/blackbox/ministry/test_receive_contract.py::test_receive_307_persistence_contract_requires_file_transfer_placeholder -q`
+    - `python -m pytest tests/test_ministry_client_logging.py -q`
+  - `python -m ruff check app/services/data_transfer_service.py app/integrations/ministry_conn/client2.py tests/test_ministry_test_data_307_service.py tests/test_ministry_client_logging.py`
+  - `python -m ruff check tests/common/ministry/live_requests.py tests/blackbox/ministry/test_receive_contract.py`
+  - `python -m pytest tests/test_ministry_test_data_307_service.py tests/test_ministry_client_logging.py -q`
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
+  - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py tests/test_ministry_config.py tests/test_ministry_client_logging.py -q`
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+  - Prepared live DB with `tools/prepare_device_management_local_pg.py` and applied `vul/backend/sql/zheng_device_management_handoff.sql`.
+  - Restarted backend on `http://127.0.0.1:8000`, PID `8688`, with local PG/Redis overrides, scheduler disabled, and `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q` with integration/PG.
+  - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q` with integration/PG.
+  - `python -m pytest tests -q` in `cheng-acceptance-tests`.
+- Result:
+  - Backend red checks failed for expected reasons: unsafe optional metadata was accepted and created file placeholders.
+  - Acceptance red check failed because the live helper did not require a `file_transfer_record` row.
+  - Client logging red check failed because debug lines referenced `resp.text` and decrypted `rb.rspMsgCnt`.
+  - Targeted 307 optional metadata green: `11 passed, 2 warnings`.
+  - Targeted acceptance helper green: `1 passed`.
+  - Client logging green: `1 passed`.
+  - Scoped ruff: backend and acceptance both `All checks passed!`.
+  - Backend 307/client targeted: `59 passed, 2 warnings`.
+  - Acceptance receive default: `32 passed, 5 skipped`.
+  - Backend protocol focused set: `277 passed, 2 warnings`.
+  - Device-management direct API: `98 passed, 3 skipped, 2 warnings`.
+  - Live receive with integration and PG: initial stricter helper run exposed an over-specific `object_id` expectation; after correcting helper to match real source metadata, retry result `37 passed in 0.91s`; report `features/zheng-device-management/cheng-acceptance-tests/reports/round11_receive_final_retry/summary.md`.
+  - Live frontend acceptance with integration and PG: `5 passed in 0.99s`; report `features/zheng-device-management/cheng-acceptance-tests/reports/round11_live_frontend_final/summary.md`.
+  - Acceptance default full: `68 passed, 11 skipped`.
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Escalated: none.
+
+### Next Step
+- Continue to round 12: accepted current-feature P2 findings were fixed and verified, so the loop needs one fresh round with no unresolved P0/P1/P2 before stopping.
