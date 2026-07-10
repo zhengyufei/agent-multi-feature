@@ -48,6 +48,28 @@
   - Result: `98 passed, 3 skipped, 2 warnings`.
   - Skip reason: current local PG already has `uk_key_value_store_key`, so three legacy duplicate-insert tests skip; the helper regression still verifies read paths report duplicates without deleting rows.
 
+## 2026-07-10 Review Loop Round 6 Fix Verification
+
+- Targeted review-loop regressions:
+  - Initial red checks failed on `svc_type=307`, loose DB-bound metadata validation, `dataType` coercion/truncation, default chunk `2/1`, and token refresh `MultipleResultsFound`.
+  - Fixed run: `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_file_types_create_file_transfer_placeholders tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_rejects_db_typed_metadata tests/test_ministry_test_data_307_service.py::test_test_data_307_file_metadata_defaults_each_entry_to_single_chunk tests/test_ministry_token_manager.py::test_refresh_token_reports_duplicate_device_info_without_upstream_call -q`
+  - Result: `19 passed, 2 warnings`.
+- Backend scoped ruff:
+  - `python -m ruff check app/services/data_transfer_service.py app/integrations/ministry_conn/token_manager.py tests/test_ministry_test_data_307_service.py tests/test_ministry_token_manager.py tests/ministry_contract_templates.py`
+  - Result: `All checks passed!`
+- 307, file, dispatcher, audit, and token focused backend set:
+  - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py -q`
+  - Result: `249 passed, 2 warnings`.
+- Device-management direct API:
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+  - Result: `98 passed, 3 skipped, 2 warnings`.
+- Live frontend acceptance:
+  - Backend service restarted on `http://127.0.0.1:8000`, PID `5712`, with local PG `127.0.0.1:5432/dev_test_vul`, local Redis host override, scheduler disabled, and explicit `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - Live DB prepared with `SQLModel.metadata.create_all()` plus `sql/zheng_device_management_handoff.sql`; verified `uk_file_chunk`, `uk_key_value_store_key`, and `uk_mma_order`.
+  - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
+  - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_JWT_SECRET=cheng-acceptance-local-secret-20260710`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, `CHENG_ACCEPT_PGHOST=127.0.0.1`, `CHENG_ACCEPT_PGPORT=5432`, `CHENG_ACCEPT_PGUSER=postgres`, `CHENG_ACCEPT_PGPASSWORD=postgres`, `CHENG_ACCEPT_PGDATABASE=dev_test_vul`.
+  - Result: `5 passed in 0.97s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_081819/summary.md`.
+
 ## 2026-07-09 本地服务前端联调验收增量
 
 - 执行计划：`_hub/plans/zheng-device-management/local-service-frontend-acceptance-plan.md`。

@@ -202,3 +202,68 @@ Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P
 
 ### Next Step
 - Continue to round 6: ask three reviewers for a fresh full review of the updated feature.
+
+## Round 6 - 2026-07-10 08:20
+
+### Inputs
+- Feature: `zheng-device-management`
+- Services reviewed: `vul`, `cheng-acceptance-tests`, `_hub/plans/zheng-device-management`
+- Diff range: committed feature state after backend `8f52979`, root `d470c1a4`, acceptance `bd37497`, mock `6c161db`
+- Plan docs read: `feature.yaml`, `proposal.md`, `design.md`, `tasks.md`, `ops.md`, `verify/EVIDENCE.md`, `verify/REVIEW_LOOP.md`
+
+### Reviewer Findings
+- Reviewer A: 2 current-feature P2 findings. 307 file metadata used data subtype `307` as `svcType`, and integer fields lacked PostgreSQL range bounds.
+- Reviewer B: 2 current-feature P2 findings. Missing `fileChunkID` defaulted to the fileInfo list index, creating chunk `2/1`; token refresh still used duplicate-unsafe `device_info` lookup.
+- Reviewer C: 1 current-feature P2 finding. 307 file metadata still allowed DB-overflow/lossy values, including oversized integers and truncated/coerced `dataType`.
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 307 file metadata uses subtype `307` as file `svcType` | A | P2 | ACCEPT_CURRENT_FEATURE | `svcType` is a file business type (`SvcType`), not the 307 data subtype. Current 307 placeholders should default to `SvcType.OTHER` and reject invalid explicit values. |
+| 307 file integer metadata lacks DB range bounds | A/C | P2 | ACCEPT_CURRENT_FEATURE | Current feature writes these fields into PostgreSQL `INTEGER`/`BIGINT`; oversized JSON integers must fail as 307 business errors before DB flush. |
+| 307 file `dataType` is coerced/truncated | C | P2 | ACCEPT_CURRENT_FEATURE | Silent truncation weakens contract evidence; invalid or overlong `dataType` should be rejected before placeholder creation. |
+| Missing 307 `fileChunkID` defaults to list index | B | P2 | ACCEPT_CURRENT_FEATURE | Multiple independent fileInfo entries without chunk fields should each represent a single chunk, not impossible `2/1` state. |
+| Token refresh uses duplicate-unsafe `device_info` lookup | B | P2 | ACCEPT_CURRENT_FEATURE | The feature made `device_info` a singleton key and added duplicate prechecks; outbound token refresh must fail with the same explicit operational duplicate message instead of `MultipleResultsFound`. |
+
+### Code Changes
+- Changed files:
+  - `vul/backend/app/services/data_transfer_service.py`
+  - `vul/backend/app/integrations/ministry_conn/token_manager.py`
+  - `vul/backend/tests/ministry_contract_templates.py`
+  - `vul/backend/tests/test_ministry_test_data_307_service.py`
+  - `vul/backend/tests/test_ministry_token_manager.py`
+- Summary:
+  - 307 file placeholders now default `svc_type` to `SvcType.OTHER`, reject invalid explicit `svcType`, and use single-chunk defaults for each independent fileInfo entry.
+  - 307 file metadata validation now enforces PostgreSQL integer/bigint bounds and validates `dataType` as a non-truncated string with max length 16.
+  - Generated 307 response file placeholders also use `SvcType.OTHER`.
+  - Token refresh now reads `DEVICE_INFO_KEY` with duplicate detection and raises an explicit operational duplicate message before calling upstream auth.
+
+### Verification
+- Commands run:
+  - Red checks before implementation:
+    - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_file_types_create_file_transfer_placeholders tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_rejects_db_typed_metadata tests/test_ministry_test_data_307_service.py::test_test_data_307_file_metadata_defaults_each_entry_to_single_chunk tests/test_ministry_token_manager.py::test_refresh_token_reports_duplicate_device_info_without_upstream_call -q`
+    - Follow-up isolated red checks for chunk defaults, metadata overflow/dataType, and token duplicate lookup.
+  - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_file_types_create_file_transfer_placeholders tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_rejects_db_typed_metadata tests/test_ministry_test_data_307_service.py::test_test_data_307_file_metadata_defaults_each_entry_to_single_chunk tests/test_ministry_token_manager.py::test_refresh_token_reports_duplicate_device_info_without_upstream_call -q`
+  - `python -m ruff check app/services/data_transfer_service.py app/integrations/ministry_conn/token_manager.py tests/test_ministry_test_data_307_service.py tests/test_ministry_token_manager.py tests/ministry_contract_templates.py`
+  - `python -m pytest tests/test_ministry_test_data_307_service.py tests/test_ministry_contract_templates.py tests/test_ministry_token_manager.py -q`
+  - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py -q`
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+  - Restarted local backend service with `DB_HOST=127.0.0.1`, `DB_PORT=5432`, `DB_NAME=dev_test_vul`, `REDIS_HOST=127.0.0.1`, `SCHEDULER_ENABLED=false`, `JWT_SECRET_KEY=cheng-acceptance-local-secret-20260710`.
+  - Prepared live DB with `SQLModel.metadata.create_all()` and `sql/zheng_device_management_handoff.sql`; verified `uk_file_chunk`, `uk_key_value_store_key`, and `uk_mma_order`.
+  - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
+- Result:
+  - Red checks failed for the expected reasons before implementation: `svc_type=307`, `dataType` accepted/truncated, chunk `[1,2]`, oversized metadata accepted, and token duplicate lookup raised `MultipleResultsFound`.
+  - Targeted green review tests: `19 passed, 2 warnings`.
+  - Scoped ruff: `All checks passed!`.
+  - 307/contract/token focused set: `68 passed, 2 warnings`.
+  - Protocol response/dispatcher/file/307/audit/token set: `249 passed, 2 warnings`.
+  - Device-management direct API: `98 passed, 3 skipped, 2 warnings`.
+  - Live frontend acceptance after DB preparation: `5 passed in 0.97s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_081819/summary.md`.
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Escalated: none.
+
+### Next Step
+- Continue to round 7: ask three reviewers for a fresh full review of the updated feature.
