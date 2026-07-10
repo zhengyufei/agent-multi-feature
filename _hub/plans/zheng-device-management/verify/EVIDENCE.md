@@ -70,6 +70,38 @@
   - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_JWT_SECRET=cheng-acceptance-local-secret-20260710`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, `CHENG_ACCEPT_PGHOST=127.0.0.1`, `CHENG_ACCEPT_PGPORT=5432`, `CHENG_ACCEPT_PGUSER=postgres`, `CHENG_ACCEPT_PGPASSWORD=postgres`, `CHENG_ACCEPT_PGDATABASE=dev_test_vul`.
   - Result: `5 passed in 0.97s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_081819/summary.md`.
 
+## 2026-07-10 Review Loop Round 7 Fix Verification
+
+- Targeted review-loop regressions:
+  - Initial red checks failed on partial `fileChunkID=2` metadata creating `2/1`, explicit nulls bypassing `svcType/fileTotalChunk/fileChunkID` defaults, and live receive integration not listing 307 smoke cases.
+  - Fixed backend run: `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_rejects_db_typed_metadata tests/test_ministry_test_data_307_service.py::test_test_data_307_file_metadata_normalizes_null_chunk_defaults -q`
+  - Result: `16 passed, 2 warnings`.
+  - Fixed acceptance meta run: `python -m pytest tests/blackbox/ministry/test_receive_contract.py::test_receive_live_integration_cases_include_307_smoke -q`
+  - Result: `1 passed`.
+- Scoped ruff:
+  - Backend: `python -m ruff check app/services/data_transfer_service.py tests/test_ministry_test_data_307_service.py`
+  - Acceptance: `python -m ruff check tests/blackbox/ministry/test_receive_contract.py`
+  - Result: both `All checks passed!`
+- Backend focused sets:
+  - `python -m pytest tests/test_ministry_test_data_307_service.py tests/test_ministry_contract_templates.py -q`
+  - Result: `69 passed, 2 warnings`.
+  - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py -q`
+  - Result: `251 passed, 2 warnings`.
+- Acceptance receive contract:
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
+  - Result: `29 passed, 3 skipped`.
+- Live receive 307 smoke:
+  - Backend service restarted on `http://127.0.0.1:8000`, PID `39604`, with local PG/Redis overrides and scheduler disabled.
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_integration -q`
+  - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_JWT_SECRET=cheng-acceptance-local-secret-20260710`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`.
+  - Result: `3 passed`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_084357/summary.md`.
+- Device-management direct and live frontend:
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+  - Result: `98 passed, 3 skipped, 2 warnings`.
+  - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
+  - Env: `CHENG_ACCEPT_RUN_INTEGRATION=1`, `CHENG_ACCEPT_RUN_PG=1`, `CHENG_ACCEPT_JWT_SECRET=cheng-acceptance-local-secret-20260710`, `CHENG_ACCEPT_BASE_URL=http://127.0.0.1:8000`, `CHENG_ACCEPT_PGHOST=127.0.0.1`, `CHENG_ACCEPT_PGPORT=5432`, `CHENG_ACCEPT_PGUSER=postgres`, `CHENG_ACCEPT_PGPASSWORD=postgres`, `CHENG_ACCEPT_PGDATABASE=dev_test_vul`.
+  - Result: `5 passed in 1.12s`; report: `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_084410/summary.md`.
+
 ## 2026-07-09 本地服务前端联调验收增量
 
 - 执行计划：`_hub/plans/zheng-device-management/local-service-frontend-acceptance-plan.md`。

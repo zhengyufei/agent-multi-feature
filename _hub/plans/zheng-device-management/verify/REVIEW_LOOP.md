@@ -267,3 +267,69 @@ Review loop stop 条件已满足：Reviewer A、B、C 最新结论均无 P0/P1/P
 
 ### Next Step
 - Continue to round 7: ask three reviewers for a fresh full review of the updated feature.
+
+## Round 7 - 2026-07-10 08:48
+
+### Inputs
+- Feature: `zheng-device-management`
+- Services reviewed: `vul`, `cheng-acceptance-tests`, `_hub/plans/zheng-device-management`
+- Diff range: committed feature state after backend `f3c0714`, root `85666555`, acceptance `bd37497`, mock `6c161db`
+- Plan docs read: `feature.yaml`, `proposal.md`, `design.md`, `tasks.md`, `ops.md`, `verify/EVIDENCE.md`, `verify/REVIEW_LOOP.md`
+
+### Reviewer Findings
+- Reviewer A: 1 current-feature P2. Partial 307 chunk metadata with `fileChunkID=2` and missing `fileTotalChunk` still creates impossible `2/1` placeholders.
+- Reviewer B: 2 current-feature P2 findings. Explicit null optional chunk metadata bypasses defaults, and live receive integration still posts only `policy_302`.
+- Reviewer C: 1 current-feature P2. Duplicate of Reviewer A plus explicit-null persistence risk for `svcType/fileTotalChunk/fileChunkID`.
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Partial 307 chunk metadata can create `fileChunkID=2,fileTotalChunk=1` | A/C | P2 | ACCEPT_CURRENT_FEATURE | Round 6 fixed missing chunk defaults, but validation must run after applying defaults so partial metadata cannot persist impossible chunk state. |
+| Explicit null optional metadata bypasses 307 defaults | B/C | P2 | ACCEPT_CURRENT_FEATURE | Null `svcType/fileTotalChunk/fileChunkID` weakens evidence rows and unique chunk protection; null should normalize like missing for optional defaults. |
+| Live receive integration only posts `policy_302` | B | P2 | ACCEPT_CURRENT_FEATURE | T8 requires runnable 307 smoke when live integration is enabled; metadata-only 307 coverage is not enough for dispatcher/handler wiring. |
+
+### Code Changes
+- Changed files:
+  - `vul/backend/app/services/data_transfer_service.py`
+  - `vul/backend/tests/test_ministry_test_data_307_service.py`
+  - `cheng-acceptance-tests/tests/blackbox/ministry/test_receive_contract.py`
+- Summary:
+  - 307 metadata validation now compares chunk values after applying missing/null defaults, preventing partial `2/1` placeholders.
+  - 307 placeholder writes use the same null-normalized default values for `svcType`, `fileTotalChunk`, and `fileChunkID`.
+  - Live receive integration now runs `policy_302`, `test_data_307_tst_type_1`, and `test_data_307_tst_type_3`.
+
+### Verification
+- Commands run:
+  - Red checks before implementation:
+    - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_rejects_db_typed_metadata tests/test_ministry_test_data_307_service.py::test_test_data_307_file_metadata_normalizes_null_chunk_defaults -q`
+    - `python -m pytest tests/blackbox/ministry/test_receive_contract.py::test_receive_live_integration_cases_include_307_smoke -q`
+  - `python -m pytest tests/test_ministry_test_data_307_service.py::test_test_data_307_file_type_rejects_db_typed_metadata tests/test_ministry_test_data_307_service.py::test_test_data_307_file_metadata_normalizes_null_chunk_defaults -q`
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py::test_receive_live_integration_cases_include_307_smoke -q`
+  - `python -m ruff check app/services/data_transfer_service.py tests/test_ministry_test_data_307_service.py`
+  - `python -m ruff check tests/blackbox/ministry/test_receive_contract.py`
+  - `python -m pytest tests/test_ministry_test_data_307_service.py tests/test_ministry_contract_templates.py -q`
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py -q`
+  - Restarted local backend service with local PG/Redis overrides and scheduler disabled.
+  - `python -m pytest tests/blackbox/ministry/test_receive_contract.py::test_receive_entrypoint_real_backend_integration -q`
+  - `python -m pytest tests/common/device_management/test_live_api.py tests/blackbox/device_management/test_live_frontend_api.py -q`
+  - `python -m pytest tests/test_ministry_response_payloads.py tests/test_ministry_dispatcher_routing.py tests/test_ministry_file_endpoint.py tests/test_ministry_contract_templates.py tests/test_ministry_test_data_307_service.py tests/test_ministry_audit_replay.py tests/test_ministry_token_manager.py -q`
+  - `python -m pytest app/tests/api/miit_report_device_management -q`
+- Result:
+  - Red checks failed for the expected reasons before implementation: partial chunk metadata accepted, explicit null default fields persisted as null, and live receive case set lacked 307 cases.
+  - Targeted backend review tests: `16 passed, 2 warnings`.
+  - Targeted acceptance meta test: `1 passed`.
+  - Scoped ruff: backend and acceptance both `All checks passed!`.
+  - 307/contract backend focused set: `69 passed, 2 warnings`.
+  - Acceptance receive contract: `29 passed, 3 skipped`.
+  - Live receive integration with 307 smoke: `3 passed`; report `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_084357/summary.md`.
+  - Live frontend acceptance: `5 passed in 1.12s`; report `features/zheng-device-management/cheng-acceptance-tests/reports/20260710_084410/summary.md`.
+  - Protocol response/dispatcher/file/307/audit/token set: `251 passed, 2 warnings`.
+  - Device-management direct API: `98 passed, 3 skipped, 2 warnings`.
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Escalated: none.
+
+### Next Step
+- Continue to round 8: ask three reviewers for a fresh full review of the updated feature.
