@@ -5,7 +5,7 @@
 - 验证性质: 本地 mock / contract / fixture 自证，不等同生产部委联调。
 - 当前 feature 交付接口: 5/6、7/8、15、24、29、30、31、32。
 - 重构影响回归接口: 16、17-22、23、25、26、27、28、33，以及 unknown subtype 399。
-- 打包说明: 本目录已包含引用文档副本，见 [运维接口说明](OPS_INTERFACE_GUIDE.md)、[本地 Python 测试环境](docs/local-python-env.md)、[Apifox 历史回放线](historical-apifox-replay/README.md)、[协议解析文档](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) 和 [acceptance summary](docs/acceptance-summary-20260709_003256.md)。
+- 打包说明: 本目录已包含引用文档副本，见 [前后端联调文档](FRONTEND_INTEGRATION_GUIDE.md)、[运维接口说明](OPS_INTERFACE_GUIDE.md)、[本地 Python 测试环境](docs/local-python-env.md)、[Apifox 历史回放线](historical-apifox-replay/README.md)、[协议解析文档](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) 和 [acceptance summary](docs/acceptance-summary-20260709_003256.md)。
 
 ## 简说
 

@@ -51,6 +51,9 @@
 | R24 | `work_order_service.py` 改了什么，`handle_prod_vul_order_response()` 前后是否等义？ | 不完全等义。base 版找不到 `WorkOrder` 也返回成功 ACK；当前版会把接口6回调映射回接口5请求 orderID，找不到关联请求时返回 `id_not_found`，避免孤儿回调假成功。 | P3 | 已记录 | [看详细](#r24-work-order-service-diff) |
 | R25 | `backend/sql/vul.sql` 里的新增是什么？ | 不是新增文件，只改两处：接口32文件分块唯一键改成按 `order_id` 隔离；接口31给 `ledger_log` 补 `protocol_hash/protocol_chain_hash`。已把 `ledger_log` 补丁移到 `log.sql`，并为旧 `uk_file_chunk` 约束补显式迁移。 | P2 | 已修复 | [看详细](#r25-vul-sql-diff) |
 | R26 | `tests/ministry_contract_templates.py` 为什么增加很多内容？ | 它是接收接口的协议样例仓库，不是业务实现。新增主要是把当前 feature 的接口5/6/7/8/15/24/29/30/31/32标准 payload 集中放到 `receive_contract_cases()`，供路由合同测试和业务最小闭环测试复用。 | P3 | 已记录 | [看详细](#r26-ministry-contract-templates-diff) |
+| R27 | “主入口落库 → 页面查询/编辑 → 其他路径上报”在当前代码中是否完整？ | 只部分成立：接口5/7入站能落库，但5/6没有页面业务 API，接口7页面只可查询且101不可编辑，接口6/8没有页面主动回传出口；接口15入站表与页面查询表不同。 | P0 | 验收阻断，已记录 | [看详细](#r27-ui-query-edit-report-flow) |
+| R28 | 当前 master 前端代码是否与前后端 API 清单完全匹配？ | 不完全匹配：5/6和31确为静态页面，15/29/30/32已真实调用；7/8只接列表/详情，24只接设备列表，不能把后端已有写成前端已接。 | P0 | 验收边界，已记录 | [看详细](#r28-frontend-api-actual-usage) |
+| R29 | 复用优先的前端业务 API 开发首轮 review 发现了什么？ | 发现并修正接口6回传 orderID subtype、接口31新旧日志枚举冲突、策略 key 枚举序列化、接口31 content 字符串解析和接口32协议裸数字；7个新增 URL 已注册。 | P0 | 已修复，待复杂验证 | [看详细](#r29-frontend-business-api-first-review) |
 
 ## 详细解释
 
@@ -1914,3 +1917,155 @@ review 结论：
 - 文件变大主要是协议样例数据变多，不是新增复杂逻辑。
 - 这里保留协议字面值是有意的：它模拟外部部委报文，方便肉眼和协议原文对照；业务代码里的协议数字仍应走常量/枚举。
 - 可读性确实一般，后续可以按接口分段加注释或拆 builder，但当前内容本身属于当前 feature 测试范围。
+
+<a id="r27-ui-query-edit-report-flow"></a>
+
+### R27. 主入口落库、页面编辑与主动回传链路
+
+对接人员描述的目标流程：
+
+```text
+部侧下发 -> /api/ministry/receive -> 本地 DB
+-> 前端列表/详情查询 -> 页面编辑处置
+-> 通过另一条后端业务 API 主动回传部侧
+```
+
+协议方向核对：
+
+- 接口5：部到省，产品漏洞工单请求。
+- 接口6：省到部，产品漏洞工单结果回传。
+- 接口7：部到省，产品漏洞预警任务。
+- 接口8：省到部，预警任务结果回调。
+- 接口15：部到省，部侧发起策略协商。
+- 接口29/30/31/32：省到部，属于页面或后台主动上报，不应以本地 `/api/ministry/receive` 作为生产起点。
+
+代码链路判断：
+
+1. 接口5/6产品漏洞工单
+   - `/api/ministry/receive` 能把接口5保存到 `work_order`，接口6能关联接口5并回写完成状态和结果。
+   - `backend/app/api/work_order.py` 只有四个协议直连接口，没有 `WorkOrder` 列表、详情、编辑、关联漏洞或上报业务 API。
+   - `WorkOrderInstruction.vue`、`WorkOrderVulnDisposal.vue` 使用 `mockList`；`WorkOrderDetail.vue` 的保存、生成文件和上报仅延时后提示成功，没有 HTTP 请求。
+   - 结论：入口落库成立；页面查询、编辑和接口6主动回传均未接通。当前把接口6报文再次送入本地接收 handler，只能验证“接收回调后更新”，不能证明省侧能主动发送接口6。
+
+2. 接口7/8产品漏洞预警任务
+   - 接口7入站会写 `task`，创建 `detection_task`，并在事务提交后注册调度。
+   - 前端通过 `GET /api/tasks` 和 `GET /api/tasks/{id}` 查询真实数据，这一段成立。
+   - 后端已有 `PUT /api/tasks/{id}`，但前端未封装或调用；页面 `canEdit()` 只允许 `order_sub_type=104/105`，接口7的 `101` 不可编辑。
+   - 页面“上报”调用 `/api/ministry/upload/product-vul` 或 `/api/ministry/upload/pwd-dict`，对应接口11/12，不是接口8。
+   - 代码存在接口8 schema 和接收/落库逻辑，但未找到从页面处置结果组装接口8并调用 `push_to_ministry()` 的业务路由。
+   - 结论：入口落库和页面查询成立；接口7页面编辑、处置结果保存及接口8主动回传未闭环。
+
+3. 接口15策略协商
+   - 接口15入站 `handle_policy_negotiation()` 写 `policy_negotiation` 表。
+   - 前端策略页面的 GET/POST 使用 `key_value_store` 中的策略 key，未查询 `policy_negotiation`。
+   - 页面 POST 会主动向部侧发送 302 并写协商历史，但它没有读取并编辑接口15刚落下的那条记录。
+   - 结论：协议入站和页面策略能力分别存在，但存储口径未打通，不能形成“部侧下发 -> 页面打开并编辑”链路。
+
+4. 接口24
+   - 入站会按 `engHash` 找 `detection_tool` 并更新 `req_act`。
+   - 前端安全设备查询可以观察设备状态，但没有指令历史、详情和处理回传页面。
+   - 结论：可见性部分成立，完整页面处置链不成立。
+
+5. 接口29/30/31/32
+   - 协议方向是省到部，生产流程应从页面或后台任务发起，不是先由本地统一入口接收。
+   - 接口29页面 POST 会创建 `PlatformEvent` 并调用上游；但成功后没有把生成的 `order_id`、`report_time` 写回事件记录。
+   - 接口30页面 `is_report=1` 会组装 304 并调用上游，成功后保存本地监控数据和最后上报时间，链路基本存在。
+   - 接口31只有协议 handler 和 `LedgerLog` 落库，没有前端日志查询/编辑/主动上报业务 API。
+   - 接口32页面上报调用 `compress_and_upload()` 直接走文件分片通道；没有先发送 306 文件元数据，因此更接近接口33文件通道，不是完整接口32+文件分片链路。
+
+整体结论：
+
+- 对接人员描述的流程方向是正确的，但当前代码只完成“统一入口接收、协议校验、业务落库和本地模拟回调处理”。
+- 真正通过前端闭环验收时，阻断点是接口5/6、7/8和15；接口31也缺页面业务层，接口32页面路径缺306元数据步骤。
+- 本地 contract 把省到部报文送进 `/api/ministry/receive` 可以验证接收侧 handler，不等同当前系统已经具备从页面主动发送这些报文的能力。
+
+<a id="r28-frontend-api-actual-usage"></a>
+
+### R28. 当前 master 前端对业务 API 的实际调用
+
+核对版本：
+
+- 仓库：`D:\work\multi-feature_cheng\features\zheng-device-management\vul`
+- 分支：`master`
+- 提交：`391e516`
+
+核对范围：
+
+- `frontend/src/assets/api/vulnreport/`
+- `frontend/src/views/vulnreport/WorkOrder*.vue`
+- `frontend/src/views/vulnreport/TaskInstruction*.vue`
+- `frontend/src/views/vulnreport/components/DeviceManagement/`
+
+逐接口结论：
+
+1. 接口5/6：工单列表和关联漏洞使用 `mockList`，详情保存和上报使用 `setTimeout` 模拟成功，没有业务 API import 或 HTTP 调用。
+2. 接口7/8：列表调用 `GET /tasks`，详情调用 `GET /tasks/{id}`；前端未封装/调用后端已有的任务 PUT、request-payload、response-payload。现有上报按钮调用接口11/12，不是接口8。
+3. 接口15：策略页面真实调用 GET、POST、history GET，页面接入成立；但入站接口15记录与页面当前策略的数据源仍未贯通。
+4. 接口24：设备管理页面只调用 registered-search；注册/注销按钮调用接口23的安全设备注册路径，没有接口24专用处置动作。
+5. 接口29：事件列表和新增上报均真实调用后端。
+6. 接口30：监控读取、保存和上报均真实调用后端。
+7. 接口31：日志列表和批量上报全部为静态数据与延时提示，没有 API 调用。
+8. 接口32：文件列表、上传、删除、上报均真实调用后端。
+
+review 结论：
+
+- 后端 API 清单描述“后端能够提供什么”基本正确，但不能直接代表前端已经完成调用。
+- 前端真实闭环状态应以 GUIDE 的“0.4 当前 master 前端实际接入情况”为准。
+- 这次只修正交付资料和验收边界，不修改前端或后端生产代码。
+
+<a id="r29-frontend-business-api-first-review"></a>
+
+### R29. 复用优先的前端业务 API 首轮开发 review
+
+开发基线：本地 `master@391e516`，feature 分支 `codex/20260709/zheng-protocol-interfaces-test-report`。
+
+本轮新增 URL 严格限制为7个：工单4个、任务回传1个、平台日志2个。接口15、24、29、30、32继续使用已有 URL。
+
+首轮 review 发现并处理：
+
+1. 接口6不能使用接口5原 `1-11/12-*` orderID直接上报，已按协议转换为同随机序列的 `1-21/22-*`，并保存 `report_order_id`。
+2. 接口31数据库和当前协议常量使用1000/1010/.../1090，但旧出站 schema 引用了100/101系列枚举，合法日志无法构造。已统一引用 `PlatformLogType`。
+3. 接口31协议 `content` 是JSON字符串，入站 service 原先直接交给期望字典的 ledger service。已增加JSON解析和非法内容错误ACK。
+4. 接口15策略 key 原先可能使用枚举字符串，已明确使用 `perd_type.value`，确保与现有 `sync_policy_{数字}` GET数据源一致。
+5. 接口32元数据中的 `dataType=2` 已改为 `DataType.TRANSFER`；306元数据和文件分片复用同一 `file_id`。
+6. 接口29只有部侧成功后才提交 `status/order_id/report_time`；失败事务回滚。
+7. 工单原始部委报文和页面漏洞利用Payload不再共用字段，避免页面保存覆盖协议证据。
+
+第一轮验证证据：
+
+- `tests/test_frontend_ministry_business_api.py`: 4 passed。
+- `tests/test_zheng_protocol_business_minimum.py`: 162 passed。
+- 新增文件 ruff: passed。
+- `git diff --check`: passed。
+
+当前状态：本轮 URL/request/response 交付件已生成；完整 PostgreSQL API 集成、mock suite、acceptance suite 和多轮 review loop 按用户要求暂缓，等待交付件确认。
+
+<a id="r30-ministry-replay-log-unredacted"></a>
+
+### R30. 部委接口日志取消脱敏并支持重放
+
+背景：项目组当前联调阶段要求从日志中获得完整请求和响应数据，以便直接重放，不接受本 feature 先前增加的脱敏和字段裁剪。
+
+Git 历史核对结论：
+
+1. `3883689` 新增的 `services/audit.py` 会把 Authorization、Cookie、`X-Enc-*` Header、外层 `reqMsgCnt` 和内层 `sign` 替换为 `<redacted>`。
+2. 同一提交把原有完整解密报文及 `payload/body` 日志改成只记录路由和 `payload_keys`。
+3. `391e516` 将认证请求和包含 accessToken 的部侧响应改成 `request and response bodies omitted`。
+4. 普通出站调用只记录 HTTP 和协议状态，未记录完整请求 Header/Body、原始响应 Header/Body；文件分片通道也只记录状态。
+
+本轮处理：
+
+- 审计表保存完整请求 Header、外层信封、解密后业务对象、签名、响应 Header、加密响应和明文 inner ACK。
+- `/api/ministry/receive` 以 INFO 记录完整 Header、外层 Body、解密明文、解析后 payload、响应 Header 和响应 Body。
+- 部侧认证以 INFO 记录完整认证请求和包含 accessToken 的原始响应。
+- 普通出站及401重试以 INFO 记录 Authorization、`X-Enc-*`、请求 Body和部侧原始响应。
+- 接口32文件分片出站记录完整加密 Header、multipart 表单、文件名、密文Base64和原始响应。
+- 不修改协议校验、加解密、路由、幂等、事务或业务数据处理。
+
+验证证据：
+
+- 新增/修改的4个 RED 测试在修改实现前均按预期失败，修改后全部通过。
+- 审计、分发、认证、配置、文件通道、协议最小回归和前端业务 API 共 `326 passed`。
+- Ruff：通过。
+- 脱敏残留扫描：未发现 `<redacted>`、`payload_keys`、字段白名单或 `bodies omitted`。
+- `git diff --check`：通过，仅有工作区既有 LF/CRLF 提示。
