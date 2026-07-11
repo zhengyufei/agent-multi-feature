@@ -11,7 +11,7 @@
 
 ## 数据库准备
 
-验收准备程序会创建所需 SQLModel 表、检查审计/文件约束、将 `received_chunks` 规范为 JSONB，并准备 replay 探针数据。生产环境应执行 [包内 DDL](../sql/device_management_handoff.sql)，不要把全量 `vul.sql` 当作本 feature 的运维脚本。
+验收准备程序会创建所需 SQLModel 表、检查审计/文件约束并准备 replay 探针数据。生产环境应执行 [包内 DDL](../sql/device_management_handoff.sql) 的前后检查；该 DDL 只包含当前 feature 的窄增量，不要把全量 `vul.sql` 当作本 feature 的运维脚本。
 
 ## 服务启动示例
 

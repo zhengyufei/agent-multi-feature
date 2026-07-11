@@ -21,4 +21,4 @@ cd D:\work\multi-feature_cheng
 
 - direct API 旧测试环境使用 `localhost:54321/dev_test_vul`。
 - 本机 PostgreSQL 实际监听 `localhost:5432` 时，需按验收准备流程提供 `54321 -> 5432` 的临时 TCP 代理，或显式覆盖测试连接配置。
-- 运行真实服务验收前，先执行包内 [可运行 DDL](../sql/device_management_handoff.sql) 或 feature 运维流程中的等效准备步骤。
+- 运行真实服务验收前，先确认主干基线已部署，再按 [可运行 DDL](../sql/device_management_handoff.sql) 和 [运维说明](../../../ops.md) 执行等效准备步骤。

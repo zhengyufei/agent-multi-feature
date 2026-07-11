@@ -1,7 +1,7 @@
 # 设备管理本地接口验收报告
 
 - **Feature**：`zheng-device-management`
-- **验证日期**：`2026-07-10`
+- **验证日期**：`2026-07-11`
 - **验证性质**：本包证明本地 mock、协议契约、真实本地 HTTP 服务和 PostgreSQL 验收结果；不等同于生产部委联调。
 - **当前交付范围**：设备管理协议 `303-309`、`307` 的六类 `tstType`、设备管理 direct API 的调用方契约。
 - **回归范围**：安全设备注册 `308`、安全设备指令 `309`、统一入口 ACK、文件入口与 307 文件关联。
@@ -30,6 +30,8 @@
 - 307 的 `tstType=3/5/6`：当前没有真实导出器，系统持久化明确失败结果并返回 `tstProcRslt=-1`，不伪造文件或成功结果。
 - 最新本地服务证据：协议接收与 PostgreSQL 验收 `47 passed`、设备管理调用方契约 `5 passed`、真实加密 multipart `/file -> 307` 链路 `1 passed`。分别见 [接收验收](docs/acceptance-round17-receive/summary.md)、[调用方验收](docs/acceptance-round17-frontend/summary.md)、[Round 18 文件关联](docs/acceptance-round18-file-to-307/summary.md)。
 - 当前 direct API 已满足本 feature 的前端调用方契约；本 feature 不修改前端代码，也不验收 UI 展示语义。
+- 设备管理 direct API 保留主干的“本地持久化 + 按业务条件直报部侧”语义；本地状态、审计和文件记录不替代部侧上报成功，结果以实际接口响应为准。
+- [包内 DDL](sql/device_management_handoff.sql) 已收敛为纯 feature 增量：扩容 `object_id`、增加单例 key 唯一约束；不再包含建表、历史字段、基线约束或兼容检测。
 
 ## 详细解释
 
