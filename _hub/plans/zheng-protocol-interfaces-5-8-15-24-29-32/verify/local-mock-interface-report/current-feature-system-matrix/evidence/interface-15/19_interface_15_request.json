@@ -1,0 +1,12 @@
+{
+ "interface_no": 15,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-302-1783809208250264500",
+  "orgCode": "ORG-ACCEPT",
+  "ispCode": "ISP-ACCEPT",
+  "ctxCode": 0,
+  "reqMsgCnt": "{\"dataType\":2,\"dataSubType\":302,\"polyReqParams\":{\"reptPerd\":12,\"sycPerd\":12,\"reptNum\":100,\"sycNum\":100,\"perdType\":1}}"
+ }
+}

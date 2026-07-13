@@ -1,0 +1,12 @@
+{
+ "interface_no": 7,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-101-1783809208250264500",
+  "orgCode": "ORG-ACCEPT",
+  "ispCode": "ISP-ACCEPT",
+  "ctxCode": 0,
+  "reqMsgCnt": "{\"orderType\":2,\"orderSubType\":101,\"vulInfoRange\":\"eyJ0YXJnZXQiOiIxOTIuMC4yLjEwIn0=\",\"procTime\":\"20260705000000-20260706000000\",\"tskReqParams\":{\"tskType\":1,\"tskPriority\":1,\"tskSLA\":24,\"tskInfo\":\"acceptance warning task\"},\"targetList\":[{\"ip\":\"192.0.2.10\"}]}"
+ }
+}

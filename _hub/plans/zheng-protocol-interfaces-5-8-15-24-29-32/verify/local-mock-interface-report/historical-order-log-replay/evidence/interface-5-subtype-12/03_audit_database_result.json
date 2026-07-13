@@ -1,0 +1,50 @@
+[
+ {
+  "order_id": "1-12-1987677984040542208",
+  "route_type": 1,
+  "route_sub_type": 12,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "sign": "a2593b357e262cbedcc65548b7cb6fa18f90cf5893d5b461a41b325ca7e582ee",
+   "procTime": "20251110082535-20251111082535",
+   "vulRange": "b3JnVnVsSUQ9J0NWRS0yMDE4LTE1NDczJw==",
+   "orderType": 1,
+   "timeStamp": "1762734335",
+   "orderSubType": 12,
+   "vulTktReqParams": {
+    "tktInfo": "联调测试专用",
+    "tktVulNum": 1,
+    "dstTktRole": 1,
+    "dstVulStat": 7,
+    "procMethod": 1070,
+    "srcTktRole": 0,
+    "tktPriority": 1
+   }
+  },
+  "response_body": {
+   "orderID": "1-12-1987677984040542208",
+   "innerAck": {
+    "sign": "GzGuX/8zP1gQVl1Cp1Uh0cZoICUBRUZzQl+qzlhjfNKc0dXDTnqhgeb9l61bIxcboSOI35quZRj8ylN9QUsORDkcM+kiffALwQsHGJt2/+c8sAltOKYKcH++B4+HGbq9PYrGnW4qJUYuUn+KaYtnG1W25x3dfq6ZSMRcAo/Ffp0V5kye9he06e4YoQ==",
+    "ackMsg": "malformed vulTktReqParams.tktSLA",
+    "orderType": 1,
+    "timeStamp": "20260711161656",
+    "statusCode": 7,
+    "statusText": "参数解码错误",
+    "orderSubType": 12
+   },
+   "rspMsgCnt": "hoW2IHU3AM3vGm9CuA3zA44xlJrUa5oUMsE09QSnjWR87vZvx8XR1UGH5tajB2IeL0A3fKrZXCoLgH9tJCh85MAQtpovVb+Jr5tBun2KuddQccxgl9b77Jeur36NUCNCPBgawKQynLztIhMo6Bp9EodqgQzzwXB8Ac7dyqSlId34lH/XQPawwngNLdOFjWmL7JWADT1yw3/rCTEbX/xBOxCWYGZ104Z0QB86IgsBSiUpjKq2v4YdVOfy/nvIJyoG/25qZHHWrlgc8e/Hi/q/zb2q2UTCoIl0/iH1EJSmCxMAXjiHQ+ng2owLEYUf8HmHdX9MaDwwj+zmU1CHUDlErL49lEg6Xvs6667kbUEgwzlr9gJYeHEdSMkixHSFzVtlUTkvlxB1RuexBd3HgleFL6IXFW0061qBADetQvRYj3U4LK3IIsfR7qJ6Fm37PoDoobz5Sbh8lg0IOAI7q6+VARGZMnS9bGqh6k/ooe+C",
+   "statusCode": 7,
+   "statusText": "参数解码错误",
+   "responseHeaders": {
+    "x-enc-key": "MzI0YjgwNzBhOGRjZmQxNzM2YzAxNmFlMjkwMzYwZjg5ZjE3ZGFmNTY2ZTU1OGRjZTViMWMxMzBmZmI0NzVjNzI1MDQ3NWIwYjE0OTg1ZjM1YmE2YzU5NzhmYTM4NDhlMzM0ZmUyMGU3MDA0NmQ2ZTcyNzQyZDJhOTE5Zjc1Y2Q5MTBmNmNiNTY5N2Y0NDYzMTQ5ZjVmOGFkNmYwNzhkNGUwMmI1OTc2YzViZjQxMWZmN2ExMmZjMjAzM2YzNDk4YzllNzNkZDhiZDA2MDAxZWJkMGY4YTYzN2YwMGIzNGVjNDM5YmZmMGNjMDM3NWVkNTM4NmNlZWUyOTY2NjkyMA==",
+    "x-enc-key-g": "MWRmYzZmMjlmZTYzMzJhOGViMzUxZDE2ZDhiM2FmYmUyM2MwNThmNjg2NzMxMTBiZmQ0OGZkYmZmN2Q4ZjY1MzdkMjU2OTliYjIwMjhiYjM4Y2NlNzcwNzcyZGVhMmQ2YWUyY2VkYjAxY2Q3OTNhYjRhNmRkOTkxOWNmMzg2ZDA1MWE5NWU0NGM4ODkzNzNlODk0NTIxNGY5NDQyNDZmZjM0YjBjZjM5ZTg2NTlhNzkwZWZhN2EzNDljYjBhNTU2M2RiMTg4MTFlM2RjNmVjNzNiZTUwMTIyNmFhMzY2NGU0M2I5YTRjNTk0ZjllNWYwNmE4MzIyYWFkNjk0MzQ4Nw==",
+    "x-enc-nonce": "NRp/m8poDdY9Yvzb",
+    "content-type": "application/json",
+    "content-length": "590",
+    "x-enc-auth-tag": "OfKiDmedMpmmt4oCYvRQLg=="
+   }
+  }
+ }
+]

@@ -1,0 +1,12 @@
+{
+ "interface_no": 31,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-305-1783809208250264500",
+  "orgCode": "ORG-ACCEPT",
+  "ispCode": "ISP-ACCEPT",
+  "ctxCode": 0,
+  "reqMsgCnt": "{\"dataType\":2,\"dataSubType\":305,\"logInfoReqParams\":{\"logReqSeq\":1,\"logReqNote\":\"acceptance log\",\"dataFileID\":\"2-306-1783809208250264500\",\"numLogs\":1,\"logInfo\":[{\"timeStamp\":\"1783274400\",\"devHash\":\"platform-1783809208250264500\",\"loginAccount\":\"system\",\"logID\":\"LOG1783809208250264500\",\"logType\":1020,\"logLvl\":3,\"opCode\":1,\"opRslt\":0,\"hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"chainHash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}]}}"
+ }
+}

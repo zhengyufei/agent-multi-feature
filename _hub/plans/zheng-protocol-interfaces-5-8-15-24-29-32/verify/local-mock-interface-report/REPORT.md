@@ -5,7 +5,7 @@
 - 验证性质: 本地 mock / contract / fixture 自证，不等同生产部委联调。
 - 当前 feature 交付接口: 5/6、7/8、15、24、29、30、31、32。
 - 重构影响回归接口: 16、17-22、23、25、26、27、28、33，以及 unknown subtype 399。
-- 打包说明: 本目录已包含引用文档副本，见 [前后端联调文档](FRONTEND_INTEGRATION_GUIDE.md)、[运维接口说明](OPS_INTERFACE_GUIDE.md)、[本地 Python 测试环境](docs/local-python-env.md)、[Apifox 历史回放线](historical-apifox-replay/README.md)、[协议解析文档](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) 和 [acceptance summary](docs/acceptance-summary-20260709_003256.md)。
+- 打包说明: 本目录已包含引用文档副本，见 [前后端联调文档](FRONTEND_INTEGRATION_GUIDE.md)、[运维接口说明](OPS_INTERFACE_GUIDE.md)、[本地 Python 测试环境](docs/local-python-env.md)、[Apifox 历史回放线](historical-apifox-replay/README.md)、[第三条线测试验收报告](historical-order-log-replay/ACCEPTANCE_REPORT.md)、[当前协议全接口系统矩阵](current-feature-system-matrix/README.md)、[协议解析文档](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) 和 [acceptance summary](docs/acceptance-summary-20260709_003256.md)。
 
 ## 简说
 
@@ -42,6 +42,7 @@
 - acceptance-tests: `62 passed, 4 skipped in 0.27s`；跳过项均为显式 live integration 或 PG 环境用例。
 - vul/backend focused tests: `260 passed, 2 warnings in 3.60s`。
 - historical-apifox-replay: 独立 pytest 测试线 `5 passed in 0.06s`，标准库 runner 同步通过；不并入当前 feature 接口矩阵。
+- current-feature-system-matrix: 2026-07-12 fresh 运行 `4 passed`，场景内覆盖 10 个目标接口，结果 10/10；详见[评估报告](current-feature-system-matrix/ACCEPTANCE_REPORT.md)。
 - 本报告中的 success 用例均由本地 fixture / contract tests 验证到 `statusCode=0`；unknown subtype 399 验证到 `statusCode=1`。
 
 ## 详细解释

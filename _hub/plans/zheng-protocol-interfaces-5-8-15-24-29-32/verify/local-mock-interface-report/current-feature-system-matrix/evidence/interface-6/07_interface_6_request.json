@@ -1,0 +1,12 @@
+{
+ "interface_no": 6,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "1-21-1783809208250264500",
+  "orgCode": "ORG-ACCEPT",
+  "ispCode": "ISP-ACCEPT",
+  "ctxCode": 0,
+  "reqMsgCnt": "{\"orderType\":1,\"orderSubType\":21,\"vulTktRspParams\":{\"dstVulStat\":[1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],\"sucVulNum\":[1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],\"tktResult\":0,\"tktInfo\":\"acceptance product vulnerability callback\"},\"vulIdLst\":{\"idLst\":[\"PV-001\"],\"vulNum\":1}}"
+ }
+}

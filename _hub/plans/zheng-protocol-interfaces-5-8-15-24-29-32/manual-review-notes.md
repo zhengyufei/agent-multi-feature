@@ -2040,6 +2040,78 @@ review 结论：
 
 当前状态：本轮 URL/request/response 交付件已生成；完整 PostgreSQL API 集成、mock suite、acceptance suite 和多轮 review loop 按用户要求暂缓，等待交付件确认。
 
+## 简说（2026-07-11 补充）
+
+| 编号 | 疑问 / review 点 | 简短结论 | 等级 | 状态 | 详细 |
+| --- | --- | --- | --- | --- | --- |
+| R31 | 去年真实 `order.txt` 能否通过当前后端、本地 DB 做系统级重放？ | 第三条独立测试线最终 `10 passed, 3 failed`；接口 7、15、307 通过，接口 5 和 24 暴露真实兼容问题；生产代码未修改。 | P1 | 已记录，待产品/协议决策 | [看详细](#r31-historical-order-system-replay) |
+
+<a id="r31-historical-order-system-replay"></a>
+
+### R31. 去年真实 order 日志系统重放
+
+人工 review 目标：不使用 mock 明文，不修改生产代码，直接启动当前 feature 后端，连接本地 PostgreSQL，把老系统日志中的完整 `X-Enc-*` 头和加密外层报文 POST 到 `/api/ministry/receive`，同时核对 HTTP、审计和业务表。
+
+来源核对：
+
+- 原始文件：`D:/work/multi-feature_cheng/_hub/docs/order.txt`，只读未修改。
+- 大小：`46,333,559` bytes；SHA-256：`95f66648b5d13dde4d85185f2e290fa13b8bbb5705cfa167e33637d7bf3f2e35`。
+- 流式解析得到 `713` 条唯一完整加密请求；当前私钥可解密全部请求。
+- 当前 feature 可直接重放接口 5、7、15、24，并以 307 验证共享入口回归；接口 6、8、29-32 缺完整历史入站 body，只登记历史证据，不声明原样重放。
+
+系统实测发现：
+
+1. **P1，接口 5 历史兼容失败。** 子类型 11 的历史 `tktSLA` 为浮点 `1.0`，子类型 12 缺少该字段；当前实现强制必填且必须为 int，返回 `statusCode=7`，没有 `work_order` 落库。
+2. **P1，接口 24 历史兼容失败。** 去年 `2-309` 报文使用 `devHash/devIp`，当前实现要求 `engHash/reqAct`，返回 `statusCode=6` 和 `missing registerReqParams.reqAct`。
+3. **P1，数据库升级风险。** 初始本地库缺 `work_order` 4 列和 `task` 5 列，导致接口 5/7 返回 133；本地补列后接口 7 完整通过。`task` 已有库补列需要在生产手工 SQL 中单独确认。
+4. 接口 7 真实密文完成解密、验签、路由、HTTP 成功、审计 `responded` 和 `task` 落库。
+5. 接口 15 完成 HTTP、审计和 `policy_negotiation` 落库；307 完成共享入口和 `test_data_interaction` 回归。
+
+测试线 review 修正：
+
+- 长参数化 nodeid 原先可能被 48 字符截断到同一证据目录，已改为“可读前缀 + SHA-256 短后缀”，并增加回归测试。
+- 失败响应也会先归档审计快照和空业务表结果，再执行成功断言，避免失败用例只有 pytest 栈而没有业务证据。
+- SQL 值使用统一转义；业务表名只来自静态映射；普通 pytest 默认不连接真实服务/PG。
+- 307 的结论只写“共享入口和业务记录回归”，不夸大为接口 17-22 六类全部成功。
+
+最终验证：
+
+- 历史系统线：`10 passed, 3 failed`，3 个失败即上述生产兼容问题。
+- acceptance 全量默认回归：`70 passed, 11 skipped`；skip 为显式 integration/PG 开关用例。
+- `uvx ruff check .`：通过。
+- `git diff --check`：通过。
+- `vul` 生产仓 `git status --short`：为空，本轮生产代码零改动。
+- 独立交付包：`verify/local-mock-interface-report/historical-order-log-replay/`。
+
+## 简说（2026-07-11 全接口系统矩阵）
+
+| 编号 | 疑问 / review 点 | 简短结论 | 等级 | 状态 | 详细 |
+| --- | --- | --- | --- | --- | --- |
+| R32 | 项目组所说“改个 ID 就可以”能否覆盖本 feature 全部接口？ | 当前协议模板配套修改关联 ID 后，接口 5/6/7/8/15/24/29/30/32 系统测试通过；接口 31 因 aware datetime 写入无时区列返回 133。历史加密报文不能直接改 ID。 | P1 | 9/10 通过，接口31待修复 | [看详细](#r32-current-feature-system-matrix) |
+
+<a id="r32-current-feature-system-matrix"></a>
+
+### R32. 当前协议全接口 HTTP + PostgreSQL 系统矩阵
+
+人工 review 结论：
+
+1. “只改 orderID”不够。接口 5/6 要共享 19 位序列并保持 11→21 映射；接口 7/8 使用同一 `2-101-*`；事件、设备、日志和文件业务 ID 也要同步唯一化或保持关联。
+2. `order.txt` 中的历史加密报文不能直接改 ID，因为 orderID 参与签名；当前矩阵使用 `DEBUG=true` 下的当前协议明文模板，不冒充历史原始报文。
+3. 接口 5、6、7、8、15、24、29、30、32 均实际通过本地 HTTP、审计和业务表断言。
+4. 接口 31 完成解析和 handler 路由，但生成带 UTC 时区的 datetime 后写入 `TIMESTAMP WITHOUT TIME ZONE`，asyncpg 返回 `can't subtract offset-naive and offset-aware datetimes`，协议 `statusCode=133`，`ledger_log` 为空。等级 P1。
+5. 接口 32 在接口 31 失败后仍继续执行并成功写入 `file_transfer_record`，证明矩阵没有因前一项失败而漏测后续接口。
+6. 接口 24 使用本地 DB 最小设备前置。接口 23 注册路径另行发现 `eng_type` 整数写入字符串列的问题，等级 P2，但它不属于本 feature 的 10 个目标接口。
+7. 本地库必须具备 `work_order`、`task`、`ledger_log` 当前模型字段；未执行 feature DDL 时接口会返回 133。最终运行已保存 schema 前置证据，但不代表生产库已执行。
+
+review 对测试本身的修正：
+
+- 首轮错误要求入站接口 6 填写 `report_order_id`；核对后确认接口 6 已正确更新完成状态和 `response_payload`，`report_order_id` 属于页面主动发送路径，测试断言已修正。
+- 接口 23 准备失败后不修改生产代码，改用显式 DB 前置隔离验证接口 24。
+- 场景改为收集全部接口失败后统一判定，确保接口 31 失败不会跳过接口 32。
+- 每个接口均先写 request、response、audit、business evidence，再执行成功断言，避免失败时丢证据。
+
+最终交付包：`verify/local-mock-interface-report/current-feature-system-matrix/`。
+
 <a id="r30-ministry-replay-log-unredacted"></a>
 
 ### R30. 部委接口日志取消脱敏并支持重放
@@ -2069,3 +2141,156 @@ Git 历史核对结论：
 - Ruff：通过。
 - 脱敏残留扫描：未发现 `<redacted>`、`payload_keys`、字段白名单或 `bodies omitted`。
 - `git diff --check`：通过，仅有工作区既有 LF/CRLF 提示。
+
+## 简说（2026-07-11 接口 31 协议时间修复）
+
+| 编号 | 疑问 / review 点 | 简短结论 | 等级 | 状态 | 详细 |
+| --- | --- | --- | --- | --- | --- |
+| R33 | 接口 31 的 Unix 时间戳为什么无法写入本地生产脱库，应该修改协议、数据库还是代码边界？ | 原始协议要求 UTC/GMT Unix 秒；本地 PG 的 feature 表均为无时区列，并以北京时间墙上时间保存。新增集中双向转换后，接口 31 HTTP、ACK、审计和 `ledger_log` 全部通过，矩阵提升为 10/10。 | P1 | 已修复 | [看详细](#r33-interface-31-protocol-time-boundary) |
+
+<a id="r33-interface-31-protocol-time-boundary"></a>
+
+### R33. 接口 31 协议时间与数据库时间边界
+
+协议核对：
+
+- 原始规范 PDF 第 89 页表 12 将 `timeStamp` 定义为从 `1970-01-01 UTC/GMT` 开始的 Unix 秒级字符串。
+- PDF 第 113 页表 53 将接口 31 `logInfo[].timeStamp` 定义为必填的日志发生时间。
+- 整理后的接口 31 示例使用 `"timeStamp": "1661256723"`，因此测试值 `1783274400` 合法，不应修改为 `yyyyMMddHHmmss`。
+
+本地 PostgreSQL 核对：
+
+- public schema 中有 132 个 `timestamp without time zone`，只有 `warning_asset.create_time/update_time` 两个 `timestamptz`。
+- 当前 feature 涉及的 `work_order`、`task`、`policy_negotiation`、`detection_tool`、`platform_event`、`device_status`、`ledger_log` 和 `file_transfer_record` 时间字段全部不带时区。
+- 数据库 session timezone 为 `Asia/Shanghai`。用 `task.api_time_stamp` 与 `dispatch_time` 交叉验证，370 条可比较记录中 364 条按北京时间解释可在 60 秒内匹配，按 UTC 解释匹配数为 0。
+
+修复设计：
+
+1. 协议 Unix 秒先按 UTC aware datetime 解析。
+2. 写入现有无时区列前，显式转换为 `Asia/Shanghai` 并移除 `tzinfo`，不依赖服务器本地时区。
+3. 从数据库构造接口 31 出站报文时，将 naive datetime 显式解释为 `Asia/Shanghai` 后还原 Unix 秒。
+4. 当前协议时间使用 `datetime.now(timezone.utc)` 生成；数据库当前时间通过同一边界转换为北京时间 naive datetime。
+5. 不修改数据库结构，也不处理当前 feature 之外的全局时间模型。
+
+代码范围：
+
+- 新增 `app/integrations/ministry_conn/protocol/time.py` 集中维护双向转换。
+- `data_transfer_service.py` 的接口 31 入站时间使用协议到数据库转换。
+- `platform_log_report_service.py` 的接口 31 出站时间、周期和上报时间使用集中转换。
+- `ledger_log.py` 的接口 31 日志创建时间使用明确的数据库时间转换。
+
+验证证据：
+
+- 时间转换和接口 31 定向测试：`6 passed`。
+- backend 全量：`502 passed, 8 skipped`。
+- acceptance 默认回归：`73 passed, 12 skipped`。
+- 最终真实 HTTP + 本地 PG 矩阵：`4 passed`，覆盖 10 个目标接口，10/10 全部通过。
+- 接口 31：HTTP 200、`statusCode=0`，`ledger_log.time_stamp=2026-07-06 02:00:00`，协议输入仍为 `1783274400`。
+- Ruff：通过；`git diff --check`：通过。
+
+## 简说（2026-07-12 第三条线验收报告）
+
+| 编号 | 疑问 / review 点 | 简短结论 | 等级 | 状态 | 详细 |
+| --- | --- | --- | --- | --- | --- |
+| R34 | 老系统 `order.txt` 真实密文第三条线能否作为当前版本的历史兼容验收依据？ | 最新重跑 `10 passed, 3 failed`；接口 7、15、共享 307 通过，接口 5 子类型 11/12 和接口 24 失败。测试工具链通过，但“去年报文全部原样兼容”总体判定为 FAIL。 | P1 | 已出具独立验收报告 | [看详细](#r34-third-line-acceptance-report) |
+
+<a id="r34-third-line-acceptance-report"></a>
+
+### R34. 第三条历史 order 日志系统重放验收
+
+验证基线：当前 feature 后端、`ENV_FILE=.env.dev.local`、`SCHEDULER_ENABLED=false`、本地生产脱库 PostgreSQL、本地 Redis，真实 HTTP 入口为 `POST /api/ministry/receive`。
+
+最新运行结果：
+
+- 原始 `order.txt` 指纹保持不变：`46,333,559` bytes，SHA-256=`95f66648b5d13dde4d85185f2e290fa13b8bbb5705cfa167e33637d7bf3f2e35`。
+- 解析与库存测试 6 项通过，schema 前置检查 1 项通过。
+- 真实 HTTP 重放场景中，接口 7、15、共享 307 通过。
+- 接口 5 子类型 11/12 均返回 `statusCode=7`，inner ACK 为 `malformed vulTktReqParams.tktSLA`，没有 `work_order` 业务记录。
+- 接口 24 返回 `statusCode=6`，inner ACK 为 `missing registerReqParams.reqAct`。
+- pytest 最终为 `10 passed, 3 failed in 6.66s`；失败是历史字段兼容问题，不是测试脚本、网络、解密、验签或数据库连接异常。
+- 接口 6、8、29、30、31、32 因历史日志缺少完整入站请求体，第三条线标记 NOT RUN，不写成 PASS。
+
+验收边界：当前协议模板全接口矩阵 10/10 与历史报文兼容性 FAIL 是两项不同结论；前者证明当前模板可运行，后者证明去年接口 5/24 报文不能无需调整地原样重放。
+
+独立交付件：`verify/local-mock-interface-report/historical-order-log-replay/ACCEPTANCE_REPORT.md`。
+
+## 简说（2026-07-12 当前十接口扩展评估）
+
+| 编号 | 疑问 / review 点 | 简短结论 | 等级 | 状态 | 详细 |
+| --- | --- | --- | --- | --- | --- |
+| R35 | 如何基于第三条测试线和 `order.txt` 扩展验证当前 feature 的 10 个接口？ | 历史密文保持只读；复用真实 HTTP/审计/DB 验证方法，使用当前协议模板和联动生成 ID 补齐十接口。fresh 运行 10/10，通过且未修改生产代码。 | P1 | 已完成评估报告 | [看详细](#r35-current-feature-expanded-matrix-report) |
+
+<a id="r35-current-feature-expanded-matrix-report"></a>
+
+### R35. 基于第三条线扩展的当前十接口评估
+
+范围澄清：该矩阵不是修改 `order.txt` 历史密文。历史 orderID 参与签名和加密，且日志缺少接口 6、8、29、30、31、32 的完整入站请求，因此历史原样重放和当前协议扩展矩阵必须保持两条独立结论。
+
+数据方法：
+
+1. 复用第三条线的真实 `/api/ministry/receive`、统一审计和 PostgreSQL 业务表验证方法。
+2. 从当前 `RECEIVE_CASES` 深拷贝 10 个协议模板，不手写另一套业务报文。
+3. 每轮生成 19 位序列；5/6 共用序列并保持 11→21，7/8 共用完整 `2-101-*` orderID。
+4. 联动更新 eventID、设备 hash、logID、dataFileID、fileID 和 objectID，避免只改 orderID 造成伪闭环或唯一键冲突。
+5. 每个接口均保存 request、response、audit 和 business 四类证据，并收集全部失败后统一判定。
+
+本轮结果：序列 `1783809208250264500`；构造器 3 项和系统场景 1 项共 `4 passed in 5.02s`。接口 5/6/7/8/15/24/29/30/31/32 均为 HTTP 200、`statusCode=0`、审计 `responded`，业务查询各返回 1 条记录。
+
+问题闭环：早期矩阵发现接口 31 将 UTC aware datetime 写入 PostgreSQL 无时区字段时返回 133。既有修复在协议/数据库边界执行 UTC → `Asia/Shanghai` naive 转换，并支持反向还原 Unix 秒；本轮 `ledger_log.time_stamp=2026-07-06T02:00:00`，接口 31 通过。
+
+边界：29–32 证明当前后端入站处理和落库，不代表省侧主动外呼部侧；32 只验证 306 元数据；历史 5/24 兼容失败仍保留在第三条线报告中。
+
+交付件：`verify/local-mock-interface-report/current-feature-system-matrix/ACCEPTANCE_REPORT.md`。本轮未生成 ZIP。
+
+## 简说（2026-07-13 时间语义复核）
+
+| 编号 | 问题 / review 点 | 简短结论 | 等级 | 状态 | 详细 |
+| --- | --- | --- | --- | --- | --- |
+| R36 | 测试 PG session 为 UTC，接口 31 单独按北京时间写入 `ledger_log`是否错误？ | 不能用测试库的空表推翻本地生产脱库的数据证据：371 条任务中 364 条仅在按 `Asia/Shanghai` 还原协议 Unix 秒时匹配，按 UTC 匹配为 0。但测试环境的 DB 默认为 UTC，与生产脱库语义存在环境漂移风险，上线前必须做接口 31 实测。 | P1 | 待测试环境闭环验证 | [查看详细](#r36-time-semantics-cross-environment-audit) |
+
+<a id="r36-time-semantics-cross-environment-audit"></a>
+
+### R36. 本地生产脱库与测试 PG 的时间语义交叉审计
+
+协议事实：原始规范将 `timeStamp` 定义为 UTC/GMT Unix 秒级字符串；接口 31 的 `logInfo[].timeStamp` 是日志发生时间。
+
+本地生产脱库证据：
+
+- 使用 `task.api_time_stamp` 的 10 位 Unix 秒与 `task.dispatch_time` 交叉比对，共 371 条可比较记录。
+- 364 条在 `UTC -> Asia/Shanghai -> naive timestamp` 后与 `dispatch_time` 相差不超过 60 秒；按 `UTC -> naive timestamp` 解释的匹配数为 0。
+- 结论：该脱库中的业务无时区时间存量按北京时间墙上时间解释。接口 31 在 `protocol/time.py` 做 UTC 与 `Asia/Shanghai` 的显式双向转换，与该存量语义一致。
+
+已严格确认的现存北京时间无时区字段：
+
+| 表 / 字段 | 确认方法 | 现存证据 |
+| --- | --- | --- |
+| `task.dispatch_time` | 与同行 `api_time_stamp` 的 Unix 秒进行双时区对照 | 371 条可比较，364 条按北京时间在 60 秒内匹配，按 UTC 匹配 0 条 |
+| `task.update_time` | 与同行 `api_time_stamp` 的 Unix 秒进行双时区对照 | 95 条可比较，93 条按北京时间在 60 秒内匹配 |
+| `ledger_log.time_stamp` | 接口 31 系统矩阵使用已知协议 Unix 秒 `1783274400` 与落库值对照 | 当前库有 3 条验证记录，均为 `2026-07-06 02:00:00`；对应 UTC `2026-07-05 18:00:00` / 北京 `2026-07-06 02:00:00` |
+| `ledger_log.create_time` | 接口 31 创建路径显式调用 `ministry_db_now()` | 函数从 UTC 显式转为 `Asia/Shanghai` 后写入；已有 3 条接口 31 验证记录 |
+
+其他表或字段在当前本地库没有可与原始 Unix 秒一一对照的证据；它们不应被标记为“已确认北京时间”。
+
+VPN 测试库证据：
+
+- 以 `postgres` 连接时 `SHOW TimeZone` 为 `Etc/UTC`。
+- `task` 、 `work_order` 、 `policy_negotiation` 、 `device_status` 、 `file_transfer_record` 、 `test_data_interaction` 等表的部分无时区列配置了 `CURRENT_TIMESTAMP` 默认值；如果 INSERT 真正省略该列，它将依该连接的 UTC session 生成 UTC 墙上时间。
+- `platform_event.create_time` 即使配置了默认值，现有记录仍为 NULL，证明 ORM/SQL 路径可显式写入 NULL，不能仅依赖 schema 默认值推断实际语义。
+- 测试库 `ledger_log` 为 0 行，且大部分本 feature 业务表为 0 行；无法用现有测试数据证明接口 31 时间语义。
+
+写入路径分类：
+
+| 表 / 字段 | 当前主要写入方式 | 时间语义结论 |
+| --- | --- | --- |
+| `ledger_log.time_stamp` 及接口 31 产生的创建/上报时间 | `protocol_epoch_to_db_datetime()` / `ministry_db_now()` | 显式北京时间 naive datetime |
+| `task.dispatch_time/report_time` 、UI 路径的 `create_time/update_time` | `datetime.now()` | 依赖后端进程时区，代码未统一设置 |
+| `work_order` 创建/更新/上报时间 | `datetime.now()` 与 DB 默认值混用 | 依赖具体路径 |
+| `policy_negotiation` 、`device_status` 、`file_transfer_record` 、`test_data_interaction` 、`platform_registration` 创建时间 | 主要依赖 DB `CURRENT_TIMESTAMP` | 依赖实际连接 session；VPN 测试库默认为 UTC |
+| `report_file_record.upload_time/report_time/create_time` | API 显式 `datetime.now()` | 依赖后端进程时区 |
+| `platform_event.create_time/update_time/report_time` | DB 默认与显式 `datetime.now()` 混用 | 依赖具体路径；测试库已见 NULL 反例 |
+| `warning_asset.create_time/update_time` | `timestamptz` | 绝对时间，不存在 naive 语义歧义 |
+
+风险与结论：
+
+- 不能因为 VPN 测试库的查询 session 是 UTC，便直接把接口 31 的北京时间转换判定为错误；该转换的依据是生产脱库存量与协议时间戳的交叉证据。
+- 但环境之间没有统一时间语义，是真实的上线风险。上线前应在 VPN 测试环境发送一条可追踪的接口 31 报文，核对 `ledger_log.time_stamp` 与输入 Unix 秒的双向还原。

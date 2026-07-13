@@ -1,0 +1,50 @@
+[
+ {
+  "order_id": "2-302-1783809208250264500",
+  "route_type": 2,
+  "route_sub_type": 302,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "dataType": 2,
+   "orderType": 2,
+   "dataSubType": 302,
+   "orderSubType": 302,
+   "polyReqParams": {
+    "sycNum": 100,
+    "reptNum": 100,
+    "sycPerd": 12,
+    "perdType": 1,
+    "reptPerd": 12
+   }
+  },
+  "response_body": {
+   "orderID": "2-302-1783809208250264500",
+   "innerAck": {
+    "sign": "GEZsPQGw5vgkE0JI7nJ8NWYueM2DJHzz8G10VW/8Zgc2d64hJA52kozs/gUIfXt9U1Ar6QvteMcbCOj+T9yZ0JvZd+Bvd3RU10FFPn9vo/vP5fKr95yeDYxzvqWGwfsLoHORVDvlPv7eTcRhpQTEn6wxkkjO9zhDo9pe795RpPMnjg==",
+    "dataType": 2,
+    "timeStamp": "20260711223331",
+    "dataSubType": 302,
+    "basicRspParams": {
+     "sycNum": 100,
+     "reptNum": 100,
+     "sycPerd": 12,
+     "perdType": 1,
+     "reptPerd": 12
+    }
+   },
+   "rspMsgCnt": "ASXM8fdI+ByOr9a50hs0xnf+vLelo5UDFhwakTzLy2xgR8XX267wgI1B76vGtBS5GJGSd7aH+55Xja+8UNAyBiPFEA0WNFLtpzwFCu7b8gTEb3c5aB184D3lw1e/qarBhSxCA9nZ8erWIdeR09WzwZrlG4hL3SJRKeMDuQHeuTfw8mFJEDf3/o5aU0XJwW4Q8ppoy2r/KKwutZM2UOSC65ONtd9SKY3nPcgmYp/N6p7VrOaAahwxLupFCzLDZX9xma6DqDYNXbNLqm7OCsI6VaBfMTvQGGtyw7QbOHYfv9U5c3PGxK13PCnDP6pmlYGilgDQ6bvpn8bFzAgYv2in7cfkj/7rAKyZtk1WaqrytExkkeJANCC+7AzNrh7g/aUbWbhZzsCpi79dKhjWdWZ4YUHKYzOKJZTbm3tjn8/InMawN7LKT/Suh2k54+LKTMjNjKvLo4BGW1SGnf2TpcTV",
+   "statusCode": 0,
+   "statusText": "success.",
+   "responseHeaders": {
+    "x-enc-key": "YjFlNDc4ZWUxN2Y4YjRmNjExNTdiZDQwOWQ0OTdlZDMxMzhhODM4ZTMxMzEyMzQ3MmUzMTc4ZmRlZWZlODQ2YzMwZDUxOGE3ZWFmN2NiMGU1MGYxZTIyZDJiY2IxZDg0NGE4ZTdlYzMwZTEyYzExY2M0OWE3YmE4MDJlMjFlZTJkODViY2NiZWJlMTg4ZWVkYTUwODg5ZjQ1YWZlOWJmMmNhZDkwNzM3MjRiM2E1YjQzNDlmODFiYTQ5YjgyNGY0OWFmODZjNDAzNWM3ZmM4MmJjMjY5ZDZlOTM3YjdiMmZkYTdjOGMzMGI2MDM5MTA0YzM5YzgyODZjYWRkNjAyYQ==",
+    "x-enc-key-g": "YmVjOWM4ZmM5MGRhMDNiMmE2OTE1ZTEyYmY2NWUxYWViMTFhOGUzMGFjYTM5YmRjYWFmMDNkZDUxNzQ5MDg0Y2YyYWE3ODBhMDJjYmNlYTg1NWE1YzRkMDU2MjgwOTk0MTVmY2VjOTBlMTQwNTMyOWU5NDA2MWE5MDhlMmY3NWYwNzgzZjQyYTBhNjM0MWI2NTMyZjczODZjMzhhNjczZjg2OGE4NTRiMWE0MjgyMjc4ZTNhZjM0N2EzMDJiY2IyNDU3ZWY4NTAzYzkzMzUzYTg1ZDRkYmM1MTg1NjQwNDVkZDY1MDMwZWI2NGUxNDA4MmFmMDgwZGZhNzllZjY5ZQ==",
+    "x-enc-nonce": "KabJCOtk5FaNpiLl",
+    "content-type": "application/json",
+    "content-length": "561",
+    "x-enc-auth-tag": "VMKqNrdqRP0YZKFo/0feyg=="
+   }
+  }
+ }
+]

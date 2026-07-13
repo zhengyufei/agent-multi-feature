@@ -1,0 +1,21 @@
+[
+ {
+  "id": 10,
+  "order_id": "2-304-1783809208250264500",
+  "dev_hash": "platform-1783809208250264500",
+  "dev_type": 1,
+  "dev_ip": "192.0.2.20",
+  "token": null,
+  "dev_info_obj": {
+   "status": "online"
+  },
+  "monit_data_obj": {
+   "cpu": 10
+  },
+  "net_traffic_obj": {
+   "in": 1,
+   "out": 1
+  },
+  "create_time": null
+ }
+]

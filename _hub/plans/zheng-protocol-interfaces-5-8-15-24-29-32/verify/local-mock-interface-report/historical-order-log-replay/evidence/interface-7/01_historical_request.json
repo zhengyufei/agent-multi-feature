@@ -1,0 +1,24 @@
+{
+ "interface_no": 7,
+ "purpose": "预警任务下发",
+ "source_path": "D:\\work\\multi-feature_cheng\\_hub\\docs\\order.txt",
+ "source_line": 2191,
+ "source_timestamp": "2025-12-22 08:37:56",
+ "content_sha256": "4153629f3b4263e7d20784f30ebcc6317ede94260365b18938b08f5bf8dfb78e",
+ "headers": {
+  "X-Enc-Key-G": "",
+  "X-Enc-Nonce": "QAeOu6WvbtExDb5M",
+  "X-Enc-Key": "NjMwZjIxZmFmZDViNjY1OGMyZmI0MTZhM2RlNDQzMjk3ZTVkNDk2ZDg2ODEzZjA5M2Q0OGJiOTI0MDE4OWZhODcwNzgzNGQxNDMwYmM5ZmUyODgyMzIzZWRlODBiODYxYWVmMDliZDJhMWE1MDRlMjhlY2YyMDQ0MmMzYWU2NDVkNjU2NmRkOWI2NDJhZmUzYjk2OWM4MDllYmI1ZWViMjg4ZWI3M2ViYjczMTc4NGIyYjJiODVkMDA3ZDAwNzMzM2NhZDFjZjQ4YjkzYWM4OWJlNTQ3OGE0OGNlNDNiN2IzZDNhMjY5MjU2YjYzZTljNmRmZTJjOGY3ZjgwMDAzNg==",
+  "X-Enc-Auth-Tag-File": "",
+  "X-Enc-Auth-Tag": "cfOtIHW8hIfKOQVHZIpLIw==",
+  "Content-Type": "application/json"
+ },
+ "body": {
+  "fileChunk": null,
+  "orderID": "2-101-2002901443840909312",
+  "ispCode": "cu_zx",
+  "orgCode": "000000",
+  "ctxCode": 5,
+  "reqMsgCnt": "eypOd8aI9V47/eMJg7ZJSvnqvZCcZpq1wAaXXMvBd2OcXTBhAPBgVbfmEhQyN5S4bnWFa4PIkIRWUf1vjTA9TS2PViXpEpiyqZXvBdaLCdnNR8c/1p6Dk0Ce35eNliBYgC7Aptgo78vZtr/FtSMM0ezhqN1Fz1p537xvaXGztuqbnVCS2lQ7blAjpGJx2aViZtxxYftY4Teikho97CXKRHOofJYXSUXPWTGg8aurc05208I7NmLT4Qsj4LlH507QOTAqBlMRlrXpsXReln/3lS5iR866wvqFXjlrQQDQp4Ng7p5/dhgNpSKpl3KxO+HYK5KD6acbI3XoZyLUSB2KSZh0Y4pQQup855Vj+eYYZYrs7sznEg4meeNUHU+gvnTOaPCque5Y7XNbMO5LjjemsPSRY7K9Yyg/Jci2VKI0qIs0MTJo0j+TUTaJki905Or+XNvgKTBhcEGLm3rdO4+wDVkpSEzJVZQoKhdNPt3273Ja8atKA5yR4mokgWLCqI9RyYJz1SPhA9FFNcMxgrPLEkPaw5kG6pK/0Y6bk9WfDORFFxl02is29Whcnl0rEbuX2ZrF9pb7nmfJiEE/gO+S34RIw6Rb2Qow5sjo9yEYP/9U9T1LG6gS2RIO8X79/9TUb3pj6v2cqqZ7tkaFJe7qXpjOXeYTPDhwSVEkqEhU8rU3Cyi6HZYISor59ydiCYK9K6BxctJSYAmpizMmy9dNZK/hdBglkLY03qAF+pimfRKOOyTkzlJ/mcO9rvMhy/hrJ3EHWDeEUcLypC4AgcuNwvXsA4OmC2Mj9Dg="
+ }
+}

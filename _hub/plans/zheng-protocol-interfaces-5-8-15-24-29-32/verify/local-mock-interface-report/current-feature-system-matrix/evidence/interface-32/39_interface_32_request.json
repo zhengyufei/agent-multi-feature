@@ -1,0 +1,12 @@
+{
+ "interface_no": 32,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-306-1783809208250264500",
+  "orgCode": "ORG-ACCEPT",
+  "ispCode": "ISP-ACCEPT",
+  "ctxCode": 0,
+  "reqMsgCnt": "{\"dataType\":2,\"dataSubType\":306,\"data\":{\"fileInfoLst\":[{\"fileID\":\"file1783809208250264500\",\"fileName\":\"platform-log-1783809208250264500.tar.gz\",\"svcType\":11,\"dataType\":\"file\",\"objectID\":\"LOG1783809208250264500\"}]}}"
+ }
+}

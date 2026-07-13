@@ -1,0 +1,56 @@
+[
+ {
+  "order_id": "2-305-1783809208250264500",
+  "route_type": 2,
+  "route_sub_type": 305,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "dataType": 2,
+   "orderType": 2,
+   "dataSubType": 305,
+   "orderSubType": 305,
+   "logInfoReqParams": {
+    "logInfo": [
+     {
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "logID": "LOG1783809208250264500",
+      "logLvl": 3,
+      "opCode": 1,
+      "opRslt": 0,
+      "devHash": "platform-1783809208250264500",
+      "logType": 1020,
+      "chainHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "timeStamp": "1783274400",
+      "loginAccount": "system"
+     }
+    ],
+    "numLogs": 1,
+    "logReqSeq": 1,
+    "dataFileID": "2-306-1783809208250264500",
+    "logReqNote": "acceptance log"
+   }
+  },
+  "response_body": {
+   "orderID": "2-305-1783809208250264500",
+   "innerAck": {
+    "sign": "W1H8U5DGCliV5p5Bm2+6kXD3Xa0Pj/lNApsBPXuX3z4E722cLfTnY/vmjc9oe/8mkVQfP2JbsdoH8SqEO5RY6gZ4DcsKQxeeO3ntBoNcZgewpYUys4uuN8NEDY4qRsK+J3n0Io03/28PHK/gABaytso0hH2TQyLkEDn6FoX0pj+wzQ==",
+    "dataType": 2,
+    "timeStamp": "20260711223332",
+    "dataSubType": 305
+   },
+   "rspMsgCnt": "uqK7kfbzBiDIdPZGeI0wdNIMWPW7/9NUgh72D4IJqeLRrDrgKV+2hblypeasb5NXs74oo1KTvUn5BkHcSD0DqzXDrbOz1qnUeq1dLNB8nOn9XRjSqYLsXAGK5c0ELMZSMonBYxY5B3MJxhq911BqGJVamLjs7EP2WkSvEzwBQrHUa7DOQZ6ESPhE/nrEJXsYgMIyc3cBgejyIaZ+Kju7VTSLH5YuFlzy7w1aRlbIy0br9w7Skul4g8MppooS0rmD5UuGKQeSwiPO8v27AtkTFKUmaP824qTNLuqCI9oNZlMP10c1ly7maTNeAkWqt03jNo6V29IisXkL2mbCa1g=",
+   "statusCode": 0,
+   "statusText": "success.",
+   "responseHeaders": {
+    "x-enc-key": "ZGQ5ZTAwMDg4NTg0NzUyZmJkMDA0ZTIyOWI4OTU4ZTNhOGJjZGMyYzU1M2U1YWIyN2YzMWNkNGEyMDFhYmE3MTQxZGFhMGQxZWZjYzg5OGJiOWViYmRhMzY4MWQ0MzQxYTI4YTA1MjlmZDQxMDg3OTkxZDE1YjM2Y2QwZTVmNjE0ZjFlMzA3NWJkNjM4ZmM2ZjVmZWQ1NzgxZmM2ZDgzNDQ5YTBkNDg1NzQxYzY2MWI1YjNlYzM2MWUwMTRlMWE3NmFkODNlOWYzYTViNmM5MTA4NWJmZTk4NDU5MTBlMmFjNzQ4NTliMmI0MTRmOGI3OTllOGM1Y2VlZTU5MzQ2Mg==",
+    "x-enc-key-g": "ODRlMjM2ZjA2NDE4NmExYzYzNzdhNWJmMWQxZTkyMjQ3MjA2ZmI3NGU0MWIyOGNhMTgwODA3ODQ0YzYyMzU0YTZiYTJjNmY2MTYzNTU3OTE4MDU3NzBlZDRhMjY3MDIwNGVkZjdmNjBkNmU3OWI1NGU5YTA0NmMzZWNmOWE4MmU3OTg2NjEyZWE4YTBjZGUwMmIxZjA4ZGI3ZDhmZTJhM2YxNDM1YTEwMmNjOTI0ODM3YzBlODBlZTFjZjYzNWIwMmIxMmRkZWEzMWE4OTI4YTI5ZTQ5YWI0NjlmMWM5ZjBlNGVjODVkNDk3NGVmMmUxMDcyZDcwZmI4NDYwOGQzMg==",
+    "x-enc-nonce": "3eR9uvLiSSrJDRlc",
+    "content-type": "application/json",
+    "content-length": "433",
+    "x-enc-auth-tag": "ZDMMgugdTRth6gyc7rU0Fg=="
+   }
+  }
+ }
+]

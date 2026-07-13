@@ -1,0 +1,12 @@
+{
+ "interface_no": 8,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-101-1783809208250264500",
+  "orgCode": "ORG-ACCEPT",
+  "ispCode": "ISP-ACCEPT",
+  "ctxCode": 0,
+  "reqMsgCnt": "{\"orderType\":2,\"orderSubType\":101,\"vulInfoLst\":{\"vulNum\":0,\"comVulLst\":[]},\"tskRspParams\":{\"tskProcIndication\":0,\"prcVulNum\":0,\"prcPwNum\":0,\"toPrcAstNum\":1,\"prcAstNum\":1,\"exRsnLst\":[-1,-1,-1,-1,-1,-1,-1,-1],\"exRsnNumLst\":[-1,-1,-1,-1,-1,-1,-1,-1],\"logNum\":0}}"
+ }
+}

@@ -1,0 +1,53 @@
+[
+ {
+  "order_id": "2-101-2002901443840909312",
+  "route_type": 2,
+  "route_sub_type": 101,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "sign": "eba3d96ad1f9c4383b3bbbf7655bab6498d9cf3ffc88aec21621ab3f4511efbd",
+   "procTime": "20251222083810-20251223083810",
+   "timePerd": {
+    "perd": 2,
+    "unit": 1
+   },
+   "orderType": 2,
+   "timeStamp": "1766363891",
+   "orderSubType": 101,
+   "tskReqParams": {
+    "rng": 1,
+    "seq": 1,
+    "tskScn": 2,
+    "transID": "Mw5I/DhpTyeq1aKD8uwtNQ",
+    "tskInfo": "联调测试专用",
+    "astUnitNum": -1,
+    "procMethod": 1080,
+    "tskPriority": 1
+   },
+   "vulInfoRange": "KHZ1bEtleXMudnVsSUQgPSAnTVZNLTIwMTktMTY5NjE0NTU2MDc3MzQ2ODE2MCcgb3IgdnVsS2V5cy52dWxOYW1lIGxpa2UgJyVsaW51eCUnKSBhbmQgKGFzc2V0SW5mb1JhbmdlLnN0YXRlICE9MykgYW5kICh2dWxJbmZvU3RhdCA9IC0xKQ=="
+  },
+  "response_body": {
+   "orderID": "2-101-2002901443840909312",
+   "innerAck": {
+    "sign": "km8rg5NlPD0RgfXv+iXJs0D6DBUtQfX0qXuTrDSeaDlYSrpHDZUsNJfxir5D9ebAAVnBH480DcuWxfVNJAreuSELoNDpFDtJ5ng/ZhnMDKL1OkItxMaooi/2CdpVgA4H5LRLwXtjx4yR1AKYSxZ0/bl/cNVlIpLWEQfgJMz5ZfKFUA==",
+    "ackMsg": "accepted",
+    "orderType": 2,
+    "timeStamp": "20260711161657",
+    "orderSubType": 101
+   },
+   "rspMsgCnt": "xd2I1UOBmourQ8rz+6joHUrQpmUBlHBExCe+GE5nbw6EJzy8Acc7kqnB5B6HWKRYq86FYNLhB3gnC08NvWXuBgdbS5TDeJq5rjNm0NHQs7+i8Sa11chcj4ojsPv3nhIS3YtX019v4bX4Ra2E3umHm+77givMJrrVDe9m0210S4Fwbke811AvcJxx4tl5R+R4FZU/PDKay88gxuRFlpKSANwktCPYBmgMDPmVUj2McfQTVNC3v9mikGBgFBSD1UeplSbGvug/GDOYLpOo+CM+I0coz7XF84TCsVOYBsWZ8bhVoc0xz3c8YYJnsLabXRF6TAJ+NzjrIzMKYnWq88LUH7cYVtZ6AXNH9LTu0D7GsQi97CCELI0=",
+   "statusCode": 0,
+   "statusText": "success.",
+   "responseHeaders": {
+    "x-enc-key": "MWFkZjI3NDUzZDBjNDUzY2RhZmZkZDM3NGRiMzcyZjlkZGNiZDEwOGIyYzUwMGE4ZmNhNDhhNzRlY2RiMGY2MDIzMDk5ODM5Zjg4OWMwMzA4MTA1OGI5ZTRhNGU4N2JjNTI2N2E0OTI5NThmYjYwNTU4ZDQyNjYzMjNmNzkwY2VlZjg4ODM2ZTY0OTBkYTFkYjQ3ZjkwZDIyYjZlNzFlMDE5NDhlYjU2YWQyNzM3MWZlNzkwMTI3ZWU4ZjVmNjk0ZmNjMzcxM2YzMWFiMTQyYjBiMzY3N2U4ZDMwODkxYmM0MTNiMzkxMWZhMWJkMTdmOWYzMTM2NDllYjVkZmYwYQ==",
+    "x-enc-key-g": "MTYxMTQ2ZjY5MDU1MTFjOGMxNjFlZmQ4NmNjZTYxNjYzNzg5YzkyNzlhMzlmYzhmMzFlMzUzNTNmMzM3NjA5YjhlZTg2MjUyOGYwMTQzYmUwNTc0ZDRiYzZlNTU0OWZhNTgwZTgxNDFmN2ZiMDk1YjdjOTY1MzU2NjUwMGY5YzdkMDQ3ZmIxNDRjMTRhZWQ1MDYwMmU4MTU0YzhhNThhMTE2NTU5MDFhZWUyOGQ1M2YyYjBiMWYwODdkN2MxMThhN2E4MmVlMDk4Yzc3MGQ5MTQ2ZjUwMDRlOGY0NWM0NTVjN2ZiMzE4N2FkMzViNjBhMTNmZDliZGE0MzgzY2Y0Zg==",
+    "x-enc-nonce": "hv0vLDtGY5raZTQF",
+    "content-type": "application/json",
+    "content-length": "465",
+    "x-enc-auth-tag": "Q41b4wk5cAbMMVetCgR2ug=="
+   }
+  }
+ }
+]

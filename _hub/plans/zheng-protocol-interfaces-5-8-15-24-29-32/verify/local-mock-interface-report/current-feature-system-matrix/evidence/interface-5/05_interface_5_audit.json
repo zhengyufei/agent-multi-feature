@@ -1,0 +1,46 @@
+[
+ {
+  "order_id": "1-11-1783809208250264500",
+  "route_type": 1,
+  "route_sub_type": 11,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "procTime": "20260705000000-20260706000000",
+   "vulRange": "eyJwdWJWdWxJRCI6WyJQVi0wMDEiXX0=",
+   "orderType": 1,
+   "orderSubType": 11,
+   "vulTktReqParams": {
+    "tktSLA": 48,
+    "tktInfo": "acceptance product vulnerability workorder",
+    "tktVulNum": 1,
+    "dstTktRole": 2,
+    "dstVulStat": 1,
+    "procMethod": 1,
+    "srcTktRole": 1,
+    "tktPriority": 1
+   }
+  },
+  "response_body": {
+   "orderID": "1-11-1783809208250264500",
+   "innerAck": {
+    "sign": "147xQ8irYCAl1VBV9bvA2HfFbjQpEDAKJm0pGkl7AclTQPH9skT+9Wipcbpt/MJNR8gHBDAcvrBXrMUN6u/ihVbSiNrwlE17doUcoQZ/1E58Z0jstc7oLmzbt/ov94L8GUNeU6YVC9twCA1sNZkjHQU0hProSyDO3z/etqGp1Lg7",
+    "orderType": 1,
+    "timeStamp": "20260711223329",
+    "orderSubType": 11
+   },
+   "rspMsgCnt": "A0pDQgWVYcjrXUhDExuGRXDM/HxO3rZcx3CYWzRRTELlZVP6Pv0zXyLWZsMhMCFgWByR0HjyjDiCAD8TaB/tHucuXL6NUKLh1a0jm9PyeqOXJgCVDKDQXQzuZCgp1zdSYTpITPkKD9WGZwe5VvpJMhUDr6WXmt3WKDPFjTrK+9HEtyZbktbrw6KjEkFxLQNMc3EILqHo+EKVPaD68TChNSX5rIJbK+OFlKx0fNo/gXE/hvGj2cikdudH5FfB2aOxuoIDEHiy4YQ/2hKR310bXwKZ2i26zEyS4KUITkpJ263Kigxk8W9+mCG167uV6FntmsoTvvUHya/i/h0=",
+   "statusCode": 0,
+   "statusText": "success.",
+   "responseHeaders": {
+    "x-enc-key": "NjRjM2RmM2EyYmYzMjJhMzYzYWNiNjRhMWJjYzhlMDBkNDU4NmM4MTNlYTBjOGJlYTA2MjQxYzg1NGEzMDNmZTdhYzFhYTYyN2RlN2Q1YjZiNmNkYjcxOGVjNmFjM2JiZTZjOTAwMTU4NzlmYjUzMTZmMGNhNGJhZTY2YzgxZmE0MDI4OTFhMDBjNWM0MzM2NmZkOTczNmVkY2E3OWVlNTg2MTZkYWFjMjM2NGI2OGI5YTMzODhmZTIyMzZiMjZmMDI4ZjM3OGY2M2YzYTg5OGZhM2JlNGI5Y2YwMjE5YTdlZTVkZjZkZGU4YzgyYTQ1YzM4MjY1NmY2YWM0NjljZQ==",
+    "x-enc-key-g": "MGZhMzk4NmNiMGE0OTkyZmI5MmQ0OTY4YjBiN2VhZjIyYmExODE4Mzc2ZjgxMmJjZGEzOTJhNDQ0NWY3MmU1NTVmZjEzNTI4MjNmMjc4ZWQ0NmNlMGNmNGU2YjRlZTJlMDJkNjA1MWY5MDkyYzJiZDUyZWM1OGU3MWQwMmY0YzA1NWQ2NmE3ZDA0M2ZhODJjODI5Yjk0ZDhiN2QyODI3NmMzZjk4MmNmYzA5OGI1MzZmY2ZhZjQ4MDJiZGE5NmZmY2E1YjhhMGQwMDVhNWQ4M2M1NTkwZDU2ZTM1ZjM0MzRmMzBlZDY3YjFhNGQ2NjZiNTg5OWJhYmQ0N2ZmYzMwZg==",
+    "x-enc-nonce": "ph/KybjgP+F07K91",
+    "content-type": "application/json",
+    "content-length": "428",
+    "x-enc-auth-tag": "KBwONN1BeI/XeCOGAj431A=="
+   }
+  }
+ }
+]

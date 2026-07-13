@@ -1,0 +1,12 @@
+{
+ "interface_no": 29,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-303-1783809208250264500",
+  "orgCode": "ORG-ACCEPT",
+  "ispCode": "ISP-ACCEPT",
+  "ctxCode": 0,
+  "reqMsgCnt": "{\"dataType\":2,\"dataSubType\":303,\"eventInfoReqParams\":{\"eventID\":\"event-1783809208250264500\",\"eventType\":1001,\"eventSource\":\"platform\",\"eventDescription\":\"started\",\"devHash\":\"platform-1783809208250264500\"}}"
+ }
+}

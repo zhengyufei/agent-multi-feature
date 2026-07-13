@@ -1,0 +1,25 @@
+[
+ {
+  "id": 27,
+  "file_id": "file1783809208250264500",
+  "order_id": "2-306-1783809208250264500",
+  "file_name": "platform-log-1783809208250264500.tar.gz",
+  "svc_type": 11,
+  "data_type": "file",
+  "object_id": "LOG1783809208250264500",
+  "reserved": null,
+  "file_total_chunk": 1,
+  "file_chunk_id": 1,
+  "file_size": null,
+  "file_path": null,
+  "encrypt_key": null,
+  "encrypt_nonce": null,
+  "encrypt_auth_tag": null,
+  "transfer_status": 0,
+  "unpack_status": null,
+  "unpack_message": null,
+  "received_chunks": null,
+  "direction": 0,
+  "create_time": null
+ }
+]

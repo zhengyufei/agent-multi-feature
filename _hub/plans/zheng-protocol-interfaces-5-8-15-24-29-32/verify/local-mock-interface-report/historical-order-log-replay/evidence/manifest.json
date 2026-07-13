@@ -1,0 +1,185 @@
+{
+ "meta": {
+  "started": "20260712_001652",
+  "suite": "(direct pytest)",
+  "select": "",
+  "env": "local",
+  "backend_base_url": "http://127.0.0.1:8002",
+  "mock_base_url": "http://127.0.0.1:18080",
+  "exitstatus": 1
+ },
+ "counts": {
+  "passed": 10,
+  "failed": 3
+ },
+ "results": [
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_parser_pairs_headers_with_standalone_request_and_deduplicates",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_parser_ignores_responses_and_incomplete_encryption_headers",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_historical_replay_scope_keeps_replay_and_evidence_only_routes_distinct",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_sql_literal_escapes_postgres_text_values",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_backend_url_can_be_overridden_for_an_isolated_local_service",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_real_order_log_has_the_reviewed_replay_inventory",
+   "outcome": "passed",
+   "duration": 1.15,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "slow"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_local_database_schema_matches_current_business_models",
+   "outcome": "passed",
+   "duration": 0.31,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_historical_encrypted_request_reaches_business_database[interface_5_subtype_11]",
+   "outcome": "failed",
+   "duration": 0.82,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": "\n        assert type(body.get(\"statusCode\")) is int\n>       assert body.get(\"statusCode\") == expected_status_code, (\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            f\"business statusCode {body.get('statusCode')!r}, expected {expected_status_code}\"\n        )\nE       AssertionError: business statusCode 7, expected 0\n\ntests\\common\\ministry\\live_requests.py:98: AssertionError"
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_historical_encrypted_request_reaches_business_database[interface_5_subtype_12]",
+   "outcome": "failed",
+   "duration": 0.51,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": "\n        assert type(body.get(\"statusCode\")) is int\n>       assert body.get(\"statusCode\") == expected_status_code, (\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            f\"business statusCode {body.get('statusCode')!r}, expected {expected_status_code}\"\n        )\nE       AssertionError: business statusCode 7, expected 0\n\ntests\\common\\ministry\\live_requests.py:98: AssertionError"
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_historical_encrypted_request_reaches_business_database[interface_7_warning_task]",
+   "outcome": "passed",
+   "duration": 0.51,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_historical_encrypted_request_reaches_business_database[interface_15_policy]",
+   "outcome": "passed",
+   "duration": 0.5,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_historical_encrypted_request_reaches_business_database[interface_24_device_command]",
+   "outcome": "failed",
+   "duration": 0.37,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": "\n        assert type(body.get(\"statusCode\")) is int\n>       assert body.get(\"statusCode\") == expected_status_code, (\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            f\"business statusCode {body.get('statusCode')!r}, expected {expected_status_code}\"\n        )\nE       AssertionError: business statusCode 6, expected 0\n\ntests\\common\\ministry\\live_requests.py:98: AssertionError"
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_historical_encrypted_request_reaches_business_database[shared_route_307_regression]",
+   "outcome": "passed",
+   "duration": 0.51,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  }
+ ]
+}

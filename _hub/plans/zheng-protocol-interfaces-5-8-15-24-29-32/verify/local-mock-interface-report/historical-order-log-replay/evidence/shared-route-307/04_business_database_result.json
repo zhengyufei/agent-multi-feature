@@ -1,0 +1,33 @@
+[
+ {
+  "id": 13,
+  "order_id": "2-307-2064919142532014080",
+  "tst_type": 3,
+  "log_type": null,
+  "order_id_lst": "1-31-2049765607549739008",
+  "op_code": null,
+  "tst_proc_rslt": -1,
+  "file_data": {
+   "error": "test data query export is unavailable"
+  },
+  "data_content": {
+   "data": {
+    "error": "test data query export is unavailable"
+   },
+   "sign": "fe08fdc43a6ed174aad6c360a3d8a4f45c3d1b184d48fa9fb7c67fddf741bfbc",
+   "error": "test data query export is unavailable",
+   "dataType": 2,
+   "procTime": "20260101080000-20260530235959",
+   "timeStamp": "1781150180",
+   "dataSubType": 307,
+   "tstReqParams": {
+    "tstType": 3,
+    "orderIDLst": "1-31-2049765607549739008"
+   }
+  },
+  "sign": "fe08fdc43a6ed174aad6c360a3d8a4f45c3d1b184d48fa9fb7c67fddf741bfbc",
+  "api_time_stamp": "1781150180",
+  "status": 2,
+  "create_time": null
+ }
+]

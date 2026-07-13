@@ -1,0 +1,24 @@
+{
+ "interface_no": "17-22",
+ "purpose": "统一入口重构回归",
+ "source_path": "D:\\work\\multi-feature_cheng\\_hub\\docs\\order.txt",
+ "source_line": 35,
+ "source_timestamp": "2026-06-11 12:02:36",
+ "content_sha256": "288f586609af84cc4f07eafa4c3a0322e97b8306875f4c7f2152ac72227f0142",
+ "headers": {
+  "X-Enc-Key-G": "",
+  "X-Enc-Nonce": "oKV2zga7sTxi046M",
+  "X-Enc-Key": "ZTllYzY1YzdlNTBjOTFiYWU0MGFkOGE4ZDliMzdhOTEwMzQ1Nzk3NTljMWJmZjJmOTlhYTk2MDg4NjhjZmNkZDdhNzA4ZWJhNzZiMTYxOGYzZDliNTg1MmJkZDE5MmM3NWMzNTY3ZGM5MmMwYmVmODEwMTlmM2JjYWMwOTdlOWYzYjliMDFkOGVjNGJlMjZhMjg0M2I5YzY4YjEzZDNiNTZhNjgwODdkNTM2NmE2OGFlZDJhMjQwODRiNzZmMDU4NGJlMTA5ZWY3ZmRjMTdiMTJhZTE3YjQ3NzFjYzBhOTJhNTAxYTNlOTFlOWMwNTk0OTlhY2ZkZDUzYmU0YmE4Yg==",
+  "X-Enc-Auth-Tag-File": "",
+  "X-Enc-Auth-Tag": "tyzgiHMlt9mg7pwzgFPxMg==",
+  "Content-Type": "application/json"
+ },
+ "body": {
+  "fileChunk": null,
+  "orderID": "2-307-2064919142532014080",
+  "ispCode": "cu_zx",
+  "orgCode": "000000",
+  "ctxCode": 7,
+  "reqMsgCnt": "ye+BjreVda4Y/vBmDUu7rse9bxIVK7uZlQcOke0HhzTXCrWxIa4nVkHQWosaGISzIN1pmDhTyhNqW0DuHdTU8P3AZsY9P1QJ9QAwlpNHwC7JjunDLcFtEOf66mf3QldPJEDjE5CjfYUK140Cci3Lwzvnt2s30zQiQwLbvYZBcDY3JsJ8CnV5kyy/KPC+osRswe4jtYwD+ZdItMB+jjgfzCtDe20PhwgsQvc10nMLJc6yXwvc9Lr9OI/FNFlGObnnKv6Yjs5T1+EBSq/GJCDqvZu2PBYHqWPLKHsHADiLhIlRV1m79Z080J0/h20bmPzsafGXsXw80/6rXYT/6O8la8g="
+ }
+}

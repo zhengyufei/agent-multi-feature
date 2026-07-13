@@ -1,0 +1,47 @@
+[
+ {
+  "order_id": "2-307-2064919142532014080",
+  "route_type": 2,
+  "route_sub_type": 307,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "sign": "fe08fdc43a6ed174aad6c360a3d8a4f45c3d1b184d48fa9fb7c67fddf741bfbc",
+   "dataType": 2,
+   "procTime": "20260101080000-20260530235959",
+   "orderType": 2,
+   "timeStamp": "1781150180",
+   "dataSubType": 307,
+   "orderSubType": 307,
+   "tstReqParams": {
+    "tstType": 3,
+    "orderIDLst": "1-31-2049765607549739008"
+   }
+  },
+  "response_body": {
+   "orderID": "2-307-2064919142532014080",
+   "innerAck": {
+    "sign": "ySBFuQP2JslMDzerSdY88aZAihep27hyamxzSIpF1Jk9XdH7XGAGHHgSMzZmncgnoLNu1sbTkrioP/QV9FSorAnhilJsFIIqo3KGclGydcfaC9i1Z2xM+CY/ZEPs9cTMO9/igyxTHhmk/ez7VdzalDwdH2M4a15qhMUJf/0bEvwtdw==",
+    "dataType": 2,
+    "timeStamp": "20260711161658",
+    "dataSubType": 307,
+    "tstResParams": {
+     "errMsg": "test data query export is unavailable",
+     "tstProcRslt": -1
+    }
+   },
+   "rspMsgCnt": "1C5i0f00Fg6/3Y1rob0281Pce015Fb1YNBtc892vODqP/Fr4GIVf6yM+OtTlnpA+/Uqo183qt664aGHUUfGJPX+aJ/XBG3SO2Ucrpb3xXhc8UTs11MizLQKG7g4OB60BwGOCK+NLY9Aa9DpeYuWR3q2zznk4RnVu9TPdfM/CT8f2YdXHl2I9Cw8rrp++0WxW+X0ONidNnxZ1fjbwvsKJIBISmidJB6weZXNrZY0UY66kY2uhHMhQGGy6gSfPz4aqSf8KyQ4urEvXIheTQ8Yw/g388E35UK00hlBkw5IwF+aaqLiAJdjG0sJqnKgYOEO+U+ThY52AFctMi6nH+ahebvYH13j75Ox6w17bCsjPshCWsftIi3mnK+dzSaE6u4uEoB7UXFRPquhMQG/xZIaKNsvtGQFdD8xV329/SgZCwDl8hf/mT+DfT97x+ThH1AZfvppaTO2k",
+   "statusCode": 0,
+   "statusText": "success.",
+   "responseHeaders": {
+    "x-enc-key": "NWVjOTM1YmQ1NzhkMmE1OTIyNjFjMzE2YWE0MWNiOGI2YmYwNTE5MWIyNTUyYTVjOWE1MTViMTY2MTU5NTRjODhiNTc3NGQ2MTAyOWJhYzlhYTgxMDA4MGNlNGJhNGFkNDkwNzcwYzJkNTk0NTg3ZDljMTM0YTJkZjkzNzBmM2JkZjU1N2NiODE5MDY3MzZmMjVkODZlODMzZDVlOGY2MjUyZTI2ZjgyZGJkODc2ZjdjZTc3OTAwZmRhYTU2ZDVlZDUzOWFmNTMxN2Y0NDYxZDUzYmUyMDlhNDc3NTQ4ZGRiZjI4ZDY5NWUzOTA0MDQ1MzUwYTZjNGRmNTAwMzM1ZQ==",
+    "x-enc-key-g": "MjZlYjkzMjIzNTQ1YjFmY2EwZTlkODI0ZDAxOGExNzg0OGNiMzQ2Yjc3M2VkZGViOGZjY2UzZGFmNTYwYzkxNjc2MWQ2YWNhZTgwNWY4ZjFhNDk3ZjAzZjZlYTIwNjg4NTVlOGIzYTI3ZTRhOTU4OWY1NmY0YWUxYWFmYzhlNGE2MDdkMTg1NmY5OWQ0ODFkNGFlYjU5ODdjZGU1ZThmYWNmOWU5MTFlYjJmNTJjNzMxNTE1NGE0M2NkMzgyNjU0NWFiNmZkODhjZGZkYTAyYTM1MGU2OTM1MzY2ZmJhNDE3MzBiODY0YTM1NjBlMDJkNWM0NTI2ZDhmOGVjNmFlNA==",
+    "x-enc-nonce": "IgizBVgnPx/axr2r",
+    "content-type": "application/json",
+    "content-length": "549",
+    "x-enc-auth-tag": "xhXNq89ClmvvnRe6kKQZmw=="
+   }
+  }
+ }
+]

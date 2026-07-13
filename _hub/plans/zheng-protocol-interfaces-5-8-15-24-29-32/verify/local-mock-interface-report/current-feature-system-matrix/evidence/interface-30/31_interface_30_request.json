@@ -1,0 +1,12 @@
+{
+ "interface_no": 30,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-304-1783809208250264500",
+  "orgCode": "ORG-ACCEPT",
+  "ispCode": "ISP-ACCEPT",
+  "ctxCode": 0,
+  "reqMsgCnt": "{\"dataType\":2,\"dataSubType\":304,\"devInfoReqParams\":{\"devHash\":\"platform-1783809208250264500\",\"devType\":1,\"devIp\":\"192.0.2.20\",\"devInfoObj\":{\"status\":\"online\"},\"monitDataObj\":{\"cpu\":10},\"netTrafficObj\":{\"in\":1,\"out\":1}}}"
+ }
+}

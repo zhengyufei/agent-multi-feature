@@ -1,0 +1,25 @@
+{
+  "source": "D:/work/multi-feature_cheng/_hub/docs/order.txt",
+  "source_unchanged": true,
+  "size_bytes": 46333559,
+  "line_count": 5931,
+  "sha256": "95f66648b5d13dde4d85185f2e290fa13b8bbb5705cfa167e33637d7bf3f2e35",
+  "unique_complete_encrypted_requests": 713,
+  "complete_encrypted_responses": 175,
+  "response_status_counts": {
+    "0": 173,
+    "15": 2
+  },
+  "replayable_feature_routes": {
+    "1-11": 9,
+    "1-12": 4,
+    "2-101": 10,
+    "2-302": 32,
+    "2-309": 12
+  },
+  "shared_regression_routes": {
+    "2-307": 109
+  },
+  "evidence_only_interfaces": [6, 8, 29, 30, 31, 32],
+  "limitation": "Evidence-only interfaces have no complete historical inbound request body and were not claimed as original HTTP replays."
+}
