@@ -1,0 +1,34 @@
+{
+  "dataSubType": 203,
+  "dataType": 1,
+  "procTime": "20260712000000-20260714000000",
+  "sign": "d2632d675d9a7b5527c2c5317f40667afdec7ffb7df2e6fb54379cd21c376ec6",
+  "staReqParams": {
+    "astNum": 0,
+    "exRsnLst": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "exRsnNumLst": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "numVulInfo": 0,
+    "prcAstNum": 0,
+    "pwdNum": 0,
+    "vulNum": 0
+  },
+  "timeStamp": "1784120153"
+}

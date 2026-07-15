@@ -1,11 +1,11 @@
 # feature.yaml - 单一事实来源
 id: "zheng-protocol-interfaces-5-8-15-24-29-32"
-title: "郑宇飞工信部接口 5/6/7/8/15/24/29-32 最小闭环"
+title: "郑宇飞工信部接口 3-8/11-12/15/17-19/21-22/24/26-32 闭环"
 type: C
 status: active
-phase: ready
-base: "zheng/20260707/feature/gate-ministry-entry-contract"
-branch: "zheng/20260705/feature/zheng-protocol-interfaces-5-8-15-24-29-32"
+phase: verify
+base: "codex/20260709/zheng-protocol-interfaces-test-report"
+branch: "codex/20260713/zheng-ministry-interfaces-3-4-11-12-17-19-21-22-26-27"
 services:
   - vul
   - cheng-acceptance-tests
@@ -20,6 +20,22 @@ api_changes:
     endpoint: "POST /api/ministry/file"
     kind: modify
     compat: backward
+  - service: vul
+    endpoint: "GET|PUT|POST /api/work-orders/{id}[/*]"
+    kind: modify
+    compat: backward
+  - service: vul
+    endpoint: "GET|PUT|POST /api/tasks/{id}[/*]"
+    kind: modify
+    compat: backward
+  - service: vul
+    endpoint: "GET|POST /api/test-data-interactions[/{id}[/retry]]"
+    kind: add
+    compat: backward
+  - service: vul
+    endpoint: "GET|POST|PUT /api/miit-report/statistics[/{interface_no}[/{id}[/report|/reconcile]]]"
+    kind: add
+    compat: backward
   - service: cheng-mock-suite
     endpoint: "protocol-ministry-platform send/receive fixtures"
     kind: modify
@@ -30,6 +46,22 @@ api_changes:
     compat: backward
 
 contract_changes:
+  - service: vul
+    resource: "MinistrySystemVulnerabilityWorkOrders"
+    change: "接口3/4 系统漏洞工单下发、DSL关联、页面编辑和结果回传闭环"
+    tag: "ministry-system-workorder-3-4-v1"
+  - service: vul
+    resource: "MinistryUploadTasks"
+    change: "接口11/12 产品漏洞和口令字典上传任务的文件先行、业务上报、状态与对账证据"
+    tag: "ministry-upload-task-11-12-v1"
+  - service: vul
+    resource: "MinistryTestDataInteraction"
+    change: "接口17/18 测试数据延迟导入及接口19/21/22 查询导出、重试和证据闭环"
+    tag: "ministry-test-data-17-22-v1"
+  - service: vul
+    resource: "MinistryStatisticsReports"
+    change: "接口26/27 统计草稿、快照、编辑、文件先行上报、租约和对账闭环"
+    tag: "ministry-statistics-26-27-v1"
   - service: vul
     resource: "MinistryWorkOrderTaskInterfaces"
     change: "接口5/6 产品漏洞工单与接口7/8 预警任务统一入口合同、状态落库和回传证据"
@@ -44,14 +76,14 @@ contract_changes:
     tag: "ministry-runtime-evidence-29-32-v1"
   - service: cheng-mock-suite
     resource: "ProtocolMinistryPlatformFixtures"
-    change: "增加接口5/6/7/8/15/24/29/30/31/32 的 send/receive cases 和合同校验"
+    change: "覆盖接口3-8、11-12、15、17-19、21-22、24、26-32的收发、文件、失败注入和合同校验"
     tag: "mock-ministry-interfaces-5-8-15-24-29-32-v1"
   - service: cheng-acceptance-tests
     resource: "MinistryProtocolAcceptance"
-    change: "新增郑宇飞接口最小闭环验收套件，默认可收集，需外部依赖的用例显式标记"
+    change: "覆盖追加接口与原有接口回归的离线合同、真实HTTP、真实加密和本地PostgreSQL系统矩阵"
     tag: "acceptance-ministry-zheng-core-v1"
 
-risk: "P0 聚合型协议 feature，覆盖工单/任务、策略/指令、运行证据三条链路。主要风险是接口号与 orderSubType/dataSubType 混淆、29-32 出入站方向混淆、接口24 被误扩展为完整设备管理、以及文件32/33关联不完整。"
+risk: "P0 聚合型协议 feature，覆盖工单、任务、测试数据、统计、策略/指令和运行证据。主要风险是接口号与子类型混淆、文件先行业务顺序、ACK后延迟任务丢失、重复上报、统计快照陈旧、旧库迁移不完整，以及接口21/22文档示例与文件映射表冲突。"
 created: "2026-07-05"
 links:
   proposal: _hub/plans/zheng-protocol-interfaces-5-8-15-24-29-32/proposal.md
@@ -59,3 +91,4 @@ links:
   contract: _hub/plans/zheng-protocol-interfaces-5-8-15-24-29-32/contract.md
   ops: _hub/plans/zheng-protocol-interfaces-5-8-15-24-29-32/ops.md
   tasks: _hub/plans/zheng-protocol-interfaces-5-8-15-24-29-32/tasks.md
+  appended_plan: _hub/plans/zheng-protocol-interfaces-5-8-15-24-29-32/ministry-interfaces-3-4-11-12-17-19-21-22-26-27-implementation-plan.md

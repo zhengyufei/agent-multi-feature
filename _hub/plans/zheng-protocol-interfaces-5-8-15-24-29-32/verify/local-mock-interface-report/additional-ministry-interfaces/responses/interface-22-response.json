@@ -1,0 +1,47 @@
+{
+  "outer": {
+    "orderID": "2-307-8543923792689366183",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "vUDrvqeUi1OxwAqB1OOGmfjb4Mfu9v+DZK7PrVrVfI6+5FrS8CBfdugnibbxdKGBf2/0n5pSZ/Hw32rW/ej+YhkWR2Emvwyba42yQ5T4/zJOJi5+zCoT0rmDPwzhtgh0EGzyEE+ithnGoZ+vSp2Jg/zEFvN70wrfNfegHKCjz3wfW1AdUmZUkH80jfwfAUwCuxwsHBKAK09jdXIu/bfXnzEA9t1phnjWB02jiFoE+BR5eRYH7UegVxProxioHolgoNH9batpOhUiuenOhvA+DJi412kjQw3DTxJTTBEeqwkf8QvxqGj4zAxSzM40Rzy+EWufIiIo34wl9cehq2e/MgQLQUxIQzUMvFJA5RnEPoI4KcbL7Q83aek/mq8ocZqFwxFsgAuyMcq2C2WH9WD8PA4qeZ1uXYVnh7K9F1o8kSzoVesHwGK3xtXZTeJJF2uFzsMiS5gTZjbPzHQeZzGGiLYMF2VrjJxyWFqEt/KHMWPCUiySbWzWMVVGlE/B5g8iI8p7tc0NvlrGbZhYXp29GlJpa2rjmpph7CueZL0PrK3aqdOsnSZFk97PvsBYBLF4DLknGNEm03ZSKcCW7eATUmDG/Ez8KUOyK7MBloxt0H70GX9i1fzcNMxShWPg509SDXmKKSuTNyVTl9UjUPk0tzFHuwGaNQXj8v6Rd4+1+RGdbRPu77p9Jj0k6rlRvKWTz4k1dru1NMb6yXXDQiVKUSxoSxibGB2aptizpKiaj7tHzAacR19Z/yoBqNVSls/SI8gXDXt30S0vpfZs5/DdTh/j7KUulfCbxC8xbUsJTAj+08rr90ahRCfevt/l4Y0CcwhPp7syvb1Qsox8OonC6QdT7tLEWQKRHnELWz+nJrfe3W3D+W8TuK0mGhd54LDdWx7Pjy5mAYAgNQzyPWbgsUAsmUB3zBrcbgMs93jhfyfbXScVGJSuSxzJfzwQ9sUMoFAhuZNXlrnN3yOr0AZnFBJd0ZaJkJH/FAF+LJXj/Ic/ayoRjwzUDeZd4HBaCIbDQOuuXpwUyIHmhjfM25qM+2BECu64JVDXGIlu2Qr9Pgyh5rMT5jRiGBHMcbyUwKAbrjQcn6YIJJgU1vAUI2MzgEdjGdDa8XsDyrauUUYANvPTdorluKtrZm4ltbvAo/wMOqRImimu0T0A+/ukXl5Y+LCP3obNCxcHCQVUUmbdeT1/DhUZKjUSe56HZWJyFRUumCRtIClgEnmw9RuS+Sk68vLhkR0VuLv3Iq+H5pqK5a4yd8faSwRdYGdKU8GJgkIGGEKQ5yOtSmqTpw2Nsc0b0IM="
+  },
+  "inner": {
+    "dataType": 2,
+    "dataSubType": 307,
+    "timeStamp": "20260715125403",
+    "sign": "Wmt3ec3RV7MuqiGOzBSqiIQ4XTcLTcg7VO+vACZtOOJQjsgMXko4DStXiP0G4ASlClUrpHx8t6Ju9oH/gZHx3klcq2RYIJEiV64BUPFbimBaIQXC+Pn/lnW2LjTa7XHLF/xZ3xGqYR9hPxnfcpjdukXz0taXZDiO1+dP/C/cYJTfhA==",
+    "tstResParams": {
+      "tstProcRslt": 0
+    },
+    "data": {
+      "numFiles": 3,
+      "numTgzs": 1,
+      "fileInfoLst": [
+        {
+          "fileID": "92826665552836e8053c1b7bf8e6a902",
+          "name": "2-307-8543923792689366183_平台日志文件.json",
+          "dataType": "json",
+          "objectID": "2-307-8543923792689366183",
+          "svcType": 11,
+          "reserved": ""
+        },
+        {
+          "fileID": "92826665552836e8053c1b7bf8e6a902",
+          "name": "2-307-8543923792689366183_日志配套数据文件.json",
+          "dataType": "json",
+          "objectID": "2-307-8543923792689366183",
+          "svcType": 13,
+          "reserved": ""
+        },
+        {
+          "fileID": "92826665552836e8053c1b7bf8e6a902",
+          "name": "2-307-8543923792689366183_系统漏洞数据集合_L8543923792689366183.json",
+          "dataType": "json",
+          "objectID": "L8543923792689366183",
+          "svcType": 12,
+          "reserved": ""
+        }
+      ]
+    }
+  }
+}

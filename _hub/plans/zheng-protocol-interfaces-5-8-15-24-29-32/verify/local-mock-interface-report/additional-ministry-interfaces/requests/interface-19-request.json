@@ -1,0 +1,13 @@
+{
+  "dataType": 2,
+  "dataSubType": 307,
+  "timeStamp": "1752500000",
+  "sign": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tstReqParams": {
+    "logType": 1020,
+    "orderIDLst": "2-104-2338569848626042424",
+    "tstType": 3,
+    "opCode": 1
+  },
+  "procTime": "20260714000000-20260715000000"
+}

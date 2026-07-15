@@ -1,0 +1,119 @@
+{
+ "response": {
+  "outer": {
+   "orderID": "2-307-7174240245802553448",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "OrSzngHoKVrMTdl8+I77/zLiBqOIKfTJfIRj9Xoh0EZ9lAcWIwM93wPdl6zhtPtRAUnQdTu/OXVp59gaSPQsIK17FVmJoSAS5MQ9IyO6j+GalZoa6brkTgUrc5WWJAx2WirJ0NLLSu1OAvBI8IaMWc1mKG6gZLa5EsrDnWlrdSaCzYCnG6iuqngydiFx00v4ihjWJ7A/Ta86347M9KUIljSopheh1MYyn3QmojohHA8jlThbE8fn1h+yB0ZEC0TmjeyquGWH1Jen8/pX9ZKIZwU8Laqhkm4Cw0cmOM/dcSOKkQg4OFYGUvvlGzqTCOiwzNlM6H+GTnuQwH7I1iHOG9/jzeXyJ7Xx3IXmLvIhxprop7a51zxwrl9d2ukGoWM2vgrGxnjEQrtaM2i3bJhzjvhb21WSx2pb6HCwsWlCjVowQqxkBnWT+UWcXYCJ2Rf8B0MClmCNjDxwaDzKBps851xWboTPfw5gpNeyiNlQqiudM+kNAbS5LmjUbenFesZr2tt9r9QCIt6EESqtiAaTtKIhoKoCptruXx454+fCSTWP8mn/iCzJ5CEG97rnPzr2CXeudzKOB4nagBhbCpVu6cctxo729+PS75+7lXayqF8hfYWT3Q/envmAj/kkQuWjx2M6fIEEodkC72M6Bywh9fbzPh6t14hTS5pkExDZHVxz2p5I81dddVR1LQxOONhscBZPIcaBxjbvMee3Ewz/9XI9o2uHVkTK2A=="
+  },
+  "inner": {
+   "dataType": 2,
+   "dataSubType": 307,
+   "timeStamp": "20260715153527",
+   "sign": "6USx4CXC+EreDUIPp8OaFjuyZQBl41WJ7it6F5Ey7LzvY3XB2ceXAcgmlmxHPEYUsbFYIsj/rUgCfjdR3R7a1p7/gN/iuqxm096k2J6qF6HprPCfSRzWOgeQ9+ekU0CWADwsYwdXP3dhr4pywaDrwnozCq0rtytF5OQaDUfdCgRU1w==",
+   "tstResParams": {
+    "tstProcRslt": 0
+   },
+   "data": {
+    "numFiles": 1,
+    "numTgzs": 1,
+    "fileInfoLst": [
+     {
+      "fileID": "c23b583351b1695731adf930735c4a36",
+      "name": "2-307-7174240245802553448_系统漏洞数据集合.json",
+      "dataType": "json",
+      "objectID": "2-307-7174240245802553448",
+      "svcType": 12,
+      "reserved": ""
+     }
+    ]
+   }
+  }
+ },
+ "db": {
+  "id": 289,
+  "order_id": "2-307-7174240245802553448",
+  "request_payload": {
+   "data": {
+    "numTgzs": 1,
+    "numFiles": 1,
+    "fileInfoLst": [
+     {
+      "name": "2-307-7174240245802553448_系统漏洞数据集合.json",
+      "fileID": "c23b583351b1695731adf930735c4a36",
+      "svcType": 12,
+      "dataType": "json",
+      "objectID": "2-307-7174240245802553448",
+      "reserved": ""
+     }
+    ]
+   },
+   "sign": "a3c6a627e99f4b949ab187b021799da5293f1d1d1bedd04414398ba385a7fe47",
+   "dataType": 2,
+   "procTime": "20260714000000-20260715000000",
+   "timeStamp": "1752500000",
+   "dataSubType": 307,
+   "tstReqParams": {
+    "opCode": 1,
+    "logType": 1020,
+    "tstType": 5,
+    "orderIDLst": "2-104-7174240245802553448"
+   },
+   "vulInfoRange": "dnVsSW5mb0lEID0gJ2FjY2VwdGFuY2UtNzE3NDI0MDI0NTgwMjU1MzQ0OCc="
+  },
+  "response_payload": {
+   "numTgzs": 1,
+   "numFiles": 1,
+   "fileInfoLst": [
+    {
+     "name": "2-307-7174240245802553448_系统漏洞数据集合.json",
+     "fileID": "c23b583351b1695731adf930735c4a36",
+     "svcType": 12,
+     "dataType": "json",
+     "objectID": "2-307-7174240245802553448",
+     "reserved": ""
+    }
+   ]
+  },
+  "status": 3,
+  "attempt_count": 1,
+  "last_error": null,
+  "result_data": {
+   "exportStages": {
+    "c23b583351b1695731adf930735c4a36": {
+     "stage": 1,
+     "fileID": "c23b583351b1695731adf930735c4a36",
+     "status": "sending",
+     "members": [
+      {
+       "fileID": "c23b583351b1695731adf930735c4a36",
+       "svcType": 12,
+       "fileName": "2-307-7174240245802553448_系统漏洞数据集合.json",
+       "objectID": "2-307-7174240245802553448",
+       "payloadPath": "289/c23b583351b1695731adf930735c4a36/2-307-7174240245802553448_系统漏洞数据集合.json",
+       "payloadSize": 1023,
+       "recordCount": 1,
+       "payloadSha256": "f4fdb8fedcfa8b57b76a3f01eac3de0a1aee2c88b707bf65e25da15c881717e3"
+      }
+     ],
+     "svcType": 12,
+     "fileName": "2-307-7174240245802553448_系统漏洞数据集合.json",
+     "frozenAt": "2026-07-15T23:35:27.092593",
+     "objectID": "2-307-7174240245802553448",
+     "updatedAt": "2026-07-15T23:35:27.101712",
+     "payloadPath": "289/c23b583351b1695731adf930735c4a36/2-307-7174240245802553448_系统漏洞数据集合.json",
+     "payloadSize": 1023,
+     "recordCount": 1,
+     "payloadSha256": "e154ded74182e8a140582898ec2d460d167802442134ef2f7007795dc1ce0dde",
+     "uploadStartedAt": "2026-07-15T23:35:27.097907"
+    }
+   }
+  }
+ },
+ "barrier": {
+  "armed": true,
+  "entered": 1,
+  "released": false,
+  "timeoutSeconds": 60.0
+ }
+}

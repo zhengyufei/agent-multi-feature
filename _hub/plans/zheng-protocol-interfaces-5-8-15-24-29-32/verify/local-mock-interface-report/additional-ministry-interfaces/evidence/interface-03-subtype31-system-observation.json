@@ -1,0 +1,83 @@
+{
+  "interfaceNo": 3,
+  "caseID": "interface_3_subtype_31",
+  "plaintextBusinessInput": {
+    "orderType": 1,
+    "orderSubType": 31,
+    "timeStamp": "1752500000",
+    "sign": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "procTime": "20260714000000-20260715000000",
+    "timePerd": {
+      "unit": 1,
+      "perd": 1
+    },
+    "vulInfoRange": "KHZ1bEtleXMudnVsSUQgPSAnQUNDRVBULTIzNDUwMjIzMzM0NzExMTE1NTcnKSBBTkQgKGFzc2V0SW5mb1JhbmdlLmFzc2V0SUQgPSAnQUNDRVBULUFTU0VULTIzNDUwMjIzMzM0NzExMTE1NTcnKSBBTkQgKHZ1bEluZm9TdGF0ID0gOSk=",
+    "vulInfoTktReqParams": {
+      "vptModID": "acceptance-vpt-model",
+      "srcTktRole": 6,
+      "dstTktRole": 6,
+      "dstVulInfoStat": [
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "procMethod": 1020,
+      "tktPriority": 3,
+      "tktVulNum": 1,
+      "tktAstNum": 1,
+      "tktSLA": "30,70",
+      "tktInfo": "additional work order"
+    }
+  },
+  "encryptedEnvelope": {
+    "orderID": "1-31-2345022333471111557",
+    "orgCode": "187731",
+    "ispCode": "CM",
+    "ctxCode": 0,
+    "reqMsgCnt": "6LxOWP2igF8yAbE92N8+/cSxG/nXl5tWKQfZXlNLl1pbXNG930B6lIQ/K4X9uQbYcn0eysRTKguR8rQL3Cf2Qoxk4Udl2VPU2011pke6WHfC5VgcEAnojTgm3fnuBDzzV6efaFr5PxrwVug0tztVEmVuGwXKDttLDhNESR6fsHMGQNF8P+vi237ZUR8RcfsBDyuxiwq/8s98Y3tvhiPOgypkaJWAS4dS/dbiUNKmH4OO4M5VmtDdzKDuHe1CeTC0pPyrIHTc8vUvRtQFgMkFux4brOK+4gC6ZL+4M0/XANwekewS3m6sSIAyCTw3sloTgzHhHDjCY9pqo2+KHvUfXZjEwSfNBMCDVwKTxWXCTP5vWx4TnsE1BlHRR1xUFofcH73dgMU8Wdp9XydIOWLIIrKpS0Z1vGFXSRQWS+Bo0RTUT8SUKEIttsNvjad/bqYdwdPEASj55wWQktE295Nbq7xp3WOwQV/L4GN1+gas+EZXNxJf3HOgFF9m08cC99UkW25ZWaNSn/Fh8qo7n5o/1xMZl6Y2Z+LNUFyHfG8W0plhOJ8pNAfT+pPHp+fbUglbpM07RBsIARGSY1ZVNAEMQweNzjAxcIwJ6T5WT7X0Jyw5yay8reZhUIYDS/fGv3mANjxmlsFK9ZRKrzLN7xzazqt1aEQNDle/TaPezbIgSIUEFGAIhdKf+7pq+HOYb5LFPg1Gdnk3SQJPLWBAISKTDm7ljNlg2YzrlDshqYCDBzm0wEFsisd7sEr//2MWAu2TTOC+EFQeuBHTexWZqWcGfkopNsPulWtOC+86FA0OO5/QSeVx2mWphXI59O1XnS1CowJNT2BuA2HwXBI2dToJj0z+qqZmhAb2fO+gP8w="
+  },
+  "headers": {
+    "X-Enc-Key": "[redacted sha256:f979909bcdb2]",
+    "X-Enc-Key-G": "[redacted sha256:8d203416e587]",
+    "X-Enc-Nonce": "[redacted sha256:9c19bd31279c]",
+    "X-Enc-Auth-Tag": "[redacted sha256:778841d9b06c]"
+  },
+  "response": {
+    "outer": {
+      "orderID": "1-31-2345022333471111557",
+      "statusCode": 0,
+      "statusText": "success.",
+      "rspMsgCnt": "88puwHU1TBqNoNyc7xs3Z6g6hT3P6YOnUBdaPjIwEPdftAAqhxhIwsEj4w016N2T7aa8DE0erc9d/J0B//J6XGQhP0LYaJrXSc0qhmwAOhe4Pe5uGiFOVPW7/gIoxbOwnylvxczppf13tn+kDMzKpaqUfUbHvrT+H0q5Oc9EGZ9uCFYoUoI0+P3A3wzH/CTS67Ye4rcOuUmuBiZFKD9AqXuMzsHxILSSxclh1HuMK6/FR1r63nIFZNBl+Zt06y0v1AJarzOTt8G+RU6xyNzXusTuXgA3KA72HISGEgGTwUaXESgvWcFok707Ffrwj4TtzkMZR4pMsg=="
+    },
+    "inner": {
+      "orderType": 1,
+      "orderSubType": 31,
+      "timeStamp": "1784120036",
+      "sign": "1c2uYWO09mWyh4xbMJ7BEBTMs/DNzdKjAkYQVsE5XhET6uL7sQh5aY8otueYAJIteesLdWlDo9oI7OfzkSATW5y6HKKBc2FzmbaLqP3d6JW2OE3GDBvyyWPhl9kqIPyI7tQZ7DYR4Sa8fEGuo/zl+AGxzCo3OunFEk/OF1ns50y9"
+    }
+  },
+  "database": {
+    "sql": "select order_id, status from work_order where order_id = '1-31-2345022333471111557'",
+    "rows": [
+      {
+        "id": 106,
+        "order_id": "1-31-2345022333471111557",
+        "request_payload": "{\"timeStamp\":\"1752500000\",\"sign\":\"b9e88075c860c1858e052a58c62967ac2a3b178f6a1e6465ac56bfdc634f316d\",\"orderType\":1,\"orderSubType\":31,\"procTime\":\"20260714000000-20260715000000\",\"timePerd\":{\"perd\":1,\"unit\":1},\"vulInfoRange\":\"KHZ1bEtleXMudnVsSUQgPSAnQUNDRVBULTIzNDUwMjIzMzM0NzExMTE1NTcnKSBBTkQgKGFzc2V0SW5mb1JhbmdlLmFzc2V0SUQgPSAnQUNDRVBULUFTU0VULTIzNDUwMjIzMzM0NzExMTE1NTcnKSBBTkQgKHZ1bEluZm9TdGF0ID0gOSk=\",\"pwDictRange\":null,\"data\":null,\"vulInfoTktReqParams\":{\"srcTktRole\":6,\"dstTktRole\":6,\"dstVulInfoStat\":[-1,1,-1,-1,-1,-1,-1,-1,-1,-1],\"procMethod\":1020,\"tktPriority\":3,\"tktVulNum\":1,\"tktAstNum\":1,\"tktSLA\":\"30,70\",\"vptModID\":\"acceptance-vpt-model\",\"tktInfo\":\"additional work order\"}}"
+      }
+    ]
+  },
+  "postgresIdentity": {
+    "database": "zheng_miit_feature_prodclone_v2",
+    "user": "postgres",
+    "host": "127.0.0.1/32",
+    "port": 54321
+  },
+  "fileOrder": []
+}

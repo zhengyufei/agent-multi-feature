@@ -1,0 +1,134 @@
+{
+  "interfaceNo": 18,
+  "caseID": "interface_18",
+  "plaintextBusinessInput": {
+    "dataType": 2,
+    "dataSubType": 307,
+    "timeStamp": "1752500000",
+    "sign": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tstReqParams": {
+      "logType": 1020,
+      "orderIDLst": "2-104-0358188686447345997",
+      "tstType": 2,
+      "opCode": 1
+    },
+    "data": {
+      "numFiles": 1,
+      "numTgzs": 1,
+      "fileInfoLst": [
+        {
+          "name": "test-data-2.json",
+          "dataType": "json",
+          "objectID": "2-307-0358188686447345997",
+          "svcType": 10,
+          "reserved": ""
+        }
+      ]
+    }
+  },
+  "encryptedEnvelope": {
+    "orderID": "2-307-0358188686447345997",
+    "orgCode": "187731",
+    "ispCode": "CM",
+    "ctxCode": 0,
+    "reqMsgCnt": "+0t86OTOMfOswxV3dHwYVO+4o+3/t0Wv97Y3ubs8G7IKsz56GiPBQ3ih487veP8NXJd76gneexvWsS8sLdpsvFKqB6dLoH46gOB9F74tR3rv3OYJpQLeDHRZpigeWla5wq5WkI3vitNAZsLBfxMI8QJr9DNEdulw5qFQGj9xwnXUo2JE0BG92Kai4wt/dmdGB7Kb3kU4Y8rTnZXBB9HVTwzj0knYVSb5a5ICFD0mjnLewelgH4OvnGix+uguB4pMKpRhb50V1a0YtshAGDWqyj/OVOtZHBoC4QWMBH5VyNCreRIJS6e4rQ7S5rU40V6u5bhdogeHS1Z8xKKDjeBMWGhEAp1MOK6m5Eel/k5LWm0vTH7wlkS2IfucCAY3Yg19lqf/vRfJ4J14f05dW5VrQ26ZZUK9OB/CPVcWsb7dFk11ute1L9hhNtBDIhCSC8YmCs1w8xnsYeJMZf9AiJO5b4AFqYcf2Ei3oncpQxYerzDV4psajDkT6o5hdJox4lcagYdBNI0="
+  },
+  "headers": {
+    "X-Enc-Key": "[redacted sha256:d82639cb0a77]",
+    "X-Enc-Key-G": "[redacted sha256:da013a0c008f]",
+    "X-Enc-Nonce": "[redacted sha256:4f728b1d7681]",
+    "X-Enc-Auth-Tag": "[redacted sha256:57bcf617e5c8]"
+  },
+  "response": {
+    "outer": {
+      "orderID": "2-307-0358188686447345997",
+      "statusCode": 0,
+      "statusText": "success.",
+      "rspMsgCnt": "/tL9SkcdaKmi1ofCRa/Wx1KM2AF3M2xECX8/r+vTco93qxspEtWDmHpvTh6HagmZfXsMsc1YoCxPec/5cIc6Txy4Bn4G7zY7jLB8YbOLNqM5ySiaMtDEJtdUvGa//cTLfIvWxsDe1X4xFfPVIKfbNl1nV7A8mWefSUG+XuWIW/1RW86/SKWRCoJka4ehtEeAzsv40ki8zr7LkI449Ejhm0I5cwqSDz1V90fV3f5Vsk1FFu4LS4R3Zaq0afwXwBuRZ0FkSCJ9m91LQtv0880qwdg0qhVzJhoZFalk6M0X6dDhsEYJVzocB9T2akYxxfAlGGq3jAX67KTRHdkoEaw2aZjwns4nxBLqpdnuLMrYmPsXr1oLCMym0dN1XWebVyEY8+4="
+    },
+    "inner": {
+      "dataType": 2,
+      "dataSubType": 307,
+      "timeStamp": "20260715125409",
+      "sign": "qFaBwEZW3aY2XGfOV/SRCbbAUM6xZgvP0lK3u/ra561OU0zTo5rQ8JBtdKj1Um+k0GNYDQJAcbuOCWiZ4nhAG8Mnlk01xzlXQgOOHTXJkD/WDZUuWnUZ5zULIF1wFou4se7CgN7jA0x4pnDuJHxgb2M/22eJEkfFdHdl2XQw5aDI6g==",
+      "tstResParams": {
+        "tstProcRslt": 0
+      }
+    }
+  },
+  "database": {
+    "sql": "select order_id, tst_type, status, file_data, data_content, result_data from test_data_interaction where order_id = '2-307-0358188686447345997' and tst_type = 2",
+    "rows": [
+      {
+        "id": 270,
+        "order_id": "2-307-0358188686447345997",
+        "request_payload": {
+          "data": {
+            "numTgzs": 1,
+            "numFiles": 1,
+            "fileInfoLst": [
+              {
+                "name": "test-data-2.json",
+                "svcType": 10,
+                "dataType": "json",
+                "objectID": "2-307-0358188686447345997",
+                "reserved": ""
+              }
+            ]
+          },
+          "sign": "741d98c37b20b18a741807680ae15285eafea09c253d2470070ac22d61d8e610",
+          "dataType": 2,
+          "timeStamp": "1752500000",
+          "dataSubType": 307,
+          "tstReqParams": {
+            "opCode": 1,
+            "logType": 1020,
+            "tstType": 2,
+            "orderIDLst": "2-104-0358188686447345997"
+          },
+          "importEvidence": {
+            "recordCount": 1,
+            "sourceFiles": [
+              {
+                "fileID": "4d1ac07f4741fd99a6a659ae03c465f2",
+                "fileName": "test-data-2.json",
+                "fileSize": 1033,
+                "recordCount": 1,
+                "normalizedFileName": "test-data-2.json"
+              }
+            ]
+          }
+        },
+        "response_payload": {
+          "numTgzs": 1,
+          "numFiles": 1,
+          "fileInfoLst": [
+            {
+              "name": "test-data-2.json",
+              "svcType": 10,
+              "dataType": "json",
+              "objectID": "2-307-0358188686447345997",
+              "reserved": ""
+            }
+          ]
+        },
+        "status": 1,
+        "attempt_count": 1,
+        "last_error": null,
+        "result_data": {
+          "imported": true
+        }
+      }
+    ]
+  },
+  "postgresIdentity": {
+    "database": "zheng_miit_feature_prodclone_v2",
+    "user": "postgres",
+    "host": "127.0.0.1/32",
+    "port": 54321
+  },
+  "fileOrder": [
+    "business_ack",
+    "upload_file:10"
+  ]
+}

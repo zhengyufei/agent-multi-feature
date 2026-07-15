@@ -1,0 +1,25 @@
+{
+  "api": {
+    "order_id": "1-44-5622947632237370601",
+    "status": 2,
+    "report_time": "2026-07-15T20:55:48.051262",
+    "ministry_status_code": 0,
+    "ministry_status_text": "success."
+  },
+  "ministry": {
+    "body": {
+      "orderID": "1-44-5622947632237370601",
+      "rspMsgCnt": "5nEYjDUw492/xNmQXShMYm9NvUtsjY4XW5RnUrtl6VkJX3zTj8KsQUTVYgKXNiRuMFinaxdwlbTybS8PzLDo4JsH+IgKdy0Vxl9GBbidz14HvC3/izF0KNruELlGWzAIRfd/ZeePwEnAHswmepKflL8veyL3OQLiNv7GW143lfvwcwl5XqtEiKgXN9wfwHJ+Ki04yOuyMS1IDug/EmMf0jjwUhLdUmcw5DUlrOvcSgHx61Uz/bQnCurbPrOnNQt8HTxJEv5oPBpMhS5n36OiyXkuNjruGUH0FQ12ONnqzu+Sv+oHC4kMHwEF0BwYjbAM",
+      "statusCode": 0,
+      "statusText": "success."
+    },
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Enc-Auth-Tag": "[redacted sha256:8596781cf119]",
+      "X-Enc-Key": "[redacted sha256:942df3ef7d7f]",
+      "X-Enc-Key-G": "[redacted sha256:c63d6fd07e30]",
+      "X-Enc-Nonce": "[redacted sha256:b55b92c4cd83]"
+    },
+    "status": 200
+  }
+}

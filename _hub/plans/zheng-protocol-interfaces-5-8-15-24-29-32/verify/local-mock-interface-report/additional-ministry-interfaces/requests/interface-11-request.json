@@ -1,0 +1,56 @@
+{
+  "data": {
+    "fileInfoLst": [
+      {
+        "dataType": "file",
+        "name": "acceptance-poc.py",
+        "objectID": "CVE-2026-8091581",
+        "reserved": "",
+        "svcType": 6
+      }
+    ],
+    "numFiles": 1,
+    "numTgzs": 1
+  },
+  "orderSubType": 104,
+  "orderType": 2,
+  "sign": "a82095f8548a1328cc1a52fc1810c87359b31505195242856b2111afa4d4d208",
+  "timeStamp": "1784120150",
+  "tskReqParams": {
+    "rng": 1,
+    "seq": 1,
+    "transID": "2-104-0732581115327549440",
+    "tskInfo": "acceptance interface 11",
+    "tskPriority": 1,
+    "tskScn": 0,
+    "tskVulNum": 1
+  },
+  "vulLst": {
+    "keyLst": [
+      {
+        "afftCmptInfo": [],
+        "assetType": "cpe:2.3:a:acceptance:product:1.0:*:*:*:*:*:*:*",
+        "bslDate": "2026-07-14",
+        "bslVulVal": 7.5,
+        "expPath": 1,
+        "fixLnk": "https://example.invalid/fix",
+        "lclID": "LOCAL-957588091581",
+        "numAfftCmpt": 0,
+        "numOrg": 0,
+        "orgVulID": "CVE-2026-8091581",
+        "pubOrgInfo": [],
+        "remed": "upgrade",
+        "rsvdDesc": "acceptance",
+        "srcMethod": 999,
+        "vulDesc": "acceptance description",
+        "vulID": "ACCEPT-4997590957588091581",
+        "vulLevel": 4,
+        "vulName": "acceptance product vulnerability",
+        "vulPocDesc": "acceptance poc",
+        "vulStat": 0,
+        "vulType": 0
+      }
+    ],
+    "vulNum": 1
+  }
+}

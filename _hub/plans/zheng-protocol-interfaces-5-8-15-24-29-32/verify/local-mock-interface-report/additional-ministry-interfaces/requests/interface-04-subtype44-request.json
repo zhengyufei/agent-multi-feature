@@ -1,0 +1,115 @@
+{
+  "orderSubType": 44,
+  "orderType": 1,
+  "sign": "f579bd8304479965c1a80a549e8005d3b9cdd931fc28e5a08160aa5967b33377",
+  "timeStamp": "1784120147",
+  "vulInfoLst": {
+    "comVulLst": [
+      {
+        "assetNum": 1,
+        "instVulLst": [
+          {
+            "assetID": "ACCEPT-ASSET-5622947632237370601",
+            "assetLclId": "ACCEPT-LCL-632237370601",
+            "assetName": "acceptance asset 370601",
+            "assetOwnerinfo": "acceptance@example.invalid,Acceptance,NA",
+            "isAccess": 0,
+            "logIDLst": "ACCEPT-LOG-5622947632237370601",
+            "remedTime": "1日",
+            "srcMethod": 1080,
+            "transferTime": "1752500000",
+            "unitType": "0101",
+            "vulAddrType": 1,
+            "vulInfoID": "ACCEPT-SYS-VUL-5622947632237370601",
+            "vulInfoStat": 6,
+            "vulInstClass": 2,
+            "vulInstCpe": "cpe:2.3:a:acceptance:service:1.0:*:*:*:*:*:*:*",
+            "vulInstDevNameVer": "Dell R740",
+            "vulInstDevVendor": "Dell EMC",
+            "vulInstName": "acceptance-service",
+            "vulInstOsNameVer": "CentOS 7",
+            "vulInstOsType": "linux",
+            "vulInstOsVendor": "CentOS",
+            "vulInstVendor": "acceptance",
+            "vulInstVer": "1.0",
+            "vulNetAddr": "https://10.8.100.27:443",
+            "vulPort": 443,
+            "vulPriorLvl": 4,
+            "vulPriorMID": "ACCEPT-MID",
+            "vulPriorVal": 7.5,
+            "vulSvc": "https",
+            "vulTransProto": "TCP"
+          }
+        ],
+        "vulID": "ACCEPT-5622947632237370601"
+      }
+    ],
+    "engLst": {
+      "engDevs": [
+        {
+          "engHash": "ACCEPTANCE-ENG-001",
+          "engType": 32
+        }
+      ],
+      "engNum": 1
+    },
+    "vulNum": 1
+  },
+  "vulInfoTktRspParams": {
+    "dstTktRole": 6,
+    "dstVulInfoStat": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      6,
+      7,
+      -1,
+      -1,
+      10
+    ],
+    "exRsnLst": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "exRsnNumLst": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "logNum": 0,
+    "prcAstNum": 1,
+    "prcVulNum": 1,
+    "srcTktProcer": "acceptance@example.invalid,Acceptance,NA",
+    "srcTktProcerDept": "Acceptance",
+    "srcTktRole": 6,
+    "sucVulInfoNum": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      1,
+      0,
+      -1,
+      -1,
+      0
+    ],
+    "tktInfo": "acceptance completed",
+    "tktResult": 1,
+    "toPrcAstNum": 1,
+    "transID": "1-34-5622947632237370601"
+  }
+}

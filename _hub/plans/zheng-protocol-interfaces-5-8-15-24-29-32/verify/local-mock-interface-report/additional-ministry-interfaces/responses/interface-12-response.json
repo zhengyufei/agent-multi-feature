@@ -1,0 +1,39 @@
+{
+  "api": {
+    "code": 200,
+    "msg": "任务回传成功",
+    "data": {
+      "orderID": "2-105-0732581123372224512",
+      "statusCode": 0,
+      "dictCount": 1,
+      "response": {
+        "orderID": "2-105-0732581123372224512",
+        "statusCode": 0,
+        "statusText": "success.",
+        "rspMsgCnt": "{\"orderType\":2,\"orderSubType\":105,\"timeStamp\":\"1784120151\",\"sign\":\"0i4/f5poiTc+4cmLOHMK+eYCL2X3le0YPKeTNaq0Eo22kBxwCVzhuGL9cPB+/wsF8lGTYgORCUNlYLD6//MZWXvHQgFknS+a6yAEDt0kIrSgQ/ZoQpNOKP0fcBtvy1Dy0/3MRazdoSDhgQgBWW1MxiKxhAhJSXtRmThvwZ/1DgvSsQ==\",\"tskRspParams\":{\"tskProcIndication\":100,\"logNum\":-1,\"prcVulNum\":-1,\"prcPwNum\":-1,\"toPrcAstNum\":1,\"prcAstNum\":1,\"exRsnLst\":[-1,-1,-1,-1,-1,-1,-1,-1],\"exRsnNumLst\":[-1,-1,-1,-1,-1,-1,-1,-1]}}",
+        "file_names": null,
+        "oss_result": null
+      },
+      "transportOutcome": "success",
+      "task_id": 269,
+      "status": "2",
+      "report_time": "2026-07-15T20:55:51.761530"
+    }
+  },
+  "ministry": {
+    "body": {
+      "orderID": "2-105-0732581123372224512",
+      "rspMsgCnt": "7+7IPLoYgXNUHu1TJGtKZJuErfMYtSX/hX3m4Qjt2ZfcLppSd4HubgIKr5F1+IuHCYOYmwFC1hcCne7sSHS2orI6hEKbL9p14PcPaMFPedHs7dKottXlfs3G7w0BZZ+rq6Z6FkUc9Hnqhot1TeovY28Kua2dUrMBmu0LXjkVpJSgyUVw6xPCkiOceo8F2+Do1aG4nPCx1zRGTvGabHDZC2bHy4djP4yuBa7F6Oa88vlNWvlC/mTMgfZ2Y9L9E4LlYcFs+w549/j5Xl4BU/J4AAxPd6dhimL+EQqQiRPn6mL70OU0k+/wEF35ArOdrQZPd/in76nJpZqIpFKhj/cfWHlyXNSUzdxL4fZ+AJXNo02oFBRoPBlTU3tzF+FcxzeBaYrzYp+MaP+/6ub3cfI9B1JY3FmwcFR5lwVkBiylu1sdtTYdoO7WOQQnNbtzjcBPifQ4pjj1OVOBIQLkFi0QiqbFd58r/7G5LT52WqrHz7CrKN43BEzYdjaDpzkpDIr3R9JRr0hXjzOwwzCXkEcObBtq3ZHh4tBLSYF3Vt07/5ZQ5MP24zS7rz4Ktmnih1YNpsY=",
+      "statusCode": 0,
+      "statusText": "success."
+    },
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Enc-Auth-Tag": "[redacted sha256:758ce94d2bd8]",
+      "X-Enc-Key": "[redacted sha256:1113f8e63555]",
+      "X-Enc-Key-G": "[redacted sha256:c6bec87dfe64]",
+      "X-Enc-Nonce": "[redacted sha256:27f3fc800969]"
+    },
+    "status": 200
+  }
+}

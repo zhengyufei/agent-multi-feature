@@ -1,0 +1,27 @@
+{
+  "data": {
+    "fileInfoLst": [
+      {
+        "dataType": "json",
+        "name": "password_dictionary_0732581123372224512.json",
+        "objectID": "2-105-0732581123372224512",
+        "reserved": "",
+        "svcType": 8
+      }
+    ],
+    "numFiles": 1,
+    "numTgzs": 1
+  },
+  "orderSubType": 105,
+  "orderType": 2,
+  "sign": "38c60b738b5f748d771e10b3d37d1e4468132456dd75b68ef7a68230982527f3",
+  "timeStamp": "1784120151",
+  "tskReqParams": {
+    "rng": 1,
+    "seq": 1,
+    "transID": "2-105-0732581123372224512",
+    "tskInfo": "acceptance interface 12",
+    "tskPriority": 1,
+    "tskScn": 0
+  }
+}

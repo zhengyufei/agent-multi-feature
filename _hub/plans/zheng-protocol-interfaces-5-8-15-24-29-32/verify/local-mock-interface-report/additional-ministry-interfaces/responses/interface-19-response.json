@@ -1,0 +1,39 @@
+{
+  "outer": {
+    "orderID": "2-307-2338569848626042424",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "7WrKXHLapQX6p08kjHcSDFW4BRuZSaqizxA+96RPWcXsj7JcEWmhMTrW+P8gJV7dpf0IUEeDxl+Dp+wVBCeM4PUIp09I50ozlJRTO713+AsqWPdX2mXkmHSoJv2JLFXLhszZvC/Fkqwtr30lC/FD7KY/2Bdk/PeaRzy56Rwl0qou6EAa1cJmIvO7vVHVAibAUDypNOVHXtmXdUMxfOpylDrM0dauyKNJpSLxYJxeZUvv7RIS1Akz0psSrNFTja776eTp2M2HO5ZZkFIYBVcR+c1VYQT/4ytC5JMnVNPeXWXWEwYWQYZXJrwcUby9Gg2+DdsmXjjOUQIhrHpcmzLMM8jJTDeCNVJ8UG18mrtffUGvH9hRylbAGdjAwVxbAJVvY6At84GYuBtXmZ7Cz83bYgt8f8IRhrKAB+S15sbfH0dosgLZaRCp2AdciSX6FXnhWLm8OLZ6Eq8C8H/dnXAFdYhG0InjdvSiE+AMjEWUJNZ6WncBRLtyjZ+ArDhOX4KYHPn/gdX6rLqZcr6FJJ1ItGUqalESU/mdqZ+6b4LesheZbniKVyDjiPCmC5/C3pJTA8plL4bvbIdB2xQMSo0sf4UhTzAj4vS2vRpNc/EEBGx6DM8iUWUM7mDNxsB5JvizuAdnqOBpwygNh9tz6Ii/nAjBjUMd0e2OVETKNhr52YSfbSUbd1a9s35mWOaPvfTBCGmwatHHnyCGbM/YIP2DJ+cTzXWPebAvfy+k0JZw5rF7E8MFAu1BhOEtE38pR8csuTpe+sY6vmhrQ/iPYFNIPufCQTv7yoGjL9GuDJ8+42A87ax3RROSzFOCZsq4J/oDd+qckvkEhi5ZCK3h5KsQqH0SjkOMFl86WY8Uk2zBgBQrqhDQH+g0SGSYHo56cowqjEe5lOo/chlCpB5xxvXhfcfJHYbpbZVf0dqbAGyFivnoupFkPzgXG9fLhxkwlZJKlsFf8QUkerPikbKb+LwnXI7IMVlyrBR5Qdiv3tte/8LKlg=="
+  },
+  "inner": {
+    "dataType": 2,
+    "dataSubType": 307,
+    "timeStamp": "20260715125358",
+    "sign": "z5cDnZUHHau9Lz0UulFtw/8uWBulECE67BJdRtBA75LUYrytR/KxSIqa+mv6MeoLfVCKsBWFS+klbwa0gSmXEnMes6Czd+4RF+dx8n7Q7ZgxJ9UpIQEG3ApMrgbHMXdMnqCo1lnAWPLVsnnu04tR6tnOzUoeayciWgQChTiNWmjoWA==",
+    "tstResParams": {
+      "tstProcRslt": 0
+    },
+    "data": {
+      "numFiles": 2,
+      "numTgzs": 1,
+      "fileInfoLst": [
+        {
+          "fileID": "35b7ca52091c67ae441c83221eef8684",
+          "name": "2-307-2338569848626042424_平台日志文件.json",
+          "dataType": "json",
+          "objectID": "2-307-2338569848626042424",
+          "svcType": 11,
+          "reserved": ""
+        },
+        {
+          "fileID": "35b7ca52091c67ae441c83221eef8684",
+          "name": "2-307-2338569848626042424_日志配套数据文件.json",
+          "dataType": "json",
+          "objectID": "2-307-2338569848626042424",
+          "svcType": 13,
+          "reserved": ""
+        }
+      ]
+    }
+  }
+}

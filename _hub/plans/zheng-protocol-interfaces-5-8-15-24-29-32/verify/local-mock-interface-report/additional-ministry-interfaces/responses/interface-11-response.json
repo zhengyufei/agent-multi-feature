@@ -1,0 +1,39 @@
+{
+  "api": {
+    "code": 200,
+    "msg": "任务回传成功",
+    "data": {
+      "orderID": "2-104-0732581115327549440",
+      "statusCode": 0,
+      "vulCount": 1,
+      "response": {
+        "orderID": "2-104-0732581115327549440",
+        "statusCode": 0,
+        "statusText": "success.",
+        "rspMsgCnt": "{\"orderType\":2,\"orderSubType\":104,\"timeStamp\":\"1784120150\",\"sign\":\"6+BTnbKwkybWK80ns6ZwmEao8qSVUIv0FNb3twasrcwvNL+H1LfiubJTh60kDiSrcDnDqruw0RYsQVydktnk6CYVNRrYUdBorVzf3o6FLXQk8FdcgyWjbo83YGKD1/aXzrgsAGbxnihFSt1DBxQr+k1FBUZsuGOt505+e6xAJg4sVQ==\",\"tskRspParams\":{\"tskProcIndication\":100,\"logNum\":-1,\"prcVulNum\":-1,\"prcPwNum\":-1,\"toPrcAstNum\":1,\"prcAstNum\":1,\"exRsnLst\":[-1,-1,-1,-1,-1,-1,-1,-1],\"exRsnNumLst\":[-1,-1,-1,-1,-1,-1,-1,-1]}}",
+        "file_names": null,
+        "oss_result": null
+      },
+      "transportOutcome": "success",
+      "task_id": 268,
+      "status": "2",
+      "report_time": "2026-07-15T20:55:50.190611"
+    }
+  },
+  "ministry": {
+    "body": {
+      "orderID": "2-104-0732581115327549440",
+      "rspMsgCnt": "jS4IXoW/2kg3jTEk1JqDjbwv4Ch41HUFwyL58zHh1CsEtHwmka0oBus077WxMebnOFGch0BIQrRPdRmQNCnDnwOjahsbq3AdjwEipJ5/faLzjZT43X6OtuXqxWqQu2tNmxeRYvbWOFvALkvhkZChhMEDeUHREz5r5TYsOK+BguasYBfa6hI2+SgKK4ccelnvqC9jZVKSDTz4vWQ4OTkdikTEyfU5nY+aurwUR8bj98v/x/AC7z8lkG3/c/uOFOIMZbFV2DXfFPvTrXSl5eQ1SkJtHCmgZ5i6Xa0zyW0K2VAthrHHuoNJaMALPDwMN98MdUNtYVXb+uPhGRBM+BFN22GLq21UyfwExEqjXnm2/TIZIarKrSrliiBfCZ/b80QUfknIUdKxtgxfhi+a4Ru1pXo5YLY/My0eWEMXAd8sQY1xKJlq20Xi3yIw+tXguulRw87sGABBl3aegASIPe6xOUAWDvaSi7ioSBLx3ti2IfRqElAB+QvC468gONCUbrMbyC6CHPIsxEY23HtxpHHy9BFICyeqWGGz017XgPnCX9gNtH0pCRYGo1mP3bpKqHmsfbM=",
+      "statusCode": 0,
+      "statusText": "success."
+    },
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Enc-Auth-Tag": "[redacted sha256:9d1d4759c871]",
+      "X-Enc-Key": "[redacted sha256:1d57e501a8b3]",
+      "X-Enc-Key-G": "[redacted sha256:14ff70c47f09]",
+      "X-Enc-Nonce": "[redacted sha256:9640242b495c]"
+    },
+    "status": 200
+  }
+}

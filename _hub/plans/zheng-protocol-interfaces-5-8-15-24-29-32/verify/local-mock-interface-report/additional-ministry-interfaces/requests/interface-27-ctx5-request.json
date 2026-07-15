@@ -1,0 +1,54 @@
+{
+  "data": {
+    "fileInfoLst": [
+      {
+        "dataType": "json",
+        "name": "1-203-1387399817061653396_系统漏洞数据集合_ec95cfc6b4c8c1a1f0718537.json",
+        "objectID": "L1907397295534811327",
+        "reserved": "",
+        "svcType": 12
+      },
+      {
+        "dataType": "json",
+        "name": "1-203-1387399817061653396_系统漏洞数据集合_4cf68dbc634dd55e738706a2.json",
+        "objectID": "L2113732383050471794",
+        "reserved": "",
+        "svcType": 12
+      }
+    ],
+    "numFiles": 2,
+    "numTgzs": 1
+  },
+  "dataSubType": 203,
+  "dataType": 1,
+  "procTime": "20260712000000-20260714000000",
+  "sign": "a25e6a82d88a0ad45ec58cb1543470a62435d68db956fe77545d280fca0ee6bb",
+  "staReqParams": {
+    "astNum": 0,
+    "exRsnLst": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "exRsnNumLst": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "numVulInfo": 2,
+    "prcAstNum": 0,
+    "pwdNum": 0,
+    "vulNum": 2
+  },
+  "timeStamp": "1784120160"
+}

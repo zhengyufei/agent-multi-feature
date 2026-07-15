@@ -1,0 +1,17 @@
+{
+  "outer": {
+    "orderID": "2-307-7689064411351581549",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "ONZdHsH+6J7HT+GPxkHAlb0TjLz3vjUNxryWNtYz80S1AnEV+0Fz4cfBGu2C1gWs7tytJmMk275xMNqOPhbB32ZkLy3R37GvJ2Nk/99xUuAUXUySTw+JdP31UN0mrQkvoxicgIT2RVFeJwQa8QrIz7wH93pMZf0y6rhJcjO9I6xtBG+8M8UqZEiq/P23kd85c0fYWKCON6qQRw08oo6wDZfOgK/1ImE8QLQObAoawtbxTzN9/oaFaUgYonMB/jMzPdp80COuv6Ps3YdUy5zYiSgXDCry+JHUYeFub73/z6IAF4TI7rleYZzdnOSaeYTTkaayirHeZMGlu4WR2PpJsaT2WkER9fTZMOnw9VJtia7/w9czXBigfEWWK0Bxaw5s+xM="
+  },
+  "inner": {
+    "dataType": 2,
+    "dataSubType": 307,
+    "timeStamp": "20260715125406",
+    "sign": "JrOUYJXzQAW+tfe6fOpJFyibl3K7F3taf/ADwAwAn5UpuNrcSZX3W9KD+26tbG+THP5JgipVSAsNET6jN6dbiaHAPR+WiqW7xEqAHg6ovG+yFtMqFnmaMo9KrOUVOpB6HmVOvZLGu5El1PxoKayhJtIhVtz6vxVc8HGAyFSEnWGIWg==",
+    "tstResParams": {
+      "tstProcRslt": 0
+    }
+  }
+}

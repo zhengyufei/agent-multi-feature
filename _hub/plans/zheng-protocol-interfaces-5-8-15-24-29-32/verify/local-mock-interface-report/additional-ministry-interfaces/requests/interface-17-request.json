@@ -1,0 +1,24 @@
+{
+  "dataType": 2,
+  "dataSubType": 307,
+  "timeStamp": "1752500000",
+  "sign": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tstReqParams": {
+    "logType": 1020,
+    "orderIDLst": "2-104-7689064411351581549",
+    "tstType": 1
+  },
+  "data": {
+    "numFiles": 1,
+    "numTgzs": 1,
+    "fileInfoLst": [
+      {
+        "name": "test-data-1.json",
+        "dataType": "json",
+        "objectID": "2-307-7689064411351581549",
+        "svcType": 9,
+        "reserved": ""
+      }
+    ]
+  }
+}

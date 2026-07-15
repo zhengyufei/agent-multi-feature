@@ -1,0 +1,38 @@
+{
+  "dataSubType": 202,
+  "dataType": 1,
+  "procTime": "20260712000000-20260714000000",
+  "sign": "0f598a55b00c48807962e3cf4cdc154acc0d2d27bc17508a036dc52173a78f94",
+  "staReqParams": {
+    "astNum": -1,
+    "exRsnLst": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "exRsnNumLst": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "numVulInfo": -1,
+    "prcAstNum": -1,
+    "pwdNum": -1,
+    "tasStaObj": {
+      "logType": "",
+      "taskType": ""
+    },
+    "vulNum": -1
+  },
+  "timeStamp": "1784120152"
+}

@@ -1,0 +1,69 @@
+{
+  "archiveMd5": "6aa0592fd5d6557085f5bd6df39910da",
+  "archiveSha256": "4c39e44b91baad3afd8c4f0186716f859fd8698c5d94340fdf29384c28b20589",
+  "businessContents": [
+    {
+      "file": "1-203-0075150422767088987_系统漏洞数据集合_78e0ecce1e3a3bd9e04d79e2.json",
+      "identifiers": [
+        "ACCEPT-SYS-VUL-9916507583942665924"
+      ],
+      "kind": "system_vulnerability",
+      "protocolFields": [
+        "assetID",
+        "assetLclId",
+        "assetName",
+        "assetOwnerinfo",
+        "isAccess",
+        "logIDLst",
+        "lvRsn",
+        "remedTime",
+        "srcMethod",
+        "transferTime",
+        "unitType",
+        "vulAddrType",
+        "vulInfoID",
+        "vulInfoStat",
+        "vulInstClass",
+        "vulInstCpe",
+        "vulInstDevCpe",
+        "vulInstDevNameVer",
+        "vulInstDevVendor",
+        "vulInstFileLoc",
+        "vulInstFilePath",
+        "vulInstName",
+        "vulInstOsCpe",
+        "vulInstOsNameVer",
+        "vulInstOsType",
+        "vulInstOsVendor",
+        "vulInstRunPath",
+        "vulInstVendor",
+        "vulInstVer",
+        "vulNetAddr",
+        "vulPort",
+        "vulPriorLvl",
+        "vulPriorMID",
+        "vulPriorVal",
+        "vulSvc",
+        "vulTransProto"
+      ],
+      "recordCount": 1
+    }
+  ],
+  "businessFileName": "SystemVulnerabilityStatistics0075150422767088987",
+  "chunkDigests": {
+    "1": "4c39e44b91baad3afd8c4f0186716f859fd8698c5d94340fdf29384c28b20589"
+  },
+  "discardedBytes": 0,
+  "fileID": "528bd88cfc92be37a51e3d8dddc89b0a",
+  "fileTotalChunk": 1,
+  "internalFiles": [
+    "1-203-0075150422767088987_系统漏洞数据集合_78e0ecce1e3a3bd9e04d79e2.json"
+  ],
+  "orderID": "0-0-0075150422767088987",
+  "receivedBytes": 736,
+  "receivedChunks": [
+    1
+  ],
+  "unpackMessage": "Unpacking completed successfully.",
+  "unpackStatus": "completed"
+}

@@ -1,0 +1,35 @@
+{
+  "orderType": 1,
+  "orderSubType": 31,
+  "timeStamp": "1752500000",
+  "sign": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "procTime": "20260714000000-20260715000000",
+  "timePerd": {
+    "unit": 1,
+    "perd": 1
+  },
+  "vulInfoRange": "KHZ1bEtleXMudnVsSUQgPSAnQUNDRVBULTIzNDUwMjIzMzM0NzExMTE1NTcnKSBBTkQgKGFzc2V0SW5mb1JhbmdlLmFzc2V0SUQgPSAnQUNDRVBULUFTU0VULTIzNDUwMjIzMzM0NzExMTE1NTcnKSBBTkQgKHZ1bEluZm9TdGF0ID0gOSk=",
+  "vulInfoTktReqParams": {
+    "vptModID": "acceptance-vpt-model",
+    "srcTktRole": 6,
+    "dstTktRole": 6,
+    "dstVulInfoStat": [
+      -1,
+      1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "procMethod": 1020,
+    "tktPriority": 3,
+    "tktVulNum": 1,
+    "tktAstNum": 1,
+    "tktSLA": "30,70",
+    "tktInfo": "additional work order"
+  }
+}

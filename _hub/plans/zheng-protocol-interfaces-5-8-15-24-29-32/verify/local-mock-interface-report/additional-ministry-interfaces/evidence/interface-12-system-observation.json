@@ -1,0 +1,150 @@
+{
+  "interfaceNo": 12,
+  "caseID": "interface_12",
+  "plaintextBusinessInput": {
+    "data": {
+      "fileInfoLst": [
+        {
+          "dataType": "json",
+          "name": "password_dictionary_0732581123372224512.json",
+          "objectID": "2-105-0732581123372224512",
+          "reserved": "",
+          "svcType": 8
+        }
+      ],
+      "numFiles": 1,
+      "numTgzs": 1
+    },
+    "orderSubType": 105,
+    "orderType": 2,
+    "sign": "38c60b738b5f748d771e10b3d37d1e4468132456dd75b68ef7a68230982527f3",
+    "timeStamp": "1784120151",
+    "tskReqParams": {
+      "rng": 1,
+      "seq": 1,
+      "transID": "2-105-0732581123372224512",
+      "tskInfo": "acceptance interface 12",
+      "tskPriority": 1,
+      "tskScn": 0
+    }
+  },
+  "encryptedEnvelope": {
+    "orderID": "2-105-0732581123372224512",
+    "ispCode": "CM",
+    "orgCode": "187731",
+    "ctxCode": 0,
+    "reqMsgCnt": "rxX2tzcKkCp+nIK7fS9B2lVZBInCDvyqA4ZLJzIfM+B6AhWJ2Nm67M1QyTPRvK+/CIpGTw3zQ+BnOYYmWTxsa5sEQ8BLTeQIcNmY7BzN7hj2FQUHx3TrVo2eCvrh/iK6RiWJbX7Ws/kgXMH5vMdwP7GY2OJTzHSTEHgIusHRncjHJFES6BiGKQwEoKi5aAIp7+OklyFFsFQqpQ2Z1Gjo318nqnFX9eyWwruvugOSjSKySrlBMsXb6i6g6T+2vHfLrXdN68zfyLQKyif+Q4ycaSip0ItG3QcixHRVF+lYkKBIjo4scsc8wIko3fyypi4yHLGA+HEdRkHG8WCgekRMmHBjVBmULxykH0Cn/nxN4vPLDM0M6xER8daC90EtPA8J7k/DScY87dbhsUSPzJ9uLEQXw03P1AaQ4aWngsyXzQuO3QuJN8B/EiIGJn7VOLPOHFGwkmz5COMC3eEIzp0vVstgTBixgO5QFhWaj85LK2L5+oWHKKrrP7FLGBQ7w8xbCEtebc5aSEZE1DQmqD8ggGSNjnvaIcrrJqKxjVMkZoYyKT1PKy0APAkaSecZk8I0SXDAJJnTpjnNhIM9T5uYV5oMdZv/fbWa"
+  },
+  "headers": {
+    "Accept": "*/*",
+    "Accept-Encoding": "gzip, deflate",
+    "Authorization": "[redacted sha256:c2b04163528e]",
+    "Connection": "keep-alive",
+    "Content-Length": "708",
+    "Content-Type": "application/json",
+    "Host": "127.0.0.1:51305",
+    "User-Agent": "python-httpx/0.28.1",
+    "X-Enc-Auth-Tag": "[redacted sha256:7c7ee9bbce55]",
+    "X-Enc-Key": "[redacted sha256:9239196f573f]",
+    "X-Enc-Key-G": "[redacted sha256:132718ea0025]",
+    "X-Enc-Nonce": "[redacted sha256:597d71a48ae1]"
+  },
+  "response": {
+    "api": {
+      "code": 200,
+      "msg": "任务回传成功",
+      "data": {
+        "orderID": "2-105-0732581123372224512",
+        "statusCode": 0,
+        "dictCount": 1,
+        "response": {
+          "orderID": "2-105-0732581123372224512",
+          "statusCode": 0,
+          "statusText": "success.",
+          "rspMsgCnt": "{\"orderType\":2,\"orderSubType\":105,\"timeStamp\":\"1784120151\",\"sign\":\"0i4/f5poiTc+4cmLOHMK+eYCL2X3le0YPKeTNaq0Eo22kBxwCVzhuGL9cPB+/wsF8lGTYgORCUNlYLD6//MZWXvHQgFknS+a6yAEDt0kIrSgQ/ZoQpNOKP0fcBtvy1Dy0/3MRazdoSDhgQgBWW1MxiKxhAhJSXtRmThvwZ/1DgvSsQ==\",\"tskRspParams\":{\"tskProcIndication\":100,\"logNum\":-1,\"prcVulNum\":-1,\"prcPwNum\":-1,\"toPrcAstNum\":1,\"prcAstNum\":1,\"exRsnLst\":[-1,-1,-1,-1,-1,-1,-1,-1],\"exRsnNumLst\":[-1,-1,-1,-1,-1,-1,-1,-1]}}",
+          "file_names": null,
+          "oss_result": null
+        },
+        "transportOutcome": "success",
+        "task_id": 269,
+        "status": "2",
+        "report_time": "2026-07-15T20:55:51.761530"
+      }
+    },
+    "ministry": {
+      "body": {
+        "orderID": "2-105-0732581123372224512",
+        "rspMsgCnt": "7+7IPLoYgXNUHu1TJGtKZJuErfMYtSX/hX3m4Qjt2ZfcLppSd4HubgIKr5F1+IuHCYOYmwFC1hcCne7sSHS2orI6hEKbL9p14PcPaMFPedHs7dKottXlfs3G7w0BZZ+rq6Z6FkUc9Hnqhot1TeovY28Kua2dUrMBmu0LXjkVpJSgyUVw6xPCkiOceo8F2+Do1aG4nPCx1zRGTvGabHDZC2bHy4djP4yuBa7F6Oa88vlNWvlC/mTMgfZ2Y9L9E4LlYcFs+w549/j5Xl4BU/J4AAxPd6dhimL+EQqQiRPn6mL70OU0k+/wEF35ArOdrQZPd/in76nJpZqIpFKhj/cfWHlyXNSUzdxL4fZ+AJXNo02oFBRoPBlTU3tzF+FcxzeBaYrzYp+MaP+/6ub3cfI9B1JY3FmwcFR5lwVkBiylu1sdtTYdoO7WOQQnNbtzjcBPifQ4pjj1OVOBIQLkFi0QiqbFd58r/7G5LT52WqrHz7CrKN43BEzYdjaDpzkpDIr3R9JRr0hXjzOwwzCXkEcObBtq3ZHh4tBLSYF3Vt07/5ZQ5MP24zS7rz4Ktmnih1YNpsY=",
+        "statusCode": 0,
+        "statusText": "success."
+      },
+      "headers": {
+        "Content-Type": "application/json; charset=utf-8",
+        "X-Enc-Auth-Tag": "[redacted sha256:758ce94d2bd8]",
+        "X-Enc-Key": "[redacted sha256:1113f8e63555]",
+        "X-Enc-Key-G": "[redacted sha256:c6bec87dfe64]",
+        "X-Enc-Nonce": "[redacted sha256:27f3fc800969]"
+      },
+      "status": 200
+    }
+  },
+  "database": {
+    "sql": "select id,order_id,status,status_code,request_payload,response_payload from task where id=269",
+    "rows": [
+      {
+        "id": 269,
+        "order_id": "2-105-0732581123372224512",
+        "status": "2",
+        "status_code": 0,
+        "request_payload": {
+          "timeStamp": "",
+          "sign": "",
+          "orderType": 2,
+          "orderSubType": 105,
+          "data": {
+            "numFiles": 1,
+            "numTgzs": 1,
+            "fileInfoLst": [
+              {
+                "name": "password_dictionary_0732581123372224512.json",
+                "dataType": "json",
+                "objectID": "2-105-0732581123372224512",
+                "svcType": 8,
+                "reserved": ""
+              }
+            ]
+          },
+          "tskReqParams": {
+            "tskPriority": 1,
+            "transID": "2-105-0732581123372224512",
+            "rng": 1,
+            "seq": 1,
+            "tskScn": 0,
+            "tskInfo": "acceptance interface 12"
+          }
+        },
+        "response_payload": {
+          "orderID": "2-105-0732581123372224512",
+          "statusCode": 0,
+          "statusText": "success.",
+          "rspMsgCnt": "{\"orderType\":2,\"orderSubType\":105,\"timeStamp\":\"1784120151\",\"sign\":\"0i4/f5poiTc+4cmLOHMK+eYCL2X3le0YPKeTNaq0Eo22kBxwCVzhuGL9cPB+/wsF8lGTYgORCUNlYLD6//MZWXvHQgFknS+a6yAEDt0kIrSgQ/ZoQpNOKP0fcBtvy1Dy0/3MRazdoSDhgQgBWW1MxiKxhAhJSXtRmThvwZ/1DgvSsQ==\",\"tskRspParams\":{\"tskProcIndication\":100,\"logNum\":-1,\"prcVulNum\":-1,\"prcPwNum\":-1,\"toPrcAstNum\":1,\"prcAstNum\":1,\"exRsnLst\":[-1,-1,-1,-1,-1,-1,-1,-1],\"exRsnNumLst\":[-1,-1,-1,-1,-1,-1,-1,-1]}}",
+          "file_names": null,
+          "oss_result": null
+        }
+      }
+    ]
+  },
+  "postgresIdentity": {
+    "database": "zheng_miit_feature_prodclone_v2",
+    "user": "postgres",
+    "host": "127.0.0.1/32",
+    "port": 54321
+  },
+  "fileOrder": [
+    "prerequisite_failed",
+    "file_failed",
+    "file_recovered",
+    "business_failed",
+    "business_retried"
+  ]
+}

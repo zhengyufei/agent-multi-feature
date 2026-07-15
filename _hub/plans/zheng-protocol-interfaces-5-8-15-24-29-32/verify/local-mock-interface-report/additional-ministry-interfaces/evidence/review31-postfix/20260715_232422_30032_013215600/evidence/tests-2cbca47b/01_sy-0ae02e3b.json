@@ -1,0 +1,83 @@
+{
+ "interfaceNo": 3,
+ "caseID": "interface_3_subtype_31",
+ "plaintextBusinessInput": {
+  "orderType": 1,
+  "orderSubType": 31,
+  "timeStamp": "1752500000",
+  "sign": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "procTime": "20260714000000-20260715000000",
+  "timePerd": {
+   "unit": 1,
+   "perd": 1
+  },
+  "vulInfoRange": "KHZ1bEtleXMudnVsSUQgPSAnQUNDRVBULTYwOTE1NTk3NzI3NjA4NjcyMTYnKSBBTkQgKGFzc2V0SW5mb1JhbmdlLmFzc2V0SUQgPSAnQUNDRVBULUFTU0VULTYwOTE1NTk3NzI3NjA4NjcyMTYnKSBBTkQgKHZ1bEluZm9TdGF0ID0gOSk=",
+  "vulInfoTktReqParams": {
+   "vptModID": "acceptance-vpt-model",
+   "srcTktRole": 6,
+   "dstTktRole": 6,
+   "dstVulInfoStat": [
+    -1,
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "procMethod": 1020,
+   "tktPriority": 3,
+   "tktVulNum": 1,
+   "tktAstNum": 1,
+   "tktSLA": "30,70",
+   "tktInfo": "additional work order"
+  }
+ },
+ "encryptedEnvelope": {
+  "orderID": "1-31-6091559772760867216",
+  "orgCode": "982185",
+  "ispCode": "CM",
+  "ctxCode": 0,
+  "reqMsgCnt": "WjNEDhVGEQ+BWF0S193w+9tCvIzMMEddaRWsp7tXYMAzPeYy9fXTlirKKTOpQUu+cvMDj3WCqk8cCsnBT3IDlKqQASCuDFbBATDf6Tw0Ap+wKNCn900DZ7EFzX1MEteIMD8sqJFJdN54eUi0aCPNkYgwC0qxEJ5QgVPbie35EL2FF/3zyaRyo+D9kHBBC+44wC3MFjRxSdwLisxDPBF5SWA2Z7CGRLO3HJa+97rk82JPE/mNq+FrMH1aqENo5q1NjQ+I/GjNj6jVknyfXRd2xzhmvpymhafvZwN9mcyqUQVObd2HhzkiQ1VWvb7ISaSINBkvUnQdYRMcJRI8ppzdBuukDD3uIvHDB4r8QyPDviONwNgslmEvIUgUyV+XnqN/0e+3dNIHDDkkdIE4C9NToOrezc7so/EXBpNkKJ7HXC3Q0vr4d1Hfg/PN/lLl4z+BkAC1zwh4msaf+Gkb62443+Ih/qi0f5Y1UofzZepH2g8f5smRTcS8psGJewk4H6ILRF9clxZhzMWr4d8PdPSfCP1QDJgmE8aEGC7VJu69ch2yG8flSsFa2zYglJKE8E+dwcIBfRIgHU9CVUtbc/MpnTL5lcmLg2ZUEayGPu7rvIDYWYU9eMHw190Rt0ClUN6tmuWtu6raaJEKp3gygwDwVsqmT6CXmxRD57XnzqBJOIiOVyYAkex5zz0kzighxUXmCAbmSiPZpZf/zIdfrQjv3aW1zdiMk9jAW30nZE4BCkUaX6BisjqWIxjDHpnDF9p+a9xQvU8jNXDxDnAbZWkmYhvENKjLrrxURz6qgX5BFU0qjfeyiJqCco8GfHrZLN7wv3CnvijPGt72VDwH+JDN59YZku+guD8Nsm8oqN8="
+ },
+ "headers": {
+  "X-Enc-Key": "[redacted sha256:b7d907924e84]",
+  "X-Enc-Key-G": "[redacted sha256:4ee5ae28da7d]",
+  "X-Enc-Nonce": "[redacted sha256:0b0dbe5ef1e9]",
+  "X-Enc-Auth-Tag": "[redacted sha256:4143a9dd8640]"
+ },
+ "response": {
+  "outer": {
+   "orderID": "1-31-6091559772760867216",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "2bClLuaVCo/zz3YmKoSgT3o9sKa3+h8gpBI0o22YJQf8jJVqHTha115AxWpzcfHi4mljJ9dQujXfFHRQU90Z9wsw1x4OOTQP2ppZ5oUr3v1ie9KyiErnbugB43xCLovQt0WxUqnyVVKcYm1LOVopYx4qE9mplx3ufP0nflSj5momwZid/F14X03G/vkDO/n1gFjz5pfyAH6mGPA7G7bojIu710TSXPTAWUbWAfi0RUh5109CGlErNX/UM6NOPpfEV0JN1MnDXP4LWt0Hr4CgQ+SDF6WDUBQ1tzVjK1qw6Oz+UyLt2+IsRNG3GMJVvbagmVwh/k4eNA=="
+  },
+  "inner": {
+   "orderType": 1,
+   "orderSubType": 31,
+   "timeStamp": "1784129090",
+   "sign": "p0vHEhullS+NDU1P2682pNUxw3hiLnSf4+Xra5mFVgyL667S+iJOsdDVLt/8/cpmgKNRTkF6W4Jy4s2N37VAV2AsWt08Eud3kzBK4NKTTtzGDsP8FvsaDqE8aELkRRUs3god0/Tgpk7zk2inZ3BsfTq5rp+BH+4UA5YR3tQWGlg+"
+  }
+ },
+ "database": {
+  "sql": "select order_id, status from work_order where order_id = '1-31-6091559772760867216'",
+  "rows": [
+   {
+    "id": 114,
+    "order_id": "1-31-6091559772760867216",
+    "request_payload": "{\"timeStamp\":\"1752500000\",\"sign\":\"236f2eeb91ed3fec72c14609f6ed182cec6ab3d32b6036158db6d295c7aad7d8\",\"orderType\":1,\"orderSubType\":31,\"procTime\":\"20260714000000-20260715000000\",\"timePerd\":{\"perd\":1,\"unit\":1},\"vulInfoRange\":\"KHZ1bEtleXMudnVsSUQgPSAnQUNDRVBULTYwOTE1NTk3NzI3NjA4NjcyMTYnKSBBTkQgKGFzc2V0SW5mb1JhbmdlLmFzc2V0SUQgPSAnQUNDRVBULUFTU0VULTYwOTE1NTk3NzI3NjA4NjcyMTYnKSBBTkQgKHZ1bEluZm9TdGF0ID0gOSk=\",\"pwDictRange\":null,\"data\":null,\"vulInfoTktReqParams\":{\"srcTktRole\":6,\"dstTktRole\":6,\"dstVulInfoStat\":[-1,1,-1,-1,-1,-1,-1,-1,-1,-1],\"procMethod\":1020,\"tktPriority\":3,\"tktVulNum\":1,\"tktAstNum\":1,\"tktSLA\":\"30,70\",\"vptModID\":\"acceptance-vpt-model\",\"tktInfo\":\"additional work order\"}}"
+   }
+  ]
+ },
+ "postgresIdentity": {
+  "database": "zheng_miit_feature_prodclone_v2",
+  "user": "postgres",
+  "host": "127.0.0.1/32",
+  "port": 54321
+ },
+ "fileOrder": []
+}

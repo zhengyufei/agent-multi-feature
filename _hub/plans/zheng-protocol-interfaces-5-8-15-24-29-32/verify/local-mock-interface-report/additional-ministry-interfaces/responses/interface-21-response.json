@@ -1,0 +1,31 @@
+{
+  "outer": {
+    "orderID": "2-307-5532229298292027490",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "esZblpA0uuO/k5NQmrafrBapZjl8CnM2ATyT0QPQzcetYmI7YgEmhZEFhSr8MjWgku+X/TEmbgn1LVzRSlMcwn69cMPrZb7ZhqR4leRPnqpBqs9KGWNULZF7D2FF7I1JPf1ZlYSL2O2uIippkbK0905MGvUlq1zEYJ4eEsSlmqYRjHmxHm48TuMWRjasJMY//4LHlTFRux7sACfX3+6c/ij2w1/8QANeHflMiICWb7wICOeG852FdYWxNXqaxSdnXuH8Q0LXyjmGh8v8ngY9t4gCIVtAys7prw5p/HnB+8qupzijhZxEONQk8q5hYdH61GDfsdRYm3ZEOP7GNTH0Uu3JGUqi75O6BHyTzgRUIhIuLHtghpFcdaUTZhdzOcvD2wzgz5vgNMB324AI0dv7F2v69aSynLhnax8kmysDSLCm+tGoeVgoUMTVDAExpCPT4VyeSFyXmBVjHwOMRrebI+CORL9tYjGfLNjKdszq2JC8yrT7qNy66ull5DXWSsMejSXKg8ZDFvPq+8PNVOahEoZ9HkV/SuCMaP6jFcAXOCFDwJGfGcdkHt7Qb12iyOn3edyAxIW4C1py5J4VGT7eeeKUseJQHWmU++lc+g0I0SuYYm8xTH9WK0za2QQ/ciS1bQzu3ac3Jxuwl/QimYL4OXqEVCHq0x2XutTjSVXvEdnuWVArwfx/Xm1UsER9bFysNqYE7DE02OSHU9U9YHWyUvzu27xyp5SjWg=="
+  },
+  "inner": {
+    "dataType": 2,
+    "dataSubType": 307,
+    "timeStamp": "20260715125401",
+    "sign": "JtXbMq5xcbp5Edd+hYwwU/XWvSVlciFjoI7Dwyop69vv8f0Qe1PHdaIODHYvVmbBC7bLBlWfH+FRICw12ZJF7TNFrrDHBC+/9WDDj1gg3SsNVqQpfmka4y2BNse3HSwQqzGS5jX9IvO9nMayHUH/src8H8s+uWop0CRbuT23MJByqw==",
+    "tstResParams": {
+      "tstProcRslt": 0
+    },
+    "data": {
+      "numFiles": 1,
+      "numTgzs": 1,
+      "fileInfoLst": [
+        {
+          "fileID": "0a9a4f08ccb23c1a137446f139ad4ca4",
+          "name": "2-307-5532229298292027490_系统漏洞数据集合.json",
+          "dataType": "json",
+          "objectID": "2-307-5532229298292027490",
+          "svcType": 12,
+          "reserved": ""
+        }
+      ]
+    }
+  }
+}
