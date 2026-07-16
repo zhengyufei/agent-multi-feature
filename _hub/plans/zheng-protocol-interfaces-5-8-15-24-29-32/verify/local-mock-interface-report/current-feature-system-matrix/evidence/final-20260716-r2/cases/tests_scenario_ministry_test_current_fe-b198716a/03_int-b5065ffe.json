@@ -1,0 +1,12 @@
+{
+ "interface_no": 5,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "1-11-0265277336556942519",
+  "orgCode": "959632",
+  "ispCode": "CM",
+  "ctxCode": 1,
+  "reqMsgCnt": "{\"orderType\":1,\"orderSubType\":11,\"timeStamp\":\"1752500000\",\"sign\":\"6f1c73b9c80858a121a94f8125bb85dba05b70b86d46dbc29bee82c1525e7df1\",\"procTime\":\"20260714000000-20260715000000\",\"vulRange\":\"dnVsLmlkIGxpa2UgJyVNVMl\",\"vulTktReqParams\":{\"procMethod\":107,\"srcTktRole\":0,\"dstTktRole\":1,\"dstVulStat\":1,\"tktPriority\":1,\"tktSLA\":100,\"tktVulNum\":1,\"tktInfo\":\"protocol work order\"},\"data\":{\"numFiles\":1,\"numTgzs\":1,\"fileInfoLst\":[{\"name\":\"protocol-1.json\",\"dataType\":\"json\",\"objectID\":\"\",\"svcType\":1,\"reserved\":\"\"}]}}"
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "meta": {
+  "started": "20260716_111203",
+  "suite": "historical-order-log-system-replay",
+  "select": "",
+  "run_id": "20260716_111049_23384_037253600",
+  "isolation": "managed loopback backend and dedicated local codex_* PostgreSQL database",
+  "env": "local",
+  "backend_base_url": "http://127.0.0.1:56544",
+  "mock_base_url": "http://127.0.0.1:9",
+  "exitstatus": 0
+ },
+ "counts": {
+  "passed": 14
+ },
+ "results": [
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_parser_pairs_headers_with_standalone_request_and_deduplicates",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_parser_ignores_responses_and_incomplete_encryption_headers",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_historical_replay_scope_keeps_replay_and_evidence_only_routes_distinct",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_sql_literal_escapes_postgres_text_values",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_backend_url_can_be_overridden_for_an_isolated_local_service",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_historical_request_sequence_is_registered_for_database_cleanup",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_real_order_log_has_the_reviewed_replay_inventory",
+   "outcome": "passed",
+   "duration": 0.91,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "slow"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_local_database_schema_matches_current_business_models",
+   "outcome": "passed",
+   "duration": 1.7,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_historical_encrypted_request_reaches_business_database[interface_5_subtype_11]",
+   "outcome": "passed",
+   "duration": 3.66,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_historical_encrypted_request_reaches_business_database[interface_5_subtype_12]",
+   "outcome": "passed",
+   "duration": 2.53,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_historical_encrypted_request_reaches_business_database[interface_7_warning_task]",
+   "outcome": "passed",
+   "duration": 2.54,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_historical_encrypted_request_reaches_business_database[interface_15_policy]",
+   "outcome": "passed",
+   "duration": 3.35,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_historical_encrypted_request_reaches_business_database[interface_24_device_command]",
+   "outcome": "passed",
+   "duration": 1.81,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_historical_order_log_replay.py::test_historical_encrypted_request_reaches_business_database[shared_route_307_regression]",
+   "outcome": "passed",
+   "duration": 2.33,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  }
+ ]
+}

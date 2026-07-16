@@ -1,0 +1,14 @@
+{
+ "outer": {
+  "orderID": "0-0-1565811878623578448",
+  "statusCode": 0,
+  "statusText": "{\"fileTotalChunk\": 1, \"fileChunkID\": 1, \"receivedChunks\": [1], \"unpackStatus\": \"completed\", \"unpackMessage\": \"unpack completed\"}",
+  "rspMsgCnt": "OlnrKv9g0Ecnr4YsKVUR0cpy2kBZ6SQ4NA1qrTnv+RZ5Wasb4yEckZkqLzUWS9uZpIX/imWzqocyti6NQkAcU3WdGaWslf7Jur/eDkC/zW/e9uqCCrhj3xfBTHpXSysitp0gJjqcqtb7PYKW2TtYanZ5R3ABY04TTrYJNCd4XilN/06ssOze1lv0mLmrKb346U1VdTuISuy6wSdr4owUTwkAycVbsq0kRoowdI2b8WIOlPU67mDYWPMXhQVn2cLqLIu9Y1euA8Xve9qrk81ltFOATKoD2KA+M/NgGO87mU37p1xx587W4+gU41VTk0tYYZJMctwbBM4igy8oCb7KtwWjhszXZh9yWMYU8USud6sBv4FCOKWVq1g0fLStVJ0kA1mkvueg7j3sPvYC0xRXMJiKaAxwAf6bvd4GBRhVcgyS45UrkqKebGp25wn3EJ2z5w9rZrfF+Cucn9YqPy48nvBNKxFEVho2WKIADN8y1PvYEvzVROaTsj8ZZ+tBeTWL9TH2QzAk3Dv9bfrf4dFTgBetlG4GyYdb"
+ },
+ "inner": {
+  "dataType": 0,
+  "dataSubType": 0,
+  "timeStamp": "20260716022343",
+  "sign": "SuwJdpd9jSQrH/KvRW3josIJvugphDYCSudYtz4cd28OxmV4hcCty9Fes61vSFdUhg8jfXNC5TnIqZVo9tnmIry0/yWDeaBDC8FDPvmjUfTpkKEOylEEcQVims0KDevUOWkW1qqbJZ5R5FD1/BFj5o0yRNs5WftwE0JOo6VOP4QGhZc1hhmF/r3WW1F3sdW0HDMF61knq4ZCFLY+jQSbwDtQ55B/XSuINmV/Gxu/56iOXzgGOphvK04y6v2zeuSQx3gjMArShQ3YIOXGvCecnRlsnKIzptgKKBdExxmP26ES6r4ER8HIQp4Pt0kHy+/Wk4eCrkj4olA="
+ }
+}

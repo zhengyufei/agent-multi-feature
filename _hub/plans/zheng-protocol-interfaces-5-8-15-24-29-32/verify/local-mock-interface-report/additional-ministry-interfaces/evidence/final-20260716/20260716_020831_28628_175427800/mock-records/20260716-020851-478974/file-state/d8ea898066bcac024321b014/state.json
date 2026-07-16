@@ -1,0 +1,38 @@
+{
+  "archiveMd5": "1e6c17fbc7885973e9c3253406f31ab5",
+  "archiveSha256": "db15d8a075ff7253e2ae9469ef945ec2ba1ea666992b75bd858f6341b6eae424",
+  "businessContents": [
+    {
+      "file": "password_dictionary_0732660173138694144.json",
+      "identifiers": [
+        "5"
+      ],
+      "kind": "password_dictionary",
+      "protocolFields": [
+        "pwDTitle",
+        "pwData",
+        "pwDictID",
+        "pwDictType",
+        "pwProto"
+      ],
+      "recordCount": 1
+    }
+  ],
+  "businessFileName": "PasswordDictionary0732660173138694144",
+  "chunkDigests": {
+    "1": "db15d8a075ff7253e2ae9469ef945ec2ba1ea666992b75bd858f6341b6eae424"
+  },
+  "discardedBytes": 0,
+  "fileID": "4719de75dc6512ec11df2994412098bd",
+  "fileTotalChunk": 1,
+  "internalFiles": [
+    "password_dictionary_0732660173138694144.json"
+  ],
+  "orderID": "0-0-0732660173138694144",
+  "receivedBytes": 467,
+  "receivedChunks": [
+    1
+  ],
+  "unpackMessage": "Unpacking completed successfully.",
+  "unpackStatus": "completed"
+}

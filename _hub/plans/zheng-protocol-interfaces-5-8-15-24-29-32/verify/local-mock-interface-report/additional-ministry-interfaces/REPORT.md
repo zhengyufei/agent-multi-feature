@@ -3,7 +3,7 @@
 - Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
 - 追加范围: 接口 3、4、11、12、17、18、19、21、22、26、27
 - 回归范围: 原 feature 的接口 5、6、7、8、15、24、29、30、31、32，以及共享统一入口、文件通道、加密和审计链路
-- 验证日期: 2026-07-15
+- 验证日期: 2026-07-16
 - 验证性质: 本地真实 HTTP + 真实加密 + 本地 PostgreSQL + mock 的系统级自证
 - 边界: 本报告不等同于生产环境上线验证，也不等同于工信部真实联合调试
 - 前端文档: [FRONTEND_INTEGRATION_GUIDE.md](FRONTEND_INTEGRATION_GUIDE.md)
@@ -28,7 +28,7 @@
 | [26](#interface-26) | 省到部，台账统计上报 | 草稿、快照、租约、真实加密发送、回执 | [request](requests/interface-26-ctx0-request.json) / [response](responses/interface-26-ctx0-response.json) | [observation](evidence/interface-26-ctx0-system-observation.json) | PASS |
 | [27](#interface-27) | 省到部，系统漏洞统计上报 | ctx 0/1/2/5/6、前置任务、文件先行、失败恢复 | [ctx2 request](requests/interface-27-ctx2-request.json) / [response](responses/interface-27-ctx2-response.json) | [ctx2](evidence/interface-27-ctx2-system-observation.json) | PASS |
 
-系统矩阵 fresh 运行结果为 **87 passed**，包含真实 FastAPI 服务、真实 mock HTTP 服务、真实 SM2/SM4 报文处理和本地 PostgreSQL 断言。完整命令、三仓回归与 review 结论见 [run-results.md](run-results.md)。
+系统矩阵 fresh 运行结果为 **90 passed**，包含真实 FastAPI 服务、真实 mock HTTP 服务、真实 SM2/SM4 报文处理、本地 PostgreSQL 断言，以及接口 6 严格字符串 ID 出站闭环。完整命令、三仓回归与 review 结论见 [run-results.md](run-results.md)。
 
 ## 详细解释
 

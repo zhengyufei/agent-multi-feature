@@ -1,0 +1,235 @@
+{
+ "interfaceNo": 18,
+ "caseID": "interface_18",
+ "plaintextBusinessInput": {
+  "dataType": 2,
+  "dataSubType": 307,
+  "timeStamp": "1752500000",
+  "sign": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tstReqParams": {
+   "logType": 1020,
+   "orderIDLst": "2-104-3494846132635464644",
+   "tstType": 2,
+   "opCode": 1
+  },
+  "data": {
+   "numFiles": 1,
+   "numTgzs": 1,
+   "fileInfoLst": [
+    {
+     "name": "test-data-2.json",
+     "dataType": "json",
+     "objectID": "2-307-3494846132635464644",
+     "svcType": 10,
+     "reserved": ""
+    }
+   ]
+  }
+ },
+ "encryptedEnvelope": {
+  "orderID": "2-307-3494846132635464644",
+  "orgCode": "890827",
+  "ispCode": "CM",
+  "ctxCode": 0,
+  "reqMsgCnt": "8w6Jryep0KBgHxj4LR4HFb+aNOyeTtcL2bLK8/7nnD/Zv19Gbu0G8pYPAXVVNNwIFlsXLRJKt4ZelSr/Nej85lkVshgSNIX58XuwZEM3HBKdXOi01myXb4N3h1zfceBDpVDaBzaMp8jZwzfk/YExYa2P2jjvhkMlYu+SWOrvqcchTKFw3jhKJBgs4WaU1izdU8bzbBg3XeePauLHGPVZ/bZaqwmMHDOqQLODHUmiWwpiwTWUvb5IFndSQAJ7ehcTmP9fR3zq/eCgLUDpgP1g01nd7MdyZKWx6PlOltjYEzKVY+pHjtnPVK01QsWGm0MqqErD3Lk5U+Tq/akh1fDNWCSMzRo2l4522xe8SsrkyvPvjWWRxVuPwFy1Rl2yn5guecECGa1Pzegjlemr+nJEztmfwpqtuxf7vnj8Z6oAuQLF4tvihwSIZPursU4GEe06xz5sTlM3/B36BTYTHmqy4EosC8TUYqtHTggeYO2Jzm+wgQIWcIq6AuE0PvEhaAPvWfxn6d0="
+ },
+ "headers": {
+  "X-Enc-Key": "[redacted sha256:b12ce1d3af3d]",
+  "X-Enc-Key-G": "[redacted sha256:edf7a0b986c5]",
+  "X-Enc-Nonce": "[redacted sha256:8014968682bd]",
+  "X-Enc-Auth-Tag": "[redacted sha256:5b582cb16d43]"
+ },
+ "response": {
+  "businessAck": {
+   "outer": {
+    "orderID": "2-307-3494846132635464644",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "tRCvJTSWy7623wIAflqXtegdyHx/d2o8Ehpv+repX9hZHB5lYie0LwInKYYNs4jpS58kq9mIXAB4MUdlKqytJW4U6BsJyB9l66RhJ79T6SbsERp5AXkxOxUO996oCdJDjBEF0ScYwEsjBxo/s37G8aFQ3k7GmA8HjhLm1G7ebM6HB6e9AOAYV0BQTEt4WHCcZ5jUv9QsFLCBglCP0BkMZ++TMIiZmOZcxq4Skcpp1P8Q7Myl1NuTABTDxvJ+UTF1tP9r7qhIOCcJ8iSU5CnwAZaLIfsu4jxjNu5G6DFC1iAFk5oqz3xpFJHD5WZctX1Pf2FhfxIBO0I9Q1axG+WSMhhd2tBoH9dMN3ZWl8GZdTo56QbNqvEfT62P85sDVj/BwLQ="
+   },
+   "inner": {
+    "dataType": 2,
+    "dataSubType": 307,
+    "timeStamp": "20260716064000",
+    "sign": "GIcb33RCWENvhrlI4eypp8b8NYp9urd/2l5W1k66FLL6YvLvqlQ2tDyQnhL6OfCjPC+B0RYQ0s3Uo8o3VKcNWspKE8ZlnJoshGIHbT19gsPCShLzpdxwpoTGT95i0fbwtOGwPmc2ypEqZiRC9OL6LhdzZPuLC0IuSYRFxEpp3iZ18Q==",
+    "tstResParams": {
+     "tstProcRslt": 0
+    }
+   }
+  },
+  "fileAck": {
+   "outer": {
+    "orderID": "0-0-3494846132635464644",
+    "statusCode": 0,
+    "statusText": "{\"fileTotalChunk\": 1, \"fileChunkID\": 1, \"receivedChunks\": [1], \"unpackStatus\": \"completed\", \"unpackMessage\": \"unpack completed\"}",
+    "rspMsgCnt": "nMdbdV+ZVIQlar+XuvZpXdfAzi7Ss0EGRRuTVU9YKBrRRbQm2w3YJKpmJGG1QckW6Kw24vZg7R0heUvlEkXCwhp4NWy2XFxe6usENvo4jY6ih8RNIZgOzV1IPG7qUU9ZCFOCgQfKz2BUrmMF+Zkpq3mR/PmN5gzMC2zXIvxAJQhsWzN7H4w7jCw6/xScuoTl7tiFLbg6TSGUokJob+NaDIudu8ZPbFFfuccaY6wY0uktj1y1c1e3aeYkIL7JrAz7anSiAdQNATmCtKqlGh5K5D5RkrY4Zl3f3sds7JsiLGjJn2TXIkmPAe7YnW8ncEXp1klAZ/f+LEd/IChW/8eC1TZUMOq0UNHN75N/tKd3RcB/OUWwdZXimppYB3cw/ztRT9T1OGtKMKbRSd5DWLQcwuQOGzUfXWmV8yp8lqXCNB1GTdPWddmdC/klmM7gWDAh0Q8bd+L/cnqhYlXFZgy8eT61cKnMImVHb22as6aRpgMbUwvkQ0bJHVrEsMLP3UoFinGk0hMGHBbdRqJi1CysSjqlURFWCJtE"
+   },
+   "inner": {
+    "dataType": 0,
+    "dataSubType": 0,
+    "timeStamp": "20260716064000",
+    "sign": "G7rRKPbEbmdhVOX0+BHhCiASCxZ+/m+gdjbrDAZ+wkVy+jqi9sIkGd1RrGLxyyVQGoPJWn7VXlNWJWcBjxNglmUwhVZqz+dwTjGUmQd6w0Kb+U5IP9L3K8oRWfoUUPtMiCSGPF54ZT5fZgd6Lgxxuf/H7jm0WflsHyY9NVgJ/wVb4riZw5qf391nuX6HJNZ+0IFjWupxA0uOHP5lfqdnGLBX4YtUQd8HwBEQ9xEpKeb74/I5N0GKWbdcplGMQqe8nvE87vCDrfuJSHdiZlTALaVxBdHWXCg9A/OhEya5nNA1h0nn5s6euyBf6O55ZACSBfHMrT8573o="
+   }
+  },
+  "replacementFileAck": {
+   "outer": {
+    "orderID": "0-0-3494846132635464644",
+    "statusCode": 0,
+    "statusText": "{\"fileTotalChunk\": 1, \"fileChunkID\": 1, \"receivedChunks\": [1], \"unpackStatus\": \"completed\", \"unpackMessage\": \"unpack completed\"}",
+    "rspMsgCnt": "pzm/lSOsiz1fD128SfAKm4p0d9zB+ImlSpvZ/zaborLPJ7kvdd5IqUJEiFq4fmR0lud+SwbHcjNH7C6KWDryeX64lKO+nclceaca39J7+IHtyK7TZPQh5GUS7ZYkHTMf1QirufAiITzqOo+2anro+5athxL+2Wpa3sLV+hHj5i4lDo52jzh9siW5zJ8bYTaFQq+fbva/ZPJl2pl/wTXVeIW/Vs0mbqIcNoeyLE6XezERsnkbStJcrjoLOPKs5ENRYcNUozyPhFzxkTtxqBKTQYHCJDG5WhpJkJImG5If+U4LQ9xmRb6lZc8d/xCtrYa6v1+venAU3Vy7hDyFc4UA9TaqC8OWi5ivaoAtZwyDnVcxANWz+gdoxcowXU3TqsGYc7wnWdn2LBBpaJBjQLKHZX5S6BPOz+g9XwgfSS9XIQ+hVVBSsu7WcNcGZf/H/8qcEiQ6RgYYh0TOV0NTmO+ZZfeu48Y2jj+MbzfbbGemyRHuniFQpj2ahB22cKUxUrMpUy5On+wzyBDylag/2SFl59QozXM7laJU"
+   },
+   "inner": {
+    "dataType": 0,
+    "dataSubType": 0,
+    "timeStamp": "20260716064000",
+    "sign": "M/PTv3lAwwr9tLVAOc+Ep+jhQrutHjXHkz/NcrlEN55Db/5XJ/6qDee+rkPennyAA5YK4UTuZkUbQPhPmhfqi+RiOv+unbdidQ96LiL/9AjWWLr+ZzZbF0O91CS7heqKl2uekVWQsETXATtvRB0fSI+R6rJLJVXgTIPFX574+OX/zoVl2vw7//1iyWdnFCCCdIhunkgr6r/UUUTvC1p/03vmjdS8a+WmBYEcHXE4DljFJ7LunqTJdXhUdQsl9DWpPiRi//R73xf/lTzfPDnE947svMQzFBtGE0ajqbfdA7VCoEWW/xzXX4c3XyzSXfLNfkYAWGnDFhQ="
+   }
+  },
+  "revision": {
+   "oldTransfer": {
+    "id": 89,
+    "order_id": "0-0-3494846132635464644",
+    "file_id": "2609a17a1fb72b6114c31f793a415951",
+    "transfer_status": 1,
+    "unpack_status": "completed",
+    "file_path": "D:\\work\\multi-feature_cheng\\features\\zheng-protocol-interfaces-5-8-15-24-29-32\\vul\\backend\\app\\integrations\\uploads\\0-0-3494846132635464644\\2609a17a1fb72b6114c31f793a415951",
+    "received_chunks": [
+     1
+    ],
+    "content_sha256": "225b6e22bd4b992bfa84695a7c06f9d4180ed8111cc06193a35d08d5cdef77c3",
+    "revision": 1,
+    "revision_history": null
+   },
+   "oldArtifact": {
+    "path": "D:\\work\\multi-feature_cheng\\features\\zheng-protocol-interfaces-5-8-15-24-29-32\\vul\\backend\\app\\integrations\\uploads\\0-0-3494846132635464644\\2609a17a1fb72b6114c31f793a415951\\test-data-2.json",
+    "bytes": 22,
+    "sha256": "fcabc9ff2448fb7f586b61c998c06b6b4e8c51164dd47ce19c082d290c55cae0"
+   },
+   "replacementTransfer": {
+    "id": 89,
+    "order_id": "0-0-3494846132635464644",
+    "file_id": "2609a17a1fb72b6114c31f793a415951",
+    "transfer_status": 1,
+    "unpack_status": "completed",
+    "file_path": "D:\\work\\multi-feature_cheng\\features\\zheng-protocol-interfaces-5-8-15-24-29-32\\vul\\backend\\app\\integrations\\uploads\\0-0-3494846132635464644\\2609a17a1fb72b6114c31f793a415951\\revision-2",
+    "received_chunks": [
+     1
+    ],
+    "content_sha256": "0ba0cea9b082815668d8e8b24e5240f769a3dac5b3ed8bb5c72aefcf8a72ee5d",
+    "revision": 2,
+    "revision_history": [
+     {
+      "evidence": {
+       "type": "ValueError",
+       "fileID": "2609a17a1fb72b6114c31f793a415951",
+       "message": "ValueError: file=test-data-2.json: test-data file must contain UTF-8 JSON",
+       "category": "business_content_validation",
+       "fileName": "test-data-2.json",
+       "normalizedFileName": "test-data-2.json"
+      },
+      "revision": 1,
+      "contentSha256": "225b6e22bd4b992bfa84695a7c06f9d4180ed8111cc06193a35d08d5cdef77c3"
+     }
+    ]
+   },
+   "replacementArtifact": {
+    "path": "D:\\work\\multi-feature_cheng\\features\\zheng-protocol-interfaces-5-8-15-24-29-32\\vul\\backend\\app\\integrations\\uploads\\0-0-3494846132635464644\\2609a17a1fb72b6114c31f793a415951\\revision-2\\test-data-2.json",
+    "bytes": 1033,
+    "sha256": "b8dd6f938eb0b8010bbc21f4dee1de5d1beb471ff854578fa01a573cf3a22d64"
+   }
+  },
+  "imported": [
+   {
+    "id": 100,
+    "vul_info_id": "ACCEPT-SYS-VUL-3494846132635464644",
+    "asset_id": "ACCEPT-ASSET-3494846132635464644",
+    "asset_lcl_id": "ACCEPT-LCL-132635464644",
+    "asset_name": "acceptance vulnerable asset 464644",
+    "vul_net_addr": "https://10.8.100.8:443",
+    "vul_trans_proto": "TCP",
+    "vul_port": 443,
+    "vul_svc": "nginx",
+    "vul_inst_cpe": "cpe:2.3:a:nginx:nginx:1.24:*:*:*:*:*:*:*",
+    "src_method": "1080",
+    "vul_info_stat": "0"
+   }
+  ]
+ },
+ "database": {
+  "sql": "select order_id, tst_type, status, file_data, data_content, result_data from test_data_interaction where order_id = '2-307-3494846132635464644' and tst_type = 2",
+  "rows": [
+   {
+    "id": 84,
+    "order_id": "2-307-3494846132635464644",
+    "request_payload": {
+     "data": {
+      "numTgzs": 1,
+      "numFiles": 1,
+      "fileInfoLst": [
+       {
+        "name": "test-data-2.json",
+        "svcType": 10,
+        "dataType": "json",
+        "objectID": "2-307-3494846132635464644",
+        "reserved": ""
+       }
+      ]
+     },
+     "sign": "b79ca6c1565e4f3add74ae834a43547c8d5c3e64850df09d0a18e3f63fc97eb0",
+     "dataType": 2,
+     "timeStamp": "1752500000",
+     "dataSubType": 307,
+     "tstReqParams": {
+      "opCode": 1,
+      "logType": 1020,
+      "tstType": 2,
+      "orderIDLst": "2-104-3494846132635464644"
+     },
+     "importEvidence": {
+      "recordCount": 1,
+      "sourceFiles": [
+       {
+        "fileID": "2609a17a1fb72b6114c31f793a415951",
+        "fileName": "test-data-2.json",
+        "fileSize": 1033,
+        "recordCount": 1,
+        "normalizedFileName": "test-data-2.json"
+       }
+      ]
+     }
+    },
+    "response_payload": {
+     "numTgzs": 1,
+     "numFiles": 1,
+     "fileInfoLst": [
+      {
+       "name": "test-data-2.json",
+       "svcType": 10,
+       "dataType": "json",
+       "objectID": "2-307-3494846132635464644",
+       "reserved": ""
+      }
+     ]
+    },
+    "status": 1,
+    "attempt_count": 1,
+    "last_error": null,
+    "result_data": {
+     "imported": true
+    }
+   }
+  ]
+ },
+ "postgresIdentity": {
+  "database": "codex_zheng_system_test",
+  "user": "postgres",
+  "host": "127.0.0.1/32",
+  "port": 54321
+ },
+ "fileOrder": [
+  "business_ack",
+  "upload_invalid_file:10",
+  "upload_corrected_file_revision",
+  "automatic_reimport_same_interaction_completed"
+ ]
+}

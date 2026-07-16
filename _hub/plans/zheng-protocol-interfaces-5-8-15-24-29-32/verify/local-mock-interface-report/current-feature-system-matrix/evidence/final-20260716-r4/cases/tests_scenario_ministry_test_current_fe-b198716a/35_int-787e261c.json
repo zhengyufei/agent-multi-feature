@@ -1,0 +1,12 @@
+{
+ "interface_no": 31,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-305-9612568362705241029",
+  "orgCode": "370101",
+  "ispCode": "CM",
+  "ctxCode": 1,
+  "reqMsgCnt": "{\"dataType\":2,\"dataSubType\":305,\"timeStamp\":\"1752500000\",\"sign\":\"ee331dc754f34229f3704359a6b26bc43b76c003a6de14940b842ecd471c3a80\",\"procTime\":\"20260714000000-20260715000000\",\"logInfoReqParams\":{\"logReqSeq\":1,\"logReqNote\":\"protocol log upload\",\"dataFileID\":\"2-305-9612568362705241029\",\"numLogs\":1,\"logInfo\":[{\"timeStamp\":\"1752500000\",\"devHash\":\"platform-9612568362705241029\",\"loginAccount\":\"acceptance\",\"loginIp\":\"10.8.100.1\",\"devIp\":\"10.8.100.7\",\"orderID\":\"2-305-2026070500000000001\",\"l2Code\":0,\"bkItemID\":\"BK-1\",\"logID\":\"LOG9612568362705241029\",\"logType\":1010,\"logLvl\":1,\"opCode\":1,\"opRslt\":1,\"content\":{\"business\":\"retained\"},\"hash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"chainHash\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"}]},\"data\":{\"numFiles\":2,\"numTgzs\":1,\"fileInfoLst\":[{\"name\":\"protocol-11.json\",\"dataType\":\"json\",\"objectID\":\"\",\"svcType\":11,\"reserved\":\"\"},{\"name\":\"protocol-13.json\",\"dataType\":\"json\",\"objectID\":\"\",\"svcType\":13,\"reserved\":\"\"}]}}"
+ }
+}

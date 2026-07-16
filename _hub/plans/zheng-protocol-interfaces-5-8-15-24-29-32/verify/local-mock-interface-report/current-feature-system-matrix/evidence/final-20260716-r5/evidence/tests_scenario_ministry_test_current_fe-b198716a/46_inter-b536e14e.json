@@ -1,0 +1,83 @@
+[
+ {
+  "order_id": "2-305-9732590636816616477",
+  "route_type": 2,
+  "route_sub_type": 305,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "dataType": 2,
+   "dataSubType": 305,
+   "timeStamp": "1752500000",
+   "sign": "bc4d461be14b46ed4ef0f6bfcd74a23c8508742b496a7382bd91cff2b12bd33d",
+   "procTime": "20260714000000-20260715000000",
+   "logInfoReqParams": {
+    "logReqSeq": 1,
+    "logReqNote": "protocol log upload",
+    "dataFileID": "2-305-9732590636816616477",
+    "numLogs": 1,
+    "logInfo": [
+     {
+      "timeStamp": "1752500000",
+      "devHash": "platform-9732590636816616477",
+      "loginAccount": "acceptance",
+      "loginIp": "10.8.100.1",
+      "devIp": "10.8.100.7",
+      "orderID": "2-305-2026070500000000001",
+      "l2Code": 0,
+      "bkItemID": "BK-1",
+      "logID": "LOG9732590636816616477",
+      "logType": 1010,
+      "logLvl": 1,
+      "opCode": 1,
+      "opRslt": 1,
+      "content": {
+       "business": "retained"
+      },
+      "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "chainHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+     }
+    ]
+   },
+   "data": {
+    "numFiles": 2,
+    "numTgzs": 1,
+    "fileInfoLst": [
+     {
+      "name": "protocol-11.json",
+      "dataType": "json",
+      "objectID": "",
+      "svcType": 11,
+      "reserved": ""
+     },
+     {
+      "name": "protocol-13.json",
+      "dataType": "json",
+      "objectID": "",
+      "svcType": 13,
+      "reserved": ""
+     }
+    ]
+   },
+   "orderType": 2,
+   "orderSubType": 305
+  },
+  "response_body": {
+   "orderID": "2-305-9732590636816616477",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "VmBBTwRxkVo/oudMVO7MM1s8mko7M7uNWWbYNoM8DfnsedHnHl+AYJ4dUYOuF7DWxDl95EnRrSHNMKjmGvW2UkRaIDFGKbEkNAVhLa1J1joOLpVqZ1RGBDlLe3HKqzipi5zm5aqrvtk5+RDW+8h4TatGy15MLYFkWn/zJEu8aNEdPu1XTEm1sJnLuEx1QytYXWGa8vuCNmwC72hB5eUWutsgC4vaXubyjEPccUbiq3jnwooBHu9v547OmuwWr4iLbiYJF6rdo1R4aMp4uPiGJe1pI5wlqNoJmv5tQr1y2djbw1cKf9v9Xu/hCmpjnbl08wz+BvMmKaH8H6IOplY=",
+   "innerAck": {
+    "dataType": 2,
+    "dataSubType": 305,
+    "timeStamp": "20260716030059",
+    "sign": "3TV0iPXcEHGQVTxcFn0Y+G7uGzrWH3phOGQPBWmpG2WgcM6599HaOz4moSdc/MhomNHEfLIAIeB6XnetSetSHfGtETFcCiPatt94lQ26RAQWccXXHplg1TlCAorDslVe9+TtWTnTH9WS3k4KJIqpJk1+K+Vs0apMgS41/SyNOsCnmg=="
+   },
+   "responseHeaders": {
+    "content-length": "433",
+    "content-type": "application/json"
+   }
+  }
+ }
+]

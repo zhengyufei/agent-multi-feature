@@ -1,0 +1,35 @@
+{
+ "method": "POST",
+ "path": "/api/ministry/receive",
+ "outer": {
+  "orderID": "2-307-8359444965293257218",
+  "orgCode": "414340",
+  "ispCode": "CM",
+  "ctxCode": 0,
+  "reqMsgCnt": "<generated from inner>"
+ },
+ "inner": {
+  "dataType": 2,
+  "dataSubType": 307,
+  "timeStamp": "1752500000",
+  "sign": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tstReqParams": {
+   "logType": 1020,
+   "orderIDLst": "2-104-8359444965293257218",
+   "tstType": 1
+  },
+  "data": {
+   "numFiles": 1,
+   "numTgzs": 1,
+   "fileInfoLst": [
+    {
+     "name": "test-data-1.json",
+     "dataType": "json",
+     "objectID": "2-307-8359444965293257218",
+     "svcType": 9,
+     "reserved": ""
+    }
+   ]
+  }
+ }
+}

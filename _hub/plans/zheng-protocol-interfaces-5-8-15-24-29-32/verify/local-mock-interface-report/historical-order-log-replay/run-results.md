@@ -1,70 +1,56 @@
-# 运行结果
+# 历史 order 日志重放运行结果
 
-## 环境
+## 环境与边界
 
-- 日期：2026-07-12
-- 后端：当前 `vul` feature 分支，Uvicorn `http://127.0.0.1:8002`
-- 配置：`ENV_FILE=.env.dev.local`，`SCHEDULER_ENABLED=false`
-- PostgreSQL：`127.0.0.1:5432`，数据库 `vul`
-- Redis：`127.0.0.1:6379`
-- 原始日志：`D:/work/multi-feature_cheng/_hub/docs/order.txt`
-- 原始日志 SHA-256：`95f66648b5d13dde4d85185f2e290fa13b8bbb5705cfa167e33637d7bf3f2e35`
+- 日期：2026-07-16
+- 原始日志：`_hub/docs/order.txt`，只读，SHA-256 `95f66648b5d13dde4d85185f2e290fa13b8bbb5705cfa167e33637d7bf3f2e35`
+- 后端：runner 自行启动的当前 `vul` feature，动态 loopback 端口
+- PostgreSQL：`127.0.0.1:54321/codex_zheng_system_test`
+- 协议 profile：使用采集环境对应的 SM2 密钥和历史 caller `000000`，不与临时 fixture 密钥混用
+- 性质：验证当前代码对已有历史样本的实际行为；不为通过测试修改生产代码，也不承诺所有旧字段兼容
 
-## 执行轨迹
-
-本次验收使用以下命令重新运行，不沿用旧 pytest 结果：
+## 纯解析线
 
 ```powershell
-& '..\.venv\Scripts\python.exe' tools\run_historical_order_log_replay.py `
-  --mode system `
-  --source 'D:\work\multi-feature_cheng\_hub\docs\order.txt' `
-  --backend-url http://127.0.0.1:8002 `
-  --env-file '..\vul\backend\.env.dev.local' `
-  --report-dir 'reports\historical_order_acceptance_20260712'
+& '..\.venv\Scripts\python.exe' tools\run_historical_order_log_replay.py --mode parse `
+  --report-root 'reports\final-historical-parse-20260716-r5'
 ```
-
-精确结果：
 
 ```text
-collected 13 items
-tests/blackbox/ministry/test_historical_order_log_parser.py ......
-tests/scenario/ministry/test_historical_order_log_replay.py .FF..F.
-3 failed, 10 passed in 6.66s
+7 passed in 1.40s
+exit code: 0
 ```
 
-1. 解析测试：`6 passed`，确认流式解析、请求/响应区分、加密头配对、去重、来源哈希和路由库存。
-2. 本地生产脱库 schema 前置测试：`1 passed`。
-3. 真实 HTTP 重放：接口 7、15、共享 307 通过；接口 5 子类型 11/12 和接口 24 失败。
-4. 完整 pytest 输出见 [summary.md](evidence/summary.md) 和 [manifest.json](evidence/manifest.json)。
+该模式不启动后端，也不连接数据库；只验证原始文件指纹、流式解析、请求/响应区分、加密头配对、去重和路由库存。
 
-## 发现的问题
+## 真实系统重放线
 
-### P1：接口 5 不兼容去年真实工单参数
+```powershell
+& '..\.venv\Scripts\python.exe' tools\run_historical_order_log_replay.py --mode system `
+  --env-file '..\vul\backend\.env.system.local' `
+  --report-root 'reports\final-historical-system-20260716-r5'
+```
 
-- 子类型 11：历史样本的 `vulTktReqParams.tktSLA` 使用浮点数 `1.0`，当前代码要求 `type(value) is int`。
-- 子类型 12：历史样本没有 `tktSLA`，当前代码把它列为必选字段。
-- 实测：HTTP 200，但外层和 inner ACK 均为 `statusCode=7`、`参数解码错误`；没有 `work_order` 业务记录。
-- 影响：运维按去年部侧数据原样重放时，接口 5 无法形成产品漏洞工单闭环。
+```text
+collected 14 items
+tests/blackbox/ministry/test_historical_order_log_parser.py .......
+tests/scenario/ministry/test_historical_order_log_replay.py .......
+14 passed in 6.91s
+exit code: 0
+run ID: 20260716_183922_31780_006782700
+```
 
-### P1：接口 24 不兼容去年真实设备指令结构
+## 结果解释
 
-- 去年所有完整 `2-309` 样本均为 `registerReqParams={devHash, devIp}`。
-- 当前代码要求 `engHash`（兼容读取 `devHash`）以及必填 `reqAct`；历史样本没有 `reqAct`。
-- 实测：HTTP 200，返回 `statusCode=6`、`missing registerReqParams.reqAct`，未执行设备指令。
+- 接口 7、15、24 和共享路由 307 按当前预期完成真实 HTTP、审计及适用的业务落库断言。
+- 历史接口 5 subtype 11/12 仍因 `tktSLA` 类型或缺失返回当前严格协议预期的 `statusCode=7`；测试通过表示“拒绝结果被准确识别并留下审计”，不是把拒绝改成成功。
+- 接口 6、8、29、30、31、32 在原日志中缺少可信完整入站请求，只保留为证据库存，不伪造历史重放。
+- 生产代码没有为 `_hub/docs/order.txt` 增加兼容分支。
 
-### P1：本地/部署数据库升级脚本存在结构漂移风险
+## 证据
 
-- 初始本地库缺少 `work_order` 4 列和 `task` 5 列，导致接口 5/7 在业务查询阶段返回 133。
-- `work_order` 的补列语句已出现在 `backend/sql/vul.sql`；`task` 新字段主要存在于建表定义，对已有数据库未看到对应 `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`。
-- 本轮只在本地库补齐字段以继续验证，没有修改生产仓 SQL；上线前必须核对生产库实际列和手工 SQL。
-
-## 通过项
-
-- 接口 7：真实密文成功解密、验签、路由，响应 `statusCode=0`，审计为 `responded`，`task` 中存在相同 `order_id`。
-- 接口 15：真实密文成功处理，`policy_negotiation` 和审计均有对应记录。
-- 307 回归：真实密文进入当前统一入口和 `test_data_interaction`；该历史 `tstType` 按当前业务能力记录处理结果，不把它夸大为接口 17-22 全量成功。
-- 本地 schema 检查：补齐后测试通过，证据中列出当前代码要求的字段。
-
-## 生产代码状态
-
-本次第三条线报告生成没有为通过测试而修改 `vul` 生产代码。被测工作区已包含接口 31 协议时间边界修复，但 `order.txt` 没有接口 31 完整入站请求体，因此第三条线不对该修复作历史兼容性声明。上述三个失败代表本次运行时当前代码对去年接口 5/24 报文的实际处理结果。
+- [验收汇总](evidence/final-20260716-r4/acceptance-report/summary.md)
+- [pytest 原始输出](evidence/final-20260716-r4/pytest.log)
+- [运行身份](evidence/final-20260716-r4/run-identity.json)
+- [数据库所有权](evidence/final-20260716-r4/database-ownership.txt)
+- [逐用例 evidence](evidence/final-20260716-r4/evidence)

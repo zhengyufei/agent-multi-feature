@@ -1,0 +1,43 @@
+[
+ {
+  "order_id": "2-309-2005933138137391104",
+  "route_type": 2,
+  "route_sub_type": 309,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "dataSubType": 309,
+   "dataType": 2,
+   "timeStamp": "1767086703",
+   "sign": "5400be1fa2360194fa62959be355bb4002c72526c283efffef4810d6fa9c32dd",
+   "registerReqParams": {
+    "devHash": "BC22D479B10F275FBC72FE84C11195FAAFF1502F12435C9AFC39DEB0CB0E2E08",
+    "devIp": "137.4.0.3"
+   },
+   "orderType": 2,
+   "orderSubType": 309
+  },
+  "response_body": {
+   "orderID": "2-309-2005933138137391104",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "P6zjw5Fqc7pEuIazvqklVrUnLBIxPRQGAKakIq4nt3hqL1HWWo450HnrCeP3jfR+HDvQie3HABzAojv/srLYHFl/mqXQPECbuI89XHwOVeDIuuPupKLOo12DrrdqiGXF+O+KSnJB3Sm/BK2Xt9Ly0p43pEkIB4mu+rcyq00SMG1lkOLNmzU2d8WcTmGxRvFekUFYrtVfzpbSsg1U3bnKvIpa0kvQoPYM90VaglH7E/Zy5PLpMCGIA6HA9/QleH744ij0qhV5Vv/ZQRB0OCXEB8AOojp24Hb9yteD6Wt1981EBWXJVNLOooGoSWYGqP1OWLuZ3VLTaocAumAV16R9dHPQO5loumctCE5l2YcDKxaz51h8Z27NC8V6Ci+wVKMx9hzivM5dlE6bPW+h2Cd7eUiPQqL/x6wxjvUOmV7gqucmf1NNDCpj2eP7dQrpl4DNhekhv1lzlusiwSdoIwVYoUcmxpQ18NR2FfbRLXU350elaN6EMGpANHoZ2ZUxG3trPpFWImFq+EVkVfLzpt8jkQ==",
+   "innerAck": {
+    "dataType": 2,
+    "dataSubType": 309,
+    "timeStamp": "20260716103942",
+    "sign": "1N02uERM3ZgDOBUD4t1SV2RNyErheAksAxeWcyQdAVxbtkM4q5bioHPBd3iX02nEcimHh/5hEbxbSgsPKD1i55MtsOJC0FmTnzGHZXyMwbzqd5z1jQYs0rDC8GV5+Y3J2xFTgoyVCf68aJRGfIFv/XExGILxT5pDHxxEbmGYiP/jqw==",
+    "registerRspParams": {
+     "engHash": "BC22D479B10F275FBC72FE84C11195FAAFF1502F12435C9AFC39DEB0CB0E2E08",
+     "cmdRslt": 2,
+     "cmdMsg": "device not found"
+    }
+   },
+   "responseHeaders": {
+    "content-length": "629",
+    "content-type": "application/json"
+   }
+  }
+ }
+]

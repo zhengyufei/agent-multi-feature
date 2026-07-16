@@ -1,0 +1,24 @@
+{
+ "interface_no": "17-22",
+ "purpose": "统一入口重构回归",
+ "source_path": "D:\\work\\multi-feature_cheng\\_hub\\docs\\order.txt",
+ "source_line": 14,
+ "source_timestamp": "2026-06-11 12:02:32",
+ "content_sha256": "73e0b5ffeb81d06cf6d75bc100ba7f806a096b68acc969787009d3b262cc71b4",
+ "headers": {
+  "X-Enc-Key-G": "[redacted sha256:e3b0c44298fc]",
+  "X-Enc-Nonce": "[redacted sha256:a9dca8ac3470]",
+  "X-Enc-Key": "[redacted sha256:1dba7e5ca644]",
+  "X-Enc-Auth-Tag-File": "[redacted sha256:e3b0c44298fc]",
+  "X-Enc-Auth-Tag": "[redacted sha256:314f1bc08d51]",
+  "Content-Type": "application/json"
+ },
+ "body": {
+  "fileChunk": null,
+  "orderID": "2-307-2064919136534159360",
+  "ispCode": "cu_zx",
+  "orgCode": "000000",
+  "ctxCode": 7,
+  "reqMsgCnt": "VzhnV3xGkSN/LrFjzhplxikP7sy6i1SVGYhDZHqnisPX1Wi4H4YTbp4YA4dAz9erDh5jNpWpM1ajEmpugHxGa3uwkorRuHWEVGnptLnM4KXa79Tiro4KYkIZVXOUdo66CJB7JGWJ72Xw8XTBT68whLmldmIeh+/yQWwpuxt/Djch3OXCZPj76MDkHE3HfKLGv9pz7AOC36O1n3WmkmIEFMC7wjIDFDD4iJP/U8bNyg310EcsBRJxyVWnbiDQo+RcYOWiU2S/v05A1XkLW2y5X4ELqL0xGhdBNY1ADK4cffogpaLuqhUUCWI4vanlFELQ467IAqfblk4WotGNfuNBsZ0="
+ }
+}

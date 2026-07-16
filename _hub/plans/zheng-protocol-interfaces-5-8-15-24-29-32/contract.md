@@ -14,6 +14,12 @@
 | `DeviceStatus` | 30 | `dataType=2`、`dataSubType=304`、`devInfoReqParams` | 平台状态证据 |
 | `LedgerLog` | 31 | `dataType=2`、`dataSubType=305`、`logInfoReqParams.logInfo`、`dataFileID`、`hash/chainHash` | 台账日志证据，支持文件型日志 |
 | `FileTransferRecord` | 32/33 | `dataType=2`、`dataSubType=306`、`data.fileInfoLst`、`fileChunk` | 业务文件元数据与文件通道分片记录 |
+| `SystemVulWorkOrderRequest/Response` | 3/4 | `orderType=1`、请求 subtype `31..34`、回传映射 `31->41`、`32->42`、`33->43`、`34->44`、`vulInfoRange`、可选 `pwDictRange` | 系统漏洞工单下发、处置和结果回传 |
+| `ProductVulUploadTask` | 11 | `dataType=1`、`dataSubType=201`、上传周期/时段和文件信息 | 产品漏洞文件上传任务与回执 |
+| `PasswordDictUploadTask` | 12 | `dataType=1`、`dataSubType=201`、口令字典文件信息 | 口令字典文件上传任务与回执 |
+| `TestDataInteraction` | 17/18/19/21/22 | `dataType=2`、`dataSubType=307`、`tstType=1/2/3/5/6`、文件清单或查询范围 | 部侧文件导入、条件查询、冻结制品和文件上报 |
+| `SituationStatistics` | 26 | `dataType=1`、`dataSubType=202`、统计上下文和时间范围 | 态势统计快照上报 |
+| `SystemVulStatistics` | 27 | `dataType=1`、`dataSubType=203`、统计上下文和时间范围 | 系统漏洞统计快照上报 |
 
 ## Service 接口
 
@@ -24,6 +30,8 @@
 | `protocol-ministry-platform send cases` | `cheng-mock-suite` | `vul` | 发送接口5/7/15/24/29/30/31/32样例到后端，记录 response | backward，新增 case 不破坏旧 case |
 | `protocol-ministry-platform receive cases` | `cheng-mock-suite` | `vul` | 接收接口6/8/29/30/31/32可能的省侧出站 payload，记录 evidence | backward |
 | `ministry protocol acceptance suites` | `cheng-acceptance-tests` | `vul`、`cheng-mock-suite` | collect 默认通过；live/backend 依赖用例显式 marker | backward |
+
+追加接口继续复用以上两个协议入口，不新增部侧 URL。接口3/4前端复用 `/api/work-orders` 资源；接口11/12复用上传任务资源；接口17-22使用测试数据交互资源；接口26/27使用统计报告资源。详细 URL、必填字段和完整 Request/Response 见交付目录中的 `FRONTEND_INTEGRATION_GUIDE.md` 与 `OPS_INTERFACE_GUIDE.md`。
 
 ## Events / Messages
 

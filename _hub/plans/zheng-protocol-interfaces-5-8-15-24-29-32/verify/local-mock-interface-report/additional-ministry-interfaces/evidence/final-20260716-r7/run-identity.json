@@ -1,0 +1,12 @@
+{
+  "runID": "20260716_175124_13648_001302800",
+  "suite": "additional-ministry-system-matrix",
+  "backendURL": "http://127.0.0.1:49377",
+  "mockURL": "http://127.0.0.1:49378",
+  "databaseHost": "127.0.0.1",
+  "databasePort": "54321",
+  "databaseName": "codex_zheng_system_test",
+  "environmentFile": "D:\\work\\multi-feature_cheng\\features\\zheng-protocol-interfaces-5-8-15-24-29-32\\vul\\backend\\.env.system.local",
+  "ownershipFile": "D:\\work\\multi-feature_cheng\\features\\zheng-protocol-interfaces-5-8-15-24-29-32\\cheng-acceptance-tests\\reports\\final-additional-20260716-r11\\20260716_175124_13648_001302800\\database-ownership.txt",
+  "isolation": "dedicated local codex_* database with run-specific order sequences and ACCEPT-* business identifiers"
+}

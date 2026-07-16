@@ -1,0 +1,12 @@
+{
+ "interface_no": 32,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-306-9612568362705241029",
+  "orgCode": "370101",
+  "ispCode": "CM",
+  "ctxCode": 1,
+  "reqMsgCnt": "{\"dataType\":2,\"dataSubType\":306,\"timeStamp\":\"1752500000\",\"sign\":\"b9a0b2f0d27b368a65ff5735eeabf6c70cfab587acb6595b61a3768e19a6eb6b\",\"data\":{\"numFiles\":1,\"numTgzs\":1,\"fileInfoLst\":[{\"name\":\"platform-log-9612568362705241029.json\",\"dataType\":\"json\",\"objectID\":\"LOG9612568362705241029\",\"svcType\":13,\"reserved\":\"\",\"fileID\":\"file2026070500000000001\"}]}}"
+ }
+}

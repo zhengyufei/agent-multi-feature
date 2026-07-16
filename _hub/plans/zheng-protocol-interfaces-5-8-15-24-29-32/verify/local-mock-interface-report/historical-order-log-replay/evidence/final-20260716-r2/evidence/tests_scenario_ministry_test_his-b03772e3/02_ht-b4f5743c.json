@@ -1,0 +1,14 @@
+{
+ "status": 200,
+ "headers": {
+  "date": "Thu, 16 Jul 2026 03:12:24 GMT",
+  "server": "uvicorn",
+  "x-enc-key": "[redacted sha256:8b4e5ff54603]",
+  "x-enc-key-g": "[redacted sha256:b8f2b72b97e5]",
+  "x-enc-nonce": "[redacted sha256:692b144b90b3]",
+  "x-enc-auth-tag": "[redacted sha256:3ffd1f200209]",
+  "content-length": "1101",
+  "content-type": "application/json"
+ },
+ "body": "{\"orderID\":\"2-307-2064919136534159360\",\"statusCode\":0,\"statusText\":\"success.\",\"rspMsgCnt\":\"zTd9QWAGCVBdo0byh6gZPs64CvHR/dOqZogh8pChqdgZAvEO5x3ImggYSMzwiXGZfK1S/ZVdUAoMyPLuC/PPCPXAUUtYfKbONO5U+yJFVV8+KnVD8gVYLSgqeaSf4htJvGYn9m0zYYXlXbXvFYEh6J3Kh4mMSJhsoQzrhhSLeZT/zxHik8IXHg2IYMjWhI47iN9cTkXiRmsYT8DQHPvibfc5XtX8RfSWDhCfonjr7eISmYDsKbnS+Ji8Rv30FPd+fjBi+VxV/Yy9PaT5sqW7+dsiRaLm1LvwWLgON7UknlLLPHMg4KPnm19TVQvBqkvrB0Hjpi3i50n242OpeI562ekZGUKSPiF/Jq3xSiJXXaq4tAot8jh4dOqWZtoQxRRBbcT5FnRm/6o9RN06Ma63GFyUJdM7JOfgs0BHHt5V8dljAxWZl5Z3wDmf7gmk7fPDpWS2dLyF1ZO4xZERdgYmt23wkJ0vsS1BbRgYyy6cSwGXGiYDxTKXw3FQr+wC/9Ylv0PfWjuL/RJ+a/6vG3f0hqEDdtIchS6GQU425NYgvAK+i6ThrbUsnMynYSM+H9TZMJSMsD8pM0Hl7mNHMQcFFpPozVUZWXP0PCK84PmDSmQ6++BvDSracur/unKSQm7+7S5rC09FNxr+agcoYkIGlj6vg+M2G0qYyVrSthu1BYv7I9cX3huC4gNfErGMwMxmGs021+qiPOrw27UgvECN6EbHwPW+j681hw07lFTyLweWLiyeKrajEZnKttBFb8d2XYgwkRwkDazT5oiNpLQLC+Ib/iL1J4T36uPzaH3UOdEMVNrbmMu4RqrOMmBs8F/QYBOBTBd06/l282z0Q9k3yj2k8wDqUfCPXddQY6rKVxzMEEchx7WZzHm87O9jnC5nj5tkpXqZDC83IDQn/U7kP7wyVBxiUIwgGTvNoA96kdNlikoECeGdCXUd9bRxftIn4kK8DRoWmEuKQsukaaTRJA8KEbyH+wSwLXFCkzopHajz4g==\"}"
+}

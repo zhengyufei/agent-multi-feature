@@ -1,0 +1,22 @@
+{
+  "archiveMd5": "7cd115059783c279af5da33022688979",
+  "archiveSha256": "913cffa36aa6d1b04436d87120fd044a5279d14d657d0fce8cf3c14b547fd186",
+  "businessContents": [],
+  "businessFileName": "SysVul416144902207787316861",
+  "chunkDigests": {
+    "1": "913cffa36aa6d1b04436d87120fd044a5279d14d657d0fce8cf3c14b547fd186"
+  },
+  "discardedBytes": 0,
+  "fileID": "3a88f657963cd0bd72118a9e4b57e2c5",
+  "fileTotalChunk": 1,
+  "internalFiles": [
+    "work-order-result.json"
+  ],
+  "orderID": "0-0-6144902207787316861",
+  "receivedBytes": 339,
+  "receivedChunks": [
+    1
+  ],
+  "unpackMessage": "Unpacking completed successfully.",
+  "unpackStatus": "completed"
+}

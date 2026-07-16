@@ -1,0 +1,28 @@
+[
+ {
+  "id": 40,
+  "file_id": "file2026070500000000001",
+  "order_id": "2-306-9732590636816616477",
+  "file_name": "platform-log-9732590636816616477.json",
+  "svc_type": 13,
+  "data_type": "json",
+  "object_id": "LOG9732590636816616477",
+  "reserved": "",
+  "file_total_chunk": 1,
+  "file_chunk_id": 1,
+  "file_size": null,
+  "file_path": null,
+  "content_sha256": null,
+  "revision": 1,
+  "revision_history": null,
+  "encrypt_key": null,
+  "encrypt_nonce": null,
+  "encrypt_auth_tag": null,
+  "transfer_status": 0,
+  "unpack_status": null,
+  "unpack_message": null,
+  "received_chunks": null,
+  "direction": 0,
+  "create_time": null
+ }
+]

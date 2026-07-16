@@ -12,6 +12,9 @@ description: Use when editing, reviewing, generating, or testing Cheng Python ba
 - Prefer `features/<feature-id>/.venv/Scripts/python.exe -m pytest ...`.
 - Legacy fallback: `D:\Programs\Miniconda3\condabin\conda.bat run --no-capture-output -n vul-backend-py311 python -m pytest ...`.
 - If conda cannot import `select`, use the feature `.venv`.
+- For PostgreSQL tests, use `_hub/scripts/run-feature-backend-pytest.ps1`; it pins the feature venv, loopback PostgreSQL, a `codex_*` database, and required environment variables.
+- Do not rely on ambient `DB_*` values. Test collection imports legacy modules that can load `.env.dev` and mutate process environment even when their tests are skipped.
+- Treat `.env.dev` as shared/test-environment configuration. Use local override files and restore temporary test configuration before handoff.
 
 ## Code Rules
 

@@ -1,0 +1,226 @@
+[
+ {
+  "id": 11,
+  "order_id": "2-101-9612568362705241029",
+  "order_type": 2,
+  "order_sub_type": "101",
+  "source_platform": "370101",
+  "target_platform": "SD-PROV-01",
+  "org_code": "370101",
+  "isp_code": "CM",
+  "ctx_code": "1",
+  "tsk_scn": "2",
+  "seq": 1,
+  "rng": "1",
+  "tsk_priority": "1",
+  "tsk_info": "warning task",
+  "trans_id": "2026070500000000001",
+  "proc_method": "108",
+  "ast_unit_num": -1,
+  "tsk_vul_num": -1,
+  "tsk_ast_num": -1,
+  "vul_info_range": "KHZ1bEtleXMudnVsTmFtZSBsaWtlICclQ1ZFJScp",
+  "proc_time": "20260714000000-20260715000000",
+  "perd": 1,
+  "unit": "DAILY",
+  "eng_lst": null,
+  "time_perd": {
+   "unit": 1,
+   "perd": 1
+  },
+  "tsk_proc_indication": 100,
+  "prc_vul_num": -1,
+  "prc_pw_num": -1,
+  "to_prc_ast_num": 1,
+  "prc_ast_num": 1,
+  "ex_rsn_lst": [
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   99
+  ],
+  "ex_rsn_num_lst": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "log_num": 1,
+  "vul_lst": null,
+  "vul_info_lst": {
+   "vulNum": 1,
+   "comVulLst": [
+    {
+     "vulID": "MVM-2026070500000000001",
+     "assetNum": 1,
+     "instVulLst": [
+      {
+       "vulInfoID": "ACCEPT-SYS-2026070500000000001",
+       "srcMethod": 1080,
+       "logIDLst": "LOG-2026070500000000001",
+       "vulInfoStat": 0,
+       "lvRsn": 1,
+       "remedTime": "1 day",
+       "assetID": "ASSET-2026070500000000001",
+       "assetLclId": "LCL-2026070500000000001",
+       "assetName": "protocol asset",
+       "vulAddrType": 1,
+       "vulNetAddr": "https://10.8.100.8:443",
+       "vulTransProto": "TCP",
+       "vulPort": 443,
+       "vulSvc": "nginx",
+       "transferTime": "1752500000",
+       "isAccess": 0,
+       "unitType": "0101",
+       "vulInstCpe": "cpe:2.3:a:nginx:nginx:1.24:*:*:*:*:*:*:*",
+       "vulInstVendor": "nginx",
+       "vulInstClass": 2,
+       "vulInstName": "nginx",
+       "vulInstVer": "1.24",
+       "vulInstRunPath": "/usr/sbin/nginx",
+       "vulInstFilePath": "/usr/sbin/nginx",
+       "vulInstFileLoc": "/usr/sbin",
+       "vulInstOsType": "linux",
+       "vulInstOsNameVer": "CentOS 7",
+       "vulInstOsVendor": "CentOS",
+       "vulInstOsCpe": "cpe:2.3:o:centos:centos:7:*:*:*:*:*:*:*",
+       "vulInstDevNameVer": "Dell R740",
+       "vulInstDevVendor": "Dell EMC",
+       "vulInstDevCpe": "cpe:2.3:h:dell:poweredge_r740:*:*:*:*:*:*:*:*",
+       "assetOwnerinfo": "acceptance,10086",
+       "vulPriorVal": 7.5,
+       "vulPriorLvl": 4,
+       "vulPriorMID": "ACCEPT-MODEL-01"
+      }
+     ]
+    }
+   ]
+  },
+  "file_data": null,
+  "proc_time_range": null,
+  "sign": "ff90cc4e6ededb92affe46a9e95e99217821e132824702303decca609f2b0f6b",
+  "api_time_stamp": "1752500000",
+  "status": "2",
+  "status_code": 0,
+  "status_text": null,
+  "task_source": "dep_province_sync",
+  "dispatch_time": "2026-07-16T06:17:17.819076",
+  "report_time": null,
+  "create_time": null,
+  "update_time": "2026-07-16T06:17:18.262057",
+  "is_deleted": false,
+  "vpt_mod_id": null,
+  "src_tkt_role": null,
+  "dst_tkt_role": null,
+  "dst_vul_info_stat": null,
+  "tkt_sla": null,
+  "request_payload": null,
+  "response_payload": {
+   "orderType": 2,
+   "orderSubType": 101,
+   "timeStamp": "1752500000",
+   "sign": "ff90cc4e6ededb92affe46a9e95e99217821e132824702303decca609f2b0f6b",
+   "vulInfoLst": {
+    "vulNum": 1,
+    "comVulLst": [
+     {
+      "vulID": "MVM-2026070500000000001",
+      "assetNum": 1,
+      "instVulLst": [
+       {
+        "vulInfoID": "ACCEPT-SYS-2026070500000000001",
+        "srcMethod": 1080,
+        "logIDLst": "LOG-2026070500000000001",
+        "vulInfoStat": 0,
+        "lvRsn": 1,
+        "remedTime": "1 day",
+        "assetID": "ASSET-2026070500000000001",
+        "assetLclId": "LCL-2026070500000000001",
+        "assetName": "protocol asset",
+        "vulAddrType": 1,
+        "vulNetAddr": "https://10.8.100.8:443",
+        "vulTransProto": "TCP",
+        "vulPort": 443,
+        "vulSvc": "nginx",
+        "transferTime": "1752500000",
+        "isAccess": 0,
+        "unitType": "0101",
+        "vulInstCpe": "cpe:2.3:a:nginx:nginx:1.24:*:*:*:*:*:*:*",
+        "vulInstVendor": "nginx",
+        "vulInstClass": 2,
+        "vulInstName": "nginx",
+        "vulInstVer": "1.24",
+        "vulInstRunPath": "/usr/sbin/nginx",
+        "vulInstFilePath": "/usr/sbin/nginx",
+        "vulInstFileLoc": "/usr/sbin",
+        "vulInstOsType": "linux",
+        "vulInstOsNameVer": "CentOS 7",
+        "vulInstOsVendor": "CentOS",
+        "vulInstOsCpe": "cpe:2.3:o:centos:centos:7:*:*:*:*:*:*:*",
+        "vulInstDevNameVer": "Dell R740",
+        "vulInstDevVendor": "Dell EMC",
+        "vulInstDevCpe": "cpe:2.3:h:dell:poweredge_r740:*:*:*:*:*:*:*:*",
+        "assetOwnerinfo": "acceptance,10086",
+        "vulPriorVal": 7.5,
+        "vulPriorLvl": 4,
+        "vulPriorMID": "ACCEPT-MODEL-01"
+       }
+      ]
+     }
+    ]
+   },
+   "tskRspParams": {
+    "tskProcIndication": 100,
+    "prcVulNum": -1,
+    "prcPwNum": -1,
+    "toPrcAstNum": 1,
+    "prcAstNum": 1,
+    "exRsnLst": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     99
+    ],
+    "exRsnNumLst": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "logNum": 1
+   },
+   "data": {
+    "numFiles": 1,
+    "numTgzs": 1,
+    "fileInfoLst": [
+     {
+      "name": "protocol-12.json",
+      "dataType": "json",
+      "objectID": "",
+      "svcType": 12,
+      "reserved": ""
+     }
+    ]
+   }
+  },
+  "ministry_upload_status": "pending",
+  "ministry_upload_lease_token": "[redacted sha256:dc937b598926]",
+  "ministry_upload_lease_until": null
+ }
+]

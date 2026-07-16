@@ -1,0 +1,252 @@
+{
+ "meta": {
+  "started": "20260716_183820",
+  "suite": "current-feature-system-matrix",
+  "select": "",
+  "run_id": "20260716_183801_28264_534526900",
+  "isolation": "managed loopback backend and dedicated local codex_* PostgreSQL database",
+  "env": "local",
+  "backend_base_url": "http://127.0.0.1:52150",
+  "mock_base_url": "http://127.0.0.1:9",
+  "exitstatus": 0
+ },
+ "counts": {
+  "passed": 22
+ },
+ "results": [
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_system_builder.py::test_current_feature_system_builder_covers_all_feature_interfaces",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_system_builder.py::test_current_feature_system_builder_preserves_callback_and_business_correlations",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_system_builder.py::test_product_work_order_system_pairs_cover_11_to_21_and_12_to_22",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_system_builder.py::test_current_feature_interface_6_uses_protocol_string_vulnerability_ids",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_system_builder.py::test_shared_file_semantics_use_protocol_literals_in_acceptance_cases",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_system_builder.py::test_shared_business_fixtures_include_current_required_protocol_fields",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_system_builder.py::test_interface_24_business_evidence_uses_omitted_req_act_protocol_default",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_system_builder.py::test_current_feature_sequence_is_registered_for_database_cleanup",
+   "outcome": "passed",
+   "duration": 0.01,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_system_builder.py::test_current_feature_system_builder_changes_all_unique_business_ids_between_runs",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_system_builder.py::test_current_feature_system_builder_uses_dedicated_platform_and_valid_signature",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_system_builder.py::test_current_feature_system_http_helper_uses_real_protocol_encryption",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_runner_contract.py::test_current_feature_runner_defaults_to_dedicated_system_environment",
+   "outcome": "passed",
+   "duration": 0.14,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_runner_contract.py::test_current_feature_runner_injects_dedicated_platform_signature_context",
+   "outcome": "passed",
+   "duration": 0.03,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_runner_contract.py::test_current_feature_runner_maps_pytest_timeout_to_exit_124",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_runner_contract.py::test_current_feature_runner_restores_all_policy_sync_values_after_interface_15",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_runner_contract.py::test_current_feature_runner_registers_owned_detection_task_tool_rows",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_runner_contract.py::test_current_feature_runner_removes_reserved_platform_before_snapshot_guard",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_runner_contract.py::test_current_feature_runner_preserves_state_when_process_tree_does_not_stop",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_current_feature_runner_contract.py::test_current_feature_runner_identity_merges_public_provenance_without_secrets",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_current_feature_system_matrix.py::test_current_feature_all_interfaces_via_real_http_and_local_database",
+   "outcome": "passed",
+   "duration": 4.79,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_current_feature_system_matrix.py::test_product_work_order_variants_via_real_http_and_local_database[11]",
+   "outcome": "passed",
+   "duration": 0.79,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/scenario/ministry/test_current_feature_system_matrix.py::test_product_work_order_variants_via_real_http_and_local_database[12]",
+   "outcome": "passed",
+   "duration": 0.75,
+   "markers": [
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "integration",
+    "parametrize",
+    "requires_pg",
+    "scenario"
+   ],
+   "note": ""
+  }
+ ]
+}

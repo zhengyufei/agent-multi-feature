@@ -1,0 +1,77 @@
+[
+ {
+  "order_id": "2-304-0663884912211552289",
+  "route_type": 2,
+  "route_sub_type": 304,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "dataType": 2,
+   "dataSubType": 304,
+   "timeStamp": "1752500000",
+   "sign": "4ba43eafdae017acb5146f744c0d440779bb99980551e30cf8e6de60f657eb29",
+   "devInfoReqParams": {
+    "devInfoObj": {
+     "product": "TVM",
+     "devModel": "R740",
+     "installTime": "20260714000000",
+     "factoryVersion": "1.0",
+     "devHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "devName": "acceptance-device",
+     "updateTime": "20260714000000",
+     "curVersion": "2.0",
+     "isVirtual": 0,
+     "versionType": "release",
+     "loginUrl": "https://10.8.100.7"
+    },
+    "monitDataObj": {
+     "resourceLoadObj": {
+      "cpuInfo": "10%",
+      "memInfo": "20%",
+      "otherInfo": "ok",
+      "cfInfo": "ok",
+      "flowInfo": "100Mbps",
+      "diskInfo": "30%"
+     },
+     "devStatus": 1,
+     "devHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "devType": "security-device"
+    },
+    "devHash": "platform-0663884912211552289",
+    "devType": 1,
+    "netTrafficObj": {
+     "obps": "10bits",
+     "obytes": "100",
+     "procTime": "20260714000000-20260715000000",
+     "ipps": "5bits",
+     "name": "eth0",
+     "ibps": "20bits",
+     "ipackets": "200",
+     "opps": "4bits",
+     "opackets": "180",
+     "ibytes": "2000"
+    },
+    "devIp": "10.8.100.7"
+   },
+   "orderType": 2,
+   "orderSubType": 304
+  },
+  "response_body": {
+   "orderID": "2-304-0663884912211552289",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "FrwGGc8Da8vnocnXGoUwzTtNak1lSL5rMHqcih62EkKAyxWiNzkaHwIKARdGP9rcx50DREuaFfA6I1alCkQdaYz2ihircvKImZO8VWs4Lplz150PqJdabNil4GEFnR2EHUVwtafA+s2dhVAkr0MkUlKNCR2sNsKtC4oSHHeriM8pBZCqSgNPOIzrBfK2uxwB1r01AaXeDGf83UANqQMbaBlC7Cj+7fLDMQ3uHpUkZo0fzNU7G8HC9/A9lnGkCpSCFnQQPep8aNOPsSX+ycpCVIckfUnuX0IoIPvIwaNKPjQfxyYHSoX+oMupDXM8teGMIAOMAh+m+kfv332L4UQ=",
+   "innerAck": {
+    "dataType": 2,
+    "dataSubType": 304,
+    "timeStamp": "20260715221604",
+    "sign": "BDEbz0u0VrF65duW9bjw7OYafX19sOWqPCjzVuLp0T83IcWRqp2maMENcZgJth9LkWeZXj5BVsn+8XG1m4NwWoiufvOdxJTVmI41C9+2TEEMmo+PdNgYS6Q2BNJ+zh7U3VPjiH1R4xEC3xvJLD+VZ2pGRgWOSk3HsBkEZ0oc8hrhig=="
+   },
+   "responseHeaders": {
+    "content-length": "433",
+    "content-type": "application/json"
+   }
+  }
+ }
+]

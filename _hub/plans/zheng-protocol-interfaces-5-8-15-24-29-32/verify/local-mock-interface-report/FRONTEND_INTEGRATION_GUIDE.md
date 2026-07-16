@@ -32,13 +32,13 @@
 | 8 产品漏洞预警任务回传 | 查看回传结果 | `GET /api/tasks/{task_id}/response-payload` | **已有不动** | feature 补齐回调字段落库，URL 本身未新增 |
 | 8 产品漏洞预警任务回传 | 上报 | `POST /api/tasks/{task_id}/report` | **缺失/待新增** | 页面主动组装并发送接口8的触发点尚不存在 |
 | 15 策略协商 | 读取当前策略 | `GET /api/miit-report/device-management/policy` | **已有不动** | 读取当前页面策略 |
-| 15 策略协商 | 保存并上报 | `POST /api/miit-report/device-management/policy` | **已有修改** | URL 原有；feature 把原 TODO 改为真实组装302报文并调用部侧出口 |
+| 15 策略协商 | 保存并上报 | `POST /api/miit-report/device-management/policy` | **已有修改** | URL 原有；feature 把原占位逻辑改为真实组装302报文并调用部侧出口 |
 | 15 策略协商 | 读取历史 | `GET /api/miit-report/device-management/policy/history` | **已有不动** | 用于核对协商历史和 `order_id` |
 | 24 安全设备指令 | 列表读取 | `GET /api/detection-tools/registered-search` | **已有不动** | 可查看部侧指令更新后的 `req_act` |
 | 24 安全设备指令 | 详情读取 | `GET /api/detection-tools/{detection_tool_id}` | **已有不动** | 读取安全设备详情 |
 | 24 安全设备指令 | 保存 | `PUT /api/detection-tools/{detection_tool_id}` | **已有不动** | 编辑设备记录；接口24部侧下发本身不要求页面再次上报 |
 | 29 平台事件 | 列表读取 | `GET /api/miit-report/device-management/platform-events` | **已有不动** | 当前页面按列表读取事件 |
-| 29 平台事件 | 填写并上报 | `POST /api/miit-report/device-management/platform-event` | **已有修改** | URL 原有；feature 把原 TODO 改为创建记录后真实发送303报文，不单独保存草稿 |
+| 29 平台事件 | 填写并上报 | `POST /api/miit-report/device-management/platform-event` | **已有修改** | URL 原有；feature 把原占位逻辑改为创建记录后真实发送303报文，不单独保存草稿 |
 | 30 平台状态 | 读取 | `GET /api/miit-report/device-management/monitor-data` | **已有不动** | 读取监控状态表单数据 |
 | 30 平台状态 | 保存 | `POST /api/miit-report/device-management/monitor-data?is_report=0` | **已有不动** | 只保存，不上报 |
 | 30 平台状态 | 上报 | `POST /api/miit-report/device-management/monitor-data?is_report=1` | **已有不动** | 使用同一请求体保存并上报接口30 |
@@ -47,7 +47,7 @@
 | 32 平台文件 | 列表读取 | `GET /api/miit-report/device-management/report-files` | **已有不动** | 查询待上报文件记录 |
 | 32 平台文件 | 上传/保存 | `POST /api/miit-report/device-management/report-files/upload` | **已有不动** | 上传文件并保存文件记录 |
 | 32 平台文件 | 删除 | `DELETE /api/miit-report/device-management/report-files/{report_file_id}` | **已有不动** | 删除待上报文件记录 |
-| 32 平台文件 | 上报 | `POST /api/miit-report/device-management/report-files/{report_file_id}/report` | **已有修改** | URL 原有；feature 把原 TODO 改为真实压缩、加密并发送文件分片 |
+| 32 平台文件 | 上报 | `POST /api/miit-report/device-management/report-files/{report_file_id}/report` | **已有修改** | URL 原有；feature 把原占位逻辑改为真实压缩、加密并发送文件分片 |
 
 ### 0.3 汇总结论
 

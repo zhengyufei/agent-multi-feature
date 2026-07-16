@@ -1,0 +1,184 @@
+{
+ "interfaceNo": 4,
+ "caseID": "interface_4_subtype_42",
+ "plaintextBusinessInput": {
+  "orderSubType": 42,
+  "orderType": 1,
+  "sign": "6e7c627bb1b64b74a33fa0fcd473f8c8b3c812ad0c167c740be3687c9278b69c",
+  "timeStamp": "1784195610",
+  "vulInfoLst": {
+   "comVulLst": [
+    {
+     "assetNum": 1,
+     "instVulLst": [
+      {
+       "assetID": "ACCEPT-ASSET-2627850343253926784",
+       "assetLclId": "ACCEPT-LCL-343253926784",
+       "assetName": "acceptance asset 926784",
+       "assetOwnerinfo": "acceptance@example.invalid,Acceptance,NA",
+       "isAccess": 0,
+       "logIDLst": "ACCEPT-LOG-2627850343253926784",
+       "srcMethod": 1080,
+       "transferTime": "1752500000",
+       "unitType": "0101",
+       "vulAddrType": 1,
+       "vulInfoID": "ACCEPT-SYS-VUL-2627850343253926784",
+       "vulInfoStat": 2,
+       "vulInstClass": 2,
+       "vulInstCpe": "cpe:2.3:a:acceptance:service:1.0:*:*:*:*:*:*:*",
+       "vulInstDevNameVer": "Dell R740",
+       "vulInstDevVendor": "Dell EMC",
+       "vulInstName": "acceptance-service",
+       "vulInstOsNameVer": "CentOS 7",
+       "vulInstOsType": "linux",
+       "vulInstOsVendor": "CentOS",
+       "vulInstVendor": "acceptance",
+       "vulInstVer": "1.0",
+       "vulNetAddr": "https://10.8.100.27:443",
+       "vulPort": 443,
+       "vulPriorLvl": 4,
+       "vulPriorMID": "ACCEPT-MID",
+       "vulPriorVal": 7.5,
+       "vulSvc": "https",
+       "vulTransProto": "TCP"
+      }
+     ],
+     "vulID": "ACCEPT-2627850343253926784"
+    }
+   ],
+   "engLst": {
+    "engDevs": [
+     {
+      "engHash": "ACCEPTANCE-ENG-001",
+      "engType": 32
+     }
+    ],
+    "engNum": 1
+   },
+   "vulNum": 1
+  },
+  "vulInfoTktRspParams": {
+   "dstTktRole": 6,
+   "dstVulInfoStat": [
+    -1,
+    -1,
+    2,
+    3,
+    -1,
+    -1,
+    -1,
+    8,
+    -1,
+    -1
+   ],
+   "exRsnLst": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "exRsnNumLst": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "logNum": 0,
+   "prcAstNum": 1,
+   "prcVulNum": 1,
+   "srcTktProcer": "acceptance@example.invalid,Acceptance,NA",
+   "srcTktProcerDept": "Acceptance",
+   "srcTktRole": 6,
+   "sucVulInfoNum": [
+    -1,
+    -1,
+    1,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1
+   ],
+   "tktInfo": "acceptance completed",
+   "tktResult": 1,
+   "toPrcAstNum": 1,
+   "transID": "1-32-2627850343253926784"
+  }
+ },
+ "encryptedEnvelope": {
+  "orderID": "1-42-2627850343253926784",
+  "ispCode": "CM",
+  "orgCode": "414340",
+  "ctxCode": 0,
+  "reqMsgCnt": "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"
+ },
+ "headers": {
+  "Accept": "*/*",
+  "Accept-Encoding": "gzip, deflate",
+  "Authorization": "[redacted sha256:c2b04163528e]",
+  "Connection": "keep-alive",
+  "Content-Length": "2239",
+  "Content-Type": "application/json",
+  "Host": "127.0.0.1:49378",
+  "User-Agent": "python-httpx/0.28.1",
+  "X-Enc-Auth-Tag": "[redacted sha256:d950b8ab2081]",
+  "X-Enc-Key": "[redacted sha256:6dd90dfe3453]",
+  "X-Enc-Key-G": "[redacted sha256:a0b34840a342]",
+  "X-Enc-Nonce": "[redacted sha256:cf13ad476969]"
+ },
+ "response": {
+  "api": {
+   "order_id": "1-42-2627850343253926784",
+   "status": 2,
+   "report_time": "2026-07-16T17:53:30.544458",
+   "ministry_status_code": 0,
+   "ministry_status_text": "success."
+  },
+  "ministry": {
+   "body": {
+    "orderID": "1-42-2627850343253926784",
+    "rspMsgCnt": "wT0xtmOwuJtHc93t3kUQXzLLMKOF/wVgce07Lo5vIu9KYYpnsJ1iPUEYNnH2nZ5533TWeIMpfeFghkRVNHFBkLQ25aP2AQ6bKW21CI3BXlEOIwM3DLIGubzvpimdg9oy1sKfQb7yYHa2KT977edVM31gYqJOATH56j1q0AQhp3jnCVqWSCABAqWL81rZsXZXrpQdvOnSbBModLPujSLCcwFbkDxxdnrcm3tfhp1SwypqzE26Vby88+Q2Uy6WJUO9CF4EeJxQt99YH8fQJmNfYGUJpiBl6IkHwNS/677wP5s+9sJABwKHj/Fbav1xuddZ",
+    "statusCode": 0,
+    "statusText": "success."
+   },
+   "headers": {
+    "Content-Type": "application/json; charset=utf-8",
+    "X-Enc-Auth-Tag": "[redacted sha256:4c042e30c2e8]",
+    "X-Enc-Key": "[redacted sha256:54503aac0140]",
+    "X-Enc-Key-G": "[redacted sha256:a1e6d1d200b4]",
+    "X-Enc-Nonce": "[redacted sha256:c483651ff95c]"
+   },
+   "status": 200
+  }
+ },
+ "database": {
+  "sql": "select id,order_id,report_order_id,report_time,response_payload,status_code from work_order where id=71",
+  "rows": [
+   {
+    "id": 71,
+    "order_id": "1-32-2627850343253926784",
+    "report_order_id": "1-42-2627850343253926784",
+    "report_time": "2026-07-16T17:53:30.544458",
+    "response_payload": "{\"timeStamp\": \"1784195610\", \"sign\": \"\", \"orderType\": 1, \"orderSubType\": 42, \"vulInfoLst\": {\"vulNum\": 1, \"engLst\": {\"engNum\": 1, \"engDevs\": [{\"engHash\": \"ACCEPTANCE-ENG-001\", \"engType\": 32}]}, \"comVulLst\": [{\"vulID\": \"ACCEPT-2627850343253926784\", \"assetNum\": 1, \"instVulLst\": [{\"vulInfoID\": \"ACCEPT-SYS-VUL-2627850343253926784\", \"vulInfoStat\": 2, \"srcMethod\": 1080, \"logIDLst\": \"ACCEPT-LOG-2627850343253926784\", \"assetID\": \"ACCEPT-ASSET-2627850343253926784\", \"assetLclId\": \"ACCEPT-LCL-343253926784\", \"assetName\": \"acceptance asset 926784\", \"vulAddrType\": 1, \"vulNetAddr\": \"https://10.8.100.27:443\", \"vulTransProto\": \"TCP\", \"vulPort\": 443, \"vulSvc\": \"https\", \"transferTime\": \"1752500000\", \"isAccess\": 0, \"unitType\": \"0101\", \"vulInstCpe\": \"cpe:2.3:a:acceptance:service:1.0:*:*:*:*:*:*:*\", \"vulInstVendor\": \"acceptance\", \"vulInstClass\": 2, \"vulInstName\": \"acceptance-service\", \"vulInstVer\": \"1.0\", \"vulInstOsType\": \"linux\", \"vulInstOsNameVer\": \"CentOS 7\", \"vulInstOsVendor\": \"CentOS\", \"vulInstDevNameVer\": \"Dell R740\", \"vulInstDevVendor\": \"Dell EMC\", \"assetOwnerinfo\": \"acceptance@example.invalid,Acceptance,NA\", \"vulPriorVal\": 7.5, \"vulPriorLvl\": 4, \"vulPriorMID\": \"ACCEPT-MID\"}]}]}, \"vulInfoTktRspParams\": {\"srcTktRole\": 6, \"srcTktProcer\": \"acceptance@example.invalid,Acceptance,NA\", \"srcTktProcerDept\": \"Acceptance\", \"dstTktRole\": 6, \"transID\": \"1-32-2627850343253926784\", \"prcVulNum\": 1, \"toPrcAstNum\": 1, \"prcAstNum\": 1, \"exRsnLst\": [-1, -1, -1, -1, -1, -1, -1, -1], \"exRsnNumLst\": [0, 0, 0, 0, 0, 0, 0, 0], \"dstVulInfoStat\": [-1, -1, 2, 3, -1, -1, -1, 8, -1, -1], \"sucVulInfoNum\": [-1, -1, 1, 0, -1, -1, -1, 0, -1, -1], \"tktResult\": 1, \"tktInfo\": \"acceptance completed\", \"logNum\": 0}}",
+    "status_code": 0
+   }
+  ]
+ },
+ "postgresIdentity": {
+  "database": "codex_zheng_system_test",
+  "user": "postgres",
+  "host": "127.0.0.1/32",
+  "port": 54321
+ },
+ "fileOrder": []
+}

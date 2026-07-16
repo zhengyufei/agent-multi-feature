@@ -12,6 +12,7 @@
 | --- | --- | --- | --- | --- |
 | [工单列表](#work-order-list) | 已有修改 | `GET` | `/api/work-orders` | 接口 3 工单列表 |
 | [工单详情](#work-order-detail) | 已有修改 | `GET` | `/api/work-orders/{work_order_id}` | 工单、产品漏洞、系统漏洞一次读取 |
+| [工单附件上传](#work-order-file-upload) | 已有不动 | `POST` | `/api/upload` | 上传接口 4 附件并取得 `ossFileId` |
 | [工单保存](#work-order-update) | 已有修改 | `PUT` | `/api/work-orders/{work_order_id}` | 保存接口 4 所需处置数据 |
 | [工单上报](#work-order-report) | 已有修改 | `POST` | `/api/work-orders/{work_order_id}/report` | 触发接口 4 |
 | [工单对账](#work-order-reconcile) | 本 feature 新增 | `POST` | `/api/work-orders/{work_order_id}/report/reconcile` | 仅处理 uncertain，不重发 |
@@ -20,10 +21,12 @@
 | [创建产品漏洞任务](#task-create-product) | 本 feature 新增 | `POST` | `/api/tasks/report/product-vul` | 创建接口 11 草稿 |
 | [创建口令字典任务](#task-create-password) | 本 feature 新增 | `POST` | `/api/tasks/report/pwd-dict` | 创建接口 12 草稿 |
 | [任务保存](#task-update) | 已有修改 | `PUT` | `/api/tasks/{task_id}` | 保存任务可编辑字段 |
-| [关联产品漏洞](#task-associations) | 已有修改 | `POST` | `/api/tasks/{task_id}/associate/product-vul` | 接口 11 勾选漏洞 |
-| [关联口令字典](#task-associations) | 已有修改 | `POST` | `/api/tasks/{task_id}/associate/pwd-dict` | 接口 12 勾选字典 |
-| [解除产品漏洞关联](#task-associations) | 已有修改 | `DELETE` | `/api/tasks/{task_id}/associate/product-vul/{vul_id}` | 解除单条关联 |
-| [解除口令字典关联](#task-associations) | 已有修改 | `DELETE` | `/api/tasks/{task_id}/associate/pwd-dict/{dict_id}` | 解除单条关联 |
+| [关联产品漏洞列表](#task-associated-product-list) | 已有修改 | `GET` | `/api/tasks/{task_id}/associated-product-vuls` | 分页读取接口 11 已选漏洞 |
+| [关联口令字典列表](#task-associated-password-list) | 已有修改 | `GET` | `/api/tasks/{task_id}/associated-pwd-dicts` | 分页读取接口 12 已选字典 |
+| [关联产品漏洞](#task-associate-product) | 已有修改 | `POST` | `/api/tasks/{task_id}/associate/product-vul` | 接口 11 勾选漏洞 |
+| [关联口令字典](#task-associate-password) | 已有修改 | `POST` | `/api/tasks/{task_id}/associate/pwd-dict` | 接口 12 勾选字典 |
+| [解除产品漏洞关联](#task-disassociate-product) | 已有修改 | `DELETE` | `/api/tasks/{task_id}/associate/product-vul/{vul_id}` | 解除单条关联 |
+| [解除口令字典关联](#task-disassociate-password) | 已有修改 | `DELETE` | `/api/tasks/{task_id}/associate/pwd-dict/{dict_id}` | 解除单条关联 |
 | [任务上报](#task-report) | 已有修改 | `POST` | `/api/tasks/{task_id}/report` | 按 subtype 触发接口 11/12 |
 | [任务对账](#task-reconcile) | 本 feature 新增 | `POST` | `/api/tasks/{task_id}/report/reconcile` | 文件或业务 uncertain 人工裁决 |
 | [原始请求](#task-payloads) | 已有修改 | `GET` | `/api/tasks/{task_id}/request-payload` | 查看上报原文 |
@@ -160,6 +163,22 @@ Response:
     "src_tkt_procer_dept": null,
     "request_payload": {},
     "response_payload": null,
+    "inbound_file_data": null,
+    "file_data": {
+      "numFiles": 1,
+      "numTgzs": 1,
+      "fileInfoLst": [
+        {
+          "name": "interface-4-evidence.json",
+          "dataType": "json",
+          "objectID": "ACCEPT-2345022333471111557",
+          "svcType": 4,
+          "reserved": "",
+          "ossFileId": 901
+        }
+      ]
+    },
+    "file_upload_state": null,
     "product_vulnerabilities": [],
     "sys_vulnerabilities": [
       {
@@ -172,8 +191,50 @@ Response:
 }
 ```
 
+<a id="work-order-file-upload"></a>
+### 3.3 `POST /api/upload`
+
+接口 4 有附件时，前端必须先上传文件，再把返回的 `file_id` 作为 `ossFileId`
+提交给工单保存接口。请求为 `multipart/form-data`：
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `files` | form-data | file[] | 是 | 一个或多个实际附件 |
+| `business_type` | query | string | 是 | 固定为 `report_workorder` |
+| `business_id` | query | string | 是 | 当前 `work_order_id` 的十进制字符串 |
+| `description` | query | string | 是 | 文件用途说明 |
+
+Request:
+
+```http
+POST /api/upload?business_type=report_workorder&business_id=106&description=interface%204%20evidence
+Content-Type: multipart/form-data
+
+files=@interface-4-evidence.json;type=application/json
+```
+
+Response:
+
+```json
+{
+  "code": 200,
+  "msg": "全部 1 个文件上传成功",
+  "data": [
+    {
+      "file_id": 901,
+      "file_name": "interface-4-evidence.json",
+      "status": "success",
+      "message": "上传成功"
+    }
+  ]
+}
+```
+
+只有 `status=success` 且 `file_id` 非空的条目可以进入后续 `file_data`。上传失败的
+条目不得保存或上报。
+
 <a id="work-order-update"></a>
-### 3.3 `PUT /api/work-orders/{work_order_id}`
+### 3.4 `PUT /api/work-orders/{work_order_id}`
 
 Body 字段均可选，但页面保存时至少发送一个实际变更字段；未知字段会被拒绝。
 
@@ -188,9 +249,21 @@ Body 字段均可选，但页面保存时至少发送一个实际变更字段；
 | `ex_rsn_lst` / `ex_rsn_num_lst` | integer[8] | 否 | 原因码及数量固定槽位 |
 | `eng_lst` | object | 否 | 扫描器列表 |
 | `log_num` | integer >= 0 | 否 | 日志数 |
-| `handle_result` | integer enum | 否；接口 4 上报前必需 | 工单结果 |
+| `handle_result` | integer enum | 否；接口 4 上报前必需 | `0`=全部失败，`1`=全部成功，`2`=部分成功 |
 | `order_desc` | string，最长 2048 | 否 | 结果说明 |
 | `product_vul_ids` | integer[] | 否 | 产品漏洞工单关联替换 |
+| `file_data` | object | 否 | 接口 4 文件清单；结构见下方，`ossFileId` 来自工单附件上传接口 |
+
+`file_data` 必须完整提交 `numFiles`、`numTgzs` 和 `fileInfoLst`。每个
+`fileInfoLst` 元素必须包含 `name/dataType/objectID/svcType/reserved/ossFileId`；
+接口 4 仅允许 `svcType=3/4/5/11/13`。当 `log_num > 0` 时，清单中必须至少有
+一个 `svcType=11` 的日志文件。详情接口分别用 `inbound_file_data`、`file_data`、
+`file_upload_state` 返回入站文件、页面选择的出站文件和后端维护的上传状态；页面
+只能编辑 `file_data`，不得回写另外两项。
+
+`ossFileId` 必须对应 `business_type=report_workorder` 且 `business_id` 等于当前
+`work_order_id` 的 OSS 文件；文件名还必须与 `name` 一致。不存在、属于其他业务或
+其他工单、重复引用、文件名不一致、单文件或总大小超限都会返回 `400`。
 
 Request:
 
@@ -198,13 +271,27 @@ Request:
 {
   "src_tkt_procer": "reviewer-a",
   "src_tkt_procer_dept": "security",
-  "handle_result": 100,
+  "handle_result": 1,
   "prc_vul_num": 1,
   "to_prc_ast_num": 1,
   "prc_ast_num": 1,
   "ex_rsn_lst": [-1, -1, -1, -1, -1, -1, -1, -1],
   "ex_rsn_num_lst": [0, 0, 0, 0, 0, 0, 0, 0],
-  "log_num": 0
+  "log_num": 0,
+  "file_data": {
+    "numFiles": 1,
+    "numTgzs": 1,
+    "fileInfoLst": [
+      {
+        "name": "interface-4-evidence.json",
+        "dataType": "json",
+        "objectID": "ACCEPT-2345022333471111557",
+        "svcType": 4,
+        "reserved": "",
+        "ossFileId": 901
+      }
+    ]
+  }
 }
 ```
 
@@ -213,7 +300,7 @@ Response: 与 [工单详情](#work-order-detail) 相同，`data` 返回保存后
 `dst_vul_info_stat` 和 `suc_vul_info_num` 是协议归属字段，页面不得提交：前者保持接口 3 入站请求中的固定十状态槽，后者在接口 4 上报时根据关联 `SysVulnerability.vul_info_stat` 自动派生。提交任一字段或其他未知字段均返回 `422`。接口 4 的目标状态还必须符合请求 subtype `31/32/33/34` 对应的处置工作流。
 
 <a id="work-order-report"></a>
-### 3.4 `POST /api/work-orders/{work_order_id}/report`
+### 3.5 `POST /api/work-orders/{work_order_id}/report`
 
 无 Request body。成功 Response:
 
@@ -232,7 +319,7 @@ Response: 与 [工单详情](#work-order-detail) 相同，`data` 返回保存后
 ```
 
 <a id="work-order-reconcile"></a>
-### 3.5 `POST /api/work-orders/{work_order_id}/report/reconcile`
+### 3.6 `POST /api/work-orders/{work_order_id}/report/reconcile`
 
 仅有对账权限的操作者可调用；只允许裁决当前 `uncertain` 尝试。
 
@@ -248,9 +335,15 @@ Response: 与 [工单详情](#work-order-detail) 相同，`data` 返回保存后
 | `evidence.attemptToken` | integer >= 1 | 是 |
 | `evidence.leaseToken` | UUID string | 是 |
 | `evidence.requestDigest` | 64 位小写 SHA-256 | 是 |
-| `evidence.stage` | `business` | 是 |
+| `evidence.stage` | `file` 或 `business` | 是 |
+| `evidence.fileID` | string | `stage=file` 时必填；`stage=business` 时禁止 |
 
-Request:
+文件阶段必须使用本次发送证据中的 `0-0-<19位相同序列>` 作为
+`evidence.orderID`，并提交同一证据中的 `fileID`；业务阶段使用
+`1-41..44-<19位相同序列>`，不得提交 `fileID`。页面必须原样提交详情中的
+`attemptToken/leaseToken/requestDigest` 对账身份，不得自行生成。
+
+Business-stage success Request:
 
 ```json
 {
@@ -270,7 +363,78 @@ Request:
 }
 ```
 
-Response:
+File-stage success Request（确认文件已完整接收后，工单回到 `pending`，随后重新触发
+上报以发送业务报文）：
+
+```json
+{
+  "outcome": "success",
+  "evidence": {
+    "orderID": "0-0-2345022333471111557",
+    "observedAt": "2026-07-15T21:00:00+08:00",
+    "source": "ministry-file-query",
+    "statusCode": 0,
+    "statusText": "success.",
+    "responseSummary": {"receivedChunks": [1], "unpackStatus": "completed"},
+    "attemptToken": 1,
+    "leaseToken": "11111111-1111-1111-1111-111111111111",
+    "requestDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "stage": "file",
+    "fileID": "0123456789abcdef0123456789abcdef"
+  }
+}
+```
+
+File-stage success Response:
+
+```json
+{
+  "code": 200,
+  "msg": "工单回传对账完成",
+  "data": {
+    "order_id": "0-0-2345022333471111557",
+    "report_status": "pending",
+    "report_time": null
+  }
+}
+```
+
+File-stage rejected Request（部侧明确拒绝文件后，工单进入 `rejected`）：
+
+```json
+{
+  "outcome": "rejected",
+  "evidence": {
+    "orderID": "0-0-2345022333471111557",
+    "observedAt": "2026-07-15T21:00:00+08:00",
+    "source": "ministry-file-query",
+    "statusCode": 131,
+    "statusText": "file rejected",
+    "responseReference": "ministry-audit/file-query-1",
+    "attemptToken": 1,
+    "leaseToken": "11111111-1111-1111-1111-111111111111",
+    "requestDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "stage": "file",
+    "fileID": "0123456789abcdef0123456789abcdef"
+  }
+}
+```
+
+File-stage rejected Response:
+
+```json
+{
+  "code": 200,
+  "msg": "工单回传对账完成",
+  "data": {
+    "order_id": "0-0-2345022333471111557",
+    "report_status": "rejected",
+    "report_time": null
+  }
+}
+```
+
+Business-stage success Response:
 
 ```json
 {
@@ -453,32 +617,182 @@ Response:
 <a id="task-associations"></a>
 ### 4.6 任务关联接口
 
-产品漏洞 Request:
+两个 GET 接口都先校验 `task_id` 对应的未删除任务是否存在；不存在时返回 HTTP `404`、`detail="Task not found"`。以下响应值沿用本文件已有接口 11/12 示例，仅用于说明完整字段结构，不代表新增测试记录。
+
+<a id="task-associated-product-list"></a>
+#### 4.6.1 `GET /api/tasks/{task_id}/associated-product-vuls`
+
+| 参数 | 位置 | 类型 | 必填 | 约束/说明 |
+| --- | --- | --- | --- | --- |
+| `task_id` | path | integer | 是 | 任务主键 |
+| `page` | query | integer | 否 | 默认 `1`，最小 `1` |
+| `page_size` | query | integer | 否 | 默认 `20`，范围 `1..100` |
+| `vul_name` | query | string | 否 | 产品漏洞名称 `LIKE` 模糊匹配 |
+| `vul_id` | query | string | 否 | 产品漏洞编号 `LIKE` 模糊匹配 |
+| `vul_stat` | query | integer enum | 否 | 产品漏洞状态码，取值 `0..10` |
+
+Request:
+
+```http
+GET /api/tasks/268/associated-product-vuls?page=1&page_size=20&vul_id=ACCEPT-&vul_stat=0
+```
+
+Response:
+
+```json
+{
+  "code": 200,
+  "msg": "success",
+  "data": {
+    "items": [
+      {
+        "id": 9001,
+        "vul_name": "acceptance product vulnerability",
+        "vul_id": "ACCEPT-4997590957588091581",
+        "lcl_id": "LOCAL-957588091581",
+        "data_source_type": null,
+        "vul_stat": 0,
+        "vul_level": 4,
+        "bsl_vul_val": 7.5,
+        "bsl_date": "2026-07-14",
+        "create_time": null,
+        "update_time": null
+      }
+    ],
+    "total": 1,
+    "page_no": 1,
+    "page_size": 20
+  }
+}
+```
+
+`items` 按 `ProductVulnerability.create_time DESC` 排序，每项使用上例列出的完整 `ProductVulSchema` 字段。
+
+<a id="task-associated-password-list"></a>
+#### 4.6.2 `GET /api/tasks/{task_id}/associated-pwd-dicts`
+
+| 参数 | 位置 | 类型 | 必填 | 约束/说明 |
+| --- | --- | --- | --- | --- |
+| `task_id` | path | integer | 是 | 任务主键 |
+| `page` | query | integer | 否 | 默认 `1`，最小 `1` |
+| `page_size` | query | integer | 否 | 默认 `20`，范围 `1..100` |
+
+该路由没有名称、类型或状态筛选参数，按 `weak_password_dict.id DESC` 排序。
+
+Request:
+
+```http
+GET /api/tasks/269/associated-pwd-dicts?page=1&page_size=20
+```
+
+Response:
+
+```json
+{
+  "code": 200,
+  "msg": "success",
+  "data": {
+    "items": [
+      {
+        "id": 7001,
+        "dict_name": "<dictionary name>",
+        "dict_type": null,
+        "applicable_protocols": null,
+        "dict_content": null,
+        "file_url": null,
+        "file_id": null,
+        "ministry_order_id": null,
+        "remark": null,
+        "status": "wait_reported",
+        "create_time": null,
+        "register_time": null,
+        "update_time": null
+      }
+    ],
+    "total": 1,
+    "page_no": 1,
+    "page_size": 20
+  }
+}
+```
+
+路由对 `PasswordDict` 执行 `model_dump(exclude_none=False)`，因此上例列出的字段都会出现，未赋值的可选字段返回 `null`，`dict_content` 也在实际响应内。
+
+<a id="task-associate-product"></a>
+#### 4.6.3 `POST /api/tasks/{task_id}/associate/product-vul`
+
+Request:
 
 ```json
 {"vul_ids": [9001, 9002]}
 ```
 
-口令字典 Request:
+Response 计数语义示例（请求中的一条已关联、一条新关联；不是测试结果）：
+
+```json
+{
+  "code": 200,
+  "msg": "已关联 2 条产品漏洞（新增 1）",
+  "data": {
+    "task_id": 268,
+    "associated_count": 2,
+    "new_count": 1,
+    "already_count": 1
+  }
+}
+```
+
+<a id="task-associate-password"></a>
+#### 4.6.4 `POST /api/tasks/{task_id}/associate/pwd-dict`
+
+Request:
 
 ```json
 {"dict_ids": [7001, 7002]}
 ```
 
-成功 Response:
+Response 计数语义示例（请求中的一条已关联、一条新关联；不是测试结果）：
 
 ```json
 {
   "code": 200,
-  "msg": "关联成功",
+  "msg": "已关联 2 条口令字典（新增 1）",
   "data": {
-    "task_id": 268,
-    "associated_ids": [9001, 9002]
+    "task_id": 269,
+    "associated_count": 2,
+    "new_count": 1,
+    "already_count": 1
   }
 }
 ```
 
-DELETE 接口无 body，成功时返回被解除的 `task_id` 与 `vul_id` 或 `dict_id`。
+两个 POST 的 `associated_count` 都等于请求 ID 去重后的数量，`new_count` 是本次新写入数量，`already_count = associated_count - new_count`。任务不存在返回 `404`；任务 subtype 不匹配或处于发送中、待对账、已完成等不可编辑状态时返回 `422` 或 `409`。
+
+<a id="task-disassociate-product"></a>
+#### 4.6.5 `DELETE /api/tasks/{task_id}/associate/product-vul/{vul_id}`
+
+无 body。关联存在或已经不存在都返回相同的幂等成功结构：
+
+```json
+{
+  "code": 200,
+  "msg": "已解除关联",
+  "data": {"task_id": 268, "vul_id": 9001}
+}
+```
+
+<a id="task-disassociate-password"></a>
+#### 4.6.6 `DELETE /api/tasks/{task_id}/associate/pwd-dict/{dict_id}`
+
+无 body。关联存在或已经不存在都返回相同的幂等成功结构：
+
+```json
+{
+  "code": 200,
+  "msg": "已解除关联",
+  "data": {"task_id": 269, "dict_id": 7001}
+}
+```
 
 <a id="task-report"></a>
 ### 4.7 `POST /api/tasks/{task_id}/report`

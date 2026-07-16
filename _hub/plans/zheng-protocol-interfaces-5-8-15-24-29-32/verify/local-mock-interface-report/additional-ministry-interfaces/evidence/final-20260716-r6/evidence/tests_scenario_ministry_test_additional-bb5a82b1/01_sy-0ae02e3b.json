@@ -1,0 +1,788 @@
+{
+ "interfaceNo": 27,
+ "caseID": "interface_27_ctx_2",
+ "plaintextBusinessInput": {
+  "data": {
+   "fileInfoLst": [
+    {
+     "dataType": "json",
+     "name": "1-203-5494120732950643040_系统漏洞数据集合_0a68b5854b494c69c42b5267.json",
+     "objectID": "L3022396190015271395",
+     "reserved": "",
+     "svcType": 12
+    },
+    {
+     "dataType": "json",
+     "name": "1-203-5494120732950643040_系统漏洞数据集合_26f5f4976d00af0f7dc92909.json",
+     "objectID": "L5317610324274366611",
+     "reserved": "",
+     "svcType": 12
+    },
+    {
+     "dataType": "json",
+     "name": "1-203-5494120732950643040_系统漏洞数据集合_c2c807fff14ce8ac735ddad6.json",
+     "objectID": "L6502867451500452830",
+     "reserved": "",
+     "svcType": 12
+    },
+    {
+     "dataType": "json",
+     "name": "1-203-5494120732950643040_系统漏洞数据集合_30bdb842e46cca0c6095010e.json",
+     "objectID": "L7733391280369415454",
+     "reserved": "",
+     "svcType": 12
+    }
+   ],
+   "numFiles": 4,
+   "numTgzs": 1
+  },
+  "dataSubType": 203,
+  "dataType": 1,
+  "procTime": "20260713000000-20260714000000",
+  "sign": "60fe075850e001509c3f27b4fc180dbb4737188db72ccb632e6f9d601decdf73",
+  "staReqParams": {
+   "astNum": 0,
+   "exRsnLst": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "exRsnNumLst": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "numVulInfo": 4,
+   "prcAstNum": 0,
+   "pwdNum": 0,
+   "vulNum": 4
+  },
+  "timeStamp": "1784184108"
+ },
+ "encryptedEnvelope": {
+  "orderID": "1-203-5494120732950643040",
+  "ispCode": "CM",
+  "orgCode": "890827",
+  "ctxCode": 2,
+  "reqMsgCnt": "w8j75n0SWC8xPi5X3yY5p7FMrDKo/y0ter5i0g0nmwAuWjaT5ERUEcdEeRb+PL3wWT+YPpdtl7NothU5XtecpeqvzO6KZLppTpAOWb6vF4zMRYXwTUqQtFGAILW3DMyHYY4R39HXmEkxA6iSCbOStRPwXL3sDSVnecH19zLQ7nky32JAfvLCjTz737tpm70rrc8+p9yqLcfx+/F3FP6CSHBVMyP1nhKa9K1ci2wE/K52vjJd/BCHdzmFytEGuW3kz5hDfKQZZi7HDznO1WHMUGpL1b0xItsE8YDLrlcmf7RDtFQMHri25USjqiuqqZy/8oN1uiTQjmi7qQibjy+PRynnZuKpi83qk/DsCSIt5ij7mOIGgAp8Jmuilijb5OMtvE3XmTJI0JZlEiqAIYug/wpcNoqDynLc3SQNy3czv8fvDPq76b0To02/UATWvidjLYvkyscLD0PCrfw4ZjmK4L5c1xvjOsCFH9Gv4AVKwdlT+Qf0kZjHA0/mDY400HRLFyh0WSIKkcM4thpxTjUcg1W+4jq2gNkgU81uNX6d0d7n4DylB3AzAJc2Ql7UzncdWfVre8XzvZmGvdY6xMeogA3xZA4oCh1jKaoRvtsd+FT+rfNmu5Vx53I+/O2gQSmIcIHhzOXi6eYUO/57hz9Crz4yx6siw0gcXMfdKtFj1xMpc2XOunT/DX5MCXm+Y+6NYyGu+/iLiWHOzTICa8oTDlRJkL1eXviRwqoESCO2Fb2xp3N6+fzlwlIKbohuolPglja8oKNZl8PMZIheyx9XoQUkuoVHtq8OOp8bmuWF5MxOpZCd+tTGZ5aSmJBJ0wTu1WnwnkCPzbF+Faz9K0Y3iEqGK5dqD3mqAxBltGc2ZQs4Mugi+bZucgei9GPtcuqBBOIOp7jUcwD61yyOjhyxDdDSkV9VTjGScKFSh8497YsaF6q9tsGorXK6Cq+RFEq6cUq/fPlM0H5Q3yISswml6r3vJExbXG4PwNhnZwNZAKRh2L8Wq6OJpB7hw3AAL4ySbvBzWJvyVnV1Cc+83q8KVI6rI0UFJ64V21jia3ZqhWhyw0+DkRWaUAh1iSqxmg0cNUA+/LBygh9FCCNUvSlzwGXzTcoHS+IWrEZJTzOmNES6/7t0wq7PcIGOz+/Pylw35f3y7+PE3FxVG4+zhGlMq7DtepooHxIhPUXeKSDqrHIRBxEWLontPwJFG+GCb6STC1EsFhDgBCORVP+pPYpy6MK0Is8JRK4yeWgd8nX/Ew1T5R2/yfNq479+9bHV9H9eAlBqA/FXWsL+1KwMNjimsQrUTA+hovaHmO4ZFArtBDc8FoTJkcbDazgcadDYt1engcqW8bbACD3nh1VAvF+iAN9LUGWpmqtWzf/X5EqnEZ3mmomAA4dsRgvjTpycPaqv"
+ },
+ "headers": {
+  "Accept": "*/*",
+  "Accept-Encoding": "gzip, deflate",
+  "Authorization": "[redacted sha256:c2b04163528e]",
+  "Connection": "keep-alive",
+  "Content-Length": "1508",
+  "Content-Type": "application/json",
+  "Host": "127.0.0.1:63661",
+  "User-Agent": "python-httpx/0.28.1",
+  "X-Enc-Auth-Tag": "[redacted sha256:bb4c8d851d29]",
+  "X-Enc-Key": "[redacted sha256:b7feeea1216e]",
+  "X-Enc-Key-G": "[redacted sha256:6032cc3b9c42]",
+  "X-Enc-Nonce": "[redacted sha256:4dae3acc63f7]"
+ },
+ "response": {
+  "api": {
+   "id": 48,
+   "interfaceNo": 27,
+   "orderID": "1-203-5494120732950643040",
+   "sequence": "5494120732950643040",
+   "procTime": "20260713000000-20260714000000",
+   "ctxCode": 2,
+   "platformCode": "CM",
+   "orgCode": "890827",
+   "status": "completed",
+   "statusCode": 0,
+   "statusText": "success.",
+   "requestPayload": {
+    "dataType": 1,
+    "timeStamp": "1784184108",
+    "sign": "60fe075850e001509c3f27b4fc180dbb4737188db72ccb632e6f9d601decdf73",
+    "procTime": "20260713000000-20260714000000",
+    "dataSubType": 203,
+    "staReqParams": {
+     "numVulInfo": 4,
+     "astNum": 0,
+     "vulNum": 4,
+     "pwdNum": 0,
+     "prcAstNum": 0,
+     "exRsnLst": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+     ],
+     "exRsnNumLst": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "data": {
+     "numFiles": 4,
+     "numTgzs": 1,
+     "fileInfoLst": [
+      {
+       "name": "1-203-5494120732950643040_系统漏洞数据集合_0a68b5854b494c69c42b5267.json",
+       "dataType": "json",
+       "objectID": "L3022396190015271395",
+       "svcType": 12,
+       "reserved": ""
+      },
+      {
+       "name": "1-203-5494120732950643040_系统漏洞数据集合_26f5f4976d00af0f7dc92909.json",
+       "dataType": "json",
+       "objectID": "L5317610324274366611",
+       "svcType": 12,
+       "reserved": ""
+      },
+      {
+       "name": "1-203-5494120732950643040_系统漏洞数据集合_c2c807fff14ce8ac735ddad6.json",
+       "dataType": "json",
+       "objectID": "L6502867451500452830",
+       "svcType": 12,
+       "reserved": ""
+      },
+      {
+       "name": "1-203-5494120732950643040_系统漏洞数据集合_30bdb842e46cca0c6095010e.json",
+       "dataType": "json",
+       "objectID": "L7733391280369415454",
+       "svcType": 12,
+       "reserved": ""
+      }
+     ]
+    }
+   },
+   "responsePayload": {
+    "orderID": "1-203-5494120732950643040",
+    "statusCode": 0,
+    "statusText": "success.",
+    "rspMsgCnt": "xQ3OicbdOOA612WcJxbqdebP4u+iG2rGMztXAMObmrlR1AfASbQcV6HoW1CacgtEMgvYX0OsTcZtDHzM9rgDg/Rp3TyDlUSgcHLj9JUW7RrDcec+2btcsBPmW4efKaLui5SO6Zq8n4DE8TmN6WUbd/fLZtnvIplX2WK3UdZ9gv9E0bGIt48Ntj5IEMWwE6x7dQOnknmjdW8qQqZNHWy0oVcwOCGmnNOL3O/21P/bQK3jZQTbW3t2vRppPxf6SsWtg1QJaStrxAlALREcBKVyUchTJlmohMwd3/aWV53/7slHfTV4q9BU23Okbxkluv8/gbzs"
+   },
+   "snapshot": {
+    "statistics": {
+     "astNum": 0,
+     "pwdNum": 0,
+     "vulNum": 4,
+     "exRsnLst": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+     ],
+     "prcAstNum": 0,
+     "numVulInfo": 4,
+     "exRsnNumLst": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "archiveName": "5f5d7db9bdb7cd24cc3b7117ed5033a1_SystemVulnerabilityStatistics5494120732950643040.tar.gz",
+    "fileAssetKeys": [],
+    "productPocData": null,
+    "archiveArtifact": {
+     "name": "5f5d7db9bdb7cd24cc3b7117ed5033a1_SystemVulnerabilityStatistics5494120732950643040.tar.gz",
+     "size": 985,
+     "sha256": "ef393b095f9eac814a6173ba0f521b6d539b606b8e608af66c003e6b20b22dbb",
+     "artifactRef": "ministry_statistics/ef393b095f9eac814a6173ba0f521b6d539b606b8e608af66c003e6b20b22dbb.tar.gz",
+     "artifactPath": "C:\\Users\\catwo\\AppData\\Local\\Temp\\cheng-acceptance-upload-20260716_143922_30576_533976300-6b1pf0vq\\ministry_statistics\\ef393b095f9eac814a6173ba0f521b6d539b606b8e608af66c003e6b20b22dbb.tar.gz"
+    },
+    "archiveManifest": [
+     {
+      "name": "1-203-5494120732950643040_系统漏洞数据集合_0a68b5854b494c69c42b5267.json",
+      "size": 963,
+      "svcType": 12,
+      "dataType": "json",
+      "objectID": "L3022396190015271395",
+      "reserved": "",
+      "contentMD5": "4c0249b723354bf9fe9a4a6a59d3dd7c"
+     },
+     {
+      "name": "1-203-5494120732950643040_系统漏洞数据集合_26f5f4976d00af0f7dc92909.json",
+      "size": 963,
+      "svcType": 12,
+      "dataType": "json",
+      "objectID": "L5317610324274366611",
+      "reserved": "",
+      "contentMD5": "ea832a0a9b2e809c705166911ecd350c"
+     },
+     {
+      "name": "1-203-5494120732950643040_系统漏洞数据集合_c2c807fff14ce8ac735ddad6.json",
+      "size": 963,
+      "svcType": 12,
+      "dataType": "json",
+      "objectID": "L6502867451500452830",
+      "reserved": "",
+      "contentMD5": "b9045456d0d4928c96a3938a7ffa29cd"
+     },
+     {
+      "name": "1-203-5494120732950643040_系统漏洞数据集合_30bdb842e46cca0c6095010e.json",
+      "size": 963,
+      "svcType": 12,
+      "dataType": "json",
+      "objectID": "L7733391280369415454",
+      "reserved": "",
+      "contentMD5": "9cb7af0035fb0ef90e5475cfa6c8a188"
+     }
+    ],
+    "archiveChannelFileName": "SystemVulnerabilityStatistics5494120732950643040",
+    "systemVulnerabilityIds": [
+     107,
+     108,
+     109,
+     110
+    ],
+    "productVulnerabilityIds": [
+     107,
+     108,
+     109,
+     110
+    ],
+    "productVulnerabilityList": {
+     "keyLst": [
+      {
+       "lclID": "LOCAL-324274366611",
+       "remed": "upgrade",
+       "vulID": "ACCEPT-5317610324274366611",
+       "fixLnk": "https://example.invalid/fix",
+       "numOrg": 0,
+       "bslDate": "2026-07-14",
+       "expPath": 1,
+       "vulDesc": "acceptance description",
+       "vulName": "acceptance product vulnerability",
+       "vulStat": 0,
+       "vulType": 0,
+       "orgVulID": "CVE-2026-4366611",
+       "rsvdDesc": "acceptance",
+       "vulLevel": 4,
+       "assetType": "cpe:2.3:a:acceptance:product:1.0:*:*:*:*:*:*:*",
+       "bslVulVal": 7.5,
+       "srcMethod": 999,
+       "pubOrgInfo": [],
+       "vulPocDesc": "acceptance poc",
+       "numAfftCmpt": 0,
+       "afftCmptInfo": []
+      },
+      {
+       "lclID": "LOCAL-451500452830",
+       "remed": "upgrade",
+       "vulID": "ACCEPT-6502867451500452830",
+       "fixLnk": "https://example.invalid/fix",
+       "numOrg": 0,
+       "bslDate": "2026-07-14",
+       "expPath": 1,
+       "vulDesc": "acceptance description",
+       "vulName": "acceptance product vulnerability",
+       "vulStat": 0,
+       "vulType": 0,
+       "orgVulID": "CVE-2026-0452830",
+       "rsvdDesc": "acceptance",
+       "vulLevel": 4,
+       "assetType": "cpe:2.3:a:acceptance:product:1.0:*:*:*:*:*:*:*",
+       "bslVulVal": 7.5,
+       "srcMethod": 999,
+       "pubOrgInfo": [],
+       "vulPocDesc": "acceptance poc",
+       "numAfftCmpt": 0,
+       "afftCmptInfo": []
+      },
+      {
+       "lclID": "LOCAL-190015271395",
+       "remed": "upgrade",
+       "vulID": "ACCEPT-3022396190015271395",
+       "fixLnk": "https://example.invalid/fix",
+       "numOrg": 0,
+       "bslDate": "2026-07-14",
+       "expPath": 1,
+       "vulDesc": "acceptance description",
+       "vulName": "acceptance product vulnerability",
+       "vulStat": 0,
+       "vulType": 0,
+       "orgVulID": "CVE-2026-5271395",
+       "rsvdDesc": "acceptance",
+       "vulLevel": 4,
+       "assetType": "cpe:2.3:a:acceptance:product:1.0:*:*:*:*:*:*:*",
+       "bslVulVal": 7.5,
+       "srcMethod": 999,
+       "pubOrgInfo": [],
+       "vulPocDesc": "acceptance poc",
+       "numAfftCmpt": 0,
+       "afftCmptInfo": []
+      },
+      {
+       "lclID": "LOCAL-280369415454",
+       "remed": "upgrade",
+       "vulID": "ACCEPT-7733391280369415454",
+       "fixLnk": "https://example.invalid/fix",
+       "numOrg": 0,
+       "bslDate": "2026-07-14",
+       "expPath": 1,
+       "vulDesc": "acceptance description",
+       "vulName": "acceptance product vulnerability",
+       "vulStat": 0,
+       "vulType": 0,
+       "orgVulID": "CVE-2026-9415454",
+       "rsvdDesc": "acceptance",
+       "vulLevel": 4,
+       "assetType": "cpe:2.3:a:acceptance:product:1.0:*:*:*:*:*:*:*",
+       "bslVulVal": 7.5,
+       "srcMethod": 999,
+       "pubOrgInfo": [],
+       "vulPocDesc": "acceptance poc",
+       "numAfftCmpt": 0,
+       "afftCmptInfo": []
+      }
+     ],
+     "vulNum": 4
+    },
+    "fileSystemVulnerabilityIds": [
+     107,
+     108,
+     109,
+     110
+    ],
+    "missingProductVulnerabilityIds": [
+     107,
+     108,
+     109,
+     110
+    ]
+   },
+   "stageEvidence": {
+    "interface11": {
+     "status": "success",
+     "orderID": "2-104-5494120732950643040",
+     "attempt": 2,
+     "startedAt": "2026-07-16T14:41:48.680694",
+     "leaseUntil": "2026-07-16T14:46:48.680694",
+     "finishedAt": "2026-07-16T14:41:48.784711",
+     "actualL3": {
+      "timeStamp": "1784184108",
+      "sign": "1144f2a65d9d58fad8ba6224f4383484cb6c4a65e9b337c27ec58bea9be2a97b",
+      "orderType": 2,
+      "orderSubType": 104,
+      "vulLst": {
+       "vulNum": 4,
+       "keyLst": [
+        {
+         "vulName": "acceptance product vulnerability",
+         "vulID": "ACCEPT-5317610324274366611",
+         "lclID": "LOCAL-324274366611",
+         "bslDate": "2026-07-14",
+         "orgVulID": "CVE-2026-4366611",
+         "numOrg": 0,
+         "pubOrgInfo": [],
+         "vulStat": 0,
+         "bslVulVal": 7.5,
+         "vulType": 0,
+         "vulLevel": 4,
+         "assetType": "cpe:2.3:a:acceptance:product:1.0:*:*:*:*:*:*:*",
+         "numAfftCmpt": 0,
+         "afftCmptInfo": [],
+         "vulDesc": "acceptance description",
+         "vulPocDesc": "acceptance poc",
+         "expPath": 1,
+         "remed": "upgrade",
+         "fixLnk": "https://example.invalid/fix",
+         "srcMethod": 999,
+         "rsvdDesc": "acceptance"
+        },
+        {
+         "vulName": "acceptance product vulnerability",
+         "vulID": "ACCEPT-6502867451500452830",
+         "lclID": "LOCAL-451500452830",
+         "bslDate": "2026-07-14",
+         "orgVulID": "CVE-2026-0452830",
+         "numOrg": 0,
+         "pubOrgInfo": [],
+         "vulStat": 0,
+         "bslVulVal": 7.5,
+         "vulType": 0,
+         "vulLevel": 4,
+         "assetType": "cpe:2.3:a:acceptance:product:1.0:*:*:*:*:*:*:*",
+         "numAfftCmpt": 0,
+         "afftCmptInfo": [],
+         "vulDesc": "acceptance description",
+         "vulPocDesc": "acceptance poc",
+         "expPath": 1,
+         "remed": "upgrade",
+         "fixLnk": "https://example.invalid/fix",
+         "srcMethod": 999,
+         "rsvdDesc": "acceptance"
+        },
+        {
+         "vulName": "acceptance product vulnerability",
+         "vulID": "ACCEPT-3022396190015271395",
+         "lclID": "LOCAL-190015271395",
+         "bslDate": "2026-07-14",
+         "orgVulID": "CVE-2026-5271395",
+         "numOrg": 0,
+         "pubOrgInfo": [],
+         "vulStat": 0,
+         "bslVulVal": 7.5,
+         "vulType": 0,
+         "vulLevel": 4,
+         "assetType": "cpe:2.3:a:acceptance:product:1.0:*:*:*:*:*:*:*",
+         "numAfftCmpt": 0,
+         "afftCmptInfo": [],
+         "vulDesc": "acceptance description",
+         "vulPocDesc": "acceptance poc",
+         "expPath": 1,
+         "remed": "upgrade",
+         "fixLnk": "https://example.invalid/fix",
+         "srcMethod": 999,
+         "rsvdDesc": "acceptance"
+        },
+        {
+         "vulName": "acceptance product vulnerability",
+         "vulID": "ACCEPT-7733391280369415454",
+         "lclID": "LOCAL-280369415454",
+         "bslDate": "2026-07-14",
+         "orgVulID": "CVE-2026-9415454",
+         "numOrg": 0,
+         "pubOrgInfo": [],
+         "vulStat": 0,
+         "bslVulVal": 7.5,
+         "vulType": 0,
+         "vulLevel": 4,
+         "assetType": "cpe:2.3:a:acceptance:product:1.0:*:*:*:*:*:*:*",
+         "numAfftCmpt": 0,
+         "afftCmptInfo": [],
+         "vulDesc": "acceptance description",
+         "vulPocDesc": "acceptance poc",
+         "expPath": 1,
+         "remed": "upgrade",
+         "fixLnk": "https://example.invalid/fix",
+         "srcMethod": 999,
+         "rsvdDesc": "acceptance"
+        }
+       ]
+      },
+      "tskReqParams": {
+       "tskPriority": 1,
+       "transID": "2-104-5494120732950643040",
+       "rng": 1,
+       "seq": 1,
+       "tskScn": 0,
+       "tskVulNum": 4,
+       "tskInfo": "interface 27 prerequisite product vulnerability upload"
+      }
+     },
+     "envelope": {
+      "orderID": "2-104-5494120732950643040",
+      "ispCode": "CM",
+      "orgCode": "890827",
+      "ctxCode": 2,
+      "reqMsgCnt": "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"
+     },
+     "rawResponse": {
+      "orderID": "2-104-5494120732950643040",
+      "statusCode": 0,
+      "statusText": "success.",
+      "rspMsgCnt": "v8sudJRN94+cU36V18uCVxQrjadOXS8ErpXKASM5d9nAmOwQcG+GpbAK0GyT7bQaTEF/Qk8DmOs1Xr0ak2h0bn+hLLqCetOT8pH/16eUfRLoxB5rmkXMUfPQWTUfKFxj+MktBBpHw8smoSY7DFFI72coZH1oA5AeyIwXlDvojTYCmCNi360DWHf9SnyFn2CW9iDR/NVw/t+ksHSkGyEVCerFe97zYOFf26ZXTE664JUx65Z2v57wuK2mHwdPfnd4qcmDMzoJZSilbycCjnGCg/XaghfX68WgC6j0UcjfymrcNJXryIUDzQkviVX8hRiOYTZWEAxG9hJiuO9e/1uSsH+GExGOr5b5Bi9Se9jVet2tcyuZ/LECd5ooJ+pDn2smXBm3rRoW8DwNi7YphXoZlIgHaIRcY19p6hellF1t3xkE5gQG4avXKeRh+Q4qi35Yce5Mf65YNFv7RkTVo3nrqQieXCEfmlQvEbCWuPpSCnJB3DGJrXmtR30ZWsn1O33vzky6/OCOJCWuKGBDZ8ShIao09SN+6GOB6hkLtZPWNmGrDT3ZO5Fr7V2OEmi5bZGOJBs="
+     },
+     "sent": true,
+     "transportEvidence": {},
+     "chunkResponses": []
+    },
+    "upload_file:12": {
+     "status": "success",
+     "orderID": "0-0-5494120732950643040",
+     "attempt": 2,
+     "startedAt": "2026-07-16T14:41:48.792803",
+     "leaseUntil": "2026-07-16T14:46:48.792803",
+     "finishedAt": "2026-07-16T14:41:48.940894",
+     "actualL3": {
+      "dataType": 0,
+      "dataSubType": 0,
+      "timeStamp": "1784184108",
+      "sign": "d948ac192414909aae6403ab23ec9a48b2da2cb5b7e1efe6790c3ecc5452d9ac"
+     },
+     "envelope": {
+      "orderID": "0-0-5494120732950643040",
+      "orgCode": "890827",
+      "ispCode": "CM",
+      "ctxCode": 2,
+      "reqMsgCnt": "wvQv9f4laGhXxyV47UTyql/bOwfLjVqUHVF8p4W+UJsuMftaylG1W4UcX9IKkdoIvZYuPcnN7dfj2OZn+jMPYZN5BoZK1HE6/4shkC1UicKqhZpakEApoADirW2qM0wY3mdpNQAfTOXM1dZlAWAo9dDMksAQqWgKfjkxLvpp/Ibl",
+      "form": {
+       "orderID": "0-0-5494120732950643040",
+       "orgCode": "890827",
+       "ispCode": "CM",
+       "ctxCode": 2,
+       "reqMsgCnt": "wvQv9f4laGhXxyV47UTyql/bOwfLjVqUHVF8p4W+UJsuMftaylG1W4UcX9IKkdoIvZYuPcnN7dfj2OZn+jMPYZN5BoZK1HE6/4shkC1UicKqhZpakEApoADirW2qM0wY3mdpNQAfTOXM1dZlAWAo9dDMksAQqWgKfjkxLvpp/Ibl"
+      },
+      "l3CiphertextBase64": "wvQv9f4laGhXxyV47UTyql/bOwfLjVqUHVF8p4W+UJsuMftaylG1W4UcX9IKkdoIvZYuPcnN7dfj2OZn+jMPYZN5BoZK1HE6/4shkC1UicKqhZpakEApoADirW2qM0wY3mdpNQAfTOXM1dZlAWAo9dDMksAQqWgKfjkxLvpp/Ibl",
+      "fileChunk": {
+       "artifactRef": "C:\\Users\\catwo\\AppData\\Local\\Temp\\cheng-acceptance-upload-20260716_143922_30576_533976300-6b1pf0vq\\ministry_statistics\\ef393b095f9eac814a6173ba0f521b6d539b606b8e608af66c003e6b20b22dbb.tar.gz",
+       "sourceName": "ef393b095f9eac814a6173ba0f521b6d539b606b8e608af66c003e6b20b22dbb.tar.gz",
+       "sourceSize": 985,
+       "sourceSHA256": "ef393b095f9eac814a6173ba0f521b6d539b606b8e608af66c003e6b20b22dbb",
+       "ciphertextSize": 985,
+       "ciphertextSHA256": "f34008c7b7730b3437cadc0068f7fe2ef20e405558cd7250fc5c64e057337b18",
+       "filename": "5f5d7db9bdb7cd24cc3b7117ed5033a1_SystemVulnerabilityStatistics5494120732950643040_1_1.tar.gz.bin",
+       "contentType": "application/octet-stream",
+       "chunkIndex": 1,
+       "totalChunks": 1
+      }
+     },
+     "rawResponse": {
+      "orderID": "0-0-5494120732950643040",
+      "statusCode": 0,
+      "statusText": "{\"fileTotalChunk\":1,\"fileChunkID\":1,\"receivedChunks\":[1],\"unpackStatus\":\"completed\",\"unpackMessage\":\"Unpacking completed successfully.\"}",
+      "rspMsgCnt": "a5CagAzK1kXRro2tqgudreE8lQI7lBm7Y2e/qxgX+HL1Haq//EJrCEtWYblDvaWCJvPpyY/QztKumoAQfT8DSvDyNwxwgs4/esFHpaFoiNTpVi0gCw2X4wS/JvjlfPhpTR6saUt4fLkCHYv/OZwohw10V/VF5Ejqe5J+uLjsMp4de1pvplpzdeBiwuhy+HUNs2K2khSRpUnQCHmFhtjrn+L66CYK5YgQ0Zu01NbTg3GXenERjwjhMK1jOzrl49AW6msE1ghJOSL/VIqi45Vxik/VD4qtSLePzYpEMFpg6h42FcsqrwbNQCzcfXQkgkcLiggrG5WYurO2NTCBr4CfMxerehjXqmnm9IHK2VxCw0D/Wy+7WfsUuA3ssQfm4P1GYk21SDQfR160WTk7PkD/9r62cjoIbFnnxUDwmS62nOUVMbahi+QyB1tDNczfevrlYHnXcUh5L/BVDQ68Wsy1CcExovUlMVo4TZLJM9dlMv71+WHI48DSPTtblvsF/RwMDbJWCvNMKXGRDK5PcZnFXkg1LSTCtUvuYg=="
+     },
+     "sent": true,
+     "transportEvidence": {},
+     "chunkResponses": [
+      {
+       "orderID": "0-0-5494120732950643040",
+       "statusCode": 0,
+       "statusText": "{\"fileTotalChunk\":1,\"fileChunkID\":1,\"receivedChunks\":[1],\"unpackStatus\":\"completed\",\"unpackMessage\":\"Unpacking completed successfully.\"}",
+       "rspMsgCnt": "a5CagAzK1kXRro2tqgudreE8lQI7lBm7Y2e/qxgX+HL1Haq//EJrCEtWYblDvaWCJvPpyY/QztKumoAQfT8DSvDyNwxwgs4/esFHpaFoiNTpVi0gCw2X4wS/JvjlfPhpTR6saUt4fLkCHYv/OZwohw10V/VF5Ejqe5J+uLjsMp4de1pvplpzdeBiwuhy+HUNs2K2khSRpUnQCHmFhtjrn+L66CYK5YgQ0Zu01NbTg3GXenERjwjhMK1jOzrl49AW6msE1ghJOSL/VIqi45Vxik/VD4qtSLePzYpEMFpg6h42FcsqrwbNQCzcfXQkgkcLiggrG5WYurO2NTCBr4CfMxerehjXqmnm9IHK2VxCw0D/Wy+7WfsUuA3ssQfm4P1GYk21SDQfR160WTk7PkD/9r62cjoIbFnnxUDwmS62nOUVMbahi+QyB1tDNczfevrlYHnXcUh5L/BVDQ68Wsy1CcExovUlMVo4TZLJM9dlMv71+WHI48DSPTtblvsF/RwMDbJWCvNMKXGRDK5PcZnFXkg1LSTCtUvuYg=="
+      }
+     ]
+    },
+    "send_business:203": {
+     "status": "success",
+     "orderID": "1-203-5494120732950643040",
+     "attempt": 2,
+     "startedAt": "2026-07-16T14:41:48.945051",
+     "leaseUntil": "2026-07-16T14:46:48.945051",
+     "finishedAt": "2026-07-16T14:41:49.056716",
+     "actualL3": {
+      "dataType": 1,
+      "timeStamp": "1784184108",
+      "sign": "60fe075850e001509c3f27b4fc180dbb4737188db72ccb632e6f9d601decdf73",
+      "procTime": "20260713000000-20260714000000",
+      "dataSubType": 203,
+      "staReqParams": {
+       "numVulInfo": 4,
+       "astNum": 0,
+       "vulNum": 4,
+       "pwdNum": 0,
+       "prcAstNum": 0,
+       "exRsnLst": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+       ],
+       "exRsnNumLst": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "data": {
+       "numFiles": 4,
+       "numTgzs": 1,
+       "fileInfoLst": [
+        {
+         "name": "1-203-5494120732950643040_系统漏洞数据集合_0a68b5854b494c69c42b5267.json",
+         "dataType": "json",
+         "objectID": "L3022396190015271395",
+         "svcType": 12,
+         "reserved": ""
+        },
+        {
+         "name": "1-203-5494120732950643040_系统漏洞数据集合_26f5f4976d00af0f7dc92909.json",
+         "dataType": "json",
+         "objectID": "L5317610324274366611",
+         "svcType": 12,
+         "reserved": ""
+        },
+        {
+         "name": "1-203-5494120732950643040_系统漏洞数据集合_c2c807fff14ce8ac735ddad6.json",
+         "dataType": "json",
+         "objectID": "L6502867451500452830",
+         "svcType": 12,
+         "reserved": ""
+        },
+        {
+         "name": "1-203-5494120732950643040_系统漏洞数据集合_30bdb842e46cca0c6095010e.json",
+         "dataType": "json",
+         "objectID": "L7733391280369415454",
+         "svcType": 12,
+         "reserved": ""
+        }
+       ]
+      }
+     },
+     "envelope": {
+      "orderID": "1-203-5494120732950643040",
+      "ispCode": "CM",
+      "orgCode": "890827",
+      "ctxCode": 2,
+      "reqMsgCnt": "w8j75n0SWC8xPi5X3yY5p7FMrDKo/y0ter5i0g0nmwAuWjaT5ERUEcdEeRb+PL3wWT+YPpdtl7NothU5XtecpeqvzO6KZLppTpAOWb6vF4zMRYXwTUqQtFGAILW3DMyHYY4R39HXmEkxA6iSCbOStRPwXL3sDSVnecH19zLQ7nky32JAfvLCjTz737tpm70rrc8+p9yqLcfx+/F3FP6CSHBVMyP1nhKa9K1ci2wE/K52vjJd/BCHdzmFytEGuW3kz5hDfKQZZi7HDznO1WHMUGpL1b0xItsE8YDLrlcmf7RDtFQMHri25USjqiuqqZy/8oN1uiTQjmi7qQibjy+PRynnZuKpi83qk/DsCSIt5ij7mOIGgAp8Jmuilijb5OMtvE3XmTJI0JZlEiqAIYug/wpcNoqDynLc3SQNy3czv8fvDPq76b0To02/UATWvidjLYvkyscLD0PCrfw4ZjmK4L5c1xvjOsCFH9Gv4AVKwdlT+Qf0kZjHA0/mDY400HRLFyh0WSIKkcM4thpxTjUcg1W+4jq2gNkgU81uNX6d0d7n4DylB3AzAJc2Ql7UzncdWfVre8XzvZmGvdY6xMeogA3xZA4oCh1jKaoRvtsd+FT+rfNmu5Vx53I+/O2gQSmIcIHhzOXi6eYUO/57hz9Crz4yx6siw0gcXMfdKtFj1xMpc2XOunT/DX5MCXm+Y+6NYyGu+/iLiWHOzTICa8oTDlRJkL1eXviRwqoESCO2Fb2xp3N6+fzlwlIKbohuolPglja8oKNZl8PMZIheyx9XoQUkuoVHtq8OOp8bmuWF5MxOpZCd+tTGZ5aSmJBJ0wTu1WnwnkCPzbF+Faz9K0Y3iEqGK5dqD3mqAxBltGc2ZQs4Mugi+bZucgei9GPtcuqBBOIOp7jUcwD61yyOjhyxDdDSkV9VTjGScKFSh8497YsaF6q9tsGorXK6Cq+RFEq6cUq/fPlM0H5Q3yISswml6r3vJExbXG4PwNhnZwNZAKRh2L8Wq6OJpB7hw3AAL4ySbvBzWJvyVnV1Cc+83q8KVI6rI0UFJ64V21jia3ZqhWhyw0+DkRWaUAh1iSqxmg0cNUA+/LBygh9FCCNUvSlzwGXzTcoHS+IWrEZJTzOmNES6/7t0wq7PcIGOz+/Pylw35f3y7+PE3FxVG4+zhGlMq7DtepooHxIhPUXeKSDqrHIRBxEWLontPwJFG+GCb6STC1EsFhDgBCORVP+pPYpy6MK0Is8JRK4yeWgd8nX/Ew1T5R2/yfNq479+9bHV9H9eAlBqA/FXWsL+1KwMNjimsQrUTA+hovaHmO4ZFArtBDc8FoTJkcbDazgcadDYt1engcqW8bbACD3nh1VAvF+iAN9LUGWpmqtWzf/X5EqnEZ3mmomAA4dsRgvjTpycPaqv"
+     },
+     "rawResponse": {
+      "orderID": "1-203-5494120732950643040",
+      "statusCode": 0,
+      "statusText": "success.",
+      "rspMsgCnt": "xQ3OicbdOOA612WcJxbqdebP4u+iG2rGMztXAMObmrlR1AfASbQcV6HoW1CacgtEMgvYX0OsTcZtDHzM9rgDg/Rp3TyDlUSgcHLj9JUW7RrDcec+2btcsBPmW4efKaLui5SO6Zq8n4DE8TmN6WUbd/fLZtnvIplX2WK3UdZ9gv9E0bGIt48Ntj5IEMWwE6x7dQOnknmjdW8qQqZNHWy0oVcwOCGmnNOL3O/21P/bQK3jZQTbW3t2vRppPxf6SsWtg1QJaStrxAlALREcBKVyUchTJlmohMwd3/aWV53/7slHfTV4q9BU23Okbxkluv8/gbzs"
+     },
+     "sent": true,
+     "transportEvidence": {},
+     "chunkResponses": []
+    }
+   },
+   "attemptCount": 2,
+   "currentStage": null,
+   "stageStartedAt": "2026-07-16T14:41:49.056716",
+   "leaseUntil": null,
+   "reportTime": "2026-07-16T14:41:49.060709",
+   "updateTime": "2026-07-16T14:41:48.677528"
+  },
+  "ministry": {
+   "body": {
+    "orderID": "1-203-5494120732950643040",
+    "rspMsgCnt": "xQ3OicbdOOA612WcJxbqdebP4u+iG2rGMztXAMObmrlR1AfASbQcV6HoW1CacgtEMgvYX0OsTcZtDHzM9rgDg/Rp3TyDlUSgcHLj9JUW7RrDcec+2btcsBPmW4efKaLui5SO6Zq8n4DE8TmN6WUbd/fLZtnvIplX2WK3UdZ9gv9E0bGIt48Ntj5IEMWwE6x7dQOnknmjdW8qQqZNHWy0oVcwOCGmnNOL3O/21P/bQK3jZQTbW3t2vRppPxf6SsWtg1QJaStrxAlALREcBKVyUchTJlmohMwd3/aWV53/7slHfTV4q9BU23Okbxkluv8/gbzs",
+    "statusCode": 0,
+    "statusText": "success."
+   },
+   "headers": {
+    "Content-Type": "application/json; charset=utf-8",
+    "X-Enc-Auth-Tag": "[redacted sha256:cf09933db8cb]",
+    "X-Enc-Key": "[redacted sha256:1b0f151cc6a4]",
+    "X-Enc-Key-G": "[redacted sha256:ebf24eda559a]",
+    "X-Enc-Nonce": "[redacted sha256:fb407dd05324]"
+   },
+   "status": 200
+  }
+ },
+ "database": {
+  "sql": "select id,ctx_code,status,status_code,request_payload,response_payload,report_time from sys_vul_statistics where id=48",
+  "rows": [
+   {
+    "id": 48,
+    "ctx_code": 2,
+    "status": "completed",
+    "status_code": 0,
+    "request_payload": {
+     "data": {
+      "numTgzs": 1,
+      "numFiles": 4,
+      "fileInfoLst": [
+       {
+        "name": "1-203-5494120732950643040_系统漏洞数据集合_0a68b5854b494c69c42b5267.json",
+        "svcType": 12,
+        "dataType": "json",
+        "objectID": "L3022396190015271395",
+        "reserved": ""
+       },
+       {
+        "name": "1-203-5494120732950643040_系统漏洞数据集合_26f5f4976d00af0f7dc92909.json",
+        "svcType": 12,
+        "dataType": "json",
+        "objectID": "L5317610324274366611",
+        "reserved": ""
+       },
+       {
+        "name": "1-203-5494120732950643040_系统漏洞数据集合_c2c807fff14ce8ac735ddad6.json",
+        "svcType": 12,
+        "dataType": "json",
+        "objectID": "L6502867451500452830",
+        "reserved": ""
+       },
+       {
+        "name": "1-203-5494120732950643040_系统漏洞数据集合_30bdb842e46cca0c6095010e.json",
+        "svcType": 12,
+        "dataType": "json",
+        "objectID": "L7733391280369415454",
+        "reserved": ""
+       }
+      ]
+     },
+     "sign": "60fe075850e001509c3f27b4fc180dbb4737188db72ccb632e6f9d601decdf73",
+     "dataType": 1,
+     "procTime": "20260713000000-20260714000000",
+     "timeStamp": "1784184108",
+     "dataSubType": 203,
+     "staReqParams": {
+      "astNum": 0,
+      "pwdNum": 0,
+      "vulNum": 4,
+      "exRsnLst": [
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1,
+       -1
+      ],
+      "prcAstNum": 0,
+      "numVulInfo": 4,
+      "exRsnNumLst": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "response_payload": {
+     "orderID": "1-203-5494120732950643040",
+     "rspMsgCnt": "xQ3OicbdOOA612WcJxbqdebP4u+iG2rGMztXAMObmrlR1AfASbQcV6HoW1CacgtEMgvYX0OsTcZtDHzM9rgDg/Rp3TyDlUSgcHLj9JUW7RrDcec+2btcsBPmW4efKaLui5SO6Zq8n4DE8TmN6WUbd/fLZtnvIplX2WK3UdZ9gv9E0bGIt48Ntj5IEMWwE6x7dQOnknmjdW8qQqZNHWy0oVcwOCGmnNOL3O/21P/bQK3jZQTbW3t2vRppPxf6SsWtg1QJaStrxAlALREcBKVyUchTJlmohMwd3/aWV53/7slHfTV4q9BU23Okbxkluv8/gbzs",
+     "statusCode": 0,
+     "statusText": "success."
+    },
+    "report_time": "2026-07-16T14:41:49.060709"
+   }
+  ]
+ },
+ "postgresIdentity": {
+  "database": "codex_zheng_system_test",
+  "user": "postgres",
+  "host": "127.0.0.1/32",
+  "port": 54321
+ },
+ "fileOrder": [
+  "business:104",
+  "retry",
+  "upload_file:12",
+  "business:203"
+ ]
+}

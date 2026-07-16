@@ -1,0 +1,46 @@
+[
+ {
+  "order_id": "1-12-2005933199974014976",
+  "route_type": 1,
+  "route_sub_type": 12,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "orderSubType": 12,
+   "procTime": "20251230172517-20251231172517",
+   "vulTktReqParams": {
+    "tktVulNum": 1,
+    "dstVulStat": 7,
+    "procMethod": 1070,
+    "dstTktRole": 1,
+    "srcTktRole": 0,
+    "tktPriority": 1,
+    "tktInfo": "联调测试专用"
+   },
+   "orderType": 1,
+   "sign": "b77542c05975df050365ea87364da4951d04827d4e893485f24c015e7c29d704",
+   "vulRange": "b3JnVnVsSUQ9J0NWRS0yMDE4LTE1NDczJw==",
+   "timeStamp": "1767086718"
+  },
+  "response_body": {
+   "orderID": "1-12-2005933199974014976",
+   "statusCode": 7,
+   "statusText": "参数解码错误",
+   "rspMsgCnt": "wL0FKY44IrV6o8AIArhZJ+l/k5pM314IBtUAC5TMBe3s2/dzqt4dZFHVVtHmBatxUyaU3SPik4ixKZ5Hu4ipCkiz1g36T0oe9sZotHi0gubMZoPzoDex/JolILIenOQv3eg7GXLT/L/eHFX+j2r6U2J9q8rTX5Hi8WEqkcd+zii/26M5KfFJSCthRtBtHjbFBDvImqUI/krBENIINEKdzbub/iepfaxp7AjYr6qswE5dwW5LLrScKW5NNLrGTdVvFouIKl5fZHEHfwFoyct7hc3jrFdlDYlIWLpPbuCYenkEq0Vd8qvahUV20pKqIDRVaIkuE1YTiF7fgOqMoNKybzlmd0RX888n2AVFteg58LVFa2KJ0JHkt1S2qF/aGXbiLeTpgaP+yht+IkIC8Kb/qi0ZLIjj7AcMkq+o3ySjR7TA0B+6XxHH6ZqXXPzHJbf76UJs4pq//dGcufbnrF0bLw8u7kamQbvJA1ypL+od",
+   "innerAck": {
+    "orderType": 1,
+    "orderSubType": 12,
+    "timeStamp": "20260715221821",
+    "sign": "msIs36Kmdix1YQHD5hjzjWW7Q6rzGC9dUpwoN1iqtkFdCvlsbTyhthgUs7YBR08ClXggdwKBz2+VGSSR+BMjpV+G14bhp3nfsdCQtTn9K54vtKdie4Dd5p5S67VDXdq4kF4vBgzQUdIBJv/GZqYEuHe9XOl+0ItGASdlwfCRAB7oPcWKUa17w8KiZw==",
+    "ackMsg": "malformed vulTktReqParams.tktSLA",
+    "statusCode": 7,
+    "statusText": "参数解码错误"
+   },
+   "responseHeaders": {
+    "content-length": "590",
+    "content-type": "application/json"
+   }
+  }
+ }
+]

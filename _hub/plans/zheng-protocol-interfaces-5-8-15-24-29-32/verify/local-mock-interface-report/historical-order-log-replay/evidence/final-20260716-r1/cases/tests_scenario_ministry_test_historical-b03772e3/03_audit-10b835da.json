@@ -1,0 +1,64 @@
+[
+ {
+  "order_id": "2-307-2064919136534159360",
+  "route_type": 2,
+  "route_sub_type": 307,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "dataSubType": 307,
+   "dataType": 2,
+   "timeStamp": "1781150176",
+   "sign": "b9d250b82d0495b2ad281d9dc5e2501ebad2887fcfbf2accaa13f0ac16798d40",
+   "tstReqParams": {
+    "tstType": 3,
+    "orderIDLst": "1-31-2013892669086904320"
+   },
+   "procTime": "20260101080000-20260530235959",
+   "orderType": 2,
+   "orderSubType": 307
+  },
+  "response_body": {
+   "orderID": "2-307-2064919136534159360",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "kZOSLxn0wNBhbKB49Dw2IqvDuHjUqbym9aAxtu5s8YQD0eR3vDciHVQvBLZ1ET++zUl/rM/sKe9Q612VMnXAdCRxqXVf2Wl4VbSO2MYxDEH7u5mfmP56RSQmLGci+c2E5gz9K08+b4HR/X1bsb1ErYBtI+Zh2s+YW91bb5Ckcl2z0CeP377TgOBAv/ogXYwrCA92ThWk0zveGRpQn2YjTHNOxP6QGUy3szegQvxh5UK+PC15WCtXkH4yJxGhP3ckoUgi6LQwrZxHv6iSfHx8W2ZcnFnFPhtj1oGhbvAk/R5ZLSFt+fonqwXmdYYRewlpbLFN53SlNeeoaMeVd8labh5C46edZga2riD6+ak5cbDVEzKZG17iuaDqqBfFWugYt1eJhVrIazCcajd6x1pTUE/ZhUCk2MsoKOutDpjvkB8vESKFr4BN+MVdieGq3GNHHUal/vAsDsEtYiBKonqvi4hV82Zs+rV/uLhPht5O90dG7uF/nniufWkYGSZdWGPOcIZwonJeI6Xf4pdWT6uZsQYF/IUOxdO5yNnrd9COA1mwWFDoqmErspAmAyJBdHVuFEARaCjPvFqX+IUmd8mSteKtwJy/8nGuRuvTlVb1b9kaYWpP/3s/WAV2og5D2z+Z810T5A3GQGmF/0J4d8s5v1fTWJhz7+tq/qjBxMAF656H45JUEdb6cKwO5MavbABfHJADKDOVWx5Z4hKArBsJKVvFeDcEL2lYbCYVTM+TdUkBNYCKHw9sNCoU+Fc55Fr8CamOscZFzyx6FzwBSCBax2vl7rnd+Ze8C8rI9jdeVhXbZ4n5dwxz/avWS3YpsA8myfxqGFWlpQgWKlonqTV8L0K1Ro6kLQzWLensDmSD2EqBZ/wV/fNYZwPyovYhk7jr7T2lLI3SMYqSq/RyAJAF1CazrfHeh6jUUrD0RCfKsZ7a3r0HiuxN2WT22fBxOrOrA7a+FOhZfuzXR3MM+JWODiTl6Qyfr1uoXEjIJGx+t01OYg==",
+   "innerAck": {
+    "dataType": 2,
+    "dataSubType": 307,
+    "timeStamp": "20260715221823",
+    "sign": "0FA8ejncB8G5dmzzCG/ycqMkIg7ZShVxzfeTsd+oSYzQas2kDsSGLO2Zx6LgGi9syGZ4dwRfQUTIARiZ3eAFuZ93jdFygINcNFEd2gVvb8OHYL4EjoNyo/5wxPRCC0lLjr+1rmljj8+hOPu7VfL/zBF3vFNbbWoS28JdKVmIzNh69g==",
+    "tstResParams": {
+     "tstProcRslt": 0
+    },
+    "data": {
+     "numFiles": 2,
+     "numTgzs": 1,
+     "fileInfoLst": [
+      {
+       "fileID": "1f234d0544e4a56fd05cb6042e6bf125",
+       "name": "2-307-2064919136534159360_平台日志文件.json",
+       "dataType": "json",
+       "objectID": "2-307-2064919136534159360",
+       "svcType": 11,
+       "reserved": ""
+      },
+      {
+       "fileID": "1f234d0544e4a56fd05cb6042e6bf125",
+       "name": "2-307-2064919136534159360_日志配套数据文件.json",
+       "dataType": "json",
+       "objectID": "2-307-2064919136534159360",
+       "svcType": 13,
+       "reserved": ""
+      }
+     ]
+    }
+   },
+   "responseHeaders": {
+    "content-length": "1101",
+    "content-type": "application/json"
+   }
+  }
+ }
+]

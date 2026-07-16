@@ -1,0 +1,10 @@
+{
+  "runID": "20260716_111049_23384_037253600",
+  "suite": "historical-order-log-system-replay",
+  "backendURL": "http://127.0.0.1:56544",
+  "databaseHost": "127.0.0.1",
+  "databasePort": "54321",
+  "databaseName": "codex_zheng_system_test",
+  "ownershipFile": "D:\\work\\multi-feature_cheng\\features\\zheng-protocol-interfaces-5-8-15-24-29-32\\cheng-acceptance-tests\\reports\\final-historical-system-20260716-r3\\20260716_111049_23384_037253600\\database-ownership.txt",
+  "isolation": "managed loopback backend and dedicated local codex_* PostgreSQL database"
+}

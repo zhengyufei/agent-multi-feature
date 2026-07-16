@@ -1,0 +1,12 @@
+{
+ "interface_no": 30,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-304-9612568362705241029",
+  "orgCode": "370101",
+  "ispCode": "CM",
+  "ctxCode": 1,
+  "reqMsgCnt": "{\"dataType\":2,\"dataSubType\":304,\"timeStamp\":\"1752500000\",\"sign\":\"d4af076f40714461c3843c6193bf335f85cb9024ffcfa31acafeb5e893b946b4\",\"devInfoReqParams\":{\"devInfoObj\":{\"product\":\"TVM\",\"devModel\":\"R740\",\"installTime\":\"20260714000000\",\"factoryVersion\":\"1.0\",\"devHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"devName\":\"acceptance-device\",\"updateTime\":\"20260714000000\",\"curVersion\":\"2.0\",\"isVirtual\":0,\"versionType\":\"release\",\"loginUrl\":\"https://10.8.100.7\"},\"monitDataObj\":{\"resourceLoadObj\":{\"cpuInfo\":\"10%\",\"memInfo\":\"20%\",\"otherInfo\":\"ok\",\"cfInfo\":\"ok\",\"flowInfo\":\"100Mbps\",\"diskInfo\":\"30%\"},\"devStatus\":1,\"devHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"devType\":\"security-device\"},\"devHash\":\"platform-9612568362705241029\",\"devType\":1,\"token\":\"acceptance-token\",\"netTrafficObj\":{\"obps\":\"10bits\",\"obytes\":\"100\",\"procTime\":\"20260714000000-20260715000000\",\"ipps\":\"5bits\",\"name\":\"eth0\",\"ibps\":\"20bits\",\"ipackets\":\"200\",\"opps\":\"4bits\",\"opackets\":\"180\",\"ibytes\":\"2000\"},\"devIp\":\"10.8.100.7\"}}"
+ }
+}

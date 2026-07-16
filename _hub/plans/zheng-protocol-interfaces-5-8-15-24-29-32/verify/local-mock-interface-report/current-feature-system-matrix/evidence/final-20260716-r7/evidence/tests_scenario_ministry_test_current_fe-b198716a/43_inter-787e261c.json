@@ -1,0 +1,18 @@
+{
+ "interface_no": 31,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-305-8394804949278625374",
+  "orgCode": "361374",
+  "ispCode": "CM",
+  "ctxCode": 1,
+  "reqMsgCnt": "uXoezfL1WlsipsFk29bik8TiauKdXiETRnrzGxaNJ0zMR5On7T0dRezM/qxPohGO79MhV1kVyIw5XOiRhZHvTbxW8jlyN7nv2xHb71FiaLTg+UprnvqWWBZcWQ+YV67VRvrORM9wZ12nSf69gRBk106kCgqnGi/mLP9cXT/dJIg3V8oP+KACst/ahrdIaMJuwT411Mnaer9L2M08opo/llfesLKntvJfyijrwQKlqaSGbxjj11Tpmm4SE98X/6eDpn5xIrIghymfNwn88xToTmySj7rGWzoWhvcHaiNEY2TCxJTrchBXPYsF7v/C6YzXftOFq2SIeMry0lpnhGidNBKKiWe124O4k4MHO0DiiqabcNEdvE2tUSV4mjfxD6kk+qEK0Z9LqzwXRIsRgueDe7jaRNV8cUCiwaUR1oDafzEjnzaxuDkIoRtnHTCTEqC/ayQcM4mYEx8PlHHNxHR0sV/bPnGmHob9TmVi3AKQJknEEdLU0CS4WLIaXvTmjGFaAZiX/diDSLb/NdAmfY9/3izRG8VUR/UACl6jVX92AcFLrJdj8b6vfRa9OrtCMAIVZXSICD8cBF1uUPUqJZ0ueo3/2Dwd1yFPvk0CMMjlhFbpaFWTKayjr2GV5hZ4ZGSfuWhFpAxzJTmcd852F8wT0qeCAB3SKg49uqf66ZVt2T6/Uno32nTca5RFQnzQPIvhqvYw0XWaICCm42UnRwimAbiLT9c4+Z5ZNJRkK1wM0+eBk1Hs28bhL8MfJ0Kol73/1QivkTI/ojdUcv7X8YNBmMh9enuyb6zgePWcjns4c4MGepDu+pCBDkRjbvbZ7TUBRx4ZXLxhSZWn5Fw0xsaPF8MpcdHcKu70a2q1agbqtlnsDrJSHHq0pKUD2bvtDG3Es6TKOH44SUEhcTFYjDqyAhdk1XkPhxXLMUf3lsuSV76WCcjP4Oq4016EU1AigJE++NqBLA/Hnud/h9aiXeN1xnzGAAj8CIHUSHQGGLNvUYZlgRJnZd3lSHTFwQTaiPDOV5w2tgZ7JH0/n0a+jYi2xYjOoU3TIIW85KeoLVMutpFyWh0KiBZh9o4kLx6cX4iew5h0HVqvDq5iIGLzQhZXTAmo4rf33yrCoiykrL/7w5nxO9SoV1yTxk5/lLorq0dt7EvD6csPfGsjRHEdTfV8jKG6kadDoTQLdqdejzLpb10qm4fiXyCvVc4FTG4l+zJ8Rb6YJXzdeqc5J4hCAOM5qpio4txAiizySzceB+DkJADqJOYv+jzgY2Mhn4vQUMSiIN0SSV7NCQY/ZUAwRPoqjN6H8piBCaBrQxTT2Ic8ugGWUM3S+ouPE3kq7vSroxaD"
+ },
+ "headers": {
+  "X-Enc-Key": "[redacted sha256:d7936645b789]",
+  "X-Enc-Key-G": "[redacted sha256:c1a7c8a5c4ce]",
+  "X-Enc-Nonce": "[redacted sha256:030abbad463c]",
+  "X-Enc-Auth-Tag": "[redacted sha256:c049bb90c05c]"
+ }
+}

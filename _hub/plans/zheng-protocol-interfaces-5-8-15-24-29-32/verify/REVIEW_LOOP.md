@@ -1995,3 +1995,333 @@ Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
 
 ### Next Step
 - Stop: no unresolved P0/P1/P2/P3 issues found in Round 28.
+
+## Round 29 - 2026-07-16 07:52
+
+### Inputs
+- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32` additional interfaces 3/4、11/12、17/18/19/21/22、26/27
+- Services reviewed: `vul`, `cheng-mock-suite`, `cheng-acceptance-tests`, `_hub` delivery docs
+- Diff range: `04ec3af` to current worktree
+- Plan docs read: full feature plan plus protocol source and local verification reports
+
+### Reviewer Findings
+- Reviewer A: 2 P1 and 4 P2 findings.
+- Reviewer B: 1 P1 and 2 P2 findings.
+- Reviewer C: 2 P1 and 4 P2 findings.
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| `pwDictRange` decoded but not applied | A | P1 | ACCEPT_CURRENT_FEATURE | Implemented parameterized `sys_vul_password_dict` relation filtering and protocol validation. |
+| Interface19/21/22 service mapping is wrong | A | P1 | REJECT_FALSE_POSITIVE | Protocol source defines 19=`11+13`, 21=`12`, 22=`11+13+N*12`; implementation matches it. |
+| Interface19/21/22 must ACK before DB planning | A | P2 | REJECT_FALSE_POSITIVE | ACK contains the exact per-request file manifest; bounded planning and frozen file declarations are required before ACK. |
+| Interface3 subtype fixes `procMethod` | A | P2 | REJECT_FALSE_POSITIVE | Protocol sample subtype31 uses method1080 and states actual dispatch governs; no fixed subtype mapping exists. |
+| `TimePerd` domains differ between backend and mock | A | P2 | ACCEPT_CURRENT_FEATURE | Unified to `perd=-1` or `1..65535`, `unit=1..3`. |
+| Interface3 mock fixture is invalid DSL | A | P2 | ACCEPT_CURRENT_FEATURE | Fixture now contains all required DSL groups and is replay-tested. |
+| Completed file can regress to failed | B | P1 | ACCEPT_CURRENT_FEATURE | `COMPLETED` is now absorbing for non-completed writes and publish-race responses replay the completed result. |
+| Test-data export lacks a frozen DB snapshot | B | P2 | ACCEPT_CURRENT_FEATURE | Export reads now request `REPEATABLE READ`. |
+| Interface27 statistics and archive use different snapshots | B | P2 | ACCEPT_CURRENT_FEATURE | Statistics resource creation now requests `REPEATABLE READ` before snapshot construction. |
+| Upload path reads the archive and uses oversized chunks | C | P1 | ACCEPT_CURRENT_FEATURE | Upload is stream-based and uses the configured outbound chunk size. |
+| System runner can mutate shared/remote DB | C | P1 | ACCEPT_CURRENT_FEATURE | Runner defaults to loopback `codex_*`, disables scheduler, and requires explicit shared-DB override. |
+| Test-data outbox ignores `UPLOAD_DIR` | C | P2 | ACCEPT_CURRENT_FEATURE | Outbox now resolves below configured `UPLOAD_DIR`. |
+| Replay logs should redact generic business passwords | C | P2 | REJECT_FALSE_POSITIVE | Project owner explicitly requires complete business/response replay logs; authorization headers, cookies, access tokens and SM2/SM4 secrets remain prohibited. |
+| Ops document omits worker lifecycle | C | P2 | ACCEPT_CURRENT_FEATURE | Worker purpose, states, deployment check and scheduler distinction are documented. |
+| Scope docs and report are incomplete | C | P2 | ACCEPT_CURRENT_FEATURE | Design/contract/ops scope updated; final `run-results.md` remains part of final evidence generation after fresh system runs. |
+
+### Code Changes
+- Backend: password-range filtering, time validation, repeatable-read snapshots, streaming uploads, completed-state monotonicity, isolated outbox.
+- Mock/acceptance: valid fixtures, matching protocol domains, isolated system-runner guard and scheduler settings.
+- Docs/process: additional interface scope, worker operations, fixed reviewer team, shared `REVIEW_CONTEXT.md`, deterministic backend pytest script.
+
+### Verification
+- Backend full with local PostgreSQL: `1227 passed, 14 skipped`.
+- Mock full: `328 passed`.
+- Acceptance full: `288 passed, 47 skipped`; skipped system/integration gates are executed by dedicated runners.
+- Unified pytest script forward tests: one focused backend test and one real PostgreSQL concurrency test passed.
+
+### Deferred / Rejected
+- Deferred: final system-matrix refresh and `run-results.md` generation remain delivery steps.
+- Rejected: incorrect interface19/21/22 mapping, subtype-fixed `procMethod`, manifest-free ACK, and generic business-log redaction findings.
+- Escalated: none.
+
+### Next Step
+- Continue to Round 30 with the same Reviewer A/B/C after fixes and shared-memory update.
+
+## Round 30 - 2026-07-16 08:15
+
+### Inputs
+- Feature and services: same as Round 29, updated worktree after accepted fixes.
+- Review team: same persistent Reviewer A/B/C from Round 29.
+- Shared memory: `verify/REVIEW_CONTEXT.md`, including Round 29 adjudications and test-environment facts.
+
+### Reviewer Findings
+- Reviewer A: 1 P1, 3 P2, 1 P3.
+- Reviewer B: 1 P1, 1 P2.
+- Reviewer C: 1 P1, 3 P2.
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Interface3/4 file transaction loop is incomplete | A | P1 | ACCEPT_CURRENT_FEATURE | Protocol includes conditional data files and file-before-business ordering; current workorder flow does not associate or report them. |
+| `pwDictID` accepts values above 65535 | A | P2 | ACCEPT_CURRENT_FEATURE | Protocol field is unsigned 16-bit. |
+| Interface21/22 ACK precedes strict Base64/DSL validation | A | P2 | ACCEPT_CURRENT_FEATURE | A success ACK has no correction callback; invalid queries must fail before pending export creation. |
+| Interface3/4 mock and acceptance file oracle is incomplete | A | P2 | ACCEPT_CURRENT_FEATURE | Harness must accept legal svcTypes and reject illegal file declarations/order. |
+| Contract lists only interface3 subtype31 | A | P3 | ACCEPT_CURRENT_FEATURE | Request subtype range is 31..34 with paired 41..44 responses. |
+| File finalization lacks cross-process single-flight | B | P1 | ACCEPT_CURRENT_FEATURE | In-process lock and completed-state absorption do not serialize filesystem merge and all-row terminal propagation across workers. |
+| Interface27 update snapshot remains READ COMMITTED | B | P2 | ACCEPT_CURRENT_FEATURE | Isolation must be selected before `claim_for_update`, not only on create. |
+| Current/historical runners are not bound to a managed dedicated DB backend | C | P1 | ACCEPT_CURRENT_FEATURE | External backend and probe can target different databases; cleanup evidence can be false. |
+| Sync archive lock blocks async event loop | C | P2 | ACCEPT_CURRENT_FEATURE | The lock waits with `time.sleep` while an async DB query is pending. |
+| Final evidence identity and report links are stale/missing | C | P2 | ACCEPT_CURRENT_FEATURE | Final delivery must record managed runner identity, run ID, isolation and current results. |
+| 10 GiB statistics archive limit lacks operations guidance | C | P2 | ACCEPT_CURRENT_FEATURE | Capacity, monitoring, alert and reference-safe cleanup/expansion must be documented. |
+
+### Verification
+- Pre-review: backend `1227 passed, 14 skipped`; mock `328 passed`; acceptance `288 passed, 47 skipped`; changed-file Ruff and diff checks passed.
+- Fresh additional system matrix during review: `87 passed`, managed run `20260716_080152_9296_798358200` on dedicated local `codex_*` DB.
+
+### Next Step
+- Continue with the same three reviewers after TDD fixes; Round 30 has unresolved accepted P1/P2 findings.
+
+## Round 31 - 2026-07-16 12:55
+
+### Inputs
+- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`，含追加接口 3/4、11/12、17/18/19/21/22、26/27。
+- Services reviewed: `vul`、`cheng-mock-suite`、`cheng-acceptance-tests`、`_hub` 交付文档。
+- Diff range: `04ec3af` to current worktree after Round 30 fixes.
+- Review team: same persistent Reviewer A/B/C; all read `verify/REVIEW_CONTEXT.md` before review.
+
+### Reviewer Findings
+- Reviewer A: 3 P2 current-feature findings：接口3/4条件文件系统场景未真实覆盖；mock DSL oracle 过松；current/historical runner 默认环境与 `codex_*` guard 冲突。
+- Reviewer B: 3 P2 current-feature findings：数据库锁退出异常时本地文件锁泄漏；接口4文件已发送后的失败状态仍允许编辑冻结字段；managed runner 未确认子进程停止就清库/目录。
+- Reviewer C: 1 P1、3 P2 current-feature findings：总 `EVIDENCE.md` 过期；runner 清理问题与 B 重复；历史密钥来源不可机械审计；10 GiB 归档配额缺少运维说明。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 接口3/4条件文件系统分支未真实覆盖 | A | P2 | ACCEPT_CURRENT_FEATURE | 增加真实文件先决、重试、前端编辑、文件先发和重复上报断言。 |
+| Mock DSL oracle 只做局部正则 | A | P2 | ACCEPT_CURRENT_FEATURE | 改为完整语法解析并与生产字段白名单对齐。 |
+| Runner 默认 `.env.dev.local` 与 guard 冲突 | A | P2 | ACCEPT_CURRENT_FEATURE | 默认改为 `.env.system.local`，README 同步。 |
+| 数据库锁退出异常泄漏本地锁 | B | P2 | ACCEPT_CURRENT_FEATURE | 嵌套 finally 保证本地锁释放。 |
+| 接口4失败状态可编辑冻结业务字段 | B | P2 | ACCEPT_CURRENT_FEATURE | 文件已发送后冻结所有会进入重试快照的业务字段。 |
+| 子进程未停止仍清理数据库/目录 | B | P2 | ACCEPT_CURRENT_FEATURE | stop 尝试全部进程；任一失败则保留资源并返回错误。 |
+| 总证据索引过期 | C | P1 | ACCEPT_CURRENT_FEATURE | 重写当前范围、命令、结果、身份和边界。 |
+| Runner 清理问题 | C | P2 | DUPLICATE | 与 Reviewer B 的 runner 清理发现相同。 |
+| 历史密钥 profile 与来源不可审计 | C | P2 | ACCEPT_CURRENT_FEATURE | 运行身份加入 profile、source SHA-256、caller 和公钥指纹，不记录私钥。 |
+| 10 GiB 归档配额缺运维说明 | C | P2 | ACCEPT_CURRENT_FEATURE | 增加阈值、告警、失败、引用保护、pending 标记和清理/扩容步骤。 |
+
+### Code Changes
+- Backend:
+  - `app/integrations/ministry_conn/services/file_services.py`
+  - `app/services/work_order_crud.py`
+  - `tests/test_ministry_file_endpoint.py`
+  - `tests/test_additional_ministry_workorders.py`
+- Mock:
+  - `mock_ministry/mocks/protocol_ministry_platform/payloads.py`
+  - `tests/test_additional_ministry_interfaces.py`
+- Acceptance:
+  - `tools/run_current_feature_system_matrix.py`
+  - `tools/run_historical_order_log_replay.py`
+  - `tests/blackbox/ministry/test_current_feature_runner_contract.py`
+  - `tests/blackbox/ministry/test_historical_runner_contract.py`
+  - `tests/scenario/ministry/test_additional_ministry_system_matrix.py`
+  - `README.md`
+- Docs: `verify/EVIDENCE.md`、`verify/REVIEW_CONTEXT.md`、运维说明、三条测试线报告和 fresh evidence。
+
+### Verification
+- Focused production TDD: 3 passed after reproducing lock leak and frozen-field edit failures.
+- Focused runner contracts: 11 passed after reproducing five default/cleanup/identity failures.
+- Mock focused: 15 passed after reproducing four malformed DSL false accepts.
+- Backend full: `1246 passed, 14 skipped, 3 warnings in 164.43s`.
+- Mock full: `333 passed in 43.44s`.
+- Acceptance default: `298 passed, 47 skipped in 8.71s`.
+- Added-interface managed system matrix: `88 passed in 601.95s`, run `20260716_122250_2400_734128400`.
+- Original-interface managed system matrix: `22 passed in 28.07s`, run `20260716_123451_26068_846798500`.
+- Historical parse: `7 passed in 1.44s`.
+- Historical managed system replay: `14 passed in 22.84s`, run `20260716_124135_10256_856523300`.
+- Changed-file Ruff: all three repositories passed.
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Duplicate: Reviewer C runner-cleanup finding is covered by Reviewer B's finding.
+- Escalated: none.
+
+### Next Step
+- Continue to Round 32 with the same Reviewer A/B/C. Round 31 findings are fixed and verified; final stop requires a fresh full review with no unresolved P0/P1/P2.
+
+## Round 32 - 2026-07-16 13:35
+
+### Inputs
+- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`，追加接口 3/4、11/12、17/18/19/21/22、26/27。
+- Services reviewed: `vul`、`cheng-mock-suite`、`cheng-acceptance-tests`、`_hub` 交付文档。
+- Review team: fixed Reviewer A/B/C; all re-read `verify/REVIEW_CONTEXT.md`.
+
+### Reviewer Findings
+- Reviewer A: 2 P2、1 P3。接口3 Mock 结构/口令范围校验不完整；接口3 subtype 文档错误；`handle_result` 枚举缺说明。
+- Reviewer B: 1 P2。接口4业务阶段人工对账未同步嵌套文件上传终态。
+- Reviewer C: 2 P2、1 P3。归档锁可能按 mtime 窃取活跃锁；历史 parse 未受总超时约束；additional runner 缺运行身份文件。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 接口3 Mock 未完整校验结构与 `pwDictRange` | A | P2 | ACCEPT_CURRENT_FEATURE | Mock 成功不能接受生产必拒绝的范围表达式。 |
+| 接口3 subtype 文档错误 | A | P2 | ACCEPT_CURRENT_FEATURE | 请求范围应为 31..34，回传映射 41..44。 |
+| `handle_result` 缺枚举解释 | A | P3 | ACCEPT_CURRENT_FEATURE | 前端交付件需要消除歧义。 |
+| 接口4业务对账未同步文件状态 | B | P2 | ACCEPT_CURRENT_FEATURE | 顶层成功/拒绝后嵌套状态仍 uncertain 会误导页面和重试。 |
+| 归档锁按 mtime 删除活跃锁 | C | P2 | ACCEPT_CURRENT_FEATURE | 长任务可能被并发进程破坏归档一致性。 |
+| parse runner 未约束总超时 | C | P2 | ACCEPT_CURRENT_FEATURE | 子进程可能无限等待。 |
+| additional runner 缺运行身份 | C | P3 | ACCEPT_CURRENT_FEATURE | 运维证据需要可追溯运行环境且不得包含秘密。 |
+
+### Code Changes
+- Backend：接口4对账同步嵌套终态；统计归档改为 OS 文件锁；新增单元与真实 PG 回归。
+- Mock：接口3 DSL AST 结构、别名、uint16、`None` 哨兵与 `IS NULL` 规则对齐生产。
+- Acceptance：parse 子进程总超时；additional runner 运行身份契约测试先行。
+- Docs：修正接口3/4映射、文件字段、`handle_result` 枚举与对账阶段说明。
+
+### Verification
+- 接口4对账单测 `2 passed`；PG 持久化/详情 `2 passed`；工单整组 `194 passed`。
+- Mock 新增边界 `11 passed`，阶段性全量 `344 passed`。
+- 归档锁回归 `1 passed`；parse runner contract `4 passed`。
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Escalated: none.
+
+### Next Step
+- Continue to Round 33 with the same Reviewer A/B/C; accepted P2 findings required fresh verification.
+
+## Round 33 - 2026-07-16 14:50
+
+### Inputs
+- Same feature, services and fixed Reviewer A/B/C after Round 32 fixes.
+- Shared memory includes protocol rulings, dedicated database preflight and known harness pitfalls.
+
+### Reviewer Findings
+- Reviewer A: 2 P2、1 P3。Mock 仍接受数值字符串/裸 NULL；文件阶段对账文档不完整；枚举说明不足。
+- Reviewer B: 1 P2。任务软删除未与接口11/12上报租约串行化。
+- Reviewer C: Round 32 的 OS 锁、parse timeout、run identity findings were rechecked after fixes.
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Mock 接受生产非法 DSL 值 | A | P2 | ACCEPT_CURRENT_FEATURE | 数值字段必须为十进制 token，比较不得使用裸 NULL。 |
+| 文件阶段对账请求/响应不完整 | A | P2 | ACCEPT_CURRENT_FEATURE | 前端必须知道 `fileID`、路由身份及 pending/rejected 结果。 |
+| `handle_result` 枚举不足 | A | P3 | ACCEPT_CURRENT_FEATURE | 已补 0/1/2 含义。 |
+| 接口11/12上报租约与软删除竞态 | B | P2 | ACCEPT_CURRENT_FEATURE | 删除必须锁定任务行，避免发送中的任务被删除。 |
+| additional runner 取第一条 `/receive` 导致假失败 | main-agent system verification | P3 | ACCEPT_CURRENT_FEATURE | 真实记录正确；测试应按 `orderID + orderSubType` 选取最终业务报文。 |
+
+### Code Changes
+- Backend：`delete_task` 使用行锁；增加真实 PG 并发回归。
+- Mock：补数值类型与 NULL 语义校验及合法字符串回归。
+- Acceptance：按业务身份选择系统取证记录；写入公开 `run-identity.json`；补契约测试。
+- Docs：补文件/业务阶段三份可直接使用的对账 request/response。
+
+### Verification
+- Backend full: `1250 passed, 14 skipped, 5 warnings in 137.93s`。
+- Mock full: `348 passed in 29.14s`。
+- Acceptance full: `300 passed, 47 skipped in 6.04s`。
+- Added managed system matrix: `88 passed in 172.77s`, run `20260716_143922_30576_533976300`。
+- Historical parse: `7 passed in 2.28s`。
+- Three-repository changed-file Ruff passed; `.env.dev` unchanged; three work-order reconcile examples parsed by the production Pydantic schema.
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: historical E501 protocol-description lines and unchanged `%s` logging calls are baseline, not added-line defects.
+- Escalated: none.
+
+### Next Step
+- Continue to Round 34 with the same Reviewer A/B/C. Stop only if the fresh full review has no unresolved P0/P1/P2.
+
+## Round 34 - 2026-07-16 18:45
+
+### Inputs
+- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`，追加接口 3/4、11/12、17/18/19/21/22、26/27。
+- Services reviewed: `vul`、`cheng-mock-suite`、`cheng-acceptance-tests`、`_hub` 交付文档。
+- Diff range: `04ec3af` to current worktree.
+- Review team: fixed Reviewer A/B/C; all re-read `verify/REVIEW_CONTEXT.md`.
+
+### Reviewer Findings
+- Reviewer A: 1 P1、1 P2、1 P3。接口6 `vulIdLst.idLst` 错误发送对象；Mock/Acceptance oracle 也接受错误形态；文档状态过期。
+- Reviewer B: 1 P1、2 P2。Windows 大文件分片临时文件未关闭；接口11/12文件发送后仍可软删除；接口27同步归档阻塞事件循环。
+- Reviewer C: 1 P1、1 P2、1 P3。接口4接受任意服务器 `localPath`；失败测试数据工件被自动清理后重试会静默重建；文档锁与状态过期。
+- Main-agent system verification: 接口6 `dstVulStat` 协议允许固定槽位使用 `-1`，原模型错误地按纯枚举拒绝；前端保存边界也未提前校验固定槽位。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 接口6 `idLst` 使用对象数组 | A | P1 | ACCEPT_CURRENT_FEATURE | 协议原文明确为字符串数组，生产、Mock、Acceptance 一并收紧。 |
+| Mock/Acceptance oracle 接受错误接口6载荷 | A | P2 | ACCEPT_CURRENT_FEATURE | 测试必须能阻止生产再次发送对象数组或错误 `svcType`。 |
+| Review/交付文档状态过期 | A/C | P3 | ACCEPT_CURRENT_FEATURE | 最终报告统一刷新。 |
+| 大文件分片在 Windows 使用未关闭临时文件 | B | P1 | ACCEPT_CURRENT_FEATURE | 改为有路径的命名临时文件，关闭后加密并在 finally 删除。 |
+| 文件已送达的接口11/12任务可软删除 | B | P2 | ACCEPT_CURRENT_FEATURE | 有 `fileID` 的 `file_uploaded/business_failed` 任务同样禁止删除。 |
+| 接口27归档阻塞事件循环 | B | P2 | ACCEPT_CURRENT_FEATURE | 归档构建通过 `asyncio.to_thread` 执行。 |
+| 接口4接受前端任意 `localPath` | C | P1 | ACCEPT_CURRENT_FEATURE | 改为已有 `/api/upload` + 同工单归属的 `ossFileId`；拒绝跨业务、跨工单、文件名/大小不符与符号链接。 |
+| FAILED 工件自动清理后重试静默重建 | C | P2 | ACCEPT_CURRENT_FEATURE | FAILED 工件保留；历史 cleaned FAILED 重试 fail-closed。 |
+| 接口6固定槽 `-1` 被模型拒绝 | main | P1 | ACCEPT_CURRENT_FEATURE | 原文规定 11 槽未启用值为 `-1`；模型及前端 PUT 边界改为位置值或 `-1` 的严格校验。 |
+
+### Code Changes
+- Backend: 接口4改用同工单 OSS 附件；接口6字符串 ID 和固定 11 槽；分片临时文件、任务删除、接口27线程卸载、失败工件保留。
+- Mock/Acceptance: 严格接口6 oracle、真实前端上报链、协议 `svcType=3`、非法载荷和系统矩阵覆盖。
+- Docs: 前端文档加入 `/api/upload -> ossFileId -> PUT -> report` 完整流程。
+
+### Verification
+- Backend full: `1276 passed, 14 skipped, 5 warnings in 134.15s`，使用 `codex_zheng_backend_test`。
+- Mock full: `350 passed in 32.35s`。
+- Acceptance default: `304 passed, 49 skipped in 5.41s`；显式 PG/integration 场景由 managed runner 覆盖。
+- Additional managed system matrix: `90 passed in 166.29s`, run `20260716_175124_13648_001302800`。
+- Current-feature managed system matrix: `22 passed`, run `20260716_183801_28264_534526900`。
+- Historical parse: `7 passed in 1.40s`。
+- Historical managed system replay: `14 passed`, run `20260716_183922_31780_006782700`。
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Escalated: none.
+
+### Next Step
+- Continue to Round 35 with the same Reviewer A/B/C for a fresh full review of the updated diff.
+
+## Round 35 - 2026-07-16 20:15
+
+### Inputs
+- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`，追加接口 3/4、11/12、17/18/19/21/22、26/27。
+- Services reviewed: `vul`、`cheng-mock-suite`、`cheng-acceptance-tests`、`_hub` 交付文档。
+- Review team: 固定 Reviewer A/B/C，均已重读 `verify/REVIEW_CONTEXT.md`。
+
+### Reviewer Findings
+- Reviewer A: 1 P1、1 P2。接口6未按原请求目标状态校验 `tktResult/prcVulNum/dstVulStat/sucVulNum`；Mock/Acceptance 未覆盖该语义。
+- Reviewer B: 1 P1、2 P2。长文件网络阶段租约不会续期；接口4本地 OSS 物化失败遗留假 `reporting`；接口24错误恢复缺失 `reqAct` 默认值。
+- Reviewer C: 2 P1、2 P2。普通上报路由缺少独立业务权限；接口4物化失败（与 B 重复）；接口4上传入口缺少有界流式预检；归档业务文件名接受 `..`。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 接口6结果未与原请求目标状态一致 | A | P1 | ACCEPT_CURRENT_FEATURE | 原文明确 `tktResult` 取决于到达原工单 `dstVulStat` 的数量；保留不可编辑目标状态并在 claim/网络前校验。原文示例允许完整 0..10 槽，不额外臆造 subtype 状态子集。 |
+| Mock/Acceptance 未检查接口6固定槽和结果字段 | A | P2 | ACCEPT_CURRENT_FEATURE | 两个 oracle 增加 11 槽、范围和必填校验；真实系统矩阵按接口5目标状态构造并断言接口6四个结果字段。 |
+| 活跃出站网络阶段不续租 | B | P1 | ACCEPT_CURRENT_FEATURE | 公共心跳采用独立数据库会话和 token fencing；接口4/6、11/12、26/27网络操作均在续租保护下执行，续租丢失立即取消操作。 |
+| 接口4物化失败留下假 reporting | B/C | P1 | ACCEPT_CURRENT_FEATURE | 发送前文件丢失、变化或复制失败落 `sent=false/retryable=true/file_failed`，原子释放租约，不进入人工对账。 |
+| 接口24缺失 `reqAct` 被默认成 0 | B | P2 | ACCEPT_CURRENT_FEATURE | 恢复 Round 11 裁定：缺失返回 `missing_required_param`，Backend/Mock/Acceptance 均要求显式 0/1。 |
+| 接口4上传入口无数量/大小限制且整文件读内存 | C | P2 | ACCEPT_CURRENT_FEATURE | `report_workorder` 在任何 OSS 写入前完成数量、单文件和总量预检，使用有界 spool 和流式 OSS 写入，超限返回 413。 |
+| 归档名接受 `.`/`..`/路径/控制字符 | C | P2 | ACCEPT_CURRENT_FEATURE | 生产、页面 schema、Mock、Acceptance 使用一致的可移植单文件名约束。 |
+| 普通上报/重试路由缺少新业务权限码 | C | P1 | DEFER_OUT_OF_SCOPE | 当前项目普通 CRUD/report 的既有边界是全局 JWT；只有人工对账使用已配置的专门权限。项目没有已约定、前端可获取或 SSO 已配置的上报权限码，代码单方面新增会阻断现有页面。需产品/SSO 先定义权限契约，本 feature 未降低既有认证边界。 |
+
+### Code Changes
+- Backend: 接口6原目标状态与结果一致性；出站租约公共心跳及三类资源接入；接口4本地失败终态；接口24严格必填；上传流式限额；安全归档名。
+- Mock/Acceptance: 严格接口6、接口24和文件名 oracle；更新系统 fixture 与接口5/6、24真实业务断言。
+- Tests: 新增公共心跳取消测试、100ms 短租约跨 PostgreSQL 会话测试、上传 413/无半批写入测试及结果语义边界。
+
+### Verification
+- Backend 聚焦业务组：`714 passed, 6 skipped`。
+- 接口4短租约真实 PG 并发：`1 passed`；100ms 初始租约、阻塞 200ms 后第二会话仍为 busy。
+- 第一次 Backend 全量定位并修复 3 个失败；第二次全量为 `1686 passed, 14 skipped, 2 failed`，两项均为使用不存在文件的旧配置测试夹具；修正后相关 `3 passed`。最终全量留到 Round 36 修复后统一重跑。
+- Mock 全量：`362 passed in 43.67s`。
+- Acceptance 全量：`316 passed, 49 skipped in 3.68s`。
+
+### Deferred / Rejected
+- Deferred: 业务上报独立 RBAC 权限码，等待产品/SSO 权限契约。
+- Rejected: 按 subtype 人为限制接口6可出现的全部状态槽；协议解释章节和示例允许完整产品状态槽，当前只严格校验固定槽及原请求目标状态结果。
+- Duplicate: Reviewer C 的接口4物化失败与 Reviewer B 同一问题。
+- Escalated: none.
+
+### Next Step
+- Continue to Round 36 with the same Reviewer A/B/C. Fresh review must verify the updated diff and the deferred RBAC adjudication; stop only when no unresolved current-feature P0/P1/P2 remains.

@@ -1,0 +1,230 @@
+{
+ "interfaceNo": 19,
+ "caseID": "interface_19",
+ "plaintextBusinessInput": {
+  "dataType": 2,
+  "dataSubType": 307,
+  "timeStamp": "1752500000",
+  "sign": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tstReqParams": {
+   "logType": 1020,
+   "orderIDLst": "2-104-5421855298305110277",
+   "tstType": 3,
+   "opCode": 1
+  },
+  "procTime": "20260714000000-20260715000000"
+ },
+ "encryptedEnvelope": {
+  "orderID": "2-307-5421855298305110277",
+  "orgCode": "974217",
+  "ispCode": "CM",
+  "ctxCode": 0,
+  "reqMsgCnt": "qeggf154nJjZQWP8Si+KIhEoaI9YybUGxeyhPLMcr7kA46KhUseK9tkf4R9mB5kWVT57DijmUj/yK+a2B9wJ7tr3Zi9+WZ6d8iBaDneqsDf7LxPnpXdThzLYhU849aQvSl+A2gzr0WswOzAoA6k5n63PQQHE0CTZ+LQOq7YCL+UJQzkT9HIG8f4TOUh+J4A3VRoJOH0cNHIaTCnNoUvJ/O556zJNeAwJr4JKzJbfwzZ9R3z7SsxWtXqp6tn6eNz5FsOz9XFA6y3dx0w1wZaBcl6soK2CwBXIHUMZjFSS1o4nxE6+SwUP2zf29GnsntdJbR7Uqn+lwb1Dr5nj8fbpjsNnvEbw8YlONoyjku56"
+ },
+ "headers": {
+  "X-Enc-Key": "[redacted sha256:37c284324e91]",
+  "X-Enc-Key-G": "[redacted sha256:38ba30857b91]",
+  "X-Enc-Nonce": "[redacted sha256:7e7ffdfccd32]",
+  "X-Enc-Auth-Tag": "[redacted sha256:58161966a207]"
+ },
+ "response": {
+  "outer": {
+   "orderID": "2-307-5421855298305110277",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "NQJazqQak34zEAI047y6bPRYYiuS8Wh3lrP9NvPQJnwVV+06N/JCFc613IEOKTdtp9vgjydiiGKVd0QeuPzk+KweIkeZi+NsZm10vyAbOWgtG5H/0n5coR6RN+OBkHxrcbBVkW6y50rWejG5utkTffXcRDCAevgZFvl76m6UZQpExCqDrS9qpfdj489rebqVc9gs+KdyPBkosFne29PhRLOR6DDfoshlrtVSVlFf1t4ivuyjDs6AA/SGq1iPOzl+fsgML4rheBhEi54706B+HuSLPx4p3UI6f6K68+QjveGcPQKfkCtvrYAFia9B48YQiysaubxPPsqC4yR5MTmOOTHN/hckAtNAYprBwjyk0pRSGme/5s+OtYCCa6NWw2TxEPSHNp3f+WUCIlDWwmxY9nzBe7jTXVgc5QYz+7Be2c+uKmHzlFzlcWslinIIo3kKXQh3MBpnRoRXSi6hKa2Appewnu6aTWOw4wsXcidvujVPfmfZU02etJq0bTUAqZ052W1Q9/ND0KZvrEmGpXz7NCSzVHlZv9tEdvociQGk1VmaMLW7/YL4AIyFIDeIAyAFOYcrwLZOCGtumXxPsr/3GgPavUupFIo0aJTSDEWx9xmvquHluVEm+YMJ2BkQiSYVC1nSJ5Th8Ptn7qGrEFsGK9CzW1syB5o6HJEJwSVU1nRObl9DrFTxAb7RrHNH1vFZT1CzB1tXg/9WUPN/2zoPiu9rEHUh6bJ86Ya9RTqihuovGp26mPqBW7uxOeLuLwtwQyDv8v5e3Nm1jwON3nsisSNOqPXGwxl2+t+xYNRrAnPY6Gi5HnAuXPCjjoSkT3mK9jKCT2g/qYBQGxyPRpCVnFaJTLU7/2KlXjjJYOaA5IXMbkOddWosv97EYpdFHe7y9okc3tsDDWV4dDIIKol16fq63wBi0G2dGn/mnGdnGYQc3/2KxEjY2N+Ozb/MsZYBh6jPosVPgN126eK62t7FmfGbao9xuGlb5sDvhdJC8DMU1Q=="
+  },
+  "inner": {
+   "dataType": 2,
+   "dataSubType": 307,
+   "timeStamp": "20260716022300",
+   "sign": "lf2mxnfd3L3pMhKmDs6+fkobMOk/icVw9whaMl1/O4xmIlsfKRckG0bR21LbZBzOMKcpJLwcK4O4KKm8aI+RAaYcn4y16G47OjyTNsouPL/MA+kqUmOYfp3FuAOzRZ9pCTCc8B8OvGFfZJA92MGOP1Kcmze7YqmwDHLILy5Z7LsA0g==",
+   "tstResParams": {
+    "tstProcRslt": 0
+   },
+   "data": {
+    "numFiles": 2,
+    "numTgzs": 1,
+    "fileInfoLst": [
+     {
+      "fileID": "c34ec837a64e2408507b7c6ffa6504a0",
+      "name": "2-307-5421855298305110277_平台日志文件.json",
+      "dataType": "json",
+      "objectID": "2-307-5421855298305110277",
+      "svcType": 11,
+      "reserved": ""
+     },
+     {
+      "fileID": "c34ec837a64e2408507b7c6ffa6504a0",
+      "name": "2-307-5421855298305110277_日志配套数据文件.json",
+      "dataType": "json",
+      "objectID": "2-307-5421855298305110277",
+      "svcType": 13,
+      "reserved": ""
+     }
+    ]
+   }
+  }
+ },
+ "database": {
+  "sql": "select order_id, tst_type, status, file_data, data_content, result_data from test_data_interaction where order_id = '2-307-5421855298305110277' and tst_type = 3",
+  "rows": [
+   {
+    "id": 26,
+    "order_id": "2-307-5421855298305110277",
+    "request_payload": {
+     "data": {
+      "numTgzs": 1,
+      "numFiles": 2,
+      "fileInfoLst": [
+       {
+        "name": "2-307-5421855298305110277_平台日志文件.json",
+        "fileID": "c34ec837a64e2408507b7c6ffa6504a0",
+        "svcType": 11,
+        "dataType": "json",
+        "objectID": "2-307-5421855298305110277",
+        "reserved": ""
+       },
+       {
+        "name": "2-307-5421855298305110277_日志配套数据文件.json",
+        "fileID": "c34ec837a64e2408507b7c6ffa6504a0",
+        "svcType": 13,
+        "dataType": "json",
+        "objectID": "2-307-5421855298305110277",
+        "reserved": ""
+       }
+      ]
+     },
+     "sign": "4f7c18836e557e33ab66ee25b76aa3461df0c7e2392c0866d49d704ca75930f0",
+     "dataType": 2,
+     "procTime": "20260714000000-20260715000000",
+     "timeStamp": "1752500000",
+     "dataSubType": 307,
+     "tstReqParams": {
+      "opCode": 1,
+      "logType": 1020,
+      "tstType": 3,
+      "orderIDLst": "2-104-5421855298305110277"
+     }
+    },
+    "response_payload": {
+     "numTgzs": 1,
+     "numFiles": 2,
+     "fileInfoLst": [
+      {
+       "name": "2-307-5421855298305110277_平台日志文件.json",
+       "fileID": "c34ec837a64e2408507b7c6ffa6504a0",
+       "svcType": 11,
+       "dataType": "json",
+       "objectID": "2-307-5421855298305110277",
+       "reserved": ""
+      },
+      {
+       "name": "2-307-5421855298305110277_日志配套数据文件.json",
+       "fileID": "c34ec837a64e2408507b7c6ffa6504a0",
+       "svcType": 13,
+       "dataType": "json",
+       "objectID": "2-307-5421855298305110277",
+       "reserved": ""
+      }
+     ]
+    },
+    "status": 1,
+    "attempt_count": 1,
+    "last_error": null,
+    "result_data": {
+     "files": {
+      "c34ec837a64e2408507b7c6ffa6504a0": {
+       "fileID": "c34ec837a64e2408507b7c6ffa6504a0",
+       "members": [
+        {
+         "fileID": "c34ec837a64e2408507b7c6ffa6504a0",
+         "svcType": 11,
+         "fileName": "2-307-5421855298305110277_平台日志文件.json",
+         "objectID": "2-307-5421855298305110277",
+         "payloadPath": "26/c34ec837a64e2408507b7c6ffa6504a0/attempt-92e19118f1fa-058fbd73b2b447b69dad47e3cfa2a21d/member-001.payload",
+         "payloadSize": 443,
+         "recordCount": 1,
+         "payloadSha256": "e7abbb024ceffa935b853f68ba1d5311e679348bbb1f50a42db956720798178d"
+        },
+        {
+         "fileID": "c34ec837a64e2408507b7c6ffa6504a0",
+         "svcType": 13,
+         "fileName": "2-307-5421855298305110277_日志配套数据文件.json",
+         "objectID": "2-307-5421855298305110277",
+         "payloadPath": "26/c34ec837a64e2408507b7c6ffa6504a0/attempt-92e19118f1fa-058fbd73b2b447b69dad47e3cfa2a21d/member-002.payload",
+         "payloadSize": 84,
+         "recordCount": 1,
+         "payloadSha256": "f6469c6ddc942a28487a00b91613e97e9331b5177932253a388a5812c64118f5"
+        }
+       ],
+       "statusCode": 0,
+       "statusText": "{\"fileTotalChunk\":1,\"fileChunkID\":1,\"receivedChunks\":[1],\"unpackStatus\":\"completed\",\"unpackMessage\":\"Unpacking completed successfully.\"}",
+       "archiveName": "2-307-5421855298305110277_test_data_type3",
+       "memberCount": 2,
+       "payloadSize": 527,
+       "recordCount": 2,
+       "payloadSha256": "b91c961a3fe775391997c7f211fbf9f70bbf265bc66bf6c978ecf540a2d9e147"
+      }
+     },
+     "exportStages": {
+      "c34ec837a64e2408507b7c6ffa6504a0": {
+       "error": null,
+       "stage": 1,
+       "fileID": "c34ec837a64e2408507b7c6ffa6504a0",
+       "status": "completed",
+       "members": [
+        {
+         "fileID": "c34ec837a64e2408507b7c6ffa6504a0",
+         "svcType": 11,
+         "fileName": "2-307-5421855298305110277_平台日志文件.json",
+         "objectID": "2-307-5421855298305110277",
+         "payloadPath": "26/c34ec837a64e2408507b7c6ffa6504a0/attempt-92e19118f1fa-058fbd73b2b447b69dad47e3cfa2a21d/member-001.payload",
+         "payloadSize": 443,
+         "recordCount": 1,
+         "payloadSha256": "e7abbb024ceffa935b853f68ba1d5311e679348bbb1f50a42db956720798178d"
+        },
+        {
+         "fileID": "c34ec837a64e2408507b7c6ffa6504a0",
+         "svcType": 13,
+         "fileName": "2-307-5421855298305110277_日志配套数据文件.json",
+         "objectID": "2-307-5421855298305110277",
+         "payloadPath": "26/c34ec837a64e2408507b7c6ffa6504a0/attempt-92e19118f1fa-058fbd73b2b447b69dad47e3cfa2a21d/member-002.payload",
+         "payloadSize": 84,
+         "recordCount": 1,
+         "payloadSha256": "f6469c6ddc942a28487a00b91613e97e9331b5177932253a388a5812c64118f5"
+        }
+       ],
+       "svcType": -1,
+       "fileName": "2-307-5421855298305110277_test_data_type3",
+       "frozenAt": "2026-07-16T10:23:00.550359",
+       "objectID": "2-307-5421855298305110277",
+       "updatedAt": "2026-07-16T10:23:00.554997",
+       "statusCode": 0,
+       "statusText": "{\"fileTotalChunk\":1,\"fileChunkID\":1,\"receivedChunks\":[1],\"unpackStatus\":\"completed\",\"unpackMessage\":\"Unpacking completed successfully.\"}",
+       "completedAt": "2026-07-16T10:23:02.003794",
+       "payloadSize": 527,
+       "recordCount": 2,
+       "payloadSha256": "b91c961a3fe775391997c7f211fbf9f70bbf265bc66bf6c978ecf540a2d9e147",
+       "uploadStartedAt": "2026-07-16T10:23:00.552991"
+      }
+     },
+     "artifactBytes": 527,
+     "artifactState": "retained",
+     "artifactCompletedAt": "2026-07-16T10:23:02.016100"
+    }
+   }
+  ]
+ },
+ "postgresIdentity": {
+  "database": "codex_zheng_system_test",
+  "user": "postgres",
+  "host": "127.0.0.1/32",
+  "port": 54321
+ },
+ "fileOrder": [
+  "business_ack",
+  "upload_file:11",
+  "upload_file:13"
+ ]
+}

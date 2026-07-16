@@ -57,14 +57,18 @@ configuration and retry the report; reconciliation is not required because nothi
 
 ### 旧库执行前检查
 
-1. 备份下列受影响表的结构和数据：`work_order`、`sys_vulnerability`、`task`、
-   `report_file_record`、`file_transfer_record`、`test_data_interaction`、
-   `command_statistics`、`tas_statistics`、`sys_vul_statistics`。
+1. 在同一一致性点备份下列十张受影响表的结构和数据：`work_order`、`sys_vulnerability`、
+   `sys_vul_password_dict`、`task`、`report_file_record`、`file_transfer_record`、
+   `test_data_interaction`、`command_statistics`、`tas_statistics`、`sys_vul_statistics`。
+   恢复演练必须把 `sys_vulnerability` 与 `sys_vul_password_dict` 成对恢复，避免丢失系统漏洞、
+   口令字典 ID 和字典行号之间的关联。
 2. 确认应用版本尚未开始写新字段；涉及字段类型调整时先停止写入。
 3. 在一次性数据库用目标库结构和脱敏数据执行两遍
    `zheng_protocol_interfaces_feature_upgrade.sql`，确认第二遍无错误且数据未变化。
 4. 检查 `file_transfer_record(order_id, file_id, file_chunk_id)` 无重复，检查统计表
    `sequence` 的非空值无重复。
+5. 升级前导出 `v_work_order_detail` 和 `v_task_sys_vul` 的定义、owner、ACL、reloptions 和 comment；
+   升级后逐项比较，不得用手工重建或只恢复表数据的方式覆盖这些对象属性。
 
 ### 应用顺序和 SQL 摘要
 
@@ -74,8 +78,9 @@ configuration and retry the report; reconciliation is not required because nothi
 psql -v ON_ERROR_STOP=1 -f backend/sql/ops/zheng_protocol_interfaces_feature_upgrade.sql
 ```
 
-脚本启动时检查九张前置表；缺表、非法历史 `discover_time`、唯一键冲突或锁超时都会使
-事务失败。只有看到最终 `COMMIT` 后才能进入 concurrent index 阶段。
+脚本启动时检查上述十张前置表（包括 `sys_vul_password_dict`）；缺表、非法历史
+`discover_time`、唯一键冲突或锁超时都会使事务失败。只有看到最终 `COMMIT` 后才能进入
+concurrent index 阶段。
 
 1. **接口 3/4**：执行 `vul.sql` 中“接口3/4系统漏洞协议快照字段”块。
    它调整 `work_order` 的 `trans_id/src_tkt_procer/src_tkt_procer_dept` 长度，新增
@@ -93,11 +98,13 @@ psql -v ON_ERROR_STOP=1 -f backend/sql/ops/zheng_protocol_interfaces_feature_upg
    `test_data_interaction` 的 sequence、尝试次数、租约、重试时间、文件等待截止、错误、
    `result_data JSONB`、更新时间、索引和 `(order_id,tst_type)` 唯一索引。所有新增无时区
    默认值使用 `CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Shanghai'`。
-5. **接口 26/27**：执行 `OUTBOUND_STATISTICS_26_27_BEGIN/END` 块，为
+5. **接口 26/27**：执行 `OUTBOUND_STATISTICS_26_27_BEGIN/END` 块，先为
+   `sys_vul_password_dict` 增加可空 `pwd_dict_id_row VARCHAR(64)`，再为
    `command_statistics`、`tas_statistics`、`sys_vul_statistics` 增加 sequence、上下文、
    状态、JSONB 请求/响应/快照/阶段证据、尝试 fencing、租约和上报时间字段；
-   `sys_vul_statistics` 另增加冻结文件字段。字段迁移成功后，再按本文件后半部分单独执行
-   concurrent 索引脚本。
+   `sys_vul_statistics` 另增加冻结文件字段。旧关联行允许 `pwd_dict_id_row IS NULL`，不得编造
+   行号回填；新建/更新系统漏洞的 API schema 要求关联项提交该字段且长度不超过 64。
+   字段迁移成功后，再按本文件后半部分单独执行 concurrent 索引脚本。
 
 ### 接口 32 原子唯一约束迁移
 
@@ -143,6 +150,7 @@ WHERE table_schema = 'public'
   AND (
       (table_name = 'work_order' AND column_name IN ('eng_lst', 'report_status', 'report_receipt'))
       OR (table_name = 'sys_vulnerability' AND column_name IN ('protocol_remed_time', 'transfer_time', 'log_id_lst'))
+      OR (table_name = 'sys_vul_password_dict' AND column_name = 'pwd_dict_id_row')
       OR (table_name = 'task' AND column_name LIKE 'ministry_upload_%')
       OR (table_name = 'report_file_record' AND column_name IN ('business_order_id', 'protocol_file_id', 'report_status', 'file_response_payload', 'metadata_response_payload'))
       OR (table_name = 'file_transfer_record' AND column_name IN ('content_sha256', 'revision', 'revision_history'))
@@ -163,11 +171,45 @@ WHERE n.nspname = 'public'
   AND c.contype = 'u';
 ```
 
-第一条结果中的证据字段必须是 `jsonb`，所有本 feature 新增无时区默认值必须包含
-`Asia/Shanghai`；第二条必须返回 `order_id,file_id,file_chunk_id`。
+第一条结果中的 `sys_vul_password_dict.pwd_dict_id_row` 必须是
+`character varying`、最大长度 `64`、允许为空；证据字段必须是 `jsonb`，所有本 feature
+新增无时区默认值必须包含 `Asia/Shanghai`。第二条必须返回
+`order_id,file_id,file_chunk_id`。
 `command_statistics` 还必须核对 `id=bigint`、`ctx_code=smallint`、`status_text=text`，以及
 `work_order_data_obj/ex_rsn_lst/ex_rsn_num_lst` 均为 `jsonb`。ORM 使用相同 PostgreSQL 类型；
 本 feature 的统计、设备状态、文件传输和测试数据 JSON 字段不得退回通用 `json`。
+
+`pwd_dict_id_row` 的历史空值只做盘点，不作为脚本失败条件：
+
+```sql
+SELECT
+    count(*) AS relation_rows,
+    count(*) FILTER (WHERE pwd_dict_id_row IS NULL) AS legacy_rows_without_line_id
+FROM sys_vul_password_dict;
+```
+
+记录查询结果用于恢复核对；不得把 NULL 批量替换成猜测的行号。
+
+### 视图 owner / ACL 保护
+
+字段宽度或类型需要调整时，升级脚本会临时重建 `v_work_order_detail` 或 `v_task_sys_vul`，并恢复
+原定义、owner、非 owner grants（含 grant option）、reloptions 和 comment。升级前后分别保存
+下列查询结果并逐项比较；发现差异时停止后续索引阶段，不要用默认 owner 或宽泛授权补齐：
+
+```sql
+SELECT
+    c.relname,
+    pg_get_viewdef(c.oid, true) AS view_definition,
+    pg_get_userbyid(c.relowner) AS owner_name,
+    c.relacl,
+    c.reloptions,
+    obj_description(c.oid, 'pg_class') AS view_comment
+FROM pg_class c
+JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE n.nspname = 'public'
+  AND c.relname IN ('v_work_order_detail', 'v_task_sys_vul')
+ORDER BY c.relname;
+```
 
 ## 文件和目录
 
@@ -176,11 +218,15 @@ WHERE n.nspname = 'public'
 
 ## Jobs / Schedules
 
-本 feature 不要求新增周期性调度。接口29/30/31/32 的周期性上报如果后续需要，应另开运行调度 feature；本期只保留手动触发/fixture/mock-backed evidence。
+本 feature 不要求新增周期性上报调度。接口29/30/31/32 的周期性上报如果后续需要，应另开运行调度 feature；本期只保留手动触发/fixture/mock-backed evidence。
+
+接口17-22复用应用内测试数据后台 worker。worker 必须随 backend 启动，负责把已接收文件或已冻结查询任务从 `pending` 推进到 `running/completed/failed`；它不是周期性业务上报。部署后需检查启动日志，并分别验证“业务报文先到”和“文件先到”两种顺序均能完成。`SCHEDULER_ENABLED=false` 只关闭常规 scheduler，不能禁用该 worker。
+
+本地系统矩阵默认只允许连接 loopback 且库名以 `codex_` 开头的专用克隆库，并在运行时关闭常规 scheduler。共享库或远程库必须显式设置 `CHENG_ACCEPT_ALLOW_SHARED_DB=1`，该开关只供人工确认后的受控环境使用，不能作为默认 CI 配置。
 
 | Job | 变更 | 备注 |
 |---|---|---|
-| 无 | 无 | 不新增定时任务 |
+| 测试数据交互 worker | 复用应用启动生命周期 | 处理接口17-22文件导入、查询导出和重试，不承担周期性上报 |
 
 ## 验证命令
 
@@ -212,7 +258,12 @@ conda run --no-capture-output -n vul-backend-py311 python -m pytest -q
 - [ ] 回滚 `cheng-acceptance-tests` 新增 suites 或 markers。
 - [ ] 数据库回滚遵循数据保留原则：先停止写入并备份新增字段，再部署不读取新字段的旧应用；
       只有确认不再需要回执、快照、租约、revision 和错误证据后，才允许单独评审 `DROP COLUMN`。
+- [ ] `sys_vul_password_dict.pwd_dict_id_row` 保存配置类系统漏洞关联到口令字典具体行的证据。
+      回滚旧应用时保留该列；如经单独评审必须删除，先成对备份并验证可恢复
+      `sys_vulnerability` 与 `sys_vul_password_dict`，否则会永久丢失行级关联信息。
 - [ ] 字符长度扩展不做缩短回滚；`discover_time` 类型转换不做破坏性逆转换，应从备份恢复。
+- [ ] 数据恢复或回滚后重新比较 `v_work_order_detail`、`v_task_sys_vul` 的定义、owner、ACL、
+      reloptions 和 comment；不得因表级恢复而降级原视图安全选项或授权边界。
 - [ ] 接口 32 的新唯一约束通常保留；如必须恢复旧约束，先证明跨 orderID 没有复用 fileID，
       再在一个事务内替换约束。
 - [ ] 统计索引可按后文 concurrent 命令独立回滚，不回滚字段数据。

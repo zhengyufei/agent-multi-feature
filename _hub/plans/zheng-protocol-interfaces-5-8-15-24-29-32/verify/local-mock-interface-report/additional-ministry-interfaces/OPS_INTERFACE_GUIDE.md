@@ -5,7 +5,7 @@
 - 辅助验收: `cheng-mock-suite`、`cheng-acceptance-tests`
 - 本地证据: [REPORT.md](REPORT.md)
 - 前端资源: [FRONTEND_INTEGRATION_GUIDE.md](FRONTEND_INTEGRATION_GUIDE.md)
-- 原始测试结果: [run-results.md](run-results.md)
+- 系统矩阵运行汇总: [system-matrix-summary.md](docs/system-matrix-summary.md)
 
 ## 1. 协议 URL 与方向
 
@@ -36,6 +36,7 @@
 | `SM2_PUBLIC_KEY/SM2_PRIVATE_KEY` | 是 | 省侧密钥对 |
 | `SM2_GROUP_PUBLIC_KEY` | 是 | 集团公钥 |
 | `UPLOAD_DIR` | 是 | 文件和可审计制品目录，服务账户必须可写 |
+| `MINISTRY_STATISTICS_MAX_TOTAL_BYTES` | 26/27 建议显式设置 | 统计归档目录总配额，默认 `10737418240` 字节（10 GiB） |
 
 不要把本地 `.env.dev.local` 或任何测试 DSN 合入生产配置。项目约定 `.env.dev` 由团队维护测试环境值，本 feature 不携带本地覆盖。
 
@@ -53,11 +54,13 @@
 
 ### 3.1 执行前
 
-1. 备份 `work_order`、`sys_vulnerability`、`task`、`report_file_record`、`file_transfer_record`、`test_data_interaction`、`command_statistics`、`tas_statistics`、`sys_vul_statistics`。
-2. 暂停写入这些表，确认没有长事务。
-3. 检查 `file_transfer_record(order_id,file_id,file_chunk_id)` 无重复。
-4. 检查统计表非空 `sequence` 无重复。
-5. 先在一次性克隆库执行两遍，第二遍必须无错误且数据不变化。
+1. 在同一一致性点备份十张前置表：`work_order`、`sys_vulnerability`、`sys_vul_password_dict`、`task`、`report_file_record`、`file_transfer_record`、`test_data_interaction`、`command_statistics`、`tas_statistics`、`sys_vul_statistics`。
+2. 恢复演练必须成对恢复 `sys_vulnerability` 与 `sys_vul_password_dict`，保留系统漏洞、口令字典 ID 和 `pwd_dict_id_row` 行号的关联。
+3. 暂停写入这十张表，确认没有长事务。
+4. 检查 `file_transfer_record(order_id,file_id,file_chunk_id)` 无重复。
+5. 检查统计表非空 `sequence` 无重复。
+6. 升级前记录 `v_work_order_detail` 和 `v_task_sys_vul` 的定义、owner、ACL、reloptions、comment，供升级后逐项比较。
+7. 先在一次性克隆库执行两遍，第二遍必须无错误且数据不变化。
 
 ### 3.2 字段和约束
 
@@ -67,15 +70,49 @@
 psql -v ON_ERROR_STOP=1 -f backend/sql/ops/zheng_protocol_interfaces_feature_upgrade.sql
 ```
 
-脚本使用显式事务，覆盖：
+脚本使用显式事务，启动时检查上述十张前置表，覆盖：
 
 - 接口 3/4 工单与系统漏洞协议字段、工单关联和字段宽度；
 - 接口 11/12 任务上传状态、租约和证据；
 - 接口 17-22 interaction 状态、重试、制品、文件 revision；
-- 接口 26/27 统计快照、请求/响应、租约、fencing 和证据；
+- 接口 26/27 的 `sys_vul_password_dict.pwd_dict_id_row VARCHAR(64)`，以及统计快照、请求/响应、租约、fencing 和证据；
 - 接口 32 共享文件记录字段及原子唯一约束迁移。
 
-只有看到最终 `COMMIT` 才能进入索引阶段。
+`pwd_dict_id_row` 对旧关联行保持可空；只盘点 NULL，不得编造行号回填。新建/更新系统漏洞的 API schema 要求 `password_dict_ids[].pwd_dict_id_row` 必填且最长 64。只有看到最终 `COMMIT` 才能进入索引阶段。
+
+提交后核对新增列及历史空值：
+
+```sql
+SELECT data_type, character_maximum_length, is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'public'
+  AND table_name = 'sys_vul_password_dict'
+  AND column_name = 'pwd_dict_id_row';
+
+SELECT
+    count(*) AS relation_rows,
+    count(*) FILTER (WHERE pwd_dict_id_row IS NULL) AS legacy_rows_without_line_id
+FROM sys_vul_password_dict;
+```
+
+第一条必须返回 `character varying`、`64`、`YES`。第二条只用于备份/恢复行数核对，NULL 数量不作为升级失败条件。
+
+脚本在字段类型或宽度变更需要时会临时重建 `v_work_order_detail`、`v_task_sys_vul`，并恢复原定义、owner、非 owner grants（含 grant option）、reloptions 和 comment。升级后用下列查询与升级前基线逐项比较；发现差异时停止进入索引阶段，不得用默认 owner 或扩大授权修补：
+
+```sql
+SELECT
+    c.relname,
+    pg_get_viewdef(c.oid, true) AS view_definition,
+    pg_get_userbyid(c.relowner) AS owner_name,
+    c.relacl,
+    c.reloptions,
+    obj_description(c.oid, 'pg_class') AS view_comment
+FROM pg_class c
+JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE n.nspname = 'public'
+  AND c.relname IN ('v_work_order_detail', 'v_task_sys_vul')
+ORDER BY c.relname;
+```
 
 ### 3.3 大表索引
 
@@ -96,7 +133,7 @@ psql -v ON_ERROR_STOP=1 -f backend/sql/ops/outbound_statistics_26_27_indexes.sql
 | 17/18 | `test_data_interaction`、`file_transfer_record`、`warning_asset`、`sys_vulnerability` | 文件等待截止、导入结果、错误、revision |
 | 19/21/22 | `test_data_interaction`、`file_transfer_record` | 查询条件、导出成员、SHA-256、上传阶段 |
 | 26 | `tas_statistics` | 快照、请求/响应、attempt token、stage evidence |
-| 27 | `sys_vul_statistics`、关联统计源表 | ctx、制品、前置任务、文件和业务阶段 |
+| 27 | `sys_vul_statistics`、`sys_vul_password_dict`、关联统计源表 | ctx、口令字典行号、制品、前置任务、文件和业务阶段 |
 | 全部 | `ministry_message_audit` | 外层、业务报文、ACK、路由和处理状态 |
 
 本项目数据库时间约定为 **北京时间无时区时间**。本 feature 新增写入均按该约定处理；不要在 SQL 脚本中改为 UTC 默认值。
@@ -128,6 +165,41 @@ psql -v ON_ERROR_STOP=1 -f backend/sql/ops/outbound_statistics_26_27_indexes.sql
 - `X-Enc-Key`、`X-Enc-Key-G`、`X-Enc-Nonce`、认证标签的真实值。
 
 测试证据中的这些头已做摘要化脱敏，不影响业务 payload 核对。
+
+### 5.4 统计归档容量与清理
+
+- 统计归档位于 `UPLOAD_DIR/ministry_statistics`；配额只统计名称为 `[0-9a-f]{64}.tar.gz` 的内容寻址归档。
+- 默认上限为 10 GiB。建议按 70%、85%、95% 设置容量告警，并同时监控 `UPLOAD_DIR` 所在磁盘的剩余空间。
+- 超限时接口 26/27 进入确定性失败，应用日志包含 `statistics archive directory byte limit ... exceeded`；不要把失败记录手工改成 completed。
+- 并发生成时服务会创建 `.statistics-archive-<sha256>-<token>.pending` 预留标记。服务逻辑只清理超过 24 小时的失效标记；活跃标记存在时禁止人工删除对应归档。
+- 任何被 `tas_statistics.snapshot_payload`、`sys_vul_statistics.snapshot_payload` 或 `command_statistics.snapshot_payload` 的 `archiveArtifact` 引用的归档都禁止删除。
+
+清理前先用归档文件名中的 SHA-256 查询引用：
+
+```sql
+-- 将 :sha256 替换为 64 位小写十六进制摘要。
+SELECT 'tas_statistics' AS source_table, id, sequence
+FROM tas_statistics
+WHERE snapshot_payload #>> '{archiveArtifact,sha256}' = :sha256
+UNION ALL
+SELECT 'sys_vul_statistics', id, sequence
+FROM sys_vul_statistics
+WHERE snapshot_payload #>> '{archiveArtifact,sha256}' = :sha256
+UNION ALL
+SELECT 'command_statistics', id, sequence
+FROM command_statistics
+WHERE snapshot_payload #>> '{archiveArtifact,sha256}' = :sha256;
+```
+
+只有查询返回 0 行、同 SHA-256 不存在 `.pending` 标记，并且已进入维护窗口或停止统计 worker 时，才允许删除该归档。删除后重新执行查询并保留文件清单、摘要、操作者和时间作为审计证据。
+
+需要扩容时，先核算磁盘容量和保留周期，再提高 `MINISTRY_STATISTICS_MAX_TOTAL_BYTES` 并重启或按部署方式重新加载服务配置。不要通过改名文件绕过配额。
+
+该行为由以下自动化用例约束：
+
+- `test_statistics_archive_directory_total_quota_blocks_new_artifact`
+- `test_sql_repository_deletes_only_controlled_unreferenced_statistics_archive`
+- `test_pending_statistics_archive_reservation_blocks_concurrent_cleanup`
 
 ## 6. 上线后 smoke
 
@@ -162,7 +234,7 @@ Set-Location '...\cheng-acceptance-tests'
 & $python tools\run_additional_ministry_system_matrix.py
 ```
 
-实际 fresh 命令、环境、结果和数据库身份见 [run-results.md](run-results.md)。
+系统矩阵环境和结果见 [system-matrix-summary.md](docs/system-matrix-summary.md)；各接口数据库观察位于 [evidence](evidence/)。
 
 ## 8. 回滚
 
@@ -171,5 +243,7 @@ Set-Location '...\cheng-acceptance-tests'
 3. 不缩短已扩展的字符串字段，不破坏性逆转时间字段，不直接删除证据列。
 4. concurrent 索引可按 [ops.md](../../../ops.md) 中的精确 `DROP INDEX CONCURRENTLY` 单独回滚。
 5. 文件唯一约束通常保留；若必须恢复旧约束，先证明没有跨 orderID 复用 fileID。
+6. `sys_vul_password_dict.pwd_dict_id_row` 通常保留；如必须删除，先成对备份并演练恢复 `sys_vulnerability` 与 `sys_vul_password_dict`，否则会丢失配置类漏洞的口令字典行级关联。
+7. 恢复或回滚后重新比较 `v_work_order_detail`、`v_task_sys_vul` 的定义、owner、ACL、reloptions 和 comment，不得降低原视图安全选项或授权边界。
 
 本交付目录不生成 ZIP，由项目负责人按运维渠道手工打包。

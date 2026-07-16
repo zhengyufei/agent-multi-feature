@@ -1,0 +1,12 @@
+{
+ "interface_no": 7,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-101-0663884912211552289",
+  "orgCode": "544975",
+  "ispCode": "CM",
+  "ctxCode": 1,
+  "reqMsgCnt": "{\"orderType\":2,\"orderSubType\":101,\"timeStamp\":\"1752500000\",\"sign\":\"f5bdd2693df8704af120266cb5ded1fe2d57608e44f42af15e24750d997d80f4\",\"vulInfoRange\":\"KHZ1bEtleXMudnVsTmFtZSBsaWtlICclQ1ZFJScp\",\"procTime\":\"20260714000000-20260715000000\",\"tskReqParams\":{\"procMethod\":108,\"seq\":1,\"tskScn\":2,\"rng\":1,\"tskPriority\":1,\"tskInfo\":\"warning task\",\"astUnitNum\":-1,\"transID\":\"2026070500000000001\"},\"timePerd\":{\"unit\":1,\"perd\":1}}"
+ }
+}

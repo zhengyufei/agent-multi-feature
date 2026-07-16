@@ -1,16 +1,16 @@
 # 验收运行报告
 
-- **started**: 20260715_205344
+- **started**: 20260716_143934
 - **suite**: additional-ministry-system-matrix
 - **select**: 
-- **run_id**: 20260715_205328_30304_907717600
-- **isolation**: shared database with run-specific order sequences and ACCEPT-* business identifiers; no broad cleanup is performed
+- **run_id**: 20260716_143922_30576_533976300
+- **isolation**: dedicated local codex_* database with run-specific order sequences and ACCEPT-* business identifiers
 - **env**: local
-- **backend_base_url**: http://127.0.0.1:51304
-- **mock_base_url**: http://127.0.0.1:51305
+- **backend_base_url**: http://127.0.0.1:63659
+- **mock_base_url**: http://127.0.0.1:63661
 - **exitstatus**: 0
 
-**结果：passed 87**
+**结果：passed 88**
 
 | 结果 | 用例 | 耗时(s) | 说明 |
 | --- | --- | ---: | --- |
@@ -24,6 +24,7 @@
 | PASS passed | `tests/blackbox/ministry/test_additional_ministry_contract.py::test_interface_3_4_pairs_cover_work_order_frontend_loop[32-42]` | 0.0 |  |
 | PASS passed | `tests/blackbox/ministry/test_additional_ministry_contract.py::test_interface_3_4_pairs_cover_work_order_frontend_loop[33-43]` | 0.0 |  |
 | PASS passed | `tests/blackbox/ministry/test_additional_ministry_contract.py::test_interface_3_4_pairs_cover_work_order_frontend_loop[34-44]` | 0.0 |  |
+| PASS passed | `tests/blackbox/ministry/test_additional_ministry_contract.py::test_interface_3_4_file_oracle_accepts_only_protocol_service_types` | 0.0 |  |
 | PASS passed | `tests/blackbox/ministry/test_additional_ministry_contract.py::test_interface_4_completion_uses_protocol_all_success_result` | 0.0 |  |
 | PASS passed | `tests/blackbox/ministry/test_additional_ministry_contract.py::test_interface_3_uses_complete_three_group_vulnerability_range[31]` | 0.0 |  |
 | PASS passed | `tests/blackbox/ministry/test_additional_ministry_contract.py::test_interface_3_uses_complete_three_group_vulnerability_range[32]` | 0.0 |  |
@@ -68,35 +69,35 @@
 | PASS passed | `tests/blackbox/ministry/test_additional_ministry_contract.py::test_platform_cleanup_preserves_external_public_key_update_and_reports` | 0.0 |  |
 | PASS passed | `tests/blackbox/ministry/test_additional_ministry_contract.py::test_platform_context_preserves_external_update_during_exception` | 0.0 |  |
 | PASS passed | `tests/blackbox/ministry/test_additional_ministry_contract.py::test_platform_cleanup_treats_externally_removed_row_as_clean` | 0.0 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_additional_ministry_local_schema_is_ready` | 1.3 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_inbound_request_response_database_and_idempotency[3]` | 1.2 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_additional_ministry_local_schema_is_ready` | 1.2 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_inbound_request_response_database_and_idempotency[3]` | 1.1 |  |
 | PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_inbound_request_response_database_and_idempotency[19]` | 2.0 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_inbound_request_response_database_and_idempotency[21]` | 2.7 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_inbound_request_response_database_and_idempotency[22]` | 2.9 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_file_backed_test_data_real_multipart_both_arrival_orders_and_retry[17-False]` | 1.3 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_file_backed_test_data_real_multipart_both_arrival_orders_and_retry[17-True]` | 1.6 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_file_backed_test_data_real_multipart_both_arrival_orders_and_retry[18-False]` | 1.5 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_file_backed_test_data_real_multipart_both_arrival_orders_and_retry[18-True]` | 1.9 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_completed_invalid_business_file_is_replaced_then_automatically_reimported[17]` | 1.9 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_completed_invalid_business_file_is_replaced_then_automatically_reimported[18]` | 1.8 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_test_data_retry_updates_same_database_row[19]` | 28.1 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_test_data_retry_updates_same_database_row[21]` | 28.6 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_test_data_retry_updates_same_database_row[22]` | 28.7 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_inbound_request_response_database_and_idempotency[21]` | 2.5 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_inbound_request_response_database_and_idempotency[22]` | 2.7 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_file_backed_test_data_real_multipart_both_arrival_orders_and_retry[17-False]` | 1.2 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_file_backed_test_data_real_multipart_both_arrival_orders_and_retry[17-True]` | 1.8 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_file_backed_test_data_real_multipart_both_arrival_orders_and_retry[18-False]` | 1.1 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_file_backed_test_data_real_multipart_both_arrival_orders_and_retry[18-True]` | 1.7 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_completed_invalid_business_file_is_replaced_then_automatically_reimported[17]` | 1.4 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_completed_invalid_business_file_is_replaced_then_automatically_reimported[18]` | 1.5 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_test_data_retry_updates_same_database_row[19]` | 27.6 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_test_data_retry_updates_same_database_row[21]` | 28.0 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_test_data_retry_updates_same_database_row[22]` | 28.4 |  |
 | PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_work_order_crud_failed_attempt_report_and_idempotency[31]` | 2.2 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_work_order_crud_failed_attempt_report_and_idempotency[32]` | 1.8 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_work_order_crud_failed_attempt_report_and_idempotency[33]` | 1.8 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_work_order_crud_failed_attempt_report_and_idempotency[34]` | 2.1 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_upload_task_crud_source_file_business_and_database_closure[11-104-product-vul-product-vul]` | 1.9 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_upload_task_crud_source_file_business_and_database_closure[12-105-pwd-dict-pwd-dict]` | 1.6 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_statistics_crud_report_ctx_file_order_and_database_closure[26-0-False]` | 0.9 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_work_order_crud_failed_attempt_report_and_idempotency[32]` | 1.7 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_work_order_crud_failed_attempt_report_and_idempotency[33]` | 1.9 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_work_order_crud_failed_attempt_report_and_idempotency[34]` | 1.8 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_upload_task_crud_source_file_business_and_database_closure[11-104-product-vul-product-vul]` | 1.7 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_upload_task_crud_source_file_business_and_database_closure[12-105-pwd-dict-pwd-dict]` | 1.5 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_statistics_crud_report_ctx_file_order_and_database_closure[26-0-False]` | 0.8 |  |
 | PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_statistics_crud_report_ctx_file_order_and_database_closure[27-0-False]` | 1.3 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_statistics_crud_report_ctx_file_order_and_database_closure[27-1-False]` | 1.3 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_statistics_crud_report_ctx_file_order_and_database_closure[27-2-True]` | 2.4 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_statistics_crud_report_ctx_file_order_and_database_closure[27-5-True]` | 2.8 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_statistics_crud_report_ctx_file_order_and_database_closure[27-6-True]` | 2.6 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_interface_27_prerequisite_and_file_failures_recover_without_duplicate_success_upload[interface11_failure-expected_failed_events0]` | 2.0 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_statistics_crud_report_ctx_file_order_and_database_closure[27-1-False]` | 1.1 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_statistics_crud_report_ctx_file_order_and_database_closure[27-2-True]` | 2.5 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_statistics_crud_report_ctx_file_order_and_database_closure[27-5-True]` | 2.4 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_statistics_crud_report_ctx_file_order_and_database_closure[27-6-True]` | 2.5 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_interface_27_prerequisite_and_file_failures_recover_without_duplicate_success_upload[interface11_failure-expected_failed_events0]` | 1.9 |  |
 | PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_interface_27_prerequisite_and_file_failures_recover_without_duplicate_success_upload[file_failed-expected_failed_events1]` | 2.3 |  |
-| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_outbound_frontend_resources_are_live[/api/work-orders]` | 0.1 |  |
+| PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_outbound_frontend_resources_are_live[/api/work-orders]` | 0.0 |  |
 | PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_outbound_frontend_resources_are_live[/api/tasks?order_sub_type=104]` | 0.1 |  |
 | PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_outbound_frontend_resources_are_live[/api/tasks?order_sub_type=105]` | 0.0 |  |
 | PASS passed | `tests/scenario/ministry/test_additional_ministry_system_matrix.py::test_outbound_frontend_resources_are_live[/api/miit-report/statistics?interface_no=26]` | 0.0 |  |

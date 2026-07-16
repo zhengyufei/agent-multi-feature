@@ -1,0 +1,12 @@
+{
+ "interface_no": 29,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-303-9612568362705241029",
+  "orgCode": "370101",
+  "ispCode": "CM",
+  "ctxCode": 1,
+  "reqMsgCnt": "{\"dataType\":2,\"dataSubType\":303,\"timeStamp\":\"1752500000\",\"sign\":\"16c438f8e41b5dd9e7ee03b242a6b8b8ddc970e4085bb2634d26accc91381573\",\"eventInfoReqParams\":{\"eventID\":\"event-9612568362705241029\",\"eventType\":1001,\"devHash\":\"platform-9612568362705241029\",\"eventSource\":\"platform\",\"eventDescription\":\"certificate expired\",\"eventArgs\":\"protocol event\"}}"
+ }
+}

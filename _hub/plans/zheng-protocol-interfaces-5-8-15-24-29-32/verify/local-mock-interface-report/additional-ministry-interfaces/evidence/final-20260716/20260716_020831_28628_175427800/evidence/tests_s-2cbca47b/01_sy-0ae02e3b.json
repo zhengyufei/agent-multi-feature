@@ -1,0 +1,83 @@
+{
+ "interfaceNo": 3,
+ "caseID": "interface_3_subtype_31",
+ "plaintextBusinessInput": {
+  "orderType": 1,
+  "orderSubType": 31,
+  "timeStamp": "1752500000",
+  "sign": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "procTime": "20260714000000-20260715000000",
+  "timePerd": {
+   "unit": 1,
+   "perd": 1
+  },
+  "vulInfoRange": "KHZ1bEtleXMudnVsSUQgPSAnQUNDRVBULTc1Nzc5NjIzNzIyNjc3OTQyNDUnKSBBTkQgKGFzc2V0SW5mb1JhbmdlLmFzc2V0SUQgPSAnQUNDRVBULUFTU0VULTc1Nzc5NjIzNzIyNjc3OTQyNDUnKSBBTkQgKHZ1bEluZm9TdGF0ID0gOSk=",
+  "vulInfoTktReqParams": {
+   "vptModID": "acceptance-vpt-model",
+   "srcTktRole": 6,
+   "dstTktRole": 6,
+   "dstVulInfoStat": [
+    -1,
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "procMethod": 1020,
+   "tktPriority": 3,
+   "tktVulNum": 1,
+   "tktAstNum": 1,
+   "tktSLA": "30,70",
+   "tktInfo": "additional work order"
+  }
+ },
+ "encryptedEnvelope": {
+  "orderID": "1-31-7577962372267794245",
+  "orgCode": "298569",
+  "ispCode": "CM",
+  "ctxCode": 0,
+  "reqMsgCnt": "cfSouUhXmCahYzHbo/+g5PQDQs72XgazHo5Txgfea5EHuhc7JL9FktjW1u/ZY2uKmtOMcuNSCajj0BIVQ2nl76TpwujF72+mHaYCsEBaDQJbCopHTffJZYHHFjDuVwrxfaBckCs2IVpQK4s74bXcebklQqu2ZzX71mP65CoR7+wnTMH6cS/9FMrJccwIcC2hUP5jhu1J2SHQkxdNrfy1LvP5gAT8N9S2LGZ2pdmG9lHDFJQttqp4B2czP9ndQVmksK1QNKRbJHAEM1CciJ5CwcbIGRirrkPRF3B7nBWiuCxRjclWU8fp3m/IcmUQuv0L787AciiTW37tX89GRklanwbDmM9TkxBwT72modQ8BCZdM7GLuAJEV04WHZIpnkvkhMKUSmGhCkEDHg95KIYtQwbY4h09AHSD5k687xTsdbwVn39NYab7hylZSRHqXw/EkzQDDXy0dGhtScJ1t0WaeNvSTjZo3mWz2eXsmi9MtGTswxfjydQTX96upr9zIKPxnycP3u5l1U/Qr/hRApvWVMY532SDQOPLwP75oO5cm2U5fPn5mb8EAG2NmMe01jsZe3zt6+hViKnWCObkfKfuuRZbPUd4jefkiGmfQNmY0aWFRmMcJkTCwRuA3zJosLBUu6qXgLvwDLHfGXh7lO1IMoFktRmg2jbRap9tOrV8jkOpRYTcM1m80WC+Z8ANVPrcIgK/7oj2Fn7hBABqagi2XuagjZwkWwZCHe2PNIrHQG7KQU4oHpGpQ2rHjnnuk68jPaYaiJNapT6OHT6d+rAN27ykVziK341pKIv7QwL4/D9p8e3bm3Xih2UUu9YFX3Cykh201jyoj3sgyJopIU1uZ+PuFigDjH1szYhwACg="
+ },
+ "headers": {
+  "X-Enc-Key": "[redacted sha256:b0312b6a311c]",
+  "X-Enc-Key-G": "[redacted sha256:dd1e61afe65c]",
+  "X-Enc-Nonce": "[redacted sha256:8d5f8b2a2ed7]",
+  "X-Enc-Auth-Tag": "[redacted sha256:34e43b71084e]"
+ },
+ "response": {
+  "outer": {
+   "orderID": "1-31-7577962372267794245",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "HDy5oNo3xLWlNle1DpsjVQ5krnPJTO1IO/pf8diIgwOKeZlvzknWtC6Y4ASLuHGmVrWl6fkRkF19HaFdWcpfyE8iyQ4ATWxBfsrdPtlPQn4+AOhyYu/i1pX9+xDEdkoGRvVQn9D4ucg2eRsE11EohTa8kWvs2ZitpMvpJ/L8d4EY4XcaNOnUjzgYEDFSX0OpyPtPWwIWYUjge6YZtnJm1IpsUeSAbYa3mn6GXXmWbbsvI2I4omvTXby3q4JHwrwZpLBHKthEUnYqt06ATVdhEnbnikRrS+uuRXd8sTkN6OdeQB+Id+t2wjwxzlB/iM/lVtAiKH6mQQ=="
+  },
+  "inner": {
+   "orderType": 1,
+   "orderSubType": 31,
+   "timeStamp": "1784138964",
+   "sign": "rNRSD9vq06aIScCyM4nS4UmWmKR0QpFM/HEKiMn+h3Xhkt6Oe8XlSi5wPgzsjSz0R+/QogJmqLPraHUC1TsGfr/d+YIEilMz/QKtsP+laihTrYlppeut5OVDQwJwbZPOCOHcUH55PlPVqsF4a4qRZqPVryw/tUDETD0cH3RxouPr"
+  }
+ },
+ "database": {
+  "sql": "select order_id, status from work_order where order_id = '1-31-7577962372267794245'",
+  "rows": [
+   {
+    "id": 17,
+    "order_id": "1-31-7577962372267794245",
+    "request_payload": "{\"timeStamp\":\"1752500000\",\"sign\":\"a7d2c9f6c897299dd7c215bc46288a40dadf26e84673997b7d630a7d0c9a9a69\",\"orderType\":1,\"orderSubType\":31,\"procTime\":\"20260714000000-20260715000000\",\"timePerd\":{\"perd\":1,\"unit\":1},\"vulInfoRange\":\"KHZ1bEtleXMudnVsSUQgPSAnQUNDRVBULTc1Nzc5NjIzNzIyNjc3OTQyNDUnKSBBTkQgKGFzc2V0SW5mb1JhbmdlLmFzc2V0SUQgPSAnQUNDRVBULUFTU0VULTc1Nzc5NjIzNzIyNjc3OTQyNDUnKSBBTkQgKHZ1bEluZm9TdGF0ID0gOSk=\",\"pwDictRange\":null,\"data\":null,\"vulInfoTktReqParams\":{\"srcTktRole\":6,\"dstTktRole\":6,\"dstVulInfoStat\":[-1,1,-1,-1,-1,-1,-1,-1,-1,-1],\"procMethod\":1020,\"tktPriority\":3,\"tktVulNum\":1,\"tktAstNum\":1,\"tktSLA\":\"30,70\",\"vptModID\":\"acceptance-vpt-model\",\"tktInfo\":\"additional work order\"}}"
+   }
+  ]
+ },
+ "postgresIdentity": {
+  "database": "dev_test_vul",
+  "user": "postgres",
+  "host": "127.0.0.1/32",
+  "port": 54321
+ },
+ "fileOrder": []
+}

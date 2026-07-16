@@ -1,0 +1,24 @@
+{
+ "interface_no": 7,
+ "purpose": "预警任务下发",
+ "source_path": "D:\\work\\multi-feature_cheng\\_hub\\docs\\order.txt",
+ "source_line": 1883,
+ "source_timestamp": "2025-12-30 17:26:59",
+ "content_sha256": "9559cec541b9cfb61e2bf0ee36ca98f1a3490adeed4f656c94cc10b7e9bbc334",
+ "headers": {
+  "X-Enc-Key-G": "[redacted sha256:e3b0c44298fc]",
+  "X-Enc-Nonce": "[redacted sha256:52abbe06421a]",
+  "X-Enc-Key": "[redacted sha256:006d38f54e2d]",
+  "X-Enc-Auth-Tag-File": "[redacted sha256:e3b0c44298fc]",
+  "X-Enc-Auth-Tag": "[redacted sha256:6b66a36c8cc7]",
+  "Content-Type": "application/json"
+ },
+ "body": {
+  "fileChunk": null,
+  "orderID": "2-101-2005933222510010368",
+  "ispCode": "cu_zx",
+  "orgCode": "000000",
+  "ctxCode": 5,
+  "reqMsgCnt": "yf4g1RSENAdJV5Je9pZqFk79k881vP7J7sMFfWjSPpL7N9HO7+livYSbkpmveWRfFU3Ju7QaYobVSzqApKUoTQVJLaJmqcqyKx7YN2Sug2rlxhwV0g5ttoDqk0AXrRB69qXFIV9hlzVBDI8YFg8CAnxz0eb3s9OHKicNtZvXvIRIdRyI0IUa5g4Qe6ETrjhmf1Ya0gNDULQBSDqDGuYAO7J/Bo9amim0Nll/YMIAXIldbp8ui/pOx0UoDSoyvO0KmU3GrUcCASL2QtLl+9Zc0DGgw7Xsi3FVmnhdXovF0K5dTki46CfgGgV4Fmgg1RfIc0woF/oAdOJ2rjJ1Rze8c0SETHzV6xFaZ+nuTVke41aEGqHD3twc6cUfR5hukT50XymZXwOvZBEOXBqUlx00UJ8f/FdjYmdrZWg0rfqK/s2WCgYy/Mejq/6IkNTM/9005BATUT0AxuiQsdd5TVw9GkbNVE8lZRK3+l3NbaH/5cXHkXi9vUTG0H48sZpxG3IPjips0O77bMSAxlJbTOVDjm5Qeg9DtWMcuwDRHTQJwLzRi5iatOycHXBmlrgcsRLpd7JqBQTanUAsocastCvZAlE5d4ufvp9zdUh3EbYqul64l8SRhq+l0REtFxdeIgS7BsJfmw8F5C+P4OV2K7l0e964D4G2LKT2miRvRLJvzz1y+iltVVrc1IjYr11HbcpC9e2ASk4mDVj9tBtLELuvKa6xHr4O68wfwOogvFgm2CkDGdG5YepexkZV7CiXF4e4xRKjAmN22QxgagoDUa/i4zMBOS5VDLilBfk="
+ }
+}

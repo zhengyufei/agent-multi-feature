@@ -1,0 +1,24 @@
+{
+ "interface_no": 24,
+ "purpose": "安全设备指令",
+ "source_path": "D:\\work\\multi-feature_cheng\\_hub\\docs\\order.txt",
+ "source_line": 1802,
+ "source_timestamp": "2025-12-30 17:26:50",
+ "content_sha256": "3c79da9b6b04a62c4dc2b9ed2f7ea5e7e23f89b99587f505777e9abb37f5ffe1",
+ "headers": {
+  "X-Enc-Key-G": "[redacted sha256:e3b0c44298fc]",
+  "X-Enc-Nonce": "[redacted sha256:60d7b10fb988]",
+  "X-Enc-Key": "[redacted sha256:34e08aaae570]",
+  "X-Enc-Auth-Tag-File": "[redacted sha256:e3b0c44298fc]",
+  "X-Enc-Auth-Tag": "[redacted sha256:1c054ff8cee8]",
+  "Content-Type": "application/json"
+ },
+ "body": {
+  "fileChunk": null,
+  "orderID": "2-309-2005933138137391104",
+  "ispCode": "cu_zx",
+  "orgCode": "000000",
+  "ctxCode": 5,
+  "reqMsgCnt": "QLdKdDDkFif2WdZl9rJnyQQsP/jaATHZJfosUNhYzjrCGNxZQKNufZgaUPCFes6ABPusKLYJELet46YutBrsMiSkW9sbrLAumTy/QdtsDtexjfyLv1MU8Bs/HGGhsX5aipJZVXbcz58hOi1OyzIbb3+q6tzUHnxAKAPvd7S5hZ9aY3YTNl0z4YssUnXlTCVB8zlSFSlNy8g5zS5Qx8HONafBmh6uXQdh2BO3x2HsLDZeOOOkjr+exwUqbrrpya0LrjbjVEOX83GU/fBDpPuz1ma00NYZ3l3bMuoS4QzosRqQYBe+XOVvlpI/FmXKZoPW92a8t4CMeRdlW9mbMLzR7OQUNl+urg=="
+ }
+}

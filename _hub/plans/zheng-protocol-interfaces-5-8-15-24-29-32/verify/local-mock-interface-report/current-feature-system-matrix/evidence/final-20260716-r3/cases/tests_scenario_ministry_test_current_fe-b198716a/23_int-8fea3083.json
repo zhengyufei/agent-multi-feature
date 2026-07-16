@@ -1,0 +1,12 @@
+{
+ "interface_no": 24,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-309-0663884912211552289",
+  "orgCode": "544975",
+  "ispCode": "CM",
+  "ctxCode": 0,
+  "reqMsgCnt": "{\"dataType\":2,\"dataSubType\":309,\"timeStamp\":\"1752500000\",\"sign\":\"a2efa97f5c477b264254c996f036bfc2df70c01de7e07c9e2e5d16ee6f700d09\",\"registerReqParams\":{\"devHash\":\"device-0663884912211552289\",\"devIp\":\"10.8.100.7\"}}"
+ }
+}

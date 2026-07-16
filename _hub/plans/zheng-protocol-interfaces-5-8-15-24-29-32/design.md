@@ -2,7 +2,9 @@
 
 ## 摘要
 
-本 feature 是一个聚合型协议闭环，不是完整设备管理或完整漏洞管理大重构。设计上分三条工作流推进：接口5/6/7/8 的漏洞工单/预警任务闭环；接口15/24 的策略协商/安全设备指令最小运行能力；接口29/30/31/32 的运行证据链和文件通道关联。所有业务实现必须走 `gate-ministry-entry-contract` 已修好的 `/api/ministry/receive`、`/api/ministry/file`、响应加密和 `ministry_message_audit`。
+本 feature 是一个聚合型协议闭环，不是完整设备管理或完整漏洞管理大重构。原范围包括接口5/6/7/8、15/24、29/30/31/32；本次在同一条部侧协议主线上追加接口3/4、11/12、17/18/19/21/22、26/27。所有业务实现必须走 `gate-ministry-entry-contract` 已修好的 `/api/ministry/receive`、`/api/ministry/file`、响应加密和 `ministry_message_audit`。
+
+追加范围分为两条业务链：接口3/4完成系统漏洞工单下发、页面处置和结果回传；接口11/12完成产品漏洞与口令字典文件上报。接口17/18/19/21/22完成 `dataSubType=307` 五类测试数据交互；接口26/27完成态势和系统漏洞统计快照上报。每条链均同时提供部侧 mock、验收测试、前端资源接口和本地 PostgreSQL 系统证据。
 
 ## 规则 / 流程
 
@@ -75,16 +77,17 @@
 
 | Service | 变更 | 备注 |
 |---|---|---|
-| `vul` | 补 unified entry 合同、路由、字段校验、最小业务落库、响应结构、审计幂等、文件32/33关联 | 不写完整页面/完整设备管理 |
-| `cheng-mock-suite` | 增加接口5/6/7/8/15/24/29/30/31/32 fixtures、runner cases、contract/observe 结果记录 | 覆盖 send_to_backend 和必要 receive_from_backend |
+| `vul` | 补 unified entry 合同、路由、字段校验、业务落库、前端资源闭环、审计幂等、统计快照和文件通道关联 | 不写完整设备管理 |
+| `cheng-mock-suite` | 覆盖原接口及追加接口3/4、11/12、17/18/19/21/22、26/27的 fixtures、runner cases 和 evidence | 覆盖 send_to_backend 和必要 receive_from_backend |
 | `cheng-acceptance-tests` | 增加郑宇飞协议接口 suite，默认 collect，依赖后端/DB 的用例显式标记 | 不阻塞默认骨架 |
 
 ## 决策
 
-- D1：本 feature 不包含 `dataSubType=307 / tstType=1..6`。
+- D1：追加需求纳入 `dataSubType=307` 的 `tstType=1/2/3/5/6`；`tstType=4`（原接口20）不在本次追加清单内。
 - D2：接口24 只做协议指令最小闭环，不做完整设备管理产品模块。
 - D3：29-32 同时保留 inbound contract 验证和 outbound mock evidence，避免方向争议。
 - D4：优先合同测试和 mock evidence，再做业务实现。
+- D5：接口17/18为部侧下发文件导入，接口19/21/22为部侧查询后生成冻结制品并通过共享文件通道上报；接口26/27使用事务快照、租约和 fencing token 防止并发重复上报。
 
 必要时把后续新增决策记录到 `decisions/`。
 

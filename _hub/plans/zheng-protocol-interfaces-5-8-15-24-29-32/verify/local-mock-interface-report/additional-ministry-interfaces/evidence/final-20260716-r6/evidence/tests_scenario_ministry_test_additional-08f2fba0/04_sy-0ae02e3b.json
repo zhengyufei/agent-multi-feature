@@ -1,0 +1,132 @@
+{
+ "interfaceNo": 17,
+ "caseID": "interface_17",
+ "plaintextBusinessInput": {
+  "dataType": 2,
+  "dataSubType": 307,
+  "timeStamp": "1752500000",
+  "sign": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tstReqParams": {
+   "logType": 1020,
+   "orderIDLst": "2-104-6026894064868435078",
+   "tstType": 1
+  },
+  "data": {
+   "numFiles": 1,
+   "numTgzs": 1,
+   "fileInfoLst": [
+    {
+     "name": "test-data-1.json",
+     "dataType": "json",
+     "objectID": "2-307-6026894064868435078",
+     "svcType": 9,
+     "reserved": ""
+    }
+   ]
+  }
+ },
+ "encryptedEnvelope": {
+  "orderID": "2-307-6026894064868435078",
+  "orgCode": "890827",
+  "ispCode": "CM",
+  "ctxCode": 0,
+  "reqMsgCnt": "vKHbcPIY+a6ZON3I+MBhdxfK+DUi6bmI0bGptT1KuS3UrHSklW0VOONpFQV9Ym5/cGMaMCH97aTZhcFMRmBaXhNmYKGa26DqSp1fNgXPvBcQj/j6S/fl7KBWMxZqoNNyfWvFvWrG3/ekx/mPiJ1r2669u/0hVfLhNcudksyG/TN4fOhVdAOlbx68lSdvunNIOa5tlfsL8ZPLYmYdyYW2oUkx2v9tMT0Snu/7jO8nZvIjm5piNQvrH7dfzH49+B5Pw8L1ldTHuy1NRSOK1BQnFHtycVTFMqCaABaUdeMfmOpbnU8Wqv1u1l+cjdxaXDZceA+hqwIj6o1QshTLOm3E7GulNSvspn+xxDC3mrOUIdzKPbSYHWWR5TUXQQnfYwPbRWZ89UrahpqBV9JuLyuY7mouxabKFcgmzV2gVb+NwXVdtYoON7zlqS10/nSvC+37eDArnEa/OQqbWjXklIDw718jj6C5JgDhHXMUgyEsmy6e7lfv20CaKv0="
+ },
+ "headers": {
+  "X-Enc-Key": "[redacted sha256:2e20a7132924]",
+  "X-Enc-Key-G": "[redacted sha256:cc953d485420]",
+  "X-Enc-Nonce": "[redacted sha256:d8724703ee4d]",
+  "X-Enc-Auth-Tag": "[redacted sha256:0cd47fbc5787]"
+ },
+ "response": {
+  "outer": {
+   "orderID": "2-307-6026894064868435078",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "NW1qvSPbilTOJEcAUvrXJjTgWbRXG99fmmxOBS8dggopYkVB0T4OqocmrcD5YRe04LmRMw2qdOO3fWEgV9Q4vF0gMFh3AVtiobRDFWgna4gvJUr1A6Wa60krau25khKnf56kDesd+xx/6FrMag1RRkdO6hg4rJpGsLf4QOrD+r0+ioyu0lrp/Xul8kFgZRnx12Xp0WXxJ6C4TB90kaZMnnEzebd2Z2rjutpDdoHbAw2KHUW7QzqPG9JGn/OeaDosKDPh9vjZaioGJ2nswdoQD25gp/zQ9HK+3HH9on0fMG7KVqwHtqhD8ogZmAKIatd33GPVzBT2bYsEJF6jDQuJZz5TUDqRdeomly6Ew0geAoCSr5iVT87WG65Mj6hf9YAfsus="
+  },
+  "inner": {
+   "dataType": 2,
+   "dataSubType": 307,
+   "timeStamp": "20260716063953",
+   "sign": "P+O9mIOjv5uJLR5RWo+eUM/ON0hjRgsD+xQCq3Eqg9BBignchrh1wM0e/uTDUzIZhRc5AxI7wYZ6JPKA3RX3V3y6vdCpmyYhmllUjOQsiHihggWQ/RpHGI/i1B34dPHT/pb3CScUlNGg9FAmG4rb4fcBBH6hlfYnmVRIopd3h7g8SA==",
+   "tstResParams": {
+    "tstProcRslt": 0
+   }
+  }
+ },
+ "database": {
+  "sql": "select order_id, tst_type, status, file_data, data_content, result_data from test_data_interaction where order_id = '2-307-6026894064868435078' and tst_type = 1",
+  "rows": [
+   {
+    "id": 79,
+    "order_id": "2-307-6026894064868435078",
+    "request_payload": {
+     "data": {
+      "numTgzs": 1,
+      "numFiles": 1,
+      "fileInfoLst": [
+       {
+        "name": "test-data-1.json",
+        "svcType": 9,
+        "dataType": "json",
+        "objectID": "2-307-6026894064868435078",
+        "reserved": ""
+       }
+      ]
+     },
+     "sign": "daa70b3c01dbddb1938ba5320de2ef9bc9ba52f6000788d6b38f30c93c3c5c8c",
+     "dataType": 2,
+     "timeStamp": "1752500000",
+     "dataSubType": 307,
+     "tstReqParams": {
+      "logType": 1020,
+      "tstType": 1,
+      "orderIDLst": "2-104-6026894064868435078"
+     },
+     "importEvidence": {
+      "recordCount": 1,
+      "sourceFiles": [
+       {
+        "fileID": "ba13c04e70bacbeefd79501fed6d0ab7",
+        "fileName": "test-data-1.json",
+        "fileSize": 720,
+        "recordCount": 1,
+        "normalizedFileName": "test-data-1.json"
+       }
+      ]
+     }
+    },
+    "response_payload": {
+     "numTgzs": 1,
+     "numFiles": 1,
+     "fileInfoLst": [
+      {
+       "name": "test-data-1.json",
+       "svcType": 9,
+       "dataType": "json",
+       "objectID": "2-307-6026894064868435078",
+       "reserved": ""
+      }
+     ]
+    },
+    "status": 1,
+    "attempt_count": 1,
+    "last_error": null,
+    "result_data": {
+     "imported": true
+    }
+   }
+  ]
+ },
+ "postgresIdentity": {
+  "database": "codex_zheng_system_test",
+  "user": "postgres",
+  "host": "127.0.0.1/32",
+  "port": 54321
+ },
+ "fileOrder": [
+  "upload_file:9",
+  "business_ack"
+ ]
+}

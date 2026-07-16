@@ -1,0 +1,119 @@
+{
+ "response": {
+  "outer": {
+   "orderID": "2-307-0857616519454999301",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "/ruwc64jFokErfvNUN9C8BEsX384Z/5Jt0QE8lwJUqhpaCWlVLluVV+VESGqPeDLjNYxqztCMod0qCrPtRs1XxknOctgNJUFLqjS04tPQUfO2iA5y2lj7/iAjbk601bHm3samBQyMBTOFajZuzUI4Kz2AVG0M5MNSsMRmHKT9zWCF4z9EoU6u4EAUfrC/ndbya0GswTPJF8gOjy//VqYma9P4ysOe/0LdkHvqFJnKAAEqt/k0YJL/DDDlq0OCNNUhlIQF/oHo3wX1wvmkZOT15PXPfYa+/pgyaRAIUEe+A9QfJ8L8U7OSsKD0TiE7e2tNtYNgoBAICj48OqCUF2cEh24nwM7TagQm1ORRjC09B+9gp9LdG46dbxLP2X35pcuHlIhJI1B5586QG62rUspGnwvHVXhhkGSsWP4NJwwqKJfjWSk/CZaF7AtEk6hSBQaF3vrpjXr5TvKKmYgftOIW4pgFKzmnEbg/bwyG1LYKauBQIQ1NqhhbkYpxC59IFQE6FP8p9LZI9EP/4gN4ZHo0vegss3KGRfC7eHCFFASbYbX4n7Fd5OnL2+vkJgE5eDCt3IFTO2LFA/RV4Czk54tRWTZqu4J1FldyBXpFlISQ3v5ChLrwEeyjT2z3JOF0EnhnwY/5iLy5UapzSbmJ7b4PykdZrykAfSDDz6hLC3X4QFZpFO8v+I10Jr0Nn+3vTbUNXnLAc1F6c1iqqAa54+LaPimzGIjgcQDQw=="
+  },
+  "inner": {
+   "dataType": 2,
+   "dataSubType": 307,
+   "timeStamp": "20260715213542",
+   "sign": "TTOQSdmeqmXuL1dq4+Cd1oPH6PlMqSzkm4cYSkcPhGQKk/6uFWBApOFily7MSWZFEgC5xfqlNdtu1i2mkus4QyQFGytlK96C6KPGXc6BhC08MP+8R8mGv3U20JryxSrLg9QWJna8l8qUcKl7drwq9EVT/RlSPJ5PXnfMWlVJvU6pJw==",
+   "tstResParams": {
+    "tstProcRslt": 0
+   },
+   "data": {
+    "numFiles": 1,
+    "numTgzs": 1,
+    "fileInfoLst": [
+     {
+      "fileID": "521e9621a5e84422a191a7a30f05971b",
+      "name": "2-307-0857616519454999301_系统漏洞数据集合.json",
+      "dataType": "json",
+      "objectID": "2-307-0857616519454999301",
+      "svcType": 12,
+      "reserved": ""
+     }
+    ]
+   }
+  }
+ },
+ "db": {
+  "id": 2,
+  "order_id": "2-307-0857616519454999301",
+  "request_payload": {
+   "data": {
+    "numTgzs": 1,
+    "numFiles": 1,
+    "fileInfoLst": [
+     {
+      "name": "2-307-0857616519454999301_系统漏洞数据集合.json",
+      "fileID": "521e9621a5e84422a191a7a30f05971b",
+      "svcType": 12,
+      "dataType": "json",
+      "objectID": "2-307-0857616519454999301",
+      "reserved": ""
+     }
+    ]
+   },
+   "sign": "47494216506d369459ed8df82445aa7cd7302290ac60bd92cd3ff4bf2a4200b7",
+   "dataType": 2,
+   "procTime": "20260714000000-20260715000000",
+   "timeStamp": "1752500000",
+   "dataSubType": 307,
+   "tstReqParams": {
+    "opCode": 1,
+    "logType": 1020,
+    "tstType": 5,
+    "orderIDLst": "2-104-0857616519454999301"
+   },
+   "vulInfoRange": "dnVsSW5mb0lEID0gJ2FjY2VwdGFuY2UtMDg1NzYxNjUxOTQ1NDk5OTMwMSc="
+  },
+  "response_payload": {
+   "numTgzs": 1,
+   "numFiles": 1,
+   "fileInfoLst": [
+    {
+     "name": "2-307-0857616519454999301_系统漏洞数据集合.json",
+     "fileID": "521e9621a5e84422a191a7a30f05971b",
+     "svcType": 12,
+     "dataType": "json",
+     "objectID": "2-307-0857616519454999301",
+     "reserved": ""
+    }
+   ]
+  },
+  "status": 3,
+  "attempt_count": 1,
+  "last_error": null,
+  "result_data": {
+   "exportStages": {
+    "521e9621a5e84422a191a7a30f05971b": {
+     "stage": 1,
+     "fileID": "521e9621a5e84422a191a7a30f05971b",
+     "status": "sending",
+     "members": [
+      {
+       "fileID": "521e9621a5e84422a191a7a30f05971b",
+       "svcType": 12,
+       "fileName": "2-307-0857616519454999301_系统漏洞数据集合.json",
+       "objectID": "2-307-0857616519454999301",
+       "payloadPath": "2/521e9621a5e84422a191a7a30f05971b/attempt-9224d9ac612b-672092882842453ba8dd7bb6b592cf8b/member-001.payload",
+       "payloadSize": 1023,
+       "recordCount": 1,
+       "payloadSha256": "3794500b8218fa62e53c2b91085f934cbd46c8666c970b22c41c23d7028a5c31"
+      }
+     ],
+     "svcType": 12,
+     "fileName": "2-307-0857616519454999301_系统漏洞数据集合.json",
+     "frozenAt": "2026-07-16T05:35:42.175208",
+     "objectID": "2-307-0857616519454999301",
+     "updatedAt": "2026-07-16T05:35:42.182422",
+     "payloadPath": "2/521e9621a5e84422a191a7a30f05971b/attempt-9224d9ac612b-672092882842453ba8dd7bb6b592cf8b/member-001.payload",
+     "payloadSize": 1023,
+     "recordCount": 1,
+     "payloadSha256": "8fb0bca29006b8a516ecdfc69b9a61db5b4d5180c485f8968f1546e049d70e2a",
+     "uploadStartedAt": "2026-07-16T05:35:42.180430"
+    }
+   }
+  }
+ },
+ "barrier": {
+  "armed": true,
+  "entered": 1,
+  "released": false,
+  "timeoutSeconds": 60.0
+ }
+}
