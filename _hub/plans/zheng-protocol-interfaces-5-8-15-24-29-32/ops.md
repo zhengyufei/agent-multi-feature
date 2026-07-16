@@ -357,3 +357,19 @@ report receipts. Treat field DDL rollback as a restore/migration operation: stop
 back up affected columns, deploy application code that no longer reads them, and only
 then issue separately reviewed column drops. The legacy `file_payload` column remains
 for historical rows but production list/detail/report paths do not load or write it.
+
+## Interface 32 Historical Record Precheck
+
+升级前检查历史 `report_file_record`。新上传文件名最长255字符；所有历史记录在上报前也会按当前接口32规则校验，非法记录返回422并标记 `invalid_local_state`，不会发送网络请求。
+
+```sql
+SELECT id, file_name, svc_type, data_type, object_id, reserved
+FROM report_file_record
+WHERE char_length(file_name) > 255
+   OR (svc_type IN (1, 3, 4, 5, 6, 8, 9, 11, 12, 13)
+       AND NULLIF(btrim(object_id), '') IS NULL)
+   OR (svc_type <> -1 AND NULLIF(btrim(reserved), '') IS NOT NULL)
+ORDER BY id;
+```
+
+上线前由业务人员补齐或作废命中记录，不直接批量猜测 `object_id`、`data_type` 或 `reserved`。

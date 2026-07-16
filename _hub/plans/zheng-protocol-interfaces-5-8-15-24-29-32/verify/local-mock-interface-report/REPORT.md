@@ -1,33 +1,37 @@
 # 本地接口模拟测试报告
 
 - Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
-- 验证日期: 2026-07-09
+- 验证日期: 2026-07-16（基础模拟矩阵保留；最终系统证据已刷新）
 - 验证性质: 本地 mock / contract / fixture 自证，不等同生产部委联调。
-- 当前 feature 交付接口: 5/6、7/8、15、24、29、30、31、32。
-- 重构影响回归接口: 16、17-22、23、25、26、27、28、33，以及 unknown subtype 399。
+- 当前 feature 完整交付接口: 3-8、11-12、15、17-19、21-22、24、26-32。
+- 仅重构影响回归接口: 16、20、23、25、28、33；unknown subtype 399 为负向路由用例。
 - 打包说明: 本目录已包含引用文档副本，见 [前后端联调文档](FRONTEND_INTEGRATION_GUIDE.md)、[运维接口说明](OPS_INTERFACE_GUIDE.md)、[本地 Python 测试环境](docs/local-python-env.md)、[Apifox 历史回放线](historical-apifox-replay/README.md)、[第三条线测试验收报告](historical-order-log-replay/ACCEPTANCE_REPORT.md)、[当前协议全接口系统矩阵](current-feature-system-matrix/README.md)、[协议解析文档](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) 和 [acceptance summary](docs/acceptance-summary-20260709_003256.md)。
 
 ## 简说
 
 | 接口 | 范围 | 等级 | mock case | 预期 statusCode | 实测 | 证据 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 3 | delivery | L4 closed loop | [追加接口系统矩阵](additional-ministry-interfaces/REPORT.md) | 0 | passed | [90项系统证据](additional-ministry-interfaces/run-results.md) |
+| 4 | delivery | L4 closed loop | [追加接口系统矩阵](additional-ministry-interfaces/REPORT.md) | 0 | passed | [90项系统证据](additional-ministry-interfaces/run-results.md) |
 | 5 | delivery | L4 closed loop | [prod_vul_workorder_5_request](#case-prod_vul_workorder_5_request) | 0 | passed | [output](responses/prod_vul_workorder_5_request.json) |
 | 6 | delivery | L4 closed loop | [prod_vul_workorder_6_callback](#case-prod_vul_workorder_6_callback) | 0 | passed | [output](responses/prod_vul_workorder_6_callback.json) |
 | 7 | delivery | L4 closed loop | [warning_task_7_request](#case-warning_task_7_request) | 0 | passed | [output](responses/warning_task_7_request.json) |
 | 8 | delivery | L4 closed loop | [warning_task_8_callback](#case-warning_task_8_callback) | 0 | passed | [output](responses/warning_task_8_callback.json) |
+| 11 | delivery | L4 closed loop | [追加接口系统矩阵](additional-ministry-interfaces/REPORT.md) | 0 | passed | [90项系统证据](additional-ministry-interfaces/run-results.md) |
+| 12 | delivery | L4 closed loop | [追加接口系统矩阵](additional-ministry-interfaces/REPORT.md) | 0 | passed | [90项系统证据](additional-ministry-interfaces/run-results.md) |
 | 15 | delivery | L3 business evidence | [policy_302](#case-policy_302) | 0 | passed | [output](responses/policy_302.json) |
 | 16 | refactor-regression | L2 ACK | [policy_302_interface_16](#case-policy_302_interface_16) | 0 | passed | [output](responses/policy_302_interface_16.json) |
-| 17 | refactor-regression | L2 ACK | [test_data_307_tst_type_1](#case-test_data_307_tst_type_1) | 0 | passed | [output](responses/test_data_307_tst_type_1.json) |
-| 18 | refactor-regression | L2 ACK | [test_data_307_tst_type_2](#case-test_data_307_tst_type_2) | 0 | passed | [output](responses/test_data_307_tst_type_2.json) |
-| 19 | refactor-regression | L2 ACK | [test_data_307_tst_type_3](#case-test_data_307_tst_type_3) | 0 | passed | [output](responses/test_data_307_tst_type_3.json) |
+| 17 | delivery | L4 closed loop | [test_data_307_tst_type_1](#case-test_data_307_tst_type_1) | 0 | passed | [90项系统证据](additional-ministry-interfaces/run-results.md) |
+| 18 | delivery | L4 closed loop | [test_data_307_tst_type_2](#case-test_data_307_tst_type_2) | 0 | passed | [90项系统证据](additional-ministry-interfaces/run-results.md) |
+| 19 | delivery | L4 closed loop | [test_data_307_tst_type_3](#case-test_data_307_tst_type_3) | 0 | passed | [90项系统证据](additional-ministry-interfaces/run-results.md) |
 | 20 | refactor-regression | L2 ACK | [test_data_307_tst_type_4](#case-test_data_307_tst_type_4) | 0 | passed | [output](responses/test_data_307_tst_type_4.json) |
-| 21 | refactor-regression | L2 ACK | [test_data_307_tst_type_5](#case-test_data_307_tst_type_5) | 0 | passed | [output](responses/test_data_307_tst_type_5.json) |
-| 22 | refactor-regression | L2 ACK | [test_data_307_tst_type_6](#case-test_data_307_tst_type_6) | 0 | passed | [output](responses/test_data_307_tst_type_6.json) |
+| 21 | delivery | L4 closed loop | [test_data_307_tst_type_5](#case-test_data_307_tst_type_5) | 0 | passed | [90项系统证据](additional-ministry-interfaces/run-results.md) |
+| 22 | delivery | L4 closed loop | [test_data_307_tst_type_6](#case-test_data_307_tst_type_6) | 0 | passed | [90项系统证据](additional-ministry-interfaces/run-results.md) |
 | 23 | refactor-regression | L2 ACK | [device_register_308](#case-device_register_308) | 0 | passed | [output](responses/device_register_308.json) |
 | 24 | delivery | L3 business evidence | [device_cmd_309](#case-device_cmd_309) | 0 | passed | [output](responses/device_cmd_309.json) |
 | 25 | refactor-regression | L2 ACK | [command_stat_201](#case-command_stat_201) | 0 | passed | [output](responses/command_stat_201.json) |
-| 26 | refactor-regression | L2 ACK | [tas_stat_202](#case-tas_stat_202) | 0 | passed | [output](responses/tas_stat_202.json) |
-| 27 | refactor-regression | L2 ACK | [sys_vul_stat_203](#case-sys_vul_stat_203) | 0 | passed | [output](responses/sys_vul_stat_203.json) |
+| 26 | delivery | L4 closed loop | [tas_stat_202](#case-tas_stat_202) | 0 | passed | [90项系统证据](additional-ministry-interfaces/run-results.md) |
+| 27 | delivery | L4 closed loop | [sys_vul_stat_203](#case-sys_vul_stat_203) | 0 | passed | [90项系统证据](additional-ministry-interfaces/run-results.md) |
 | 28 | refactor-regression | L2 ACK | [platform_register_301](#case-platform_register_301) | 0 | passed | [output](responses/platform_register_301.json) |
 | 29 | delivery | L3 business evidence | [platform_event_303](#case-platform_event_303) | 0 | passed | [output](responses/platform_event_303.json) |
 | 30 | delivery | L3 business evidence | [platform_status_304](#case-platform_status_304) | 0 | passed | [output](responses/platform_status_304.json) |
@@ -38,11 +42,13 @@
 
 ### 测试结论
 
-- mock-suite: `57 passed in 19.60s`。
-- acceptance-tests: `62 passed, 4 skipped in 0.27s`；跳过项均为显式 live integration 或 PG 环境用例。
-- vul/backend focused tests: `260 passed, 2 warnings in 3.60s`。
+- mock-suite 最终全量: `373 passed in 34.97s`。
+- acceptance-tests 最终全量: `345 passed, 49 skipped in 14.27s`；显式 live integration / PG 项由 managed runner 覆盖。
+- vul/backend 最终全量: `1811 passed, 14 skipped, 29 warnings in 479.14s`。
 - historical-apifox-replay: 独立 pytest 测试线 `5 passed in 0.06s`，标准库 runner 同步通过；不并入当前 feature 接口矩阵。
-- current-feature-system-matrix: 2026-07-12 fresh 运行 `4 passed`，场景内覆盖 10 个目标接口，结果 10/10；详见[评估报告](current-feature-system-matrix/ACCEPTANCE_REPORT.md)。
+- current-feature-system-matrix: 2026-07-17 fresh 运行 `22 passed in 18.15s`，覆盖原10个目标接口，结果10/10；详见[评估报告](current-feature-system-matrix/ACCEPTANCE_REPORT.md)。
+- 追加接口系统矩阵: 2026-07-17 fresh 运行 `90 passed in 283.16s`；详见[追加接口报告](additional-ministry-interfaces/REPORT.md)。
+- 历史日志系统重放: `7 passed` 解析 + `14 passed` 真实系统；详见[历史运行结果](historical-order-log-replay/run-results.md)。
 - 本报告中的 success 用例均由本地 fixture / contract tests 验证到 `statusCode=0`；unknown subtype 399 验证到 `statusCode=1`。
 
 ## 详细解释

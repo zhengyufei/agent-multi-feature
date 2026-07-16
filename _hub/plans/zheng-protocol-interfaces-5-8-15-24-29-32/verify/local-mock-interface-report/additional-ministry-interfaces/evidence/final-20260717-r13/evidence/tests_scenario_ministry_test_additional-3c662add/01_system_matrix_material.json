@@ -1,0 +1,150 @@
+{
+ "interfaceNo": 12,
+ "caseID": "interface_12",
+ "plaintextBusinessInput": {
+  "data": {
+   "fileInfoLst": [
+    {
+     "dataType": "json",
+     "name": "password_dictionary_0733078089353007104.json",
+     "objectID": "2-105-0733078089353007104",
+     "reserved": "",
+     "svcType": 8
+    }
+   ],
+   "numFiles": 1,
+   "numTgzs": 1
+  },
+  "orderSubType": 105,
+  "orderType": 2,
+  "sign": "780c4e8e5ac0fa038b630adb2973a002fd807b47f24a28f50011cc968543d002",
+  "timeStamp": "1784238639",
+  "tskReqParams": {
+   "rng": 1,
+   "seq": 1,
+   "transID": "2-105-0733078089353007104",
+   "tskInfo": "acceptance interface 12",
+   "tskPriority": 1,
+   "tskScn": 0
+  }
+ },
+ "encryptedEnvelope": {
+  "orderID": "2-105-0733078089353007104",
+  "ispCode": "CM",
+  "orgCode": "182686",
+  "ctxCode": 0,
+  "reqMsgCnt": "tJdK1X76DcdEKLlU3MPmt5ZtmUH8oCMTjPnHXS0+oelGlxQoptkP+O/TGwT1vxpfK+TbOQIx+tTpAOkHjbD62TylJwV826OJsTYf2l3n55CRCdU0Ta+fz0+cF2zkZdaRNToqhM/kESXn1MtSYmQ4xDjjpRH8MD8XgdKJx/6Vym46+4kSNH71rBU9sY1g5fL7bMv+Gu7mCL9WliEUuzJO49t4m+GDlPTrikR94wqeHGX2L7EpnO6qQwrHZcot3UxidNdUuI9ryHue5GbZvJHnDmt2dixMO24CMFgUrzNYvNUgFeooGJipCZShGS1nxJENaOCeGLfz+V2+gV2LMzEgbZH+YHJcpDaEK/s9kzfOQHTvJIDB2F90gtD28xNUTF47cTQW0e3D40r8j0WOb1OLRttBGf834xuIReBmi++uWG1qa3ou8tUGUSpvApnKNYSpaiuGPxRvaLpNsISIsR+UHAQ+BbNegJ7boglHThmNX9gnq73ftQglmeFixYoh6DIdlBCDj+ueUWSjlrIb+E3HukKPmEZUiBLEV0EbMYoxpk/Q0ZprZc57IyoEQZdSuTyLDis53TJN3kkPNBHhqsQpEVDXvufE6/UW"
+ },
+ "headers": {
+  "Accept": "*/*",
+  "Accept-Encoding": "gzip, deflate",
+  "Authorization": "[redacted sha256:c2b04163528e]",
+  "Connection": "keep-alive",
+  "Content-Length": "708",
+  "Content-Type": "application/json",
+  "Host": "127.0.0.1:55557",
+  "User-Agent": "python-httpx/0.28.1",
+  "X-Enc-Auth-Tag": "[redacted sha256:128fb344a114]",
+  "X-Enc-Key": "[redacted sha256:591a38bc51b1]",
+  "X-Enc-Key-G": "[redacted sha256:577635f21e04]",
+  "X-Enc-Nonce": "[redacted sha256:f88785950360]"
+ },
+ "response": {
+  "api": {
+   "code": 200,
+   "msg": "任务回传成功",
+   "data": {
+    "orderID": "2-105-0733078089353007104",
+    "statusCode": 0,
+    "dictCount": 1,
+    "response": {
+     "orderID": "2-105-0733078089353007104",
+     "statusCode": 0,
+     "statusText": "success.",
+     "rspMsgCnt": "{\"orderType\":2,\"orderSubType\":105,\"timeStamp\":\"1784238639\",\"sign\":\"FfVbHgChNUrJJLsz1yxrqKIurcgUYKRN/i404lbwWvNvQaSXuwyASV/1snjCX2/6LnM/NbsxznbfGevmNr8zh8oJuua0f4vocso+302o6QxpAHSFiILqCIMz080mbNAKf+KMg23aPIrirI3d/YyOxQq9FM4h5q8KmH2yDYN5Kg6kvw==\",\"tskRspParams\":{\"tskProcIndication\":100,\"logNum\":-1,\"prcVulNum\":-1,\"prcPwNum\":-1,\"toPrcAstNum\":1,\"prcAstNum\":1,\"exRsnLst\":[-1,-1,-1,-1,-1,-1,-1,-1],\"exRsnNumLst\":[-1,-1,-1,-1,-1,-1,-1,-1]}}",
+     "file_names": null,
+     "oss_result": null
+    },
+    "transportOutcome": "success",
+    "task_id": 200,
+    "status": "2",
+    "report_time": "2026-07-17T05:50:40.163519"
+   }
+  },
+  "ministry": {
+   "body": {
+    "orderID": "2-105-0733078089353007104",
+    "rspMsgCnt": "6juptI9nYFOGhIGK2CUU7iMfEzp8kYmS1aDx4xVOzFViCYZcAanbBq7VaS3xxXRmdEEMVD5/Ve2istxVW4WRzhkQJ1BpxFP+wy2QDWe7W7Im25fd3ToDADxxL9uCpk6RY84vbyqokwVxlfJxwCpSAjXK/MHfeGVY/CXJbPHxBG3XUoAdYzY10tjm89lQOy3AFq5+/gCf0JPXE6Mq7d60rF5qz4eNshTDlJeGF1IMDnzRq1FMBTf095X64mYD1N0YZAcXgXzTVoopvpYvCUYsoyNEH1c1jBW/URfBNTBELS3jdXpi/L9ID+TgXJOW2xipNroXXedOYnprniriPkz4rvNrUQR4rIgAfluJ2lMGRWYkLe0EZpOsrHuow0xh9vaZaMUNjgJTKIlAln1IaWAKT0erBxnhkLPfAd1tkOCuNrMQg5F8/7K5KnLKjQz8N/NEOoNaAJywc5FMlnq27K6BvByuUwC7384gH8QUwqvNlhV0PLb4VNYzPzVFs8z6mtehGZqsoEqWyx4v71AossWrLg2JK5LFs4wzTu54ARM2UqfTVu6nZAfF7FdmOv5fVc0ANzo=",
+    "statusCode": 0,
+    "statusText": "success."
+   },
+   "headers": {
+    "Content-Type": "application/json; charset=utf-8",
+    "X-Enc-Auth-Tag": "[redacted sha256:c1ee37f17c45]",
+    "X-Enc-Key": "[redacted sha256:3c20b4d25522]",
+    "X-Enc-Key-G": "[redacted sha256:a846293a0415]",
+    "X-Enc-Nonce": "[redacted sha256:6fe63cfba536]"
+   },
+   "status": 200
+  }
+ },
+ "database": {
+  "sql": "select id,order_id,status,status_code,request_payload,response_payload from task where id=200",
+  "rows": [
+   {
+    "id": 200,
+    "order_id": "2-105-0733078089353007104",
+    "status": "2",
+    "status_code": 0,
+    "request_payload": {
+     "timeStamp": "1784238639",
+     "sign": "780c4e8e5ac0fa038b630adb2973a002fd807b47f24a28f50011cc968543d002",
+     "orderType": 2,
+     "orderSubType": 105,
+     "data": {
+      "numFiles": 1,
+      "numTgzs": 1,
+      "fileInfoLst": [
+       {
+        "name": "password_dictionary_0733078089353007104.json",
+        "dataType": "json",
+        "objectID": "2-105-0733078089353007104",
+        "svcType": 8,
+        "reserved": ""
+       }
+      ]
+     },
+     "tskReqParams": {
+      "tskPriority": 1,
+      "transID": "2-105-0733078089353007104",
+      "rng": 1,
+      "seq": 1,
+      "tskScn": 0,
+      "tskInfo": "acceptance interface 12"
+     }
+    },
+    "response_payload": {
+     "orderID": "2-105-0733078089353007104",
+     "statusCode": 0,
+     "statusText": "success.",
+     "rspMsgCnt": "{\"orderType\":2,\"orderSubType\":105,\"timeStamp\":\"1784238639\",\"sign\":\"FfVbHgChNUrJJLsz1yxrqKIurcgUYKRN/i404lbwWvNvQaSXuwyASV/1snjCX2/6LnM/NbsxznbfGevmNr8zh8oJuua0f4vocso+302o6QxpAHSFiILqCIMz080mbNAKf+KMg23aPIrirI3d/YyOxQq9FM4h5q8KmH2yDYN5Kg6kvw==\",\"tskRspParams\":{\"tskProcIndication\":100,\"logNum\":-1,\"prcVulNum\":-1,\"prcPwNum\":-1,\"toPrcAstNum\":1,\"prcAstNum\":1,\"exRsnLst\":[-1,-1,-1,-1,-1,-1,-1,-1],\"exRsnNumLst\":[-1,-1,-1,-1,-1,-1,-1,-1]}}",
+     "file_names": null,
+     "oss_result": null
+    }
+   }
+  ]
+ },
+ "postgresIdentity": {
+  "database": "codex_zheng_system_test",
+  "user": "postgres",
+  "host": "127.0.0.1/32",
+  "port": 54321
+ },
+ "fileOrder": [
+  "prerequisite_failed",
+  "file_failed",
+  "file_recovered",
+  "business_failed",
+  "business_retried"
+ ]
+}

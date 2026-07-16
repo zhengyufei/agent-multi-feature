@@ -1,0 +1,49 @@
+[
+ {
+  "order_id": "2-101-2005933222510010368",
+  "route_type": 2,
+  "route_sub_type": 101,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "vulInfoRange": "KHZ1bEtleXMudnVsSUQgPSAnTVZNLTIwMTktMTY5NjE0NTU2MDc3MzQ2ODE2MCcgb3IgdnVsS2V5cy52dWxOYW1lIGxpa2UgJyVsaW51eCUnKSBhbmQgKGFzc2V0SW5mb1JhbmdlLnN0YXRlICE9MykgYW5kICh2dWxJbmZvU3RhdCA9IC0xKQ==",
+   "orderSubType": 101,
+   "procTime": "20251230172523-20251231172523",
+   "tskReqParams": {
+    "astUnitNum": -1,
+    "seq": 1,
+    "tskScn": 2,
+    "procMethod": 1080,
+    "rng": 1,
+    "tskInfo": "联调测试专用",
+    "tskPriority": 1,
+    "transID": "Mw5I/DhpTyeq1aKD8uwtNQ"
+   },
+   "orderType": 2,
+   "sign": "11349f8909478c4063ef3239d7d45fb69fe976f02fdb6b5617a6bb6e0cdec907",
+   "timePerd": {
+    "unit": 1,
+    "perd": 2
+   },
+   "timeStamp": "1767086723"
+  },
+  "response_body": {
+   "orderID": "2-101-2005933222510010368",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "IBOUjZD6gtoYn6re15xBYUI1KgNqQeBWjDT8MsFlnBKfB09OV05/pLApCKcQwojlN6lA19aUFvye/BIETi/K3tSvb8s4/h8mMoxSWRelLNxYkFCZUQcynuJgdQr4VEe+tN+1xbrr2/lS6se1hB6L8D8304rpJlmvnqWxtcpw0u0EyYMIsOn09cI5itoKsivRaGIogszH7N/G9COSqHqelWUjeUK2VzC88AbP5FyDgFi+48hXRkwlQfsL9XFH/8Hwui+C7lXmwu4jGTVJga8QZU2Wwy378pVI+DV7CpkWhqR/Xui+0/KwD2ZcSwEnKNAckdXl2xdCHvJKsbKwpYP71t7p6Vwla8azwniHkg7AlJj3CNWuPEc=",
+   "innerAck": {
+    "orderType": 2,
+    "orderSubType": 101,
+    "timeStamp": "20260716185812",
+    "sign": "ybelvZ6+J19iUedGK0KxB13AclIuNjteJFfFa41N55ZQNIWXqlzcm02QQUqbt/IcIwM0XSBfQuqZLLnszu7sI0wFsXqv/JKDb2I2KSuYW/Qbh6lMVAsS63+NOAeod9c87EjkxxtD/Ur22Bin5k5xHsQ7S6k5JrCdOv5clwzFKEo9Ig==",
+    "ackMsg": "accepted"
+   },
+   "responseHeaders": {
+    "content-length": "465",
+    "content-type": "application/json"
+   }
+  }
+ }
+]

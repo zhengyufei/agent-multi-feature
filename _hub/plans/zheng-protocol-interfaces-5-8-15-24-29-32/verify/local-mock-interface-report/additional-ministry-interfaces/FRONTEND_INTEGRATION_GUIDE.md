@@ -245,10 +245,10 @@ Body 字段均可选，但页面保存时至少发送一个实际变更字段；
 | `src_tkt_procer` | string，最长 255 | 否 | 接口 4 上报前必需 |
 | `src_tkt_procer_dept` | string，最长 255 | 否 | 接口 4 上报前必需 |
 | `trans_id` | string，最长 255 | 否 | 事务标识 |
-| `prc_vul_num` / `to_prc_ast_num` / `prc_ast_num` | integer >= 0 | 否 | 处置计数 |
-| `ex_rsn_lst` / `ex_rsn_num_lst` | integer[8] | 否 | 原因码及数量固定槽位 |
+| `prc_vul_num` / `to_prc_ast_num` / `prc_ast_num` | integer `0..9999` | 否 | 接口4四位处置计数 |
+| `ex_rsn_lst` / `ex_rsn_num_lst` | integer[8] | 否 | 原因码及数量固定槽位；数量槽只能为 `-1` 或 `0..9999` |
 | `eng_lst` | object | 否 | 扫描器列表 |
-| `log_num` | integer >= 0 | 否 | 日志数 |
+| `log_num` | integer `0..9999` | 否 | 接口4四位日志数 |
 | `handle_result` | integer enum | 否；接口 4 上报前必需 | `0`=全部失败，`1`=全部成功，`2`=部分成功 |
 | `order_desc` | string，最长 2048 | 否 | 结果说明 |
 | `product_vul_ids` | integer[] | 否 | 产品漏洞工单关联替换 |

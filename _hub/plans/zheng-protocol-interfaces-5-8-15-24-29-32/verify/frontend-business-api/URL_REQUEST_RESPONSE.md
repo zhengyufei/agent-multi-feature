@@ -1,7 +1,7 @@
-# 接口5/6、7/8、15、24、29-32前后端业务 API 交付件（第一轮）
+# 接口5/6、7/8、15、24、29-32前后端业务 API 交付件
 
-- 后端分支：`codex/20260709/zheng-protocol-interfaces-test-report`
-- 基线：本地 `master@391e516`
+- 后端交付分支：`codex/20260713/zheng-ministry-interfaces-3-4-11-12-17-19-21-22-26-27`
+- 历史分析基线：本地 `master@391e516`；当前可复跑版本由 [EVIDENCE](../EVIDENCE.md) 的 run ID 固定
 - 前端基础地址：`${VITE_APP_BASE_API}`，下列 URL 均包含后端 `/api` 前缀
 - 鉴权：页面登录后携带 `Authorization: Bearer <token>`
 - 边界：前端不调用 `/api/ministry/receive`、协议兼容直连接口或部侧 `UPSTREAM_*` URL
@@ -215,13 +215,14 @@ Authorization: Bearer <token>
 | Body | `src_tkt_procer_dept` | 否 | `string/null` | 处置部门 |
 | Body | `handle_result` | 否 | `integer/null`，范围 `0..2` | 处置结果 |
 | Body | `order_desc` | 否 | `string/null`，最大2048 | 工单说明 |
-| Body | `dst_vul_stat` | 否 | `integer[]/null` | 产品漏洞目标状态 |
-| Body | `suc_vul_num` | 否 | `integer[]/null` | 达到目标状态的漏洞数 |
+| Body | `prc_vul_num` | 否；接口6上报前必填 | `integer/null`，范围 `0..9999` | 已处置产品漏洞数量 |
+| Body | `dst_vul_stat` | 否；接口6上报前必填 | `integer[11]/null` | 固定对应状态码 `0..10` 的11个槽位；目标状态槽填该状态码，未使用槽填 `-1` |
+| Body | `suc_vul_num` | 否；接口6上报前必填 | `integer[11]/null` | 每槽 `-1..9999`；与 `dst_vul_stat` 同序，目标状态槽填成功数量，未使用槽填 `-1` |
 | Body | `attack_interaction_count` | 否 | `integer/null`，范围 `1..10` | 攻击交互次数 |
 | Body | `exploit_original_payload` | 否 | `string/null` | 漏洞利用原始消息 |
 | Body | `exploit_response_payload` | 否 | `string/null` | 漏洞利用返回消息 |
 | Body | `exp_custom_keywords` | 否 | `string/null`，最大4096 | EXP可变关键字 |
-| Body | `product_vul_ids` | 否 | `integer[]/null` | 关联产品漏洞数据库主键；传入时整体替换关联 |
+| Body | `product_vul_ids` | 否 | `integer[]/null`，最多99个唯一ID | 关联产品漏洞数据库主键；传入时整体替换关联 |
 
 所有 Body 字段均可选，但至少应提交一个实际需要修改的字段。
 
@@ -238,8 +239,9 @@ Content-Type: application/json
   "src_tkt_procer_dept": "Security",
   "handle_result": 0,
   "order_desc": "本地验证完成",
-  "dst_vul_stat": [1],
-  "suc_vul_num": [1],
+  "prc_vul_num": 1,
+  "dst_vul_stat": [-1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1],
+  "suc_vul_num": [-1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1],
   "attack_interaction_count": 1,
   "exploit_original_payload": "request payload",
   "exploit_response_payload": "response payload",
@@ -264,8 +266,9 @@ Content-Type: application/json
     "src_tkt_procer_dept": "Security",
     "handle_result": 0,
     "order_desc": "本地验证完成",
-    "dst_vul_stat": [1],
-    "suc_vul_num": [1],
+    "prc_vul_num": 1,
+    "dst_vul_stat": [-1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1],
+    "suc_vul_num": [-1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1],
     "attack_interaction_count": 1,
     "exploit_original_payload": "request payload",
     "exploit_response_payload": "response payload",
@@ -277,6 +280,8 @@ Content-Type: application/json
   }
 }
 ```
+
+上述11个槽位顺序固定为产品漏洞状态码 `0,1,2,3,4,5,6,7,8,9,10`。接口6还会校验目标状态必须与接口5原始 `dstVulStat` 一致，并校验目标槽成功数量不大于 `prc_vul_num`；因此不能缩短数组、重排槽位或用空数组代替。
 
 <a id="api-work-orders-report"></a>
 ### 2.4 `POST /api/work-orders/{work_order_id}/report`
@@ -1292,8 +1297,20 @@ Authorization: Bearer <token>
       "report_time": "2026-07-11T19:35:00",
       "file_id": 9001,
       "file_name": "result.json",
-      "reserved": "result",
-      "order_id": "2-306-2026071100000000001",
+      "data_type": "json",
+      "reserved": "",
+      "order_id": "0-0-2026071100000000001",
+      "business_order_id": "2-306-2026071100000000001",
+      "protocol_file_id": "67abfa3ee4754a7ca331e4a65ef43d90",
+      "report_status": "completed",
+      "report_attempt_count": 1,
+      "report_request_digest": "5d863c2c3e75f468c082f9dc14f622a425f81c203c72df756e4d55003e990d01",
+      "last_error": null,
+      "file_response_payload": {"outcome":"success","stage":"file"},
+      "metadata_response_payload": {"outcome":"success","stage":"metadata"},
+      "report_lease_token": null,
+      "report_lease_until": null,
+      "update_time": "2026-07-11T19:35:00",
       "create_time": "2026-07-11T19:00:00"
     }],
     "total": 1,
@@ -1314,7 +1331,15 @@ Authorization: Bearer <token>
 | Header | `Content-Type` | 是 | `multipart/form-data` | 由浏览器自动附带 boundary |
 | Form | `svc_type` | 是 | `integer` | 文件业务类型 `FileType` |
 | Form | `file` | 是 | `binary` | 要上传的文件 |
-| Form | `reserved` | 否 | `string/null` | 扩展字段；协议上报值建议不超过8字符 |
+| Form | `reserved` | 条件必填 | `string/null` | `svc_type=-1` 时必填；其他类型必须为空，最长8字符 |
+| Form | `data_type` | 否 | `json/xml/txt/file` | 省略时按扩展名推导；填写时必须匹配扩展名 |
+| Form | `object_id` | 条件必填 | `string/null` | 类型1、3、4、5、6、8、9、11、12、13必填；类型2、7、10可省略；`reserved=bsxx`时必须为`2-306-19位序列` |
+
+单文件默认上限为 **100 MiB**，由后端配置 `MINISTRY_FILE_MAX_EXTRACTED_ENTRY_BYTES` 控制。超过上限时在 OSS 和业务表写入前返回 HTTP 413：
+
+```json
+{"detail":"file exceeds the configured single-file limit"}
+```
 
 **Request**
 
@@ -1323,8 +1348,9 @@ POST /api/miit-report/device-management/report-files/upload
 Authorization: Bearer <token>
 Content-Type: multipart/form-data; boundary=<browser-generated>
 
-svc_type=1
-reserved=result
+svc_type=-1
+reserved=custom
+data_type=json
 file=@result.json;type=application/json
 ```
 
@@ -1336,7 +1362,8 @@ file=@result.json;type=application/json
   "msg": "文件上传成功",
   "data": {
     "id": 18,
-    "svc_type": 1,
+    "svc_type": -1,
+    "data_type": "json",
     "object_id": null,
     "uploader": "Tester",
     "uploader_id": "42",
@@ -1346,8 +1373,19 @@ file=@result.json;type=application/json
     "report_time": null,
     "file_id": 9001,
     "file_name": "result.json",
-    "reserved": "result",
+    "reserved": "custom",
     "order_id": null,
+    "business_order_id": null,
+    "protocol_file_id": null,
+    "report_status": "pending",
+    "report_attempt_count": 0,
+    "report_request_digest": null,
+    "last_error": null,
+    "file_response_payload": null,
+    "metadata_response_payload": null,
+    "report_lease_token": null,
+    "report_lease_until": null,
+    "update_time": "2026-07-11T19:00:00",
     "create_time": "2026-07-11T19:00:00"
   }
 }
@@ -1378,11 +1416,13 @@ Authorization: Bearer <token>
 {"code":200,"msg":"文件删除成功","data":null}
 ```
 
-**已上报文件 Response**
+**删除冲突 Response 409**
 
 ```json
-{"code":400,"msg":"文件已经上报","data":null}
+{"detail":"文件已经上报"}
 ```
+
+`file_uploaded`、`file_uncertain`、`metadata_uncertain`、有效上报租约等仍需保留或对账的状态同样返回 HTTP 409，响应结构为 FastAPI `detail`，不得按 HTTP 200 或业务 `code` 处理。
 
 <a id="api-report-files-report"></a>
 ### 9.4 `POST /api/miit-report/device-management/report-files/{report_file_id}/report`
@@ -1409,19 +1449,18 @@ Authorization: Bearer <token>
 {"code":200,"msg":"文件上报成功","data":null}
 ```
 
-后端执行顺序：生成同一个 `file_id`，先发送接口32的 `dataSubType=306` 文件元数据，再压缩、加密并发送文件分片；两步均成功后才保存 `order_id/report_time`。
+后端执行顺序：生成同一个 `file_id`，先压缩、加密并发送文件分片；文件阶段成功后发送接口32的 `dataSubType=306` 文件元数据；两步均成功后才保存 `order_id/report_time`。
 
-**元数据上报失败 Response**
+**上报阶段失败响应**
 
-```json
-{"code":500,"msg":"文件元数据上报失败","data":null}
-```
+| HTTP | 响应结构 | 含义 | 前端处理 |
+| --- | --- | --- | --- |
+| `202` | `{"code":202,"msg":"...","data":null}` | 文件或元数据请求结果不确定 | 禁止直接重试，先执行对账 |
+| `409` | `{"detail":"..."}` | 正在上报、租约冲突或要求对账 | 刷新状态后按提示处理 |
+| `422` | 上游明确拒绝为 `{"code":422,"msg":"...","data":null}`；本地协议校验为 `{"detail":"..."}` | 上游明确拒绝或本地历史记录不符合当前协议 | 同时按 HTTP 状态和响应字段解析，修正数据后再提交 |
+| `503` | `{"code":503,"msg":"...","data":null}` | 请求确定未发送或发送前失败 | 可按页面提示重试 |
 
-**文件分片上报失败 Response**
-
-```json
-{"code":500,"msg":"文件上报失败","data":null}
-```
+列表和上传响应中的 `report_status`、`report_attempt_count`、`last_error`、`file_response_payload`、`metadata_response_payload`、`report_lease_token`、`report_lease_until` 均为真实响应字段。前端应使用这些字段展示上报阶段、控制重试/删除按钮并进入对账流程，不得只依赖 `order_id/report_time`。
 
 ## 10. 前端处理约定
 
@@ -1431,14 +1470,17 @@ Authorization: Bearer <token>
 4. 保存动作成功不等于部侧上报成功；只有 `/report` 或 `is_report=1` 成功，才显示“已上报”。
 5. 接口29的新增事件接口、接口15策略保存接口和接口30状态上报接口在一次请求中同时执行保存与上报，应直接展示后端 `msg`。
 
-## 11. 本轮验证状态
+## 11. 验证状态
 
-已执行第一轮聚焦验证：
+最终本地验证：
 
 ```text
-tests/test_frontend_ministry_business_api.py       4 passed
-tests/test_zheng_protocol_business_minimum.py    162 passed
-合计                                            166 passed
+Backend full                         1811 passed, 14 skipped
+Mock full                             373 passed
+Acceptance default                    345 passed, 49 skipped
+Added-interface managed system         90 passed
+Original-interface managed system      22 passed
+Historical parse/system              7/14 passed
 ```
 
-本轮还未启动完整 PostgreSQL API 集成、mock suite、acceptance suite 和多轮 review loop；待本交付件确认后进入下一阶段。
+精确命令、run ID、数据库隔离方式和原始证据见 [EVIDENCE](../EVIDENCE.md)。这些是本地自证，不等同于生产部署或工信部联合调试。

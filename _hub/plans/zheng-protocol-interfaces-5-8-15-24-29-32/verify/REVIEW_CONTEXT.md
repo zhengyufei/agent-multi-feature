@@ -179,3 +179,173 @@
 - Backend 最近全量：`1686 passed, 14 skipped, 2 failed`；两项失败已确认并修正为旧配置测试夹具使用不存在文件，相关聚焦 `3 passed`。Round 36 后必须重跑最终全量。
 - Mock：`362 passed in 43.67s`。
 - Acceptance：`316 passed, 49 skipped in 3.68s`。
+
+## Round 36 修复与裁定事实
+
+- 接口6统一入口和 `/api/prodVulOrder/response` 兼容入口均使用
+  `ProductVulVerifyWorkOrderReplyRequest`；角色、处置人、部门、`prcVulNum`、固定11槽、
+  `tktResult` 不再被旧宽松模型静默丢弃。服务修改工单前必须校验接口5原始目标状态，
+  校验失败返回参数错误且不完成工单。
+- 产品工单目标状态恢复与结果一致性已集中到
+  `integrations/ministry_conn/protocol/work_orders.py`，页面上报和部侧回调共用同一协议语义。
+- `OutboundLeaseLostError` 区分初始续租失败和操作开始后的心跳丢失：前者为
+  `failed/sent=false/retryable=true`，后者为
+  `uncertain/sent=true/retryable=false`，必须人工对账后才能再次上报。
+- 归档创建、文件哈希、分片复制、SM4文件加密、OSS流复制和POC快照已移到工作线程；
+  心跳在文件准备和网络阶段都能获得事件循环调度。
+- 短租约真实PG测试使用500ms租约、50ms心跳并阻塞文件阶段700ms；断言至少3次续租、
+  第二会话仍为busy。100ms小于Windows本地PG阶段提交抖动，不作为稳定验收阈值。
+- 去年接口24历史样本缺少当前协议必填 `reqAct`，历史系统线应预期
+  `statusCode=6 / missing registerReqParams.reqAct`；不得修改生产代码兼容该样本。
+- Backend正式 feature 全量为 `tests/`。遗留 `app/tests` 使用另一套session级数据库夹具，
+  不与 `tests/` 合并到同一pytest进程；本feature触及的OSS app用例单独使用专用DB验证。
+- 本地测试Redis为 `127.0.0.1:6379`。统一脚本必须覆盖远端 `.env.dev` Redis地址，
+  同时保留导入校验用例依赖的本地缓存，不得指向不可用端口。
+
+## Round 36 修复后验证基线
+
+- Backend正式全量：`1317 passed, 14 skipped, 5 warnings in 141.86s`。
+- Mock全量：`362 passed in 32.37s`。
+- Acceptance默认全量：`316 passed, 49 skipped in 9.38s`；显式PG/integration门由managed runner覆盖。
+- 当前feature系统矩阵：`22 passed in 14.70s`，run
+  `round37-final-current-20260716/20260716_215406_20252_332168800`。
+- 追加接口系统矩阵：`90 passed in 251.47s`，run
+  `round37-final-additional-20260716/20260716_215549_2616_034151000`。
+- 历史解析：`7 passed in 2.57s`；历史系统重放：`14 passed in 17.00s`，run
+  `round37-final-historical-system-20260716/20260716_220154_5496_091863000`。
+- 本轮触及的OSS app测试、缓存导入测试和短租约PG测试均已独立通过；新增/修改Python文件
+  Ruff通过，三仓 `git diff --check` 通过。
+
+## Round 37 修复与裁定事实
+
+- 接口5/6兼容直连入口与统一入口现在共享严格协议语义。`product_work_order_route_validation_error`
+  要求外层 `orderID`、内层 `orderType/orderSubType` 完全一致，并限定请求11/12、回传21/22；
+  错配在任何查询或写入前返回参数错误。
+- 接口6唯一公共模型为 `ProductVulVerifyWorkOrderReplyRequest`。路由、角色、数量、结果码、
+  固定槽和 `vulNum` 拒绝数字字符串与布尔值；兼容直连解析失败也返回加密参数错误ACK，
+  不再抛通用500。旧宽松 `ProdVulWorkOrderResponse/VulTktRspParams` 已删除并停止导出。
+- 公共出站心跳和测试数据worker在父任务取消时都取消并等待业务/心跳子任务；心跳失租为主异常，
+  业务清理异常只追加到 `cleanupError`，不会把 `uncertain/sent=true/retryable=false` 覆盖成可重试失败。
+- `client2._run_file_thread` 在传播取消前等待 tar/hash/copy/SM4 文件线程结束，避免Windows仍持有文件时清理；
+  接口27网关层归档摘要也进入工作线程。
+- 接口4及公共归档发送器按 Unicode NFC + casefold 比较归档成员名，拒绝跨平台等价的重复名称。
+- 流式OSS上传先写同目录 `.part`，完成后原子替换；复制或元数据失败会清理临时/最终文件。
+  `_save_file_info` 在commit前flush取得ID，不再在commit后refresh制造“已提交但返回失败”的歧义。
+- `proposal.md`、`tasks.md`、`contract.md` 已与 feature.yaml 对齐完整接口范围；接口6 contract列出全部必填字段和严格类型。
+
+## Round 37 修复后最终运行基线
+
+- Backend正式全量：`1340 passed, 14 skipped, 5 warnings in 144.95s`。
+- Mock全量：`362 passed in 33.98s`。
+- Acceptance默认全量：`325 passed, 49 skipped in 10.13s`。
+- 当前feature系统矩阵：`22 passed in 10.99s`，run
+  `round38-final-current-20260716/20260716_230054_34528_925460400`。
+- 追加接口系统矩阵：`90 passed in 221.09s`，run
+  `round38-final-additional-20260716/20260716_230307_29280_498724700`。
+- 历史解析：`7 passed in 2.18s`，run `parse_20260716_230054_9316`；历史系统重放：
+  `14 passed in 9.54s`，run `20260716_230916_26256_829347300`。
+- 相关模块扩大回归：`836 passed, 6 skipped`；OSS遗留会话用例在独立
+  `codex_zheng_app_oss_test` 数据库中 `1 passed`。Python Ruff（既有E501除外）、三仓feature-base
+  `git diff --check`、交付Markdown本地链接检查均通过。
+## Round 38/39 durable facts
+
+- 租约心跳异常优先级：只要心跳确认失租，`OutboundLeaseLostError` 为主异常，业务清理错误仅写 `cleanupError`。
+- OSS 稳定 key 不得覆盖不同内容；同内容重试复用既有元数据。清理只删除当前 attempt 明确拥有的最终文件。
+- 公共文件上报在 OSS 元数据返回 `None` 时属于发送前失败，禁止进入加密和网络分片。
+- 接口32文件准备、文件发送和 metadata 发送均使用公共租约心跳；状态释放必须用显式 token CAS，不能依赖 Core UPDATE 后 ORM history 自动识别。
+- 接口6 `srcTktProcer/srcTktProcerDept` 必填且不得为空白；`tktInfo` 仍为可选。
+- 可移植归档名统一拒绝控制字符、`<>:"/\\|?*`、尾随点/空格和 Windows 保留设备名。
+- 文件工作线程在传播取消前必须等待线程结束；线程可能生成临时路径时，取消路径必须接收结果并清理。
+- 固定历史时钟的 CAS/失租测试可关闭公共 heartbeat，以隔离其原本验证的赢家持久化语义；真实 heartbeat 由独立测试和 managed system matrix 覆盖。
+- PowerShell 外层超时可能遗留 pytest 子进程。重跑前按完整 feature 命令行核对并仅清理本 feature 遗留进程，避免专用 PG 锁造成假挂起。
+- Round39 修复后基线：相关 Backend `873 passed, 6 skipped`；接口32 app/PG `60 passed`；Mock 定向 `5 passed`；Acceptance 契约 `99 passed, 1 skipped`。
+
+## Round 40 durable facts
+
+- OSS 同 key 写入采用硬链接原子发布；PostgreSQL 元数据保存按 `file_key` 稳定哈希获取 transaction advisory lock。同内容重试复用元数据，不同内容拒绝覆盖。
+- 失败或取消路径删除最终文件前必须确认当前 key 没有已提交元数据；元数据查询失败时保留文件，避免删除并发请求的有效证据。
+- 接口32页面上传使用有界 `SpooledTemporaryFile` 和分块读取；单文件超限返回 413；文件名使用协议模块统一规则。
+- 工单操作人和部门若提供则必须为非空白字符串；生产、Mock、Acceptance 对接口6保持一致。
+- 前端业务 API 已新增 7 个：工单列表/详情/保存/上报 4 个，任务上报 1 个，平台日志列表/批量上报 2 个。旧文档中“URL 缺失”结论已作废。
+- Round 40 P3：逐行 JSON 编码事件循环占用、Windows 上标保留名和注册表文档不阻塞 P0-P2 收敛；无新证据不得反复升级。
+- Round 40 聚焦验证：OSS `4 passed`、上传 API `36 passed`、工单 `231 passed`、Mock `6 passed`、Acceptance `110 passed, 1 integration skipped`、Ruff 通过。
+
+## Round 41 durable facts
+
+- OSS 清理与元数据保存必须使用同一个 `file_key` advisory transaction lock。清理先拿锁、删除后，后续保存会因实体缺失失败；保存先拿锁、提交后，后续清理会看到元数据并保留实体。
+- 元数据存在但实体缺失属于损坏状态，历史表无内容摘要，禁止自动绑定新内容；并发正常完成场景必须重新检查实体并按字节内容复用。
+- 接口32 OSS key 不得嵌入用户原文件名，使用日期目录加 UUID；原文件名仅作为元数据，最长255字符。
+- 接口32 OSS 成功但 `ReportFileRecord` 未持久化时执行补偿删除；若提交结果无法确认则优先保留，不误删可能已关联的文件。
+- 接口32上报顺序为文件分片成功后发送306元数据，不得在交付文档写成元数据先行。
+- App 测试夹具可能复用单连接，不能用于真正并发数据库断言。真实并发用例必须从 `CHENG_TEST_LOCAL_PG_DSN` 创建独立 engine/pool；这属于测试隔离要求，不是生产连接限制。
+- Backend 全量必须明确传 `app/tests` 和 `tests`，不能传 `.`，否则会把二进制 `test_sk.txt` 当 doctest 收集。
+- Round41 最终证据：Backend `1765 passed, 14 skipped`；Mock `371 passed`；Acceptance `343 passed, 49 skipped`；追加系统 `90 passed`（run `20260717_025223_13628_740739100`）；原接口系统 `22 passed`（run `20260717_025654_3248_075627000`）；历史 parse/system `7/14 passed`。
+- 最新交付证据目录为 additional/current `final-20260717-r9`、historical `parse-final-20260717-r6`/`final-20260717-r6`；`EVIDENCE.md` 状态为 `ROUND_42_REVIEW_PENDING`。
+
+## Round 42 durable facts
+
+- 接口32上报前必须对所有 `svcType` 的本地/历史 `ReportFileRecord` 执行统一协议校验；不能只校验 `svcType=99`。非法记录返回422、状态为 `invalid_local_state`，不得调用部侧网络。
+- OSS删除使用同 key PostgreSQL advisory transaction lock；实体先原子移动到隔离路径，元数据提交失败或任务取消时恢复，提交成功后才删除隔离文件。工作线程操作必须等待结束后再传播取消。
+- 接口32单文件上限为100 MiB，超限返回413；原文件名最长255字符，OSS key不嵌入原文件名。
+- 事件门闩类并发测试必须使用有界等待。Round42旧夹具的 `.txt` 文件遗漏 `data_type="txt"`，表现为首请求422后等待事件；这属于测试数据未同步，不是生产死锁。
+- 强杀超时pytest可能留下子进程和 PostgreSQL idle transaction；重跑前检查精确pytest进程，并使用新建独立 `codex_*` 数据库。不要把这种环境锁污染判为生产缺陷。
+- Round42最终证据：Backend `1771 passed, 14 skipped`；Mock `371 passed`；Acceptance `343 passed, 49 skipped`；追加/原接口系统 `90/22 passed`；历史解析/系统 `7/14 passed`。
+- 最新交付证据目录为 additional/current `final-20260717-r10`、historical `parse-final-20260717-r7`/`final-20260717-r7`；`EVIDENCE.md` 状态为 `ROUND_43_REVIEW_PENDING`。
+
+## Round 43 durable facts
+
+- `PlatformRole.super_admin=0` 是合法协议值。接口6反向映射角色时不得使用真值回退；仅当数据库值为 `None` 时才使用 `PlatformRole.security_audit_admin` 兼容默认值。
+- 接口6页面保存/上报要求 `prc_vul_num`，并要求 `dst_vul_stat`/`suc_vul_num` 各为状态码0..10对应的固定11槽数组；未使用槽填 `-1`，目标槽必须与接口5原始目标状态一致。
+- 测试数据worker同时出现业务异常和真实 `LeaseLostError` 时，失租必须作为主异常；业务异常保存在失租 evidence 的 `cleanupError`。`run_once` 捕获失租后不得调用 `_mark_failed` 或 `_release_retryable`。
+- 接口32删除冲突和本地协议校验使用 FastAPI `{"detail":"..."}`；上游拒绝等业务响应使用 `DataResponse`。前端必须按HTTP状态和实际响应结构共同判断，并读取完整上报状态/回执/租约字段。
+- Round43最终证据：Backend `1772 passed, 14 skipped`；Mock `371 passed`；Acceptance `343 passed, 49 skipped`；追加/原接口系统 `90/22 passed`；历史解析/系统仍为 `7/14 passed`。
+- 最新交付证据目录为 additional/current `final-20260717-r11`、historical `parse-final-20260717-r7`/`final-20260717-r7`；`EVIDENCE.md` 状态为 `ROUND_44_REVIEW_PENDING`。
+
+## Round 44 durable facts
+
+- 接口6保存边界与出站协议一致：`prc_vul_num <= 9999`，最多99个唯一 `product_vul_ids`。历史越界记录在页面上报时返回结构化HTTP 422，不得成为500。
+- 接口32上传在 `db.flush()` 后提交；session为 `expire_on_commit=False`，提交成功后直接序列化内存对象，不执行可能把已提交成功响应成失败的 `refresh()`。
+- heartbeat先失租和双方同时结束两个分支都必须把非取消型业务清理异常附加到 `LeaseLostError.evidence.cleanupError`；失租日志必须包含exception evidence，数据库终态仍不得写入。
+- 顶层交付范围为 `3-8、11-12、15、17-19、21-22、24、26-32`；16/20/23/25/28/33只是共享入口重构回归，399为负向用例。
+- Round44最终证据：Backend `1778 passed, 14 skipped`；Mock `371 passed`；Acceptance `343 passed, 49 skipped`；追加/原接口系统 `90/22 passed`；历史解析/系统 `7/14 passed`。
+- 最新交付证据目录为 additional/current `final-20260717-r12`、historical `parse-final-20260717-r7`/`final-20260717-r7`；`EVIDENCE.md` 状态为 `ROUND_45_REVIEW_PENDING`。
+
+## Round 45 durable facts
+
+- 接口4所有四位计数字段允许 `-1` 占位或 `0..9999`；页面保存、协议模型和固定槽验证必须一致拒绝10000。
+- 接口32对账的CAS更新使用 `synchronize_session=False` 时，提交后必须同步已加载 identity-map 对象；在 `expire_on_commit=False` 会话中直接 `db.get()` 不会自动刷新，不能返回旧的 `report_status`/`report_time`。
+- 接口32CAS后的四类响应均有回归断言：文件成功、元数据成功、文件拒绝、元数据拒绝。
+- 真实PG短租约并发夹具在全量负载下不得短于测试自身等待窗口；测试租约2秒，心跳50毫秒，生产租约仍为15分钟。
+- Round45最终证据：Backend `1788 passed, 14 skipped`；Mock `371 passed`；Acceptance `343 passed, 49 skipped`；追加/原接口系统 `90/22 passed`；历史解析/系统仍为 `7/14 passed`。
+- 最新交付证据目录为 additional/current `final-20260717-r13`、historical `parse-final-20260717-r7`/`final-20260717-r7`；`EVIDENCE.md` 状态为 `ROUND_46_REVIEW_PENDING`。
+
+## Round 46 durable facts
+
+- 接口4页面与协议模型对协议整数、枚举和整数列表执行strict pre-validation：拒绝bool、数字字符串和浮点数；合法整数和IntEnum保持可用。
+- 工单、任务和接口32的对账CAS提交后统一用 `set_committed_value()` 同步identity map。普通 `setattr()` 会留下dirty对象，并可能在FastAPI依赖退出的二次commit绕过CAS。
+- 接口8与接口11/12共用 `_run_network_stage()`，业务发送期间持续续租；不能再退回直接调用 `upload()`。
+- PG单飞测试的核心不变量是文件/业务网络各一次；并发调用者可以收到active lease busy，也可以在赢家完成后收到幂等成功。
+- Mock `file_failed` 的route arm只消费一次，但文件传输失败终态会保留到显式reset。接口22三成员导出叠加1/2/4/8秒退避，Acceptance等待最终失败状态使用60秒；生产worker不因测试改动。
+- Round46最终证据：Backend `1811 passed, 14 skipped`；Mock `371 passed`；Acceptance `343 passed, 49 skipped`；追加/原接口系统 `90/22 passed`；历史解析/系统仍为 `7/14 passed`。
+- 最新交付证据目录为 additional/current `final-20260717-r14`、historical `parse-final-20260717-r7`/`final-20260717-r7`；`EVIDENCE.md` 状态为 `ROUND_47_REVIEW_PENDING`。
+
+## Round 47 durable facts
+
+- 接口6 `sucVulNum` 固定11槽，每槽只能为 `-1..9999`。生产、Mock、Acceptance Oracle和前端文档必须保持同一边界；9999接受，10000拒绝。
+- Round47只修改Mock、Acceptance与文档，未修改生产后端；因此Backend与追加接口系统证据沿用Round46 fresh结果。
+- Round47最终证据：Backend `1811 passed, 14 skipped`；Mock `373 passed`；Acceptance `345 passed, 49 skipped`；追加/原接口系统 `90/22 passed`；历史解析/系统仍为 `7/14 passed`。
+- 最新交付证据目录为 additional `final-20260717-r14`、current `final-20260717-r15`、historical `parse-final-20260717-r7`/`final-20260717-r7`；`EVIDENCE.md` 状态为 `ROUND_48_REVIEW_PENDING`。
+
+## Round 48 durable facts
+
+- 协议字段的单值边界用例也必须满足跨字段业务关联规则。接口6的9999合法样例必须同时设置 `prcVulNum=9999`、原目标状态槽和对应成功数9999，并保持全部成功结果。
+- Round48只修正Mock/Acceptance测试数据，生产后端未改；生产关联函数已对该样例实测返回 `None`。
+- Round48最终证据：Backend `1811 passed, 14 skipped`；Mock `373 passed`；Acceptance `345 passed, 49 skipped`；追加/原接口系统 `90/22 passed`；历史解析/系统仍为 `7/14 passed`。
+- 最新交付证据目录为 additional `final-20260717-r14`、current `final-20260717-r16`、historical `parse-final-20260717-r7`/`final-20260717-r7`；`EVIDENCE.md` 状态为 `ROUND_49_REVIEW_PENDING`。
+
+## Round 49 durable facts
+
+- Reviewer A/B/C均确认无新增或未解决P0/P1/P2，review-loop停止条件满足。
+- 两项P3非阻断观察已记录：原始共享5/6 fixture的直接配对语义、前端详情示例的完整可上报性。managed r16系统builder与完整保存/上报章节不受影响。
+- 最终证据：Backend `1811 passed, 14 skipped`；Mock `373 passed`；Acceptance `345 passed, 49 skipped`；追加/原接口系统 `90/22 passed`；历史解析/系统 `7/14 passed`。
+- 最终证据目录为 additional `final-20260717-r14`、current `final-20260717-r16`、historical `parse-final-20260717-r7`/`final-20260717-r7`；`EVIDENCE.md` 状态为 `PASS`。

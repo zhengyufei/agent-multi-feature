@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Complete the minimum verifiable ministry protocol loop for interfaces 5, 6, 7, 8, 15, 24, 29, 30, 31, and 32 without expanding into full device management.
+**Goal:** Complete the minimum verifiable ministry protocol loop for interfaces 3-8, 11-12, 15, 17-19, 21-22, 24, and 26-32 without expanding into full device management or full vulnerability-platform scope.
 
-**Architecture:** Reuse the `gate-ministry-entry-contract` dispatcher, encryption, audit, and file channel. Add contract-first backend tests, mock-suite fixtures, and acceptance skeletons before changing business behavior. Implement three bounded flows: workorder/task 5-8, policy/command 15/24, and runtime evidence 29-32.
+**Architecture:** Reuse the `gate-ministry-entry-contract` dispatcher, encryption, audit, and file channel. The original plan below covers interfaces5-8、15/24、29-32；追加接口3/4、11/12、17/18/19/21/22、26/27以 [追加实现计划](ministry-interfaces-3-4-11-12-17-19-21-22-26-27-implementation-plan.md) 为执行清单，两份计划共同构成当前完成范围。
 
 **Tech Stack:** Python, FastAPI-style handlers, SQLModel/SQLAlchemy async sessions, pytest, ruff, `cheng-mock-suite`, `cheng-acceptance-tests`, PowerShell/conda.
 

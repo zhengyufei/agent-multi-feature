@@ -1,0 +1,56 @@
+{
+  "archiveMd5": "f7b771c60ef1fc211f02a5e45047a460",
+  "archiveSha256": "a0f766a612e3672229d01796420fae414ea19455eeafb80511b2418271dbcee9",
+  "businessContents": [
+    {
+      "file": "2-307-0882240203365337292_平台日志文件.json",
+      "identifiers": [
+        "L0882240203365337292"
+      ],
+      "kind": "platform_log",
+      "protocolFields": [
+        "content",
+        "devHash",
+        "logID",
+        "logLvl",
+        "logType",
+        "opCode",
+        "opRslt",
+        "orderID",
+        "timeStamp"
+      ],
+      "recordCount": 1
+    },
+    {
+      "file": "2-307-0882240203365337292_日志配套数据文件.json",
+      "identifiers": [
+        "L0882240203365337292"
+      ],
+      "kind": "log_support_data",
+      "protocolFields": [
+        "logInfo",
+        "numKeys",
+        "numLogIDs"
+      ],
+      "recordCount": 1
+    }
+  ],
+  "businessFileName": "test-data-0882240203365337292-3",
+  "chunkDigests": {
+    "1": "a0f766a612e3672229d01796420fae414ea19455eeafb80511b2418271dbcee9"
+  },
+  "discardedBytes": 0,
+  "fileID": "e1caa3f416cba4dc74658719974ded93",
+  "fileTotalChunk": 1,
+  "internalFiles": [
+    "2-307-0882240203365337292_平台日志文件.json",
+    "2-307-0882240203365337292_日志配套数据文件.json"
+  ],
+  "orderID": "0-0-0882240203365337292",
+  "receivedBytes": 523,
+  "receivedChunks": [
+    1
+  ],
+  "unpackMessage": "Unpacking completed successfully.",
+  "unpackStatus": "completed"
+}

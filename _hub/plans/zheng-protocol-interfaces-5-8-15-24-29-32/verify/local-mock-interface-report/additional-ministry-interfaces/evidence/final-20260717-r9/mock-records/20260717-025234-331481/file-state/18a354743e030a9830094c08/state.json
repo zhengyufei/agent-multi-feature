@@ -1,0 +1,22 @@
+{
+  "archiveMd5": "68fce70922bf9a2d6b542f21f2f77039",
+  "archiveSha256": "fb904e733d2eb71c7991a3a0b155e2ac84de0ac6fc98a9a505deca7bf29210d1",
+  "businessContents": [],
+  "businessFileName": "ProductPoc0733033835029204992",
+  "chunkDigests": {
+    "1": "fb904e733d2eb71c7991a3a0b155e2ac84de0ac6fc98a9a505deca7bf29210d1"
+  },
+  "discardedBytes": 0,
+  "fileID": "a63f125057a6430aef246bb08b8aac09",
+  "fileTotalChunk": 1,
+  "internalFiles": [
+    "acceptance-poc-5903550554249615918-k3s7xz7b.py"
+  ],
+  "orderID": "0-0-0733033835029204992",
+  "receivedBytes": 266,
+  "receivedChunks": [
+    1
+  ],
+  "unpackMessage": "Unpacking completed successfully.",
+  "unpackStatus": "completed"
+}

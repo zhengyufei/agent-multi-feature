@@ -1,0 +1,103 @@
+{
+ "interaction": {
+  "id": 265,
+  "order_id": "2-307-6470819094908426615",
+  "request_payload": {
+   "data": {
+    "numTgzs": 1,
+    "numFiles": 1,
+    "fileInfoLst": [
+     {
+      "name": "test-data-1.json",
+      "svcType": 9,
+      "dataType": "json",
+      "objectID": "2-307-6470819094908426615",
+      "reserved": ""
+     }
+    ]
+   },
+   "sign": "564530283247262795c266157504cc0f3c8a6b0c5401cd9e1a3435cc82503aba",
+   "dataType": 2,
+   "timeStamp": "1752500000",
+   "dataSubType": 307,
+   "tstReqParams": {
+    "logType": 1020,
+    "tstType": 1,
+    "orderIDLst": "2-104-6470819094908426615"
+   },
+   "importEvidence": {
+    "recordCount": 1,
+    "sourceFiles": [
+     {
+      "fileID": "5b9417758123f084d06e707b276a83b1",
+      "fileName": "test-data-1.json",
+      "fileSize": 720,
+      "recordCount": 1,
+      "normalizedFileName": "test-data-1.json"
+     }
+    ]
+   }
+  },
+  "response_payload": {
+   "numTgzs": 1,
+   "numFiles": 1,
+   "fileInfoLst": [
+    {
+     "name": "test-data-1.json",
+     "svcType": 9,
+     "dataType": "json",
+     "objectID": "2-307-6470819094908426615",
+     "reserved": ""
+    }
+   ]
+  },
+  "status": 1,
+  "attempt_count": 1,
+  "last_error": null,
+  "result_data": {
+   "imported": true
+  }
+ },
+ "transfers": [
+  {
+   "order_id": "0-0-6470819094908426615",
+   "transfer_status": 1,
+   "unpack_status": "completed",
+   "file_path": "D:\\work\\multi-feature_cheng\\features\\zheng-protocol-interfaces-5-8-15-24-29-32\\vul\\backend\\app\\integrations\\uploads\\0-0-6470819094908426615\\5b9417758123f084d06e707b276a83b1",
+   "svc_type": 9,
+   "received_chunks": [
+    1
+   ],
+   "content_sha256": "7c335794f28ab9d4753dfc4d4f2ad7d97ef6829dce91c5e69d190d3e49574e5c",
+   "revision": 1,
+   "revision_history": null
+  }
+ ],
+ "imported": [
+  {
+   "id": 64,
+   "asset_id": "ACCEPT-ASSET-6470819094908426615",
+   "asset_lcl_id": "ACCEPT-LCL-094908426615",
+   "asset_name": "acceptance warning asset 426615",
+   "asset_type": "0101",
+   "is_access": 0,
+   "vul_net_addr": "10.8.100.7",
+   "org_code": "182686",
+   "isp_code": "CMCC"
+  }
+ ],
+ "replay": {
+  "outer": {
+   "orderID": "0-0-6470819094908426615",
+   "statusCode": 0,
+   "statusText": "{\"fileTotalChunk\": 1, \"fileChunkID\": 1, \"receivedChunks\": [1], \"unpackStatus\": \"completed\", \"unpackMessage\": \"unpack completed\"}",
+   "rspMsgCnt": "QDLim3LjnZyM9Zobj7JsJ/DWTJZkkxG8nGG8p2dPb8+Ut1TOyHZ6Kjz4k5FSsoQvZv+33lFrHhfSXEFB5nJVGtoQI2449uugoVMf12hOypG+fGvcBvKF8Ra7jzeEmPJUJSaXWuqmOJxptt+0dvpqX0XFwgjVCim69heVOOqa7b/ZH0j/Yzy84mFCzw8BAxWaZ9QTW+tpc0IOfSyFnwysRXDWAa0vcV6OKFGb9gb/DkMeVkJU8ytJ8T/6DTLBpfZ0UYIzrnP6HoqNxKkqNgo508j6WHT5Gj+po4FobnJOfGFnj8EKaCKni10wQSVsaquV3rhl9voOQ8nES7fFudP+R3QPNmTFztS9kK+PzrngyuYHy/Mz8j6EiwvsV2+z2ktI4UoYLP5jnpDPGoJrtr6Ve7OM0Qo0Fg6L9GFaZUS8vnKcYcaPWVm2fW5vvOTo/Sv5wpxRF67dArZJ49IsmY1bqPZMtPU1vtnTYIL0R/s8buoM2283yp6LDC72JVTlyChfuovg2yiNLARBV8M4EwI6QRKSyb4ULZwo"
+  },
+  "inner": {
+   "dataType": 0,
+   "dataSubType": 0,
+   "timeStamp": "20260716214819",
+   "sign": "sLazqsQhzisRkBMOHqR82PnxcjOlsTseNaunp54jOQr1vUb2IC87mz/AxVOsMFmgEipExsVOpTUa2Rtk0YPxGK1kNbANINEhLY9QA7Dl3leOgkytt4bFm0OAzcZZVEiwRTbinjsZOFwy0C/ZOid9LtQVt/3W/HTFQtmXJnp5RUXTJRCZrRxvU+tVsLHsYY5vfx4kA8yxs9p9WPHgtaeMiGDB68zOK+SnKDeI628b/t3GnNrQpPj4ssZArTglDWK8q4HqySjZSAcEqKVI4Lpjwzbbp4zozpWuhqcJ77jH1Ab/T71kGYpaVlkGDVUVBdDEjSX+4/nu678="
+  }
+ }
+}

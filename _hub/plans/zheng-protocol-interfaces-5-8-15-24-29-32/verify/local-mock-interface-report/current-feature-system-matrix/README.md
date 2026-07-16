@@ -4,7 +4,7 @@
 
 ## 结果
 
-- 2026-07-16 fresh 运行：`22 passed in 7.24s`，exit code `0`。
+- 2026-07-17 fresh 运行：`22 passed in 18.15s`，exit code `0`，run ID `20260717_071536_25624_771656900`。
 - 10 个接口均为真实 SM2/SM4 请求、加密响应解包、审计和 PostgreSQL 业务断言。
 - 接口 5/6 与 7/8 验证关联闭环，不是独立 ACK 冒烟。
 - 数据库清理审计无残留。
@@ -13,9 +13,9 @@
 
 - [人工验收报告](ACCEPTANCE_REPORT.md)
 - [命令与原始结果](run-results.md)
-- [验收汇总](evidence/final-20260716-r7/acceptance-report/summary.md)
-- [逐用例证据](evidence/final-20260716-r7/evidence)
-- [运行身份](evidence/final-20260716-r7/run-identity.json)
+- [验收汇总](evidence/final-20260717-r16/acceptance-report/summary.md)
+- [逐用例证据](evidence/final-20260717-r16/evidence)
+- [运行身份](evidence/final-20260717-r16/run-identity.json)
 
 ## 复跑
 

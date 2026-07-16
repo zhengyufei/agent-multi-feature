@@ -1,0 +1,24 @@
+{
+ "interface_no": 5,
+ "purpose": "产品漏洞工单下发",
+ "source_path": "D:\\work\\multi-feature_cheng\\_hub\\docs\\order.txt",
+ "source_line": 379,
+ "source_timestamp": "2026-05-15 12:07:04",
+ "content_sha256": "a7d43ae64b5f2294addbb871a8e6a40abd4112676cb7139ba214f74c906eaec1",
+ "headers": {
+  "X-Enc-Key-G": "[redacted sha256:e3b0c44298fc]",
+  "X-Enc-Nonce": "[redacted sha256:9944bfd5a337]",
+  "X-Enc-Key": "[redacted sha256:738c1f19b2ef]",
+  "X-Enc-Auth-Tag-File": "[redacted sha256:e3b0c44298fc]",
+  "X-Enc-Auth-Tag": "[redacted sha256:1c6d38bb4bef]",
+  "Content-Type": "application/json"
+ },
+ "body": {
+  "fileChunk": null,
+  "orderID": "1-11-2055227177486254080",
+  "ispCode": "cu_zx",
+  "orgCode": "000000",
+  "ctxCode": 3,
+  "reqMsgCnt": "3Ylp5uniK/vZbcF6rXhQfcWIzg0y5XLNkbuo5GKNBaKdZXOXp/kC16VJVkks6ojOwR6I9pS9nB1g/u3GIukXU5RVaUDMuMSPvB6hjiGYxQguJKA4kKtc2AdJlo/Y+vGNSLLmnJsALtVl3h8k4WHxUw4jhj0cnl5BnI7nMl2MdmPgBfmG95YM77u53eYkiiXxZgs2MbtaQSvOfj0Cvtw/RA34//IAJHkuBRCXt28cOhrDWoTzWPAtbhP/EYkBtkLIkY/E+EFmxCX3CZCXvTNGNxmQzhJdfUdqOXK/jYH0az9mo9pFybnyjp1284+kdITT+6sjZqXlnSgkPYw2PyYX/Wbehp71HOUucZdhobiv23c8C7HxyQf2xO0qq9CQt7O4e1xadnhCANlcele/5R6lzBRRdgupkTn9FC/6jB/wCjmgyZN7bkoOlHfcXPjSQ/x0iO4VA+w2t/KJBLr115dLydTMRr/W81Va3vAdzxIyHt8QmWZ0WethR/2hqvtnCUwwpEsBVKoQHw0C4uUCzJScACmAobCPbEz9k0Y7wC9lIZgwh6Fuy53n8o0OKA7+iBxz1I33HvmcSdpe031lW70JQROrsxSirLgZcbkbICG14ElcYjLMQ4LXyegZSGRfymOTdlQkADTwWTkwQIhkRIaaC7P1YEtkGJGEjSpq6G5V1c8j6cUTiC2+YurcYAX2/EWOno7qsvDRh0Qa/n2R5LidZ8AcNeXSfGyRH/NyLHYaNis0td6LQeCORlpkXxaDEDKr5PlHgzo+CEqH96QowDbzplrp0qiEW3VW9DU0LfsbFRl5h5rXeF9/VBBwolFw0iwEdpXN6brYT3tGWE3rUkRjVnm6JBJlYW33ZwXMDQpheDxf3F7li6JOQB17HJENRI03dH8TMON63aVBiFxvsWnUwUwC3UHpscfr2U2Qp/RUGmMXIfy0QRrcfxnurMzrO/eq+G515ViUQUvwhiL6Wuqos84V8f2+c2mTcYUN0ScEiWajQxO6gSpwewY45YvUh+BAKJ+EG/+X4fwTFoab9eQXgwqpR9dqLBJYUWubPA0ZcYrM+nqsT32KNuBBCzhX7BqsJ16tpP92ciRfd2gP6Ob29Arz045jAWtXd8qrioZpB8V4CQeiufRfKvG+0RWvcV11Gmhy4GDbrCHvc84Fgwq5QyvLo8yXfYaY3jxdFVzRncG6MI32VAWdKuhSXNWSH5fk2FATuECJ8OQwtvxkhwY/2idyMdt4jumrqI0AgukN90hbHQYIy6NuR1Kwz1ojMJeSxgtz4JesoR7w1b/McAtiZ2zImgrHqiA7fg=="
+ }
+}

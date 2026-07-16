@@ -2,7 +2,7 @@
 
 ## 环境
 
-- 日期：2026-07-16
+- 日期：2026-07-17
 - 后端：runner 自行启动的当前 `vul` feature，动态 loopback 端口
 - 配置：`vul/backend/.env.system.local`，`TEST_MODE=false`，`SCHEDULER_ENABLED=false`
 - PostgreSQL：`127.0.0.1:54321/codex_zheng_system_test`
@@ -14,7 +14,7 @@
 ```powershell
 & '..\.venv\Scripts\python.exe' tools\run_current_feature_system_matrix.py `
   --env-file '..\vul\backend\.env.system.local' `
-  --report-root 'reports\final-current-20260716-r7'
+  --report-root 'reports\round41b-final-current-20260717'
 ```
 
 ## 精确结果
@@ -24,9 +24,9 @@ collected 22 items
 tests/blackbox/ministry/test_current_feature_system_builder.py ...........
 tests/blackbox/ministry/test_current_feature_runner_contract.py ........
 tests/scenario/ministry/test_current_feature_system_matrix.py ...
-22 passed in 7.24s
+22 passed
 exit code: 0
-run ID: 20260716_183801_28264_534526900
+run ID: 20260717_071536_25624_771656900
 ```
 
 ## 覆盖结论
@@ -39,8 +39,8 @@ run ID: 20260716_183801_28264_534526900
 
 ## 证据
 
-- [验收汇总](evidence/final-20260716-r7/acceptance-report/summary.md)
-- [pytest 原始输出](evidence/final-20260716-r7/pytest.log)
-- [运行身份](evidence/final-20260716-r7/run-identity.json)
-- [数据库所有权](evidence/final-20260716-r7/database-ownership.txt)
-- [逐用例 evidence](evidence/final-20260716-r7/evidence)
+- [验收汇总](evidence/final-20260717-r16/acceptance-report/summary.md)
+- [pytest 原始输出](evidence/final-20260717-r16/pytest.log)
+- [运行身份](evidence/final-20260717-r16/run-identity.json)
+- [数据库所有权](evidence/final-20260717-r16/database-ownership.txt)
+- [逐用例 evidence](evidence/final-20260717-r16/evidence)

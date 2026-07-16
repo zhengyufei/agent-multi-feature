@@ -1,0 +1,48 @@
+[
+ {
+  "order_id": "2-306-2114019692478094069",
+  "route_type": 2,
+  "route_sub_type": 306,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "dataType": 2,
+   "dataSubType": 306,
+   "timeStamp": "1752500000",
+   "sign": "654a6fb1c14945abaad8a19a249109e37bb0384eff0bd3a76a4f470b3a9ee403",
+   "data": {
+    "numFiles": 1,
+    "numTgzs": 1,
+    "fileInfoLst": [
+     {
+      "name": "platform-log-2114019692478094069.json",
+      "dataType": "json",
+      "objectID": "LOG2114019692478094069",
+      "svcType": 13,
+      "reserved": "",
+      "fileID": "file2026070500000000001"
+     }
+    ]
+   },
+   "orderType": 2,
+   "orderSubType": 306
+  },
+  "response_body": {
+   "orderID": "2-306-2114019692478094069",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "MCWcDI2OPWIr3GBQReaSPz0TdxaHmBObTNTBwxlr/d4jLlXQ7cSCcKLqN9O82Ja4dVQGFtekXWfa/OvaHBtZhGAUVZPvIRjYKXQwSQ0pK6IyopQ/ZINnYT/k/otwS61NVO6J6L2p2ptQRsoRL+vu1ZRyRAat04eoR7XpwC2X8ETG525wL7Q5wAtOb13rwRGIzvc1eq1bTlDhK0TSb+iaPLNvkKBhebJmPKEes5D5phVlfmPP6UukI7W0uB3fwsqdo8ZA2uFfOevdp5lSd/wf0hC+GQ/0EFxG1zaC16bptEnYO8VGhskQAzHij0zvcDFedxbIWE9xNCZa4VnU6pQ=",
+   "innerAck": {
+    "dataType": 2,
+    "dataSubType": 306,
+    "timeStamp": "20260716150126",
+    "sign": "hw7hvpz/duFk2g8/04XSccwCNbUGRmZqZQEleqcMYTcXJJv+4Rv1G1tRt05pCtOO0MVnQ32/C0bq9HijXF4gr+f102l4HSQIir+L3udu3AJ4EFZcwKiYGl86jNPu6LQshpE18LGli3NMLUV873WI4bDlLv5/R+CgxZVTlugvPkXHLQ=="
+   },
+   "responseHeaders": {
+    "content-length": "433",
+    "content-type": "application/json"
+   }
+  }
+ }
+]

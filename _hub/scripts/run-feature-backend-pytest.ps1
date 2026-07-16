@@ -50,6 +50,8 @@ $env:DB_PASSWORD = $Password
 $env:DB_NAME = $Database
 $env:CHENG_TEST_LOCAL_PG_DSN = "postgresql+asyncpg://${User}:${Password}@${HostName}:${Port}/${Database}"
 $env:SCHEDULER_ENABLED = "false"
+$env:REDIS_HOST = "127.0.0.1"
+$env:REDIS_PORT = "6379"
 
 Push-Location $backendRoot
 try {

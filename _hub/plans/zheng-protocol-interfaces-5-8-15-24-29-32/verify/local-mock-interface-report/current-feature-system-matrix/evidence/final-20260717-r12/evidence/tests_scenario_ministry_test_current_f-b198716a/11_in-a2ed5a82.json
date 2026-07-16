@@ -1,0 +1,86 @@
+[
+ {
+  "order_id": "1-21-5143760730316801790",
+  "route_type": 1,
+  "route_sub_type": 21,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "orderType": 1,
+   "orderSubType": 21,
+   "timeStamp": "1752500000",
+   "sign": "41c9c3874bc7d613189cc4f70cf21a319ce19a73bf2d864ff73fb7a85e4c1122",
+   "vulTktRspParams": {
+    "srcTktRole": 1,
+    "srcTktProcer": "acceptance",
+    "srcTktProcerDept": "NA",
+    "dstTktRole": 6,
+    "prcVulNum": 1,
+    "dstVulStat": [
+     -1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "sucVulNum": [
+     -1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "tktResult": 1,
+    "tktInfo": "completed"
+   },
+   "vulIdLst": {
+    "idLst": [
+     "MVM-5143760730316801790"
+    ],
+    "vulNum": 1
+   },
+   "data": {
+    "numFiles": 1,
+    "numTgzs": 1,
+    "fileInfoLst": [
+     {
+      "name": "protocol-3.json",
+      "dataType": "json",
+      "objectID": "",
+      "svcType": 3,
+      "reserved": ""
+     }
+    ]
+   }
+  },
+  "response_body": {
+   "orderID": "1-21-5143760730316801790",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "SI6Rbu8P1lJMVILBeIororvhLCkYY8JvcsiZPBSW8VMW0oS7C2S8iPWc5KfvO69/eTreeizh++94jSJYMjckxTLN0Wb8yR6rASk+eyqkYZA+nLiby7hbyQW9OBkHl7AWsNad+a4XjDY8V77OaRH0SobB8MF7EYLLGairQToSXNjfVV2ohoqUAryyD6uFyB17xpzG6cgOVNUAys0c175bRZf8656giqOrS9A0VkHi+WLHl0IktyLxXjDZZIiMeNRCKv2pbQ/S98+BGzoAGGOG+Fc8KU+KUtKylT11ytXUkkC01jzKepyOtt4rFtotjz443WQwsgM4zd3TANw=",
+   "innerAck": {
+    "orderType": 1,
+    "orderSubType": 21,
+    "timeStamp": "20260716211351",
+    "sign": "PRGbKFdd3GnqazH7P/oFJJjb98m3DkseLn7uHA0Ff085GPWXZMOjhI0jH9g7Ih+wAQAd2kHR6/OusdYm8Vvcj8D5jgr/mZYF6VX5dPDZZIEZvz3Xw5bZ1EDl6zqaYNKFwRjWOpc2jkN7+NSp95C2zOfI0LgZxHfINUrvdz+s8bAm"
+   },
+   "responseHeaders": {
+    "content-length": "428",
+    "content-type": "application/json"
+   }
+  }
+ }
+]

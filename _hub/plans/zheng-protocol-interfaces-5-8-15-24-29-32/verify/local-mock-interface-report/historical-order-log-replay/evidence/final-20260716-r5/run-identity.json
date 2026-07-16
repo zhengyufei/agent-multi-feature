@@ -1,0 +1,16 @@
+{
+  "runID": "20260716_230916_26256_829347300",
+  "suite": "historical-order-log-system-replay",
+  "backendURL": "http://127.0.0.1:53729",
+  "databaseHost": "127.0.0.1",
+  "databasePort": "54321",
+  "databaseName": "codex_zheng_system_test",
+  "environmentFile": "D:\\work\\multi-feature_cheng\\features\\zheng-protocol-interfaces-5-8-15-24-29-32\\vul\\backend\\.env.system.local",
+  "ownershipFile": "D:\\work\\multi-feature_cheng\\features\\zheng-protocol-interfaces-5-8-15-24-29-32\\cheng-acceptance-tests\\reports\\round38-final-historical-system-20260716\\20260716_230916_26256_829347300\\database-ownership.txt",
+  "isolation": "managed loopback backend and dedicated local codex_* PostgreSQL database",
+  "keyProfile": "captured",
+  "historicalSource": "D:\\work\\multi-feature_cheng\\_hub\\docs\\order.txt",
+  "historicalSourceSHA256": "95f66648b5d13dde4d85185f2e290fa13b8bbb5705cfa167e33637d7bf3f2e35",
+  "callerPlatformCode": "000000",
+  "protocolPublicKeySHA256": "89e1de7bb73c223e5851da17147a6d9a4da87955a85d4b9527300facdaaa8d30"
+}

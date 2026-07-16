@@ -1,0 +1,139 @@
+[
+ {
+  "id": 224,
+  "order_id": "2-307-2064919136534159360",
+  "sequence": "2064919136534159360",
+  "tst_type": 3,
+  "log_type": null,
+  "order_id_lst": "1-31-2013892669086904320",
+  "op_code": null,
+  "tst_proc_rslt": null,
+  "file_data": {
+   "numTgzs": 1,
+   "numFiles": 2,
+   "fileInfoLst": [
+    {
+     "name": "2-307-2064919136534159360_平台日志文件.json",
+     "fileID": "1f234d0544e4a56fd05cb6042e6bf125",
+     "svcType": 11,
+     "dataType": "json",
+     "objectID": "2-307-2064919136534159360",
+     "reserved": ""
+    },
+    {
+     "name": "2-307-2064919136534159360_日志配套数据文件.json",
+     "fileID": "1f234d0544e4a56fd05cb6042e6bf125",
+     "svcType": 13,
+     "dataType": "json",
+     "objectID": "2-307-2064919136534159360",
+     "reserved": ""
+    }
+   ]
+  },
+  "data_content": {
+   "data": {
+    "numTgzs": 1,
+    "numFiles": 2,
+    "fileInfoLst": [
+     {
+      "name": "2-307-2064919136534159360_平台日志文件.json",
+      "fileID": "1f234d0544e4a56fd05cb6042e6bf125",
+      "svcType": 11,
+      "dataType": "json",
+      "objectID": "2-307-2064919136534159360",
+      "reserved": ""
+     },
+     {
+      "name": "2-307-2064919136534159360_日志配套数据文件.json",
+      "fileID": "1f234d0544e4a56fd05cb6042e6bf125",
+      "svcType": 13,
+      "dataType": "json",
+      "objectID": "2-307-2064919136534159360",
+      "reserved": ""
+     }
+    ]
+   },
+   "sign": "b9d250b82d0495b2ad281d9dc5e2501ebad2887fcfbf2accaa13f0ac16798d40",
+   "dataType": 2,
+   "procTime": "20260101080000-20260530235959",
+   "timeStamp": "1781150176",
+   "dataSubType": 307,
+   "tstReqParams": {
+    "tstType": 3,
+    "orderIDLst": "1-31-2013892669086904320"
+   }
+  },
+  "sign": "b9d250b82d0495b2ad281d9dc5e2501ebad2887fcfbf2accaa13f0ac16798d40",
+  "api_time_stamp": "1781150176",
+  "status": 0,
+  "attempt_count": 1,
+  "lease_until": null,
+  "lease_owner": null,
+  "next_retry_time": "2026-07-17T02:58:15.821597",
+  "file_wait_deadline": null,
+  "last_error": "RetryableTestDataError: TransportFailure: stage=1, file=2-307-2064919136534159360_test_data_type3: OSS key already exists with different content: uploads/1f234d0544e4a56fd05cb6042e6bf125/test-data-2064919136534159360-3.tar.gz",
+  "result_data": {
+   "exportStages": {
+    "1f234d0544e4a56fd05cb6042e6bf125": {
+     "error": {
+      "type": "FileExistsError",
+      "stage": 1,
+      "fileID": "1f234d0544e4a56fd05cb6042e6bf125",
+      "message": "OSS key already exists with different content: uploads/1f234d0544e4a56fd05cb6042e6bf125/test-data-2064919136534159360-3.tar.gz",
+      "fileName": "2-307-2064919136534159360_test_data_type3",
+      "requestSent": false,
+      "transportOutcome": "failed"
+     },
+     "stage": 1,
+     "fileID": "1f234d0544e4a56fd05cb6042e6bf125",
+     "status": "failed",
+     "members": [
+      {
+       "fileID": "1f234d0544e4a56fd05cb6042e6bf125",
+       "svcType": 11,
+       "fileName": "2-307-2064919136534159360_平台日志文件.json",
+       "objectID": "2-307-2064919136534159360",
+       "payloadPath": "224/1f234d0544e4a56fd05cb6042e6bf125/attempt-eb8d358e7be6-17ed899a04a941f4a4117580956e49e3/member-001.payload",
+       "payloadSize": 3,
+       "recordCount": 0,
+       "payloadSha256": "431bf5c814e384ce9fa40f655f4b94f7f6a8c8504ea4844c30c484ebf03121f1"
+      },
+      {
+       "fileID": "1f234d0544e4a56fd05cb6042e6bf125",
+       "svcType": 13,
+       "fileName": "2-307-2064919136534159360_日志配套数据文件.json",
+       "objectID": "2-307-2064919136534159360",
+       "payloadPath": "224/1f234d0544e4a56fd05cb6042e6bf125/attempt-eb8d358e7be6-17ed899a04a941f4a4117580956e49e3/member-002.payload",
+       "payloadSize": 40,
+       "recordCount": 0,
+       "payloadSha256": "660f346dc0ae0be69427e9015bc1f8488bf958c74ad47d42e42b9f8270c7eaa1"
+      }
+     ],
+     "svcType": -1,
+     "fileName": "2-307-2064919136534159360_test_data_type3",
+     "frozenAt": "2026-07-17T02:58:14.763812",
+     "objectID": "2-307-2064919136534159360",
+     "updatedAt": "2026-07-17T02:58:14.817594",
+     "payloadSize": 43,
+     "recordCount": 0,
+     "payloadSha256": "1a522d32524a2d9f649c1c83cc2c7863230f06fca550099e16443353298d1bf7",
+     "uploadStartedAt": "2026-07-17T02:58:14.763812"
+    }
+   },
+   "retryableErrors": [
+    {
+     "type": "FileExistsError",
+     "stage": 1,
+     "fileID": "1f234d0544e4a56fd05cb6042e6bf125",
+     "message": "OSS key already exists with different content: uploads/1f234d0544e4a56fd05cb6042e6bf125/test-data-2064919136534159360-3.tar.gz",
+     "fileName": "2-307-2064919136534159360_test_data_type3",
+     "requestSent": false,
+     "transportOutcome": "failed"
+    }
+   ],
+   "retryableErrorCount": 1
+  },
+  "create_time": "2026-07-17T02:58:14.551606",
+  "update_time": "2026-07-17T02:58:14.821597"
+ }
+]

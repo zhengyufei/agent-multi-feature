@@ -1,0 +1,18 @@
+{
+ "interface_no": 6,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "1-21-7668136502735834785",
+  "orgCode": "119758",
+  "ispCode": "CM",
+  "ctxCode": 1,
+  "reqMsgCnt": "QK9WNXkTJ02jKp1wUBWnxuK7wtGjEGRYPaEjT8T/uNZM6jFh8qxGzn4ryIXUKhf3IU1cqt9ztncuKOEBeMt79giOcjzTdqrgfHMUbQNo3EiBPNcHWu1TjgU8NRAQFqMc2/0CE86Q5W2p2/HbUPIDOEE81Qk42dOYH35jKFApc/VdeEU4IclpzYk7SHGaXfbEbkGvnHcBjVapByUZ3eEg9gzNogJnKHCN91Kjy0Jx6ifTe6WqShYG22/sizl4Tn3hmXzwFZ2Ty9XKJpsVzMO+aD4yTNx+GhFhGUguHovIpL4v9LJJGmKupzaq+yt0rAGl+oRQPk6boqpaBi/iSK/d5Gh9xEOKILQv3jIxRqyRYybpPjMqToKS6et1KmsOOE3ePSzISuTFbzVCjUeNXAhFXiTQ8NAtvmlzMFBDIkssBs8+CeUZG9bRin6TtvFEZI5HTzpGRAZhkuU4Mp0XE8iCUnD+WiCpj3OsZknV1Swfrqkk/VWAck/mDLhVojQ16d6XneEs1HPicYq/BbcIN6w1TYuTDUweC7WstpoGE6bWp0xkAgCFMGEz632OTUIA0WPkmqgVi3XK/+TMGb7gDNEl6uYEL5TYS1SRNsAWRT8vC+SDu53ph9uykIlFeICsjnwzn6pQ1x94HWOIok60WEgepm7dx1qmHtXCVYqTvuY+PvgU2LvgzTZjdnCKz7W2Wg6txQJkePc2UctEQsIfAQ7Vc4pV4UZUV4t5Jxa2vHbGJ15t+xQR/A9wI4kP/yA="
+ },
+ "headers": {
+  "X-Enc-Key": "[redacted sha256:a99c9b41b697]",
+  "X-Enc-Key-G": "[redacted sha256:4c782c7ca7c7]",
+  "X-Enc-Nonce": "[redacted sha256:4b943d7400dc]",
+  "X-Enc-Auth-Tag": "[redacted sha256:87075d9b4877]"
+ }
+}

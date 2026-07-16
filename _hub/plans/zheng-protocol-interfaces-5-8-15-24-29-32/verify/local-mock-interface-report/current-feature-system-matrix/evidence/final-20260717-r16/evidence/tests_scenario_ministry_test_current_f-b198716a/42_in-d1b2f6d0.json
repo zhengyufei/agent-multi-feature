@@ -1,0 +1,49 @@
+[
+ {
+  "id": 19,
+  "order_id": "2-304-5682215733364941986",
+  "dev_hash": "platform-5682215733364941986",
+  "dev_type": 1,
+  "dev_ip": "10.8.100.7",
+  "token": "[redacted sha256:04493522e221]",
+  "dev_info_obj": {
+   "devHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "devName": "acceptance-device",
+   "product": "TVM",
+   "devModel": "R740",
+   "loginUrl": "https://10.8.100.7",
+   "isVirtual": 0,
+   "curVersion": "2.0",
+   "updateTime": "20260714000000",
+   "installTime": "20260714000000",
+   "versionType": "release",
+   "factoryVersion": "1.0"
+  },
+  "monit_data_obj": {
+   "devHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "devType": "security-device",
+   "devStatus": 1,
+   "resourceLoadObj": {
+    "cfInfo": "ok",
+    "cpuInfo": "10%",
+    "memInfo": "20%",
+    "diskInfo": "30%",
+    "flowInfo": "100Mbps",
+    "otherInfo": "ok"
+   }
+  },
+  "net_traffic_obj": {
+   "ibps": "20bits",
+   "ipps": "5bits",
+   "name": "eth0",
+   "obps": "10bits",
+   "opps": "4bits",
+   "ibytes": "2000",
+   "obytes": "100",
+   "ipackets": "200",
+   "opackets": "180",
+   "procTime": "20260714000000-20260715000000"
+  },
+  "create_time": null
+ }
+]

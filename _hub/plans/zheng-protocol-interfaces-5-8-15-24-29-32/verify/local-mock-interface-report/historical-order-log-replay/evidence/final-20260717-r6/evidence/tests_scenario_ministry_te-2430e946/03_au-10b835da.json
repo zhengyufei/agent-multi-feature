@@ -1,0 +1,52 @@
+[
+ {
+  "order_id": "1-11-2055227177486254080",
+  "route_type": 1,
+  "route_sub_type": 11,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "orderSubType": 11,
+   "vulTktReqParams": {
+    "tktSLA": 1.0,
+    "dstVulStat": 1,
+    "procMethod": 1070,
+    "dstTktRole": 6,
+    "srcTktRole": 6,
+    "tktPriority": 1,
+    "tktVulNum": 13,
+    "tktInfo": "产品漏洞验证"
+   },
+   "orderType": 1,
+   "sign": "5beb65c7f9800b53ae6011207eafd46761bb0a50dad41d67228966b2808c5efb",
+   "vulRange": "dnVsSUQgaW4gKCdNVk0tMjAyNS0yMDEzODYzNTc2NDgzNDYzMTY4JywnTVZNLTIwMjYtMjA0MjQ4MzI0NDU3MjMyMzg0MCcsJ01WTS0yMDI2LTIwNDI0OTIyMTk1ODE5MDI4NDgnLCdNVk0tMjAyNS0xOTg3Nzc4MDg5NzQyODc2NjcyJywnTVZNLTIwMjEtMTc5ODQ3NjA2MTQzMzAxMjIyNCcsJ01WTS0yMDI2LTIwNDI0ODg2Njk3Mjg1MTgxNDQnLCdNVk0tMjAyNi0yMDQ5NzUzNDMzNjE1OTMzNDQwJywnTVZNLTIwMjUtMTg5OTcwOTM0NTU2Mjc2MzI2NCcsJ01WTS0yMDI2LTIwNDY4NzQxNzU3ODg1NzI2NzInLCdNVk0tMjAyNi0yMDU1MTk3NDAxNTA5Nzg5Njk2JywnTVZNLTIwMjYtMjA1NDgzOTQ1Mjg5MDE0NDc2OCcsJ01WTS0yMDIzLTE3MTA5NDc2MzU5MDI0MjMwNDAnLCdNVk0tMjAyNi0yMDU1MjIyNDE1ODUyMzA2NDMyJyk=",
+   "procTime": "20260515180430-20260522235959",
+   "timeStamp": "1778842404",
+   "data": {
+    "fileInfoLst": [],
+    "numFiles": 0,
+    "numTgzs": 1
+   }
+  },
+  "response_body": {
+   "orderID": "1-11-2055227177486254080",
+   "statusCode": 7,
+   "statusText": "参数解码错误",
+   "rspMsgCnt": "URycT1pXA5wucoB7bMsVcnbb3nEOOHstg8IGF7H2wM+DuKKZKbDpcRZTI/jFj0y6za1xtVEIR27ip9genOfIUAdbvw03vxh0pQ1W9LaTdZDQsmViNHenb7loJaOnMcvgjeZ1pV26i8wpwM44BYAy7Us6GsUORFDCDIMgyF6fGzyYVYei+shlHdwy4eTco60g/n3ehpBwsBUA1TMop2QnC4P2f60XTb+JFJ7XYIa81iY8Ct3Pt8Fg1AY9FN7gvgbaZCu8C+EhH2aoDDGmlyzL+NGCbdrIQ2bxLp8CZ7Ka7QxgtFyFuttk84Nw3X/CQphBVXjxrqKtaQB4ZF8cQcVQOn/AF0eGPXVIoT1w/tEFD1c2VVlloZj6yazASLLFk27Rsiyp4feSE/08nmhsido8DeYaYj2n8AuRNg+KL3wus760OZEL5blx8IAjtkGniiE4TnvBuDQ0xhJzSPCmUuvlJWDEQt0k1FbfhwUChyGP",
+   "innerAck": {
+    "orderType": 1,
+    "orderSubType": 11,
+    "timeStamp": "20260716185812",
+    "sign": "mddiFFaZ6yo1wxWdd1iFpUg9F0BugchRGXNehH0b8s+A30KJF4wPfMhUj71cEadoEIfrkQJ23YVrN8N51onIL3DNes2W+jVy3o0H12bGk7PD9NEAPXMgwXUXuDXh2q3Ea+Utft6QP/UJyGBeUv08ZlgtGg2oa2oZgejQMxE3UE3DqqWyEJhJe9kKIQ==",
+    "ackMsg": "malformed vulTktReqParams.tktSLA",
+    "statusCode": 7,
+    "statusText": "参数解码错误"
+   },
+   "responseHeaders": {
+    "content-length": "590",
+    "content-type": "application/json"
+   }
+  }
+ }
+]

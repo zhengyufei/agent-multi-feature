@@ -1,0 +1,29 @@
+[
+ {
+  "id": 234,
+  "log_req_note": "protocol log upload",
+  "data_file_id": "2-305-7668136502735834785",
+  "log_id": "LOG7668136502735834785",
+  "time_stamp": "2025-07-14T21:33:20",
+  "dev_hash": "platform-7668136502735834785",
+  "login_account": "acceptance",
+  "login_ip": "10.8.100.1",
+  "dev_ip": "10.8.100.7",
+  "order_id": "2-305-7668136502735834785",
+  "l2_code": 0,
+  "bk_item_id": "101020250714",
+  "log_type": 1010,
+  "log_lvl": 1,
+  "op_code": 1,
+  "op_rslt": 1,
+  "hash": "15688979d3f8970a82cb6f5311a41748cb8908e81f90b0101474200e9d900406",
+  "chain_hash": "21e8505169b9af5002ce84c83f90701b3e1a3f3975b20e7595ce93c8c95a9c84",
+  "protocol_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "protocol_chain_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "report_order_id": null,
+  "report_time": null,
+  "create_time": "2026-07-17T04:46:31.817986",
+  "update_time": null,
+  "is_deleted": false
+ }
+]

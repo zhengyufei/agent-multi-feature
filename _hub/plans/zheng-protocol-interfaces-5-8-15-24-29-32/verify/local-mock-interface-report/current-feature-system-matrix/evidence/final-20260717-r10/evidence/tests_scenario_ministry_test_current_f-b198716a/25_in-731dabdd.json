@@ -1,0 +1,13 @@
+{
+ "dataType": 2,
+ "dataSubType": 302,
+ "timeStamp": "20260716201529",
+ "sign": "+neKdAH6QIT2oanX2/DxuTF2Gxy1yEVIvVkHLwgFa50FF+dpe9tFH+LaEFRkMYnSPOr7sCPFW3ojtCs3oFzmF9C+9+y0mJbgnD3Uz/smdsWYFg9UZ0s5JmLbRWmKG0Suigbh0USWf/4zi+n1nwIFg8S3CN1Od+4Up8tDQGBSbHh/yg==",
+ "basicRspParams": {
+  "reptPerd": 48,
+  "sycPerd": 48,
+  "reptNum": 1,
+  "sycNum": 1,
+  "perdType": 0
+ }
+}

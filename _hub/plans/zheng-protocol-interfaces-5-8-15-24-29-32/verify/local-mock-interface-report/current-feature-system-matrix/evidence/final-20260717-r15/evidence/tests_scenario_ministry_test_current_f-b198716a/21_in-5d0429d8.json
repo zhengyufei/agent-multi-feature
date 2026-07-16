@@ -1,0 +1,123 @@
+[
+ {
+  "order_id": "2-101-5553088040206975819",
+  "route_type": 2,
+  "route_sub_type": 101,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "orderType": 2,
+   "orderSubType": 101,
+   "timeStamp": "1752500000",
+   "sign": "4f9d9f03e133587633e9a1ab6aa1b3773a9f389a2bfadf9448b50529efdcde47",
+   "vulInfoLst": {
+    "vulNum": 1,
+    "comVulLst": [
+     {
+      "vulID": "MVM-2026070500000000001",
+      "assetNum": 1,
+      "instVulLst": [
+       {
+        "vulInfoID": "ACCEPT-SYS-2026070500000000001",
+        "srcMethod": 1080,
+        "logIDLst": "LOG-2026070500000000001",
+        "vulInfoStat": 0,
+        "lvRsn": 1,
+        "remedTime": "1 day",
+        "assetID": "ASSET-2026070500000000001",
+        "assetLclId": "LCL-2026070500000000001",
+        "assetName": "protocol asset",
+        "vulAddrType": 1,
+        "vulNetAddr": "https://10.8.100.8:443",
+        "vulTransProto": "TCP",
+        "vulPort": 443,
+        "vulSvc": "nginx",
+        "transferTime": "1752500000",
+        "isAccess": 0,
+        "unitType": "0101",
+        "vulInstCpe": "cpe:2.3:a:nginx:nginx:1.24:*:*:*:*:*:*:*",
+        "vulInstVendor": "nginx",
+        "vulInstClass": 2,
+        "vulInstName": "nginx",
+        "vulInstVer": "1.24",
+        "vulInstRunPath": "/usr/sbin/nginx",
+        "vulInstFilePath": "/usr/sbin/nginx",
+        "vulInstFileLoc": "/usr/sbin",
+        "vulInstOsType": "linux",
+        "vulInstOsNameVer": "CentOS 7",
+        "vulInstOsVendor": "CentOS",
+        "vulInstOsCpe": "cpe:2.3:o:centos:centos:7:*:*:*:*:*:*:*",
+        "vulInstDevNameVer": "Dell R740",
+        "vulInstDevVendor": "Dell EMC",
+        "vulInstDevCpe": "cpe:2.3:h:dell:poweredge_r740:*:*:*:*:*:*:*:*",
+        "assetOwnerinfo": "acceptance,10086",
+        "vulPriorVal": 7.5,
+        "vulPriorLvl": 4,
+        "vulPriorMID": "ACCEPT-MODEL-01"
+       }
+      ]
+     }
+    ]
+   },
+   "tskRspParams": {
+    "tskProcIndication": 100,
+    "prcVulNum": -1,
+    "prcPwNum": -1,
+    "toPrcAstNum": 1,
+    "prcAstNum": 1,
+    "exRsnLst": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     99
+    ],
+    "exRsnNumLst": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "logNum": 1
+   },
+   "data": {
+    "numFiles": 1,
+    "numTgzs": 1,
+    "fileInfoLst": [
+     {
+      "name": "protocol-12.json",
+      "dataType": "json",
+      "objectID": "",
+      "svcType": 12,
+      "reserved": ""
+     }
+    ]
+   }
+  },
+  "response_body": {
+   "orderID": "2-101-5553088040206975819",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "96Yq0J5Ntxo375biOInoZJPyBj6kYBbe45QtklP5ocuYg7ducKPrJEvjugl6GlJZm5OaJM+8ZWAfA+ObCdzRtURP+hxqtKRpm9gbWMDxzQv5HKqyGLQR9iCf/JOIxv1QbX6MXSO+Jb1zU8cnC3VynwT8Mp4NH5t0Q4ibzjwTNGM3uFRs2Aa4pLsCZs4uHrsTj4TS8yvukI+vD/2t8Yay1jw8nlEtdlH75C5jFKQ+CiNtprZAnwbzWSne/IH4oKGzLJlZa8sw7Eb28+ZNrfdhaBOg8sGhflQxMws09f4RzM70wIbpi1/3bwdwCZyV6ojwPqBNhakb0AELDx6ofd+ZjcrdzQmpD41zRQCWNfo6N8PxvrOixDs=",
+   "innerAck": {
+    "orderType": 2,
+    "orderSubType": 101,
+    "timeStamp": "20260716230222",
+    "sign": "E+gBMM6VfyHWP4LFW2V/t6+AZwsWbMxXkYvCZJqg/SKRVuUAWkLncpNaheybCGWyHM459xVkrBCJZzl/DEFJ8b/yDelr6e/wYUMicIn+aw4JOIWH1dp0Q4cOTEkeBrIIc0Bhm6hCVPq3EO94eBmlpdRoMriL0SBmRlj644rMmjhyIw==",
+    "ackMsg": "accepted"
+   },
+   "responseHeaders": {
+    "content-length": "465",
+    "content-type": "application/json"
+   }
+  }
+ }
+]

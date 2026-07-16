@@ -3,18 +3,18 @@
 | 项目 | 内容 |
 | --- | --- |
 | Feature | `zheng-protocol-interfaces-5-8-15-24-29-32` |
-| 验证日期 | 2026-07-16 |
+| 验证日期 | 2026-07-17 |
 | 目标接口 | 5、6、7、8、15、24、29、30、31、32 |
 | 测试入口 | `POST /api/ministry/receive` |
 | 测试环境 | runner 自管后端 + 临时协议密钥 + 本地专用 PostgreSQL |
-| pytest | `22 passed in 7.24s` |
+| pytest | `22 passed in 18.15s` |
 | 接口结论 | **10/10 全部通过** |
 | 性质 | 当前合法协议模板的本地真实系统验证，不是历史报文兼容承诺或生产部侧联调 |
 
 - 命令与原始结果：[run-results.md](run-results.md)
-- 验收汇总：[summary.md](evidence/final-20260716-r7/acceptance-report/summary.md)
-- 运行身份：[run-identity.json](evidence/final-20260716-r7/run-identity.json)
-- 逐用例证据：[evidence](evidence/final-20260716-r7/evidence)
+- 验收汇总：[summary.md](evidence/final-20260717-r16/acceptance-report/summary.md)
+- 运行身份：[run-identity.json](evidence/final-20260717-r16/run-identity.json)
+- 逐用例证据：[evidence](evidence/final-20260717-r16/evidence)
 
 ## 简说
 
@@ -101,4 +101,4 @@
 - 输入：`dataSubType=306`，文件对象 ID 与接口 31 的日志文件引用一致。
 - 验证：`file_transfer_record` 唯一落库；本场景验证元数据入口，真实文件分片由共享 `/api/ministry/file` 系统用例覆盖。
 
-每项 request、response、解密响应、审计和业务查询均位于 [本轮逐用例证据目录](evidence/final-20260716-r7/evidence)。
+每项 request、response、解密响应、审计和业务查询均位于 [本轮逐用例证据目录](evidence/final-20260717-r16/evidence)。

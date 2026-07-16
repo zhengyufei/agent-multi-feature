@@ -1,0 +1,188 @@
+{
+ "interfaceNo": 21,
+ "caseID": "interface_21",
+ "plaintextBusinessInput": {
+  "dataType": 2,
+  "dataSubType": 307,
+  "timeStamp": "1752500000",
+  "sign": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tstReqParams": {
+   "logType": 1020,
+   "orderIDLst": "2-104-4661851671858425320",
+   "tstType": 5,
+   "opCode": 1
+  },
+  "procTime": "20260714000000-20260715000000",
+  "vulInfoRange": "dnVsSW5mb0lEID0gJ2FjY2VwdGFuY2UtNDY2MTg1MTY3MTg1ODQyNTMyMCc="
+ },
+ "encryptedEnvelope": {
+  "orderID": "2-307-4661851671858425320",
+  "orgCode": "493204",
+  "ispCode": "CM",
+  "ctxCode": 0,
+  "reqMsgCnt": "1HVH8fZp5jgKQcDaGCa9ifbfV50D1c+brffvGQ45awiHex4XvaNytmrlG/RWP1tBd9A5OWrHTEp3eOe5QQ9ROGeS+TOLzeKWbuww66Vxqe/0y+Ff4wz6K8phBJH7uKq6tigEWBoRx5jg/pdlYftHo6OWBlWLgXwLUA+iAn2GLPUaGDvq9ozDvKUHfiIb5VR32idk/3gbkRqrEGXN5/6NEjegYADeCOF/KtWmLCZ/LrMqi7jfgU9xfXme1wMKxUmVfjqbcnm6sw9JtLtB8On9PlP0NVc+tKKJ5f1ouRjEdizE3E2EAzvbM0gz7eMpuOoU2iwOx/23ZBTIVboVfPtSdh9ks0qh4AHwwn9kwC/O29wx+cWRg+fvfKVBnUctKuYXGFmDJJus4tlB/dqpWDk+Ybc5+o8JyXL8UsdsVgYX0jnaFWJvnk75WKqags6CJDD1CenmpK4Uc9vNGPHV"
+ },
+ "headers": {
+  "X-Enc-Key": "[redacted sha256:fd588e04e48b]",
+  "X-Enc-Key-G": "[redacted sha256:35f378399fe6]",
+  "X-Enc-Nonce": "[redacted sha256:2839a1f19edb]",
+  "X-Enc-Auth-Tag": "[redacted sha256:f12d65797d65]"
+ },
+ "response": {
+  "outer": {
+   "orderID": "2-307-4661851671858425320",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "cQ8mvcGhKF+tfh3qUAqE2pMG5WlUUdPevIOJHCrNZLaqtqiv5BV9li3oo3O226JOOsvNqF7DFrq5awfgG/EdGigwXlqBvA9eWrcrBSImUel5J4l51OqFDFPwmqc/nG4BfBDbGs+tqVB0TOyTqBklyPRGWC9SbyN4abY30yn2paGspocvH2eK0gbGuoCSUle1ZTBJfZ47eUYCrYpx9UIo+lTMNjKgtBKx4Kr13ZAcM9CxWn6Y+EXu4Wa2Za7/cZsIcy4EvB49PGYgu1pZ6jy1sanfGCz5FRUC/JaduuJuz5ajTwL2NMU6ygl+7TnB7WgySy1nE2nsim8QZ5KQG6SsRhlYqmHslrHRrmhNrfdVhLB+t2ascj8JbiAHXgxAZxe4D8esMfCRRSAZMGQxJ4CPHgESj4zAtk3pEAXpOPzzMy88brN+3YCHezhz69lrvd9BdK+QIl+rSP+3JK7+8voA8rQHxui8C4TB0Xl66pD4TffStmVsY+KH53IuBi6kJJTfHaPgEQATo6qY4fmpo2gKVARkuwCqbramJ96s+lTdAXJa3gkebrAUEO97c6FuHMIUgM1k3Ct+lgM23LF8NMnZqUghqzn3vVii4qCmGYxBRvJS1+03qKc8eRumDi7rQdJOj8iD5BSA+NWSVMm68aRC8LnZwZzHw8d2Qd3u8s/W5BiPLVt2cZi4tDFJ6g8x7XAsLZxdNncXTXYofjeseENGKRay5Xfei2uSQA=="
+  },
+  "inner": {
+   "dataType": 2,
+   "dataSubType": 307,
+   "timeStamp": "20260716211027",
+   "sign": "huXr/kGJgFTXUkABfcl1WENNWhgohVnlAiC8ue5MJYEyPJRurJG4twVh5lvkmFJaDUVMAhPr4Yd9zAaIxlfevqbOYnb7wMMW3X9QRVVkJ3oKnwYvCtiiv80uVijz5YxghHmd5l1vpbQvZwhS9NGp1/G9wnNV/KpM4GeMgsi4Ou96JA==",
+   "tstResParams": {
+    "tstProcRslt": 0
+   },
+   "data": {
+    "numFiles": 1,
+    "numTgzs": 1,
+    "fileInfoLst": [
+     {
+      "fileID": "fb55c6dcac7642b0635066aa78c20ba8",
+      "name": "2-307-4661851671858425320_系统漏洞数据集合.json",
+      "dataType": "json",
+      "objectID": "2-307-4661851671858425320",
+      "svcType": 12,
+      "reserved": ""
+     }
+    ]
+   }
+  }
+ },
+ "database": {
+  "sql": "select order_id, tst_type, status, file_data, data_content, result_data from test_data_interaction where order_id = '2-307-4661851671858425320' and tst_type = 5",
+  "rows": [
+   {
+    "id": 251,
+    "order_id": "2-307-4661851671858425320",
+    "request_payload": {
+     "data": {
+      "numTgzs": 1,
+      "numFiles": 1,
+      "fileInfoLst": [
+       {
+        "name": "2-307-4661851671858425320_系统漏洞数据集合.json",
+        "fileID": "fb55c6dcac7642b0635066aa78c20ba8",
+        "svcType": 12,
+        "dataType": "json",
+        "objectID": "2-307-4661851671858425320",
+        "reserved": ""
+       }
+      ]
+     },
+     "sign": "884f88afe5c95ffd8fa6e848b526f35b087c8bd1be442dd6005cb656833d1570",
+     "dataType": 2,
+     "procTime": "20260714000000-20260715000000",
+     "timeStamp": "1752500000",
+     "dataSubType": 307,
+     "tstReqParams": {
+      "opCode": 1,
+      "logType": 1020,
+      "tstType": 5,
+      "orderIDLst": "2-104-4661851671858425320"
+     },
+     "vulInfoRange": "dnVsSW5mb0lEID0gJ2FjY2VwdGFuY2UtNDY2MTg1MTY3MTg1ODQyNTMyMCc="
+    },
+    "response_payload": {
+     "numTgzs": 1,
+     "numFiles": 1,
+     "fileInfoLst": [
+      {
+       "name": "2-307-4661851671858425320_系统漏洞数据集合.json",
+       "fileID": "fb55c6dcac7642b0635066aa78c20ba8",
+       "svcType": 12,
+       "dataType": "json",
+       "objectID": "2-307-4661851671858425320",
+       "reserved": ""
+      }
+     ]
+    },
+    "status": 1,
+    "attempt_count": 1,
+    "last_error": null,
+    "result_data": {
+     "files": {
+      "fb55c6dcac7642b0635066aa78c20ba8": {
+       "fileID": "fb55c6dcac7642b0635066aa78c20ba8",
+       "members": [
+        {
+         "fileID": "fb55c6dcac7642b0635066aa78c20ba8",
+         "svcType": 12,
+         "fileName": "2-307-4661851671858425320_系统漏洞数据集合.json",
+         "objectID": "2-307-4661851671858425320",
+         "payloadPath": "251/fb55c6dcac7642b0635066aa78c20ba8/attempt-65d743fd5f94-e919e680d862422db66a5c2112c8a779/member-001.payload",
+         "payloadSize": 1023,
+         "recordCount": 1,
+         "payloadSha256": "8293bfc1ba04c8e81b881030efd736a602cba1e4acd61b4ee51d82720e50081e"
+        }
+       ],
+       "statusCode": 0,
+       "statusText": "{\"fileTotalChunk\":1,\"fileChunkID\":1,\"receivedChunks\":[1],\"unpackStatus\":\"completed\",\"unpackMessage\":\"Unpacking completed successfully.\"}",
+       "archiveName": "2-307-4661851671858425320_系统漏洞数据集合.json",
+       "memberCount": 1,
+       "payloadSize": 1023,
+       "recordCount": 1,
+       "payloadSha256": "d815d5847b6eaa288dab5652cfc3a7471d5af61577f355854d8d06f1e7b7cd23"
+      }
+     },
+     "exportStages": {
+      "fb55c6dcac7642b0635066aa78c20ba8": {
+       "error": null,
+       "stage": 1,
+       "fileID": "fb55c6dcac7642b0635066aa78c20ba8",
+       "status": "completed",
+       "members": [
+        {
+         "fileID": "fb55c6dcac7642b0635066aa78c20ba8",
+         "svcType": 12,
+         "fileName": "2-307-4661851671858425320_系统漏洞数据集合.json",
+         "objectID": "2-307-4661851671858425320",
+         "payloadPath": "251/fb55c6dcac7642b0635066aa78c20ba8/attempt-65d743fd5f94-e919e680d862422db66a5c2112c8a779/member-001.payload",
+         "payloadSize": 1023,
+         "recordCount": 1,
+         "payloadSha256": "8293bfc1ba04c8e81b881030efd736a602cba1e4acd61b4ee51d82720e50081e"
+        }
+       ],
+       "svcType": 12,
+       "fileName": "2-307-4661851671858425320_系统漏洞数据集合.json",
+       "frozenAt": "2026-07-17T05:10:27.669398",
+       "objectID": "2-307-4661851671858425320",
+       "updatedAt": "2026-07-17T05:10:27.674353",
+       "statusCode": 0,
+       "statusText": "{\"fileTotalChunk\":1,\"fileChunkID\":1,\"receivedChunks\":[1],\"unpackStatus\":\"completed\",\"unpackMessage\":\"Unpacking completed successfully.\"}",
+       "completedAt": "2026-07-17T05:10:28.113420",
+       "payloadPath": "251/fb55c6dcac7642b0635066aa78c20ba8/attempt-65d743fd5f94-e919e680d862422db66a5c2112c8a779/member-001.payload",
+       "payloadSize": 1023,
+       "recordCount": 1,
+       "payloadSha256": "d815d5847b6eaa288dab5652cfc3a7471d5af61577f355854d8d06f1e7b7cd23",
+       "uploadStartedAt": "2026-07-17T05:10:27.674353"
+      }
+     },
+     "artifactBytes": 1023,
+     "artifactState": "retained",
+     "artifactCompletedAt": "2026-07-17T05:10:28.134303"
+    }
+   }
+  ]
+ },
+ "postgresIdentity": {
+  "database": "codex_zheng_system_test",
+  "user": "postgres",
+  "host": "127.0.0.1/32",
+  "port": 54321
+ },
+ "fileOrder": [
+  "business_ack",
+  "upload_file:12"
+ ]
+}

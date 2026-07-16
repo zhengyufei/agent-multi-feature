@@ -4,9 +4,9 @@ Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
 
 Branch: `codex/20260713/zheng-ministry-interfaces-3-4-11-12-17-19-21-22-26-27`
 
-Evidence date: 2026-07-16
+Evidence date: 2026-07-17
 
-Gate status: `REVIEW_PENDING`
+Gate status: `PASS`
 
 ## Verified Scope
 
@@ -41,13 +41,13 @@ Gate status: `REVIEW_PENDING`
 
 | Layer | Exact result | Evidence |
 | --- | --- | --- |
-| Backend full suite | `1276 passed, 14 skipped, 5 warnings in 134.15s` | Command below |
-| Mock full suite | `350 passed in 32.35s` | Command below |
-| Acceptance default suite | `304 passed, 49 skipped in 5.41s` | Command below |
-| Added-interface system matrix | `90 passed in 166.29s` | [summary](local-mock-interface-report/additional-ministry-interfaces/evidence/final-20260716-r7/acceptance-report/summary.md) |
-| Original-interface system matrix | `22 passed in 7.24s` | [summary](local-mock-interface-report/current-feature-system-matrix/evidence/final-20260716-r7/acceptance-report/summary.md) |
-| Historical log parser | `7 passed in 1.40s` | Included in historical runner evidence |
-| Historical system replay | `14 passed in 6.91s` | [summary](local-mock-interface-report/historical-order-log-replay/evidence/final-20260716-r4/acceptance-report/summary.md) |
+| Backend full suite | `1811 passed, 14 skipped, 29 warnings in 479.14s` | Command below |
+| Mock full suite | `373 passed in 34.97s` | Command below |
+| Acceptance default suite | `345 passed, 49 skipped in 14.27s` | Command below |
+| Added-interface system matrix | `90 passed` | [summary](local-mock-interface-report/additional-ministry-interfaces/evidence/final-20260717-r14/acceptance-report/summary.md) |
+| Original-interface system matrix | `22 passed` | [summary](local-mock-interface-report/current-feature-system-matrix/evidence/final-20260717-r16/acceptance-report/summary.md) |
+| Historical log parser | `7 passed in 0.94s` | [summary](local-mock-interface-report/historical-order-log-replay/evidence/parse-final-20260717-r7/summary.md) |
+| Historical system replay | `14 passed` | [summary](local-mock-interface-report/historical-order-log-replay/evidence/final-20260717-r7/acceptance-report/summary.md) |
 
 The acceptance skips are explicit integration/PostgreSQL opt-in tests. They are not counted as system coverage; the three managed system runners above start real local services and PostgreSQL to cover those paths.
 
@@ -55,7 +55,8 @@ The acceptance skips are explicit integration/PostgreSQL opt-in tests. They are 
 
 ```powershell
 & '.\_hub\scripts\run-feature-backend-pytest.ps1' `
-  -FeatureId 'zheng-protocol-interfaces-5-8-15-24-29-32'
+  -FeatureId 'zheng-protocol-interfaces-5-8-15-24-29-32' `
+  -PytestArgs 'app/tests', 'tests', '-q'
 ```
 
 ```powershell
@@ -71,29 +72,30 @@ Set-Location '.\features\zheng-protocol-interfaces-5-8-15-24-29-32\cheng-accepta
 ```powershell
 & '..\.venv\Scripts\python.exe' tools\run_additional_ministry_system_matrix.py `
   --env-file '..\vul\backend\.env.system.local' `
-  --report-root 'reports\final-additional-20260716-r11'
+  --report-root 'reports\round41b-final-additional-20260717'
 
 & '..\.venv\Scripts\python.exe' tools\run_current_feature_system_matrix.py `
   --env-file '..\vul\backend\.env.system.local' `
-  --report-root 'reports\final-current-20260716-r7'
+  --report-root 'reports\round41b-final-current-20260717'
 
 & '..\.venv\Scripts\python.exe' tools\run_historical_order_log_replay.py --mode parse `
-  --report-root 'reports\final-historical-parse-20260716-r5'
+  --report-root 'reports\round41b-final-historical-parse-20260717'
 
 & '..\.venv\Scripts\python.exe' tools\run_historical_order_log_replay.py --mode system `
   --env-file '..\vul\backend\.env.system.local' `
-  --report-root 'reports\final-historical-system-20260716-r5'
+  --report-root 'reports\round41b-final-historical-system-20260717'
 ```
 
 ## Run Identity And Provenance
 
 | Suite | Run ID | Database | Key profile |
 | --- | --- | --- | --- |
-| Added interfaces | `20260716_175124_13648_001302800` | `codex_zheng_system_test` | Ephemeral acceptance keys |
-| Original interfaces | `20260716_183801_28264_534526900` | `codex_zheng_system_test` | Ephemeral acceptance keys |
-| Historical replay | `20260716_183922_31780_006782700` | `codex_zheng_system_test` | `captured` |
+| Added interfaces | `20260717_063734_13648_574700300` | `codex_zheng_system_test` | Ephemeral acceptance keys |
+| Original interfaces | `20260717_071536_25624_771656900` | `codex_zheng_system_test` | Ephemeral acceptance keys |
+| Historical parser | `parse_20260717_041612_35688` | none | captured source only |
+| Historical replay | `20260717_041614_13492_216724600` | `codex_zheng_system_test` | `captured` |
 
-The historical [run identity](local-mock-interface-report/historical-order-log-replay/evidence/final-20260716-r4/run-identity.json) records:
+The historical [run identity](local-mock-interface-report/historical-order-log-replay/evidence/final-20260717-r7/run-identity.json) records:
 
 - source SHA-256: `95f66648b5d13dde4d85185f2e290fa13b8bbb5705cfa167e33637d7bf3f2e35`;
 - caller platform: `000000`;
@@ -106,7 +108,7 @@ Historical `14 passed` means each captured sample matched its frozen success or 
 
 - Review loop history: [REVIEW_LOOP.md](REVIEW_LOOP.md)
 - Shared reviewer memory: [REVIEW_CONTEXT.md](REVIEW_CONTEXT.md)
-- Round 34 findings have been fixed and verified; the persistent replacement Reviewer A/B/C team is performing Round 35 before this status changes to `PASS`.
+- Round 49 completed with no new or unresolved P0/P1/P2 from Reviewer A/B/C. Two non-blocking P3 observations are recorded in `REVIEW_LOOP.md`; the review-loop stop condition is satisfied.
 
 ## Delivery Package
 

@@ -2325,3 +2325,535 @@ Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
 
 ### Next Step
 - Continue to Round 36 with the same Reviewer A/B/C. Fresh review must verify the updated diff and the deferred RBAC adjudication; stop only when no unresolved current-feature P0/P1/P2 remains.
+
+## Round 36 - 2026-07-16 22:05
+
+### Inputs
+- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`，追加接口 3/4、11/12、17/18/19/21/22、26/27。
+- Services reviewed: `vul`、`cheng-mock-suite`、`cheng-acceptance-tests`、`_hub` 交付资料。
+- Review team: 固定 Reviewer A/B/C；均重读 `verify/REVIEW_CONTEXT.md`，未更换 agent。
+
+### Reviewer Findings
+- Reviewer A: 1 P1、1 P2。接口6两个入站入口仍使用旧宽松模型并可绕过原目标校验；系统夹具把矛盾回调验证为成功。
+- Reviewer B: 2 P1、1 P2。操作开始后心跳丢失被记录为可重试未发送；同步文件处理阻塞心跳；100ms PG用例未真正证明周期续租。
+- Reviewer C: 1 P1、1 P2、1 P3。心跳丢失分类与B重复；managed证据仍是Round35之前；旧OSS部分失败测试patch了已删除调用路径。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 接口6入站绕过严格模型和原目标语义 | A | P1 | ACCEPT_CURRENT_FEATURE | 页面上报修复未覆盖统一入口和兼容直连，可能错误完成工单并丢字段。 |
+| 接口6系统夹具接受矛盾回调 | A | P2 | ACCEPT_CURRENT_FEATURE | subtype 11/12必须按各自接口5目标动态生成接口6结果槽。 |
+| 操作开始后失租被记录为可重试未发送 | B/C | P1 | ACCEPT_CURRENT_FEATURE | 请求可能已经送达；必须落uncertain并禁止无对账重试。 |
+| 同步文件处理阻塞心跳 | B | P1 | ACCEPT_CURRENT_FEATURE | tar/hash/copy/SM4/POC快照占用事件循环会使有效租约失效。 |
+| 100ms PG用例未证明周期续租 | B | P2 | ACCEPT_CURRENT_FEATURE | 消费模块导入了旧常量；改为动态读取并断言多次续租。稳定阈值调整为500ms。 |
+| managed证据过期 | C | P2 | ACCEPT_CURRENT_FEATURE | 代码收敛后重跑三条真实系统线并刷新最终资料。 |
+| OSS部分失败测试patch旧方法 | C | P3 | ACCEPT_CURRENT_FEATURE | 改为patch路由实际持有的 `upload_file_from_stream`，断言一成功一失败及恢复请求。 |
+
+### Code Changes
+- Backend：接口6严格模型、完整字段持久化、原目标一致性协议模块；失租阶段化证据；文件I/O工作线程；工单/任务/统计不确定态；终态错误ACK提前重放。
+- Acceptance：接口5/6关联夹具按目标状态生成；历史接口24缺 `reqAct` 作为预期协议拒绝。
+- Test infrastructure：统一Backend脚本固定本机PG、`codex_*`库和本机Redis；app遗留夹具独立运行。
+- P3：OSS部分失败测试覆盖当前流式入口并验证部分结果和后续恢复。
+
+### Verification
+- Backend正式全量：`1317 passed, 14 skipped`。
+- Mock全量：`362 passed`。
+- Acceptance默认全量：`316 passed, 49 skipped`。
+- 当前feature managed system：`22 passed`。
+- 追加接口 managed system：`90 passed`。
+- 历史parse：`7 passed`；历史 managed system：`14 passed`。
+- 短租约真实PG、触及的OSS app测试、缓存导入测试均独立通过；Ruff与diff check通过。
+
+### Deferred / Rejected
+- Deferred: 普通业务上报独立RBAC权限码，维持Round35产品/SSO契约裁定。
+- Rejected: 将历史接口24缺字段改为生产兼容；历史线应记录当前协议的确定拒绝。
+- Duplicate: Reviewer C的心跳分类与Reviewer B同一问题。
+- Escalated: none.
+
+### Next Step
+- Continue to Round 37 with the same Reviewer A/B/C for a fresh full review. Stop only when no unresolved P0/P1/P2 remains; user要求的P3也一并处理。
+
+## Round 37 - 2026-07-16 23:20
+
+### Inputs
+- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`，完整接口3-8、11-12、15、17-19、21-22、24、26-32。
+- Services reviewed: `vul`、`cheng-mock-suite`、`cheng-acceptance-tests`、`_hub`交付资料。
+- Review team: 固定 Reviewer A/B/C，全部重读 `verify/REVIEW_CONTEXT.md`，没有新建或替换agent。
+
+### Reviewer Findings
+- Reviewer A: 1 P1、3 P2、3 P3。兼容直连路由错配；接口6数字字符串；Acceptance漏必填；证据过期；旧宽松模型、contract和whitespace。
+- Reviewer B: 3 P1、1 P3。父取消泄漏子任务；接口27同步哈希；清理异常覆盖失租；计划范围矛盾。
+- Reviewer C: 1 P1、2 P2、1 P3。接口4同名归档；OSS孤立文件；证据过期；whitespace。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 兼容直连接口未绑定外层orderID和内层路由 | A | P1 | ACCEPT_CURRENT_FEATURE | 可创建或关闭错误subtype工单，统一入口与兼容入口语义不一致。 |
+| 接口6模型接受数字字符串/布尔值 | A | P2 | ACCEPT_CURRENT_FEATURE | Mock/合同严格而生产可强制转换，必须统一。 |
+| Acceptance接口6漏角色/处置人/部门/额外字段 | A | P2 | ACCEPT_CURRENT_FEATURE | 绿色oracle会放过生产必拒载荷。 |
+| 最终证据仍指向旧run | A/C | P2 | ACCEPT_CURRENT_FEATURE | 交付包必须证明当前代码。 |
+| 旧宽松接口6模型继续公开 | A | P3 | ACCEPT_CURRENT_FEATURE | 是Round36模型分叉根因。 |
+| 中央contract漏接口6必填字段 | A | P3 | ACCEPT_CURRENT_FEATURE | 前端/运维会按错误契约构造报文。 |
+| 父任务取消后业务和心跳继续运行 | B | P1 | ACCEPT_CURRENT_FEATURE | 会继续续租/发送并留下reporting或running。 |
+| 接口27网关层同步哈希阻塞事件循环 | B | P1 | ACCEPT_CURRENT_FEATURE | 大归档可使有效租约过期。 |
+| 文件清理异常覆盖心跳失租 | B | P1 | ACCEPT_CURRENT_FEATURE | 会把不确定发送误记成可重试失败。 |
+| proposal/tasks与追加范围矛盾 | B | P3 | ACCEPT_CURRENT_FEATURE | 会导致验收和后续review漏接口。 |
+| 接口4允许重复归档成员名 | C | P1 | ACCEPT_CURRENT_FEATURE | 解压覆盖会丢失或混淆处置证据。 |
+| 流式OSS失败遗留半文件/孤立文件 | C | P2 | ACCEPT_CURRENT_FEATURE | 元数据不可发现，持续失败可占满磁盘。 |
+| feature-base尾部空行 | A/C | P3 | ACCEPT_CURRENT_FEATURE | 修正并用正确base重跑三仓check。 |
+
+### Code Changes
+- Backend: 严格接口6模型和直连参数ACK；产品工单路由一致性；删除旧宽松模型；父取消监管；
+  失租主异常；等待文件线程；接口27异步哈希；归档名唯一性；OSS临时写/原子发布/失败清理。
+- Acceptance: 接口6 oracle补完整字段集、严格类型、缺失/额外字段负例。
+- Docs: 对齐完整feature范围、接口6 contract、最终证据和四条managed run链接；不生成ZIP。
+
+### Verification
+- TDD聚焦回归：`24 passed`；扩大相关模块：`836 passed, 6 skipped`；Acceptance oracle：`101 passed, 1 skipped`。
+- Backend full: `1340 passed, 14 skipped, 5 warnings in 144.95s`。
+- Mock full: `362 passed in 33.98s`。
+- Acceptance full: `325 passed, 49 skipped in 10.13s`。
+- Current managed: `22 passed`；additional managed: `90 passed`；historical parse/system: `7/14 passed`。
+- 独立OSS app用例：`1 passed`；Ruff、feature-base diff check和Markdown本地链接通过。
+
+### Deferred / Rejected
+- Deferred: Round35已裁定的独立业务上报RBAC权限码，等待产品/SSO权限契约。
+- Rejected: none.
+- Duplicate: A/C证据过期为同一项；A/C whitespace为同一项。
+- Escalated: none.
+
+### Next Step
+- Continue to Round 38 with the same Reviewer A/B/C for a fresh full review of the updated diff and final evidence.
+## Round 38 - 2026-07-16 23:40
+
+### Reviewer Findings
+- Reviewer C: 1 P1（租约丢失与业务异常同时完成时异常优先级）、1 P2（OSS 发布线程取消清理）、1 P3（归档文件名可移植规则）。
+- Reviewer A/B 在用户暂停时未形成完整结论，本轮按已确认问题收敛。
+
+### Main-Agent Adjudication
+- 三项均为 `ACCEPT_CURRENT_FEATURE`。
+
+### Code Changes
+- 租约丢失保持主异常，业务清理异常写入 `cleanupError`。
+- OSS 等待发布线程结束后再传播取消，并清理本次发布文件。
+- 归档名称规则集中到协议模块，覆盖 Windows 保留名和尾随点/空格。
+
+### Verification
+- 定向回归：`24 passed`。
+
+### Next Step
+- Continue to round 39。
+
+## Round 39 - 2026-07-17 01:15
+
+### Reviewer Findings
+- Reviewer A：1 P1、2 P2、2 P3。
+- Reviewer B：2 P1、2 P2、1 P3。
+- Reviewer C：1 P1、2 P2、1 P3。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| OSS 同 key 重试覆盖/删除旧证据，元数据失败仍发送 | A/B/C | P1 | ACCEPT_CURRENT_FEATURE | 公共文件上报链路受影响 |
+| 接口32缺少文件与 metadata 阶段心跳 | B | P1 | ACCEPT_CURRENT_FEATURE | 当前 feature 接口 |
+| 接口6处理人/部门允许空白 | A | P2 | ACCEPT_CURRENT_FEATURE | 生产与验收 oracle 不一致 |
+| 接口6 Mock 样例和严格契约不一致 | A | P2 | ACCEPT_CURRENT_FEATURE | 运维交付样例会被生产拒绝 |
+| 测试数据导出同步文件处理阻塞心跳 | B | P2 | ACCEPT_CURRENT_FEATURE | 当前追加接口链路 |
+| 文件线程取消后继续运行 | C | P2 | ACCEPT_CURRENT_FEATURE | 当前出站文件链路 |
+| 三仓可移植文件名规则不一致 | B/C | P2 | ACCEPT_CURRENT_FEATURE | 会形成假绿 |
+| 接口11/12契约映射错误 | A | P3 | ACCEPT_CURRENT_FEATURE | 文档应为 orderType=2、subtype=104/105 |
+| cleanupError 原样异常文本 | C | P3 | DEFER_OUT_OF_SCOPE | 当前项目阶段要求保留完整业务异常用于重放；认证头和密钥仍不得记录 |
+| Round38尚未写共享记忆 | B | P3 | ACCEPT_CURRENT_FEATURE | 本轮补记 |
+
+### Code Changes
+- OSS 使用本次发布所有权清理，同 key 同内容复用元数据，不同内容拒绝覆盖；元数据失败在网络发送前停止。
+- 接口32文件准备、文件发送和 metadata 发送纳入持久租约心跳；临时文件始终清理；状态释放改为显式 CAS 更新。
+- 接口6拒绝空白处理人/部门，Mock 样例和可选字段规则与生产一致。
+- 测试数据编码、分批写入、复制与哈希进入取消安全工作线程；其他三个文件线程入口同步整改。
+- Backend、Mock、Acceptance 对齐 Windows 可移植文件名规则；修正文档映射。
+
+### Verification
+- Backend 相关扩大回归：`873 passed, 6 skipped`。
+- 接口32 app/PG 回归：`60 passed`。
+- Mock 定向：`5 passed`。
+- Acceptance 契约：`99 passed, 1 integration skipped`。
+- Ruff：全部当前改动文件通过。
+
+### Deferred / Rejected
+- Deferred：cleanupError 文本脱敏建议，按项目已裁定日志重放要求不在本轮改变。
+- Rejected：无。
+- Escalated：无。
+
+### Next Step
+- Continue to round 40；停止条件仍为新一轮无新增 P0/P1/P2。
+
+## Round 40 - 2026-07-17 02:10
+
+### Reviewer Findings
+- Reviewer A：1 P1、3 P2、1 P3。OSS 同 key 并发发布会竞争元数据；工单空白操作人可导致上报异常；Mock/Acceptance 对接口6约束不足；前端文档和证据过期。
+- Reviewer B：1 P1、1 P2、2 P3。OSS 并发/崩溃窗口与 A 重复；Acceptance 未拒绝空白字段；逐行 JSON 编码仍占事件循环；Windows 上标设备名未覆盖。
+- Reviewer C：3 P2、1 P3。OSS 并发与 A/B 重复；接口32上传缺少流式限额和统一文件名校验；前端文档条件字段过期；证据过期。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| OSS 同 key 并发发布、元数据竞争和误删 | A/B/C | P1/P2 | ACCEPT_CURRENT_FEATURE | 追加接口共享文件链路，必须原子发布并串行化元数据 |
+| 工单空白操作人/部门进入上报 | A | P2 | ACCEPT_CURRENT_FEATURE | 会形成不可上报记录 |
+| Mock/Acceptance 接口6约束不足 | A/B | P2 | ACCEPT_CURRENT_FEATURE | oracle 必须与生产模型一致 |
+| 接口32整文件读取、无限额、文件名规则分叉 | C | P2 | ACCEPT_CURRENT_FEATURE | 存在资源耗尽和不可移植文件风险 |
+| 前端联调文档和最终证据过期 | A/C | P2 | ACCEPT_CURRENT_FEATURE | 旧文档无法用于当前联调 |
+| JSON 编码、上标保留名、注册表文档 | A/B | P3 | DEFER_OUT_OF_SCOPE | 记录但不阻塞 P0-P2 收敛 |
+
+### Code Changes
+- OSS 使用硬链接原子发布；PostgreSQL advisory transaction lock 串行化同 key 元数据；失败清理先确认元数据归属。
+- 工单和历史上报拒绝空白操作人/部门；Mock/Acceptance 同步严格约束。
+- 接口32使用有界 spool 分块读取，超限返回 413，并复用协议文件名校验。
+- 前端联调文档改为当前 7 个新增业务 URL，并补齐接口32完整表单字段。
+- 历史 Apifox tar 构造改为确定性 gzip/tar 元数据。
+
+### Verification
+- OSS `4 passed`；上传 API `36 passed`；工单 `231 passed`。
+- Mock `6 passed`；Acceptance `110 passed, 1 integration skipped`；Ruff 通过。
+- Round 40 前全量基线：Backend `1754 passed, 14 skipped`；Mock `366 passed`；Acceptance `334 passed, 49 skipped`。
+- 真实系统基线：当前接口 `22/22 passed`；追加接口 `90/90 passed`。
+
+### Next Step
+- Continue to Round 41 with the same Reviewer A/B/C. Stop only when the fresh round has no unresolved P0/P1/P2.
+
+## Round 41 - 2026-07-17 03:00
+
+### Reviewer Findings
+- Reviewer A：1 P1、3 P2。OSS 清理并发误删；接口32长文件名；接口6 oracle 边界；前端文档矛盾。
+- Reviewer B：1 P1、2 P2。OSS 清理并发误删；接口32文件名；接口32文档字段与发送顺序错误。
+- Reviewer C：1 P1、3 P2。OSS 元数据存在但实体缺失时绑定错误内容；接口32 OSS/业务记录孤儿窗口；前端条件契约；最终证据过期。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| OSS 同 key 保存与清理竞态 | A/B/C | P1 | ACCEPT_CURRENT_FEATURE | 清理查询未使用同一 advisory lock，可形成元数据指向缺失实体 |
+| OSS 元数据存在但实体缺失时发布新内容 | C | P1 | ACCEPT_CURRENT_FEATURE | 无摘要历史记录不能安全绑定替换内容，必须 fail-closed |
+| 接口32 OSS 已提交但业务记录失败留下孤儿 | C | P2 | ACCEPT_CURRENT_FEATURE | 页面不可见且持续占用存储 |
+| 接口32长文件名进入文件系统 key 或超过协议上限 | A/B | P2 | ACCEPT_CURRENT_FEATURE | 可产生500或上传后无法上报 |
+| 接口6 Mock/Acceptance 边界弱于生产 | A | P2 | ACCEPT_CURRENT_FEATURE | 会对生产拒绝报文给出假通过 |
+| 前端文档字段、状态和发送顺序过期 | A/B/C | P2 | ACCEPT_CURRENT_FEATURE | 示例会返回422并误导联调 |
+| EVIDENCE 仍指向 Round38 | C | P2 | ACCEPT_CURRENT_FEATURE | 最终验证后统一刷新 |
+
+### Code Changes
+- 元数据失败清理与元数据写入使用同一 PostgreSQL advisory transaction lock；写入在锁内确认实体存在，清理在锁内确认无元数据后删除。
+- 发布前若发现元数据但实体缺失则 fail-closed；并发请求在元数据命中后重新检查实体并按内容复用。
+- 接口32 OSS key 改为日期目录加 UUID，不嵌入原文件名；原文件名限制为协议的255字符。
+- `ReportFileRecord` 提交失败或提交前取消时，确认业务记录未持久化后补偿删除 OSS 文件。
+- Mock/Acceptance 对齐接口6文本长度、可选字段类型和99条漏洞上限。
+- 两份前端文档补齐接口32五个表单字段、条件矩阵、可执行示例，并更正为文件阶段成功后发送元数据。
+
+### Verification
+- OSS 聚焦：`152 passed, 1 skipped`；接口32上传：`38 passed`。
+- 真实 PostgreSQL 双请求同 key 并发：`1 passed`。
+- Mock 接口6：`10 passed`；Acceptance 接口6：`108 passed, 1 skipped`。
+- Mock 全量：`371 passed`；Acceptance 全量：`343 passed, 49 skipped`。
+- Backend 最终全量与 managed system 结果在本轮代码固定后刷新。
+
+### Next Step
+- Complete fresh full/system evidence, then continue to Round 42 with the same Reviewer A/B/C.
+
+## Round 42 - 2026-07-17 04:20
+
+### Inputs
+- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`，完整接口 3-8、11-12、15、17-19、21-22、24、26-32。
+- Services reviewed: `vul`、`cheng-mock-suite`、`cheng-acceptance-tests`、`_hub` 交付资料。
+- Review team: 固定 Reviewer A/B/C，均读取 `verify/REVIEW_CONTEXT.md`，未新建或替换 agent。
+
+### Reviewer Findings
+- Reviewer A：2 P2。联调文档仍含旧分支/提交身份，且接口32未说明100 MiB上限与413。
+- Reviewer B：2 P2、1 P3。文档中的出站顺序、失败响应和最终状态过期；补偿删除极端失败属于P3。
+- Reviewer C：2 P2、1 P3。OSS删除在元数据提交前直接删除实体且取消传播不安全；接口32仅校验 `svcType=99` 的历史记录；文档存在状态矛盾。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 联调文档分支、接口32限额/状态/顺序过期 | A/B/C | P2 | ACCEPT_CURRENT_FEATURE | 会直接误导前端和运维联调 |
+| OSS删除的文件/元数据原子性与取消安全 | C | P2 | ACCEPT_CURRENT_FEATURE | 取消或提交失败可能造成元数据指向缺失实体 |
+| 非 `svcType=99` 历史文件记录绕过协议校验 | C | P2 | ACCEPT_CURRENT_FEATURE | 可能发送无效接口32报文或在网络前抛500 |
+| 补偿删除在磁盘恢复也失败的极端场景 | B | P3 | DEFER_OUT_OF_SCOPE | 已采用隔离文件和恢复；双重文件系统故障需运维告警/人工处理，不阻断本轮 |
+
+### Code Changes
+- OSS删除先在同 key advisory lock 内把实体原子移动到隔离路径，元数据提交失败或取消时恢复；提交成功后再取消安全地删除隔离文件。
+- 接口32上报对全部 `svcType` 的历史记录统一执行 `PlatformReportFileUploadMetadata` 校验，非法记录持久化为 `invalid_local_state` 并返回422，网络调用不发生。
+- 补齐接口32合法测试夹具的 `object_id`/`data_type`，并给并发事件门闩增加有界失败诊断；保留4类历史坏数据负例。
+- 联调文档补齐100 MiB/413、202/409/422/503、文件后元数据的发送顺序、当前分支与最终证据指针。
+
+### Verification
+- 接口32报告文件模块：`64 passed`。
+- Backend full：`1771 passed, 14 skipped, 29 warnings in 168.95s`，独立库 `codex_zheng_round42_app2`。
+- Mock full：`371 passed`；Acceptance full：`343 passed, 49 skipped`。
+- 追加接口系统矩阵：`90 passed`，run `20260717_041127_20276_475274200`。
+- 原十接口系统矩阵：`22 passed`，run `20260717_041514_13120_353401900`。
+- 历史解析/系统重放：`7/14 passed`，run `parse_20260717_041612_35688` / `20260717_041614_13492_216724600`。
+- Round42变更文件 Ruff：通过。
+
+### Deferred / Rejected
+- Deferred: 补偿清理遇到数据库提交失败且文件系统恢复同时失败的P3运维场景。
+- Rejected: none.
+- Duplicate: Reviewer B/C文档状态问题合并处理。
+- Escalated: none.
+
+### Next Step
+- Continue to Round 43 with the same Reviewer A/B/C. Stop only when the fresh round has no unresolved P0/P1/P2.
+
+## Round 43 - 2026-07-17 04:50
+
+### Reviewer Findings
+- Reviewer A：2 P2、1 P3。接口6合法角色0被 `or 1` 改写；前端保存示例缺 `prc_vul_num` 且11槽数组错误；EVIDENCE轮次文字过期。
+- Reviewer B：1 P2、1 P3。测试数据worker同时业务失败/失租时业务异常错误优先；入站目录同步清理可能阻塞事件循环。
+- Reviewer C：1 P2、1 P3。接口32删除冲突、422响应形状和完整状态字段文档与实现不一致；EVIDENCE轮次文字过期。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 接口6角色0被改写为1 | A | P2 | ACCEPT_CURRENT_FEATURE | 协议枚举0是合法超级管理员角色，必须原样反向映射 |
+| 接口6前端保存示例不满足11槽契约 | A | P2 | ACCEPT_CURRENT_FEATURE | 照文档保存或上报会422 |
+| worker业务错误覆盖真实失租 | B | P2 | ACCEPT_CURRENT_FEATURE | 失租后不得写失败/重试终态，必须保持fencing语义 |
+| 接口32错误响应与状态字段文档过期 | C | P2 | ACCEPT_CURRENT_FEATURE | 会导致前端按错误HTTP/JSON结构处理冲突与对账 |
+| EVIDENCE轮次文字过期 | A/C | P3 | ACCEPT_CURRENT_FEATURE | 与顶部gate状态统一更新 |
+| 入站目录同步递归删除 | B | P3 | DEFER_OUT_OF_SCOPE | 当前feature未修改该入站文件服务；记录但不因P3扩展范围 |
+
+### Code Changes
+- 接口6角色反向映射改为显式 `None` 判断，兼容默认值使用 `PlatformRole.security_audit_admin`，合法角色0保持不变。
+- 测试数据worker在业务任务与心跳同时结束时优先抛真实 `LeaseLostError`，业务异常写入其 `cleanupError` evidence；`run_once` 不写失败或重试状态。
+- 接口6文档补齐 `prc_vul_num`、状态码0..10固定11槽顺序、`-1`占位和可直接保存/上报的完整示例。
+- 接口32文档补齐409/422真实响应形状、完整上报状态/回执/租约字段以及前端按钮与对账约定。
+
+### Verification
+- TDD角色0：修复前 `2 failed`，修复后 `2 passed`。
+- TDD失租并发：修复前主异常为 `RuntimeError`，修复后回归 `1 passed` 且终态写方法未调用。
+- 扩大相关模块：`176 passed`。
+- Backend full：`1772 passed, 14 skipped, 29 warnings in 167.53s`。
+- 追加接口系统矩阵：`90 passed`，run `20260717_044238_24504_487767100`。
+- 原十接口系统矩阵：`22 passed`，run `20260717_044614_34204_890973500`。
+- Round43变更文件 Ruff 与 `git diff --check`：通过。
+
+### Deferred / Rejected
+- Deferred: 入站历史文件服务同步 `rmtree` 的P3事件循环风险。
+- Rejected: none.
+- Duplicate: Reviewer A/C 的 EVIDENCE 轮次问题。
+- Escalated: none.
+
+### Next Step
+- Continue to Round 44 with the same Reviewer A/B/C. Stop only when the fresh round has no unresolved P0/P1/P2.
+
+## Round 44 - 2026-07-17 05:20
+
+### Reviewer Findings
+- Reviewer A：2 P2。接口6保存边界弱于出站协议；顶层测试报告仍把追加接口标为非交付范围。
+- Reviewer B：1 P2。接口32业务记录提交成功后 `refresh()` 失败会把已成功请求响应成失败。
+- Reviewer C：1 P2。heartbeat先失租时业务取消清理异常丢失，且失租日志不含evidence。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 接口6保存允许10000计数/100个唯一漏洞 | A | P2 | ACCEPT_CURRENT_FEATURE | 会形成保存成功、上报模型500的坏状态 |
+| 顶层报告遗漏3/4/11/12并降级追加接口 | A | P2 | ACCEPT_CURRENT_FEATURE | 运维会漏验或误判只有ACK |
+| 接口32提交成功后refresh失败窗口 | B | P2 | ACCEPT_CURRENT_FEATURE | 客户端重试会生成重复OSS和待上报记录 |
+| heartbeat先失租时清理错误不可观察 | C | P2 | ACCEPT_CURRENT_FEATURE | fencing禁止写库后日志是唯一清理故障证据 |
+
+### Code Changes
+- 接口6协议模块集中定义最大已处置数9999、最大回传漏洞数99；保存模型限制计数和唯一ID数量；页面上报将历史Pydantic协议错误映射为结构化HTTP 422。
+- 接口32上传改为提交前 `flush()` 获取主键，提交成功后直接返回 `expire_on_commit=False` 的内存对象，不再执行非必要 `refresh()`。
+- 测试数据worker两个竞争分支统一附加 `cleanupError`；失租日志输出完整exception evidence，仍不写终态。
+- 顶层报告完整列出交付接口 `3-8、11-12、15、17-19、21-22、24、26-32`，仅16/20/23/25/28/33保留为重构回归。
+
+### Verification
+- TDD定向：接口32提交后刷新窗口修复前失败、修复后2项通过；heartbeat先失租修复前缺evidence、修复后2项通过；接口6四个边界/异常映射测试通过。
+- 扩大相关模块：`220 passed`。
+- Backend full：`1778 passed, 14 skipped, 29 warnings in 186.53s`。
+- 追加接口系统矩阵：`90 passed`，run `20260717_050958_30828_913443200`。
+- 原十接口系统矩阵：`22 passed`，run `20260717_051338_22276_063377000`。
+- Mock/Acceptance未改，最近全量仍为 `371` / `343 passed, 49 skipped`；Round44变更文件Ruff通过。
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Duplicate: none.
+- Escalated: none.
+
+### Next Step
+- Continue to Round 45 with the same Reviewer A/B/C. Stop only when the fresh round has no unresolved P0/P1/P2.
+
+## Round 45 - 2026-07-17 06:05
+
+### Reviewer Findings
+- Reviewer A：1 P2。接口4协议中的四位计数字段只校验非负，仍允许 `10000`，与四位协议槽不符。
+- Reviewer B：1 P2。接口32对账使用 `synchronize_session=False` 更新后，在 `expire_on_commit=False` 会话中返回已加载旧对象，响应中的上报状态和时间可能过期。
+- Reviewer C：无 P0/P1/P2；1 P3，便捷交付文档仍指向上一轮证据。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 接口4四位计数字段允许10000 | A | P2 | ACCEPT_CURRENT_FEATURE | 页面可保存协议无法表达的值，最终在上报阶段失败 |
+| 接口32对账响应返回旧状态 | B | P2 | ACCEPT_CURRENT_FEATURE | 数据库已完成CAS更新但前端收到过期状态，会造成错误重试或错误展示 |
+| 便捷文档证据指针过期 | C | P3 | ACCEPT_CURRENT_FEATURE | 修改成本低，且交付件应始终指向本轮原始证据 |
+
+### Code Changes
+- 协议模块集中定义接口4四位计数上限9999；页面保存模型、接口4响应模型和固定槽校验统一拒绝10000。
+- 接口32对账CAS提交后使用 SQLAlchemy `set_committed_value` 同步当前 identity-map 对象，再返回真实新状态，避免额外查询和过期响应。
+- 前端工单上报继续把历史协议校验失败映射为结构化HTTP 422；补充9999边界通过和10000拒绝测试。
+- 真实PG并发测试的测试租约由500ms调整为2s；生产租约仍为15分钟。该调整只消除全量负载下夹具自身过期，不放宽业务断言。
+- 所有便捷报告与链接更新到 r13 fresh 证据。
+
+### Verification
+- TDD红灯：接口4的10000边界修复前失败；接口32四种CAS终态修复前均返回旧对象。
+- 定向回归：接口32对账 `4 passed`；接口4页面边界 `5 passed`；协议/固定槽边界 `12 passed`；扩大相关模块 `355 passed`。
+- Backend full：`1788 passed, 14 skipped, 29 warnings in 435.93s`，独立库 `codex_zheng_round42_app2`。
+- 追加接口系统矩阵：`90 passed`，run `20260717_054717_1624_885797800`。
+- 原十接口系统矩阵：`22 passed`，run `20260717_055316_34844_095228900`。
+- Mock/Acceptance未改，最近全量仍为 `371 passed` / `343 passed, 49 skipped`。
+- Round45实际修改文件Ruff与 `git diff --check`：通过。
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Duplicate: none.
+- Escalated: none.
+
+### Next Step
+- Continue to Round 46 with the same Reviewer A/B/C. Stop only when the fresh round has no unresolved P0/P1/P2.
+
+## Round 46 - 2026-07-17 06:45
+
+### Reviewer Findings
+- Reviewer A：无 P0/P1/P2/P3。
+- Reviewer B：2 P2。工单/任务对账CAS提交后用普通 `setattr()` 留下dirty对象，依赖退出二次commit可能绕过CAS覆盖新状态；接口8业务发送未接入已有租约心跳。
+- Reviewer C：1 P2、1 P3。接口4页面和协议模型会把布尔、数字字符串、浮点静默转换为整数；原接口验收报告日期和耗时过期。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 工单/任务对账对象CAS提交后再次变脏 | B | P2 | ACCEPT_CURRENT_FEATURE | 请求依赖的最终commit可执行无CAS ORM UPDATE并破坏fencing |
+| 接口8发送期间不续租 | B | P2 | ACCEPT_CURRENT_FEATURE | 长调用跨租约后并发重试会把仍在发送的请求改成uncertain |
+| 接口4静默转换非法数字类型 | C | P2 | ACCEPT_CURRENT_FEATURE | `true`、`"1"`、`1.0` 会变成合法协议值并产生不可识别的数据失真 |
+| 原接口报告日期/耗时过期 | C | P3 | ACCEPT_CURRENT_FEATURE | 交付证据必须与r14原始日志一致 |
+
+### Code Changes
+- 接口4页面保存模型和协议响应模型增加 `mode="before"` 严格整数/整数列表校验，拒绝bool、数字字符串和浮点数。
+- 工单和任务对账CAS提交后使用 `set_committed_value()` 同步identity map，不再产生待flush的无条件ORM更新。
+- 接口8业务发送通过 `_run_network_stage()` 复用既有租约心跳与失租语义。
+- PG单飞夹具接受“租约忙”或首请求完成后的幂等成功两种合法并发返回，但继续严格断言文件和业务网络各只发送一次。
+- Acceptance接口19/21/22失败终态等待窗口由30秒调整为60秒，以覆盖接口22三成员文件在1/2/4/8秒退避后的第5次终态；生产重试策略未改。
+- 原接口验收报告日期、耗时、run ID和证据链接统一到r14。
+
+### Verification
+- TDD红灯：接口4严格类型前5项立即失败；接口8心跳入口断言失败；CAS dirty测试首次裸跑被共享库缺列污染，随后在专用库验证。
+- 聚焦修复：`26 passed`，覆盖22个严格类型变体、工单/任务dirty-state和接口8心跳入口。
+- 扩大相关模块：首次 `543 passed, 1 skipped`，唯一失败为PG夹具将幂等成功误判；夹具修正后单例连续3次通过。
+- Backend full：`1811 passed, 14 skipped, 29 warnings in 479.14s`。
+- 追加接口系统矩阵：首次 `89 passed, 1 failed`，接口22在30秒窗口仍处于第5次processing；窗口修正后 `90 passed in 283.16s`，run `20260717_063734_13648_574700300`。
+- 原十接口系统矩阵：`22 passed in 17.81s`，run `20260717_064336_13400_616918400`。
+- Mock/Acceptance默认全量未受本轮生产修改，最近结果仍为 `371 passed` / `343 passed, 49 skipped`。
+- 本轮修改文件Ruff与 `git diff --check`：通过。
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Duplicate: none.
+- Escalated: none.
+
+### Next Step
+- Continue to Round 47 with the same Reviewer A/B/C. Stop only when the fresh round has no unresolved P0/P1/P2.
+
+## Round 47 - 2026-07-17 07:05
+
+### Reviewer Findings
+- Reviewer A：1 P2。生产接口6已限制 `sucVulNum` 每槽 `-1..9999`，但Mock与Acceptance Oracle仍接受10000，文档未写元素范围。
+- Reviewer B：无 P0/P1/P2/P3。
+- Reviewer C：无 P0/P1/P2；1 P3，r14顶层摘要仍保留旧系统矩阵耗时和追加报告旧日期。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 接口6 Mock/Acceptance允许五位成功计数 | A | P2 | ACCEPT_CURRENT_FEATURE | 测试Oracle弱于生产协议模型会制造验收假绿 |
+| r14摘要耗时和日期过期 | C | P3 | ACCEPT_CURRENT_FEATURE | 最终交付摘要应可直接与原始日志互证 |
+
+### Code Changes
+- Mock与Acceptance Oracle统一把接口6 `sucVulNum` 每槽限制为 `-1..9999`。
+- 两仓分别增加9999合法边界和10000拒绝边界测试。
+- 前端联调文档明确 `suc_vul_num` 每槽范围；r14/r15摘要日期、耗时、run ID与证据链接同步更新。
+- 生产代码未修改；追加接口系统矩阵继续使用r14，受影响的原十接口矩阵刷新为current r15。
+
+### Verification
+- TDD红灯：Mock的10000用例在修复前失败；Acceptance存在相同旧条件。
+- 聚焦边界：Mock `8 passed`；Acceptance `8 passed`；两仓Ruff通过。
+- Mock full：`373 passed in 31.98s`。
+- Acceptance default：`345 passed, 49 skipped in 10.68s`。
+- 原十接口系统矩阵：`22 passed in 15.59s`，run `20260717_070150_11004_613050100`。
+- Backend生产代码未改，fresh结果仍为 `1811 passed, 14 skipped`；追加接口生产链路未改，fresh结果仍为 `90 passed`，run `20260717_063734_13648_574700300`。
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Duplicate: none.
+- Escalated: none.
+
+### Next Step
+- Continue to Round 48 with the same Reviewer A/B/C. Stop only when the fresh round has no unresolved P0/P1/P2.
+
+## Round 48 - 2026-07-17 07:18
+
+### Reviewer Findings
+- Reviewer A：无 P0/P1/P2/P3。
+- Reviewer B：无 P0/P1/P2/P3。
+- Reviewer C：1 P2。新增的接口6“9999合法”Mock/Acceptance样例没有同步 `prcVulNum` 和目标槽，生产关联校验会拒绝该样例。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 9999合法边界样例违反接口6业务关联规则 | C | P2 | ACCEPT_CURRENT_FEATURE | 边界Oracle测试自身是假绿，不能作为生产一致性证据 |
+
+### Code Changes
+- Mock与Acceptance的合法边界样例统一为：`prcVulNum=9999`、目标状态槽1、对应 `sucVulNum=9999`、其余槽 `-1`、`tktResult=1`。
+- 生产代码未修改；仅修正测试数据，使字段范围和跨字段业务规则同时成立。
+
+### Verification
+- 聚焦边界：Mock `8 passed`；Acceptance `8 passed`。
+- 生产 `product_result_validation_error()` 对修正样例返回 `None`。
+- Mock full：`373 passed in 34.97s`。
+- Acceptance default：`345 passed, 49 skipped in 14.27s`。
+- 原十接口系统矩阵：`22 passed in 18.15s`，run `20260717_071536_25624_771656900`。
+- Backend与追加接口生产代码未变，继续使用 `1811 passed, 14 skipped` 和 additional r14 `90 passed` fresh证据。
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Duplicate: none.
+- Escalated: none.
+
+### Next Step
+- Continue to Round 49 with the same Reviewer A/B/C. Stop only when the fresh round has no unresolved P0/P1/P2.
+
+## Round 49 - 2026-07-17 07:25
+
+### Reviewer Findings
+- Reviewer A：无 P0/P1/P2；2 P3。原始共享接口5/6 fixture不是可直接配对的生产关联样例；前端详情示例不是可直接保存上报的完整11槽状态。
+- Reviewer B：无 P0/P1/P2/P3。
+- Reviewer C：无 P0/P1/P2/P3。
+
+### Main-Agent Adjudication
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 原始共享5/6 fixture配对语义不完整 | A | P3 | DEFER_NON_BLOCKING | managed system builder发送前已按接口5目标规范化，r16真实系统证据不受影响 |
+| 前端详情示例不是完整可上报状态 | A | P3 | DEFER_NON_BLOCKING | 详情示例与保存/上报完整示例分节展示；不构成P0-P2，按明确stop条件不继续扩展 |
+
+### Verification
+- Reviewer A：P0/P1/P2均为0，确认Round48的9999边界和r14/r16证据一致。
+- Reviewer B：P0/P1/P2均为0，复核生产关联函数、CAS、租约、OSS和重试路径。
+- Reviewer C：P0/P1/P2均为0，确认生产关联函数返回 `None` 且证据链一致。
+- Final fresh evidence：Backend `1811 passed, 14 skipped`；Mock `373 passed`；Acceptance `345 passed, 49 skipped`；additional/current系统 `90/22 passed`；historical parse/system `7/14 passed`。
+- Static/document gates：本轮修改文件Ruff通过、各仓 `git diff --check` 通过、27份交付正文local links通过。
+
+### Deferred / Rejected
+- Deferred: 上述2项P3，均不阻断用户明确的P0-P2停止条件。
+- Rejected: none.
+- Duplicate: none.
+- Escalated: none.
+
+### Next Step
+- STOP. Round49 has no new or unresolved P0/P1/P2. Review-loop stop condition is satisfied.

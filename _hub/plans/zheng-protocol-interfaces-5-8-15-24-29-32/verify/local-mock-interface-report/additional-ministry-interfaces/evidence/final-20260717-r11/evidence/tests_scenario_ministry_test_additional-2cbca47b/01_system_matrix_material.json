@@ -1,0 +1,83 @@
+{
+ "interfaceNo": 3,
+ "caseID": "interface_3_subtype_31",
+ "plaintextBusinessInput": {
+  "orderType": 1,
+  "orderSubType": 31,
+  "timeStamp": "1752500000",
+  "sign": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "procTime": "20260714000000-20260715000000",
+  "timePerd": {
+   "unit": 1,
+   "perd": 1
+  },
+  "vulInfoRange": "KHZ1bEtleXMudnVsSUQgPSAnQUNDRVBULTE3MjgwMzQ5MTQxODExODYzNjcnKSBBTkQgKGFzc2V0SW5mb1JhbmdlLmFzc2V0SUQgPSAnQUNDRVBULUFTU0VULTE3MjgwMzQ5MTQxODExODYzNjcnKSBBTkQgKHZ1bEluZm9TdGF0ID0gOSk=",
+  "vulInfoTktReqParams": {
+   "vptModID": "acceptance-vpt-model",
+   "srcTktRole": 6,
+   "dstTktRole": 6,
+   "dstVulInfoStat": [
+    -1,
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "procMethod": 1020,
+   "tktPriority": 3,
+   "tktVulNum": 1,
+   "tktAstNum": 1,
+   "tktSLA": "30,70",
+   "tktInfo": "additional work order"
+  }
+ },
+ "encryptedEnvelope": {
+  "orderID": "1-31-1728034914181186367",
+  "orgCode": "980709",
+  "ispCode": "CM",
+  "ctxCode": 0,
+  "reqMsgCnt": "1TBYxEZ9+yWP9L8vrJu9jXWWjam25t6UckbQuA5SkqoWT18hEI8KA96tPHLfUYJZB2kLzYYXsDinUdpkgEOyruBBeuv5gsysYIehPgneTo/qQSkzEqCcxtjge3FuY1jbx2po+PT69wXC2BDBoIbqAXPddddJC9+7rADqEknVtsCOtuxJ+nzajxoK+IThengikYzI6xbS95G9nBY4ZeKwuf1VfxiKDBdHSLIavq074wAy3/WIj25GASw7uMWRfkyCjzSKzWQMx6j7E1cibwCO2rPodlc7aP31/Wd49mJP3vpw2Q7u4v7UACzUkx32zrWSHZirMZa3xvXgSNS5BVyNDYbtYmLfb8vRMBaSUeSQHHoOrJB0az4uAxD91ouwyL5ly4BKZRPpHRlEsMnyFWDcD6RbF8yg4qrGXSQJ2PcC/jzDkebmXaP+8HKiIhXDEm2r3t230eGYaG2+7HPAokS/X2DePUrrwvw5X4zIUlzwc57LPCOKCdoTXUjahBFhzs0ADIymGQG/4oyC6ficpafEZXYnb9iTRVEysLSIop6ln7INxJb62oVEVgm07sHlhXlyRRg3PxGxOUmRabIDZWmZ/Hi5ZhvtYUvIjVGI472hRt9G5nQnhlagmUd76oW8s9w1ZThG/1L1SEV9lnib1JWkzr3q6ChmLxZv2Gje5+Ju6v3CEpYJAmrtnS/mqcLMmHnm5CTz5rxFTgDHGt8WsvcgRAhpXU0zvI95zDCdIlfdwlRYvO4fMWnLpKmyf3MmLY/Hzw65QhLeOMPrEJfAnuB+VuzJJvk9ZsUX+imn3OZam8yFFB1nluX6HprLas7fQRUd/HPcOXpWldi2kWYDEGZ914Al1c2PB3Jcsl2eDg4="
+ },
+ "headers": {
+  "X-Enc-Key": "[redacted sha256:c1cac21442ba]",
+  "X-Enc-Key-G": "[redacted sha256:b51a9ca7e339]",
+  "X-Enc-Nonce": "[redacted sha256:dad583951c35]",
+  "X-Enc-Auth-Tag": "[redacted sha256:6026d5f9881e]"
+ },
+ "response": {
+  "outer": {
+   "orderID": "1-31-1728034914181186367",
+   "statusCode": 0,
+   "statusText": "success.",
+   "rspMsgCnt": "qmDxdemOlAxj5rCd37MEAoy0uR705Bpan0uaUNm5tjgpZrT1dnSBB9hVyQlo2ZIzgMwK5WyWejnDtxpZmLLZbThxwGca+RKGSEKrDu40YNdPpuEguiroeT2YkfI7ggei1+5P3UavvrVIOKDuGmhEizNKQrWSmAcUZ+GzmkiOA/wmnE2m4Z8Xvkw19kqV/3NVNvNS94emouc+cRpnyFwk4QEqkrdr7LJYzBF2wtWUH8TbrsVjEvRZMKx8YqvyzrPXGVYKatcKYGLACpfyB7CWx+/Jhq2VlhHvaeRsr/T78SELbtogdzunQCIPmI810JQEv/V/MJvQbA=="
+  },
+  "inner": {
+   "orderType": 1,
+   "orderSubType": 31,
+   "timeStamp": "1784234581",
+   "sign": "5h7vN7WeF6Ty8UifHY6YUViE1z5+PUOfSdSpO7NwUcPYcTEyJBmWaaQNBVQW3871SxkXceaUe7q46DJkst+r1MxN+t4IYqqzQT6/E/MBVR5CrEZZ57FlFV1ryamKF3VpYVJPk5yAoXTFstyjwKzYIpuutMB+//ANErUplUKR9lh5"
+  }
+ },
+ "database": {
+  "sql": "select order_id, status from work_order where order_id = '1-31-1728034914181186367'",
+  "rows": [
+   {
+    "id": 161,
+    "order_id": "1-31-1728034914181186367",
+    "request_payload": "{\"timeStamp\":\"1752500000\",\"sign\":\"87e91ac217a9d76cf174d552ec54a00c0afa57f48a858ca99f02ff28d8aadf30\",\"orderType\":1,\"orderSubType\":31,\"procTime\":\"20260714000000-20260715000000\",\"timePerd\":{\"perd\":1,\"unit\":1},\"vulInfoRange\":\"KHZ1bEtleXMudnVsSUQgPSAnQUNDRVBULTE3MjgwMzQ5MTQxODExODYzNjcnKSBBTkQgKGFzc2V0SW5mb1JhbmdlLmFzc2V0SUQgPSAnQUNDRVBULUFTU0VULTE3MjgwMzQ5MTQxODExODYzNjcnKSBBTkQgKHZ1bEluZm9TdGF0ID0gOSk=\",\"pwDictRange\":null,\"data\":null,\"vulInfoTktReqParams\":{\"srcTktRole\":6,\"dstTktRole\":6,\"dstVulInfoStat\":[-1,1,-1,-1,-1,-1,-1,-1,-1,-1],\"procMethod\":1020,\"tktPriority\":3,\"tktVulNum\":1,\"tktAstNum\":1,\"tktSLA\":\"30,70\",\"vptModID\":\"acceptance-vpt-model\",\"tktInfo\":\"additional work order\"}}"
+   }
+  ]
+ },
+ "postgresIdentity": {
+  "database": "codex_zheng_system_test",
+  "user": "postgres",
+  "host": "127.0.0.1/32",
+  "port": 54321
+ },
+ "fileOrder": []
+}

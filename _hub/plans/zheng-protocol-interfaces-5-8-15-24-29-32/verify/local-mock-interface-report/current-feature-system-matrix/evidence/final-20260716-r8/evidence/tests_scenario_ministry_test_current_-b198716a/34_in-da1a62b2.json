@@ -1,0 +1,14 @@
+{
+ "status": 200,
+ "headers": {
+  "date": "Thu, 16 Jul 2026 15:01:23 GMT",
+  "server": "uvicorn",
+  "x-enc-key": "[redacted sha256:2ae5654c8b9a]",
+  "x-enc-key-g": "[redacted sha256:5bb37c2debf8]",
+  "x-enc-nonce": "[redacted sha256:426ec7b64b9f]",
+  "x-enc-auth-tag": "[redacted sha256:a8324f620b0d]",
+  "content-length": "433",
+  "content-type": "application/json"
+ },
+ "body": "{\"orderID\":\"2-303-2114019692478094069\",\"statusCode\":0,\"statusText\":\"success.\",\"rspMsgCnt\":\"EILdVNpAr69ZbSJnbKgKiAL/HA1Ycsq1ryZOp1B+0yU/mDCGXI+T2k1OLwEAvptQhDb72kRKykbhcoCnsE6F9ppw6SBjwBoBHR5ZK2qk+n+AiG0dTcjTsRUHX67pSnordGg1Ao70hgRqfQE4NOfGpOYYlR0GqRyKZ0qaelGzKLbsCTRVQltNlqbRZqAMh642uIO4HjMfuIdD01or84Ht/I0T5LONne6u+FleNzAW1cAoNyMbIeFOzQZqUXG3jPWcOI1J6CnCP/4IPoa8vvlvE+P1U8ZPQYWdU9xw3zrTX2AhEKPrDrO3vyc7lna1z1oBAPWST2vsxuUYyPNTvl0=\"}"
+}

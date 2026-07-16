@@ -1,0 +1,18 @@
+{
+ "interface_no": 24,
+ "setup_only": false,
+ "path": "/api/ministry/receive",
+ "body": {
+  "orderID": "2-309-7668136502735834785",
+  "orgCode": "119758",
+  "ispCode": "CM",
+  "ctxCode": 0,
+  "reqMsgCnt": "MxxTwRJJq+XEE1zOkiCreIH/yTrxNRsTq28EIHj6b5DYAJEJylqmJf5arblNaeJrNW+PZ7cvPOJuZPtAuUB6pUOh77lPIisENsqlQU9gHPYxFH9lHtcmHjFCpmkHTSREiK7Z+xx8ugoj28E1K1x+IgY93r2dxsSVIm7pLBLBQxYlZ/+Iw5/O4aSUTP3Qj808iIer4pjcCdDNxYQktJLtRmpS5ctBL0gnqnI+5h66LrfWsJGhuVj6x7l8ntgDhhspBQ/HWD/sAtbAE8rzizkyJ88OMYwZ6ibSCd6q7/Ftpeg="
+ },
+ "headers": {
+  "X-Enc-Key": "[redacted sha256:f514a1a925a0]",
+  "X-Enc-Key-G": "[redacted sha256:158250320833]",
+  "X-Enc-Nonce": "[redacted sha256:f3f30882b21a]",
+  "X-Enc-Auth-Tag": "[redacted sha256:b0401c9749f1]"
+ }
+}

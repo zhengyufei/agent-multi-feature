@@ -1,0 +1,24 @@
+{
+ "interface_no": 15,
+ "purpose": "策略协商",
+ "source_path": "D:\\work\\multi-feature_cheng\\_hub\\docs\\order.txt",
+ "source_line": 1685,
+ "source_timestamp": "2025-12-18 15:47:09",
+ "content_sha256": "8405efd53c82ddc8946f5bbc62551d302a2439eb1e013d906bbecc7be43bbf76",
+ "headers": {
+  "X-Enc-Key-G": "[redacted sha256:e3b0c44298fc]",
+  "X-Enc-Nonce": "[redacted sha256:3b07393d8878]",
+  "X-Enc-Key": "[redacted sha256:fe1de5f069f3]",
+  "X-Enc-Auth-Tag-File": "[redacted sha256:e3b0c44298fc]",
+  "X-Enc-Auth-Tag": "[redacted sha256:ec498ab0b9f1]",
+  "Content-Type": "application/json"
+ },
+ "body": {
+  "fileChunk": null,
+  "orderID": "2-302-1966384407753400320",
+  "ispCode": "cu_zx",
+  "orgCode": "000000",
+  "ctxCode": 1,
+  "reqMsgCnt": "wr/ivzSKVOuog84mHizDlCBKBE5rpzgN4cHGfuaBy2MLyT/KOnmBiM7/cnVM3uhbmK0FMS5OM4oVLZxsPtO4d1Nd01nxME+0lyFEvkQ/5x43J+4aHrtBzDnTAhyCQa56xrj+LhhUrsaQxADhWcpIFhbnViCve1LLXXomDs4xzW1XNKgNdcgtO9VrP55QCyJypjhghIOi6pYBVe8L3SQ4tyrAjCQyzN3g0hqh3o01xM7a5PYJ7yYFwOMC+1xQk1azfb0XbPx23selqjPvxLl3eXhRZc8kI/EMvNVA8QlXYqirjsiK8qT3JLS+iAwAB+LP0KuY+mE10EKa5+gLOFqKHJ5rUPjdz2C1M95WhKCLlW7RPKBI/pMss4fwsfWfzm5Sdal7WIiV+nQl8lZpm7f7aCM6hMYwlIxeDT3Odo+9Ay6ca3k9wDxEKaYXvi/9"
+ }
+}

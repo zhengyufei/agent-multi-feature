@@ -1,0 +1,89 @@
+{
+ "meta": {
+  "started": "20260716_230055",
+  "suite": "historical-order-log-parse",
+  "select": "",
+  "run_id": "parse_20260716_230054_9316",
+  "isolation": "",
+  "exitstatus": 0
+ },
+ "counts": {
+  "passed": 7
+ },
+ "results": [
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_parser_pairs_headers_with_standalone_request_and_deduplicates",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_parser_ignores_responses_and_incomplete_encryption_headers",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_historical_replay_scope_keeps_replay_and_evidence_only_routes_distinct",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_sql_literal_escapes_postgres_text_values",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_backend_url_can_be_overridden_for_an_isolated_local_service",
+   "outcome": "passed",
+   "duration": 0.0,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_historical_request_sequence_is_registered_for_database_cleanup",
+   "outcome": "passed",
+   "duration": 0.02,
+   "markers": [
+    "blackbox",
+    "domain_ministry"
+   ],
+   "note": ""
+  },
+  {
+   "nodeid": "tests/blackbox/ministry/test_historical_order_log_parser.py::test_real_order_log_has_the_reviewed_replay_inventory",
+   "outcome": "passed",
+   "duration": 1.67,
+   "markers": [
+    "blackbox",
+    "contract",
+    "domain_ministry",
+    "feature",
+    "feature_zheng_protocol_interfaces_5_8_15_24_29_32",
+    "slow"
+   ],
+   "note": ""
+  }
+ ]
+}

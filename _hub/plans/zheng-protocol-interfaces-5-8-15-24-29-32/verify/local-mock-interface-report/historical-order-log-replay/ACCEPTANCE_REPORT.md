@@ -7,16 +7,17 @@
 | 数据源 | 老系统 `_hub/docs/order.txt` 原始加密日志，只读 |
 | 被测入口 | `POST /api/ministry/receive` |
 | 解析结果 | `7 passed` |
-| 系统结果 | `14 passed in 6.91s` |
+| 系统结果 | `14 passed in 9.54s` |
 | 测试线判定 | **PASS：当前行为与固化的成功/严格拒绝预期一致** |
-| 兼容性判定 | **部分兼容：历史接口 5 两类样本仍被当前严格协议拒绝** |
+| 兼容性判定 | **部分兼容：历史接口 5 两类样本和缺少 `reqAct` 的接口24样本被当前严格协议拒绝** |
 | 性质 | 本地历史报文行为自证，不是生产环境部侧联合测试 |
 
 - 命令与解释：[run-results.md](run-results.md)
 - 原始文件库存：[source-index.json](source-index.json)
-- 验收汇总：[summary.md](evidence/final-20260716-r4/acceptance-report/summary.md)
-- 运行身份：[run-identity.json](evidence/final-20260716-r4/run-identity.json)
-- 逐用例证据：[evidence](evidence/final-20260716-r4/evidence)
+- 解析汇总：[summary.md](evidence/parse-final-20260717-r7/summary.md)
+- 验收汇总：[summary.md](evidence/final-20260717-r7/acceptance-report/summary.md)
+- 运行身份：[run-identity.json](evidence/final-20260717-r7/run-identity.json)
+- 逐用例证据：[evidence](evidence/final-20260717-r7/evidence)
 
 ## 简说
 
@@ -28,7 +29,7 @@
 | 4 | 接口 5 subtype 12 | 严格拒绝缺失 `tktSLA` | `statusCode=7`，有审计、无工单 | PASS / 不兼容 | [查看](#interface-5-12) |
 | 5 | 接口 7 | ACK、审计、`task` 成功 | 实测一致 | PASS | [查看](#interface-7) |
 | 6 | 接口 15 | ACK、审计、策略落库 | 实测一致 | PASS | [查看](#interface-15) |
-| 7 | 接口 24 | 按当前默认动作处理 | ACK 与审计符合当前行为 | PASS | [查看](#interface-24) |
+| 7 | 接口 24 | 缺少必填 `reqAct` 时严格拒绝 | `statusCode=6`，错误为 `missing registerReqParams.reqAct` | PASS / 不兼容 | [查看](#interface-24) |
 | 8 | 共享 307 路由 | 统一入口回归不破坏路由 | 审计和交互记录存在 | PASS | [查看](#route-307) |
 | 9 | 6/8/29/30/31/32 | 仅有完整入站密文才可重放 | 原日志证据不足，不伪造 | NOT RUN | [查看](#evidence-only) |
 
@@ -36,7 +37,7 @@
 
 1. runner 使用采集环境协议密钥解包历史密文，并固定历史 caller `000000`；没有拿临时 fixture 密钥冒充历史环境。
 2. `14 passed` 表示成功样本和预期拒绝样本都被准确识别，不能解释成去年报文全部成功。
-3. 当前接口 5 对历史 `tktSLA` 的类型/必填差异仍保持严格拒绝；本 feature 不为 `order.txt` 增加生产兼容分支。
+3. 当前接口 5 对历史 `tktSLA` 的类型/必填差异、接口24对缺失 `reqAct` 都保持严格拒绝；本 feature 不为 `order.txt` 增加生产兼容分支。
 4. 当前合法协议模板的 10 接口矩阵已独立达到 10/10，见[当前接口报告](../current-feature-system-matrix/ACCEPTANCE_REPORT.md)。
 
 ## 详细解释
@@ -79,6 +80,9 @@
 
 <a id="interface-24"></a>
 ### 7. 接口 24
+
+- 历史样本缺少当前协议必填的 `registerReqParams.reqAct`。
+- 实测返回 `statusCode=6`、`missing registerReqParams.reqAct`，审计准确记录拒绝，不执行设备动作。
 
 - 历史样本包含设备 Hash/IP，但没有当前显式动作字段。
 - 当前实现按项目既定默认动作处理；测试记录实际 ACK 和审计，不扩大为完整设备管理验收。

@@ -1,0 +1,14 @@
+{
+ "status": 200,
+ "headers": {
+  "date": "Thu, 16 Jul 2026 15:09:43 GMT",
+  "server": "uvicorn",
+  "x-enc-key": "[redacted sha256:8c5452f34a55]",
+  "x-enc-key-g": "[redacted sha256:df713feb570f]",
+  "x-enc-nonce": "[redacted sha256:712716eebaa5]",
+  "x-enc-auth-tag": "[redacted sha256:c345ab426c95]",
+  "content-length": "590",
+  "content-type": "application/json"
+ },
+ "body": "{\"orderID\":\"1-11-2055227177486254080\",\"statusCode\":7,\"statusText\":\"参数解码错误\",\"rspMsgCnt\":\"FTa0U3zKx99vVQsX6LFF4uP5CHAZslxzSQOYexiQ2n5zErH7aeWgP3xKjuuGHj327kI9xKyzIlsBSj0PMAgq6Q6CRNh0J/lWeUQj5nIA/a9Xhbaqz5zlVQRpwW6meggDIDjIPTWxxIcMoZP2XyJeWi+hLi2mqUC8uIn9ogFh2a6TXxJ+y4Xay7O38EQGG6Ojy23s75C7RFvhSD3DjM/0KcbUGY6ooqxKrUym44K186R4rZcYweYVxYrFekFRjlLVGwPiZZGt3xHRLEWJstD2cS7K0j2ay3srmYuoRC2AG0Rn31HnMz6Zc1G01vLYlemc93bpUCAS4JAsj4ySUX7F1s1Jg4C8pzP9Jae7GhsIm3DJUhoTSEilgAqh02vbCQlcbGEZOLcCfmB5ryPizLhGM/aez7p9R14YA854qrkZEB0rzTnY4Fp5HzFuNlQmsnwWcnlUykjMTTVxbSgFbKUmeV3Hm5Y5kqmvc+LyK2PY\"}"
+}

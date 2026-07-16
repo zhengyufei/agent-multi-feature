@@ -7,21 +7,23 @@
 | 检查项 | 结果 |
 | --- | --- |
 | 原始日志解析 | `7 passed` |
-| 真实 HTTP + PostgreSQL 重放 | `14 passed in 6.91s` |
-| 接口 7、15、24、共享 307 | 当前预期通过 |
+| 真实 HTTP + PostgreSQL 重放 | `14 passed in 9.54s` |
+| 接口 7、15、共享 307 | 当前预期通过 |
+| 接口 24 | 缺少 `reqAct`，当前严格预期为 `statusCode=6` |
 | 接口 5 subtype 11/12 | 当前严格预期为 `statusCode=7`，测试准确识别 |
 | 6/8/29/30/31/32 | 缺少完整历史入站请求，不伪造重放 |
 
-`14 passed` 表示每个样本的实际行为与固化预期一致，不表示去年所有字段均被兼容。生产代码没有为 `_hub/docs/order.txt` 增加兼容分支。
+`14 passed` 表示每个样本的实际行为与固化预期一致，不表示去年所有字段均被兼容。历史接口5和接口24的严格拒绝都属于通过场景；生产代码没有为 `_hub/docs/order.txt` 增加兼容分支。
 
 ## 导航
 
 - [人工验收报告](ACCEPTANCE_REPORT.md)
 - [命令与结果解释](run-results.md)
 - [来源与路由库存](source-index.json)
-- [验收汇总](evidence/final-20260716-r4/acceptance-report/summary.md)
-- [逐用例证据](evidence/final-20260716-r4/evidence)
-- [运行身份](evidence/final-20260716-r4/run-identity.json)
+- [解析汇总](evidence/parse-final-20260717-r7/summary.md)
+- [验收汇总](evidence/final-20260717-r7/acceptance-report/summary.md)
+- [逐用例证据](evidence/final-20260717-r7/evidence)
+- [运行身份](evidence/final-20260717-r7/run-identity.json)
 
 ## 复跑
 

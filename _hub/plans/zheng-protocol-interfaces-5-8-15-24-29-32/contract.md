@@ -5,7 +5,7 @@
 | 结构 | 所属接口 | 必要字段 | 说明 |
 |---|---:|---|---|
 | `ProdVulWorkOrderRequest` | 5 | `orderType=1`、`orderSubType=11/12`、`vulRange`、`vulTktReqParams`、`procTime` | 产品漏洞排查/修复验证工单请求 |
-| `ProdVulWorkOrderResponse` | 6 | `orderType=1`、`orderSubType=21/22`、`vulTktRspParams.tktResult`、`dstVulStat`、`sucVulNum` | 产品漏洞工单回传 |
+| `ProductVulVerifyWorkOrderReplyRequest` | 6 | `orderType=1`、`orderSubType=21/22`、`vulIdLst.vulNum/idLst`、`vulTktRspParams.srcTktRole/srcTktProcer/srcTktProcerDept/dstTktRole/prcVulNum/dstVulStat/sucVulNum/tktResult` | 产品漏洞工单回传；数值字段必须为 JSON integer，固定状态槽必须为11项，禁止数字字符串、布尔值和额外字段 |
 | `WarningTaskRequest` | 7 | `orderType=2`、`orderSubType=101`、任务范围、资产/目标、`procTime` | 产品漏洞预警任务下发 |
 | `WarningTaskCallback` | 8 | `orderType=2`、`orderSubType=101`、结果统计、失败原因、日志数量 | 产品漏洞预警任务结果回调 |
 | `PolicyNegotiation` | 15 | `dataType=2`、`dataSubType=302`、`polyReqParams` 或兼容 `policyReqParams` | 策略协商请求/响应，需输出 agreed 参数 |
@@ -15,8 +15,8 @@
 | `LedgerLog` | 31 | `dataType=2`、`dataSubType=305`、`logInfoReqParams.logInfo`、`dataFileID`、`hash/chainHash` | 台账日志证据，支持文件型日志 |
 | `FileTransferRecord` | 32/33 | `dataType=2`、`dataSubType=306`、`data.fileInfoLst`、`fileChunk` | 业务文件元数据与文件通道分片记录 |
 | `SystemVulWorkOrderRequest/Response` | 3/4 | `orderType=1`、请求 subtype `31..34`、回传映射 `31->41`、`32->42`、`33->43`、`34->44`、`vulInfoRange`、可选 `pwDictRange` | 系统漏洞工单下发、处置和结果回传 |
-| `ProductVulUploadTask` | 11 | `dataType=1`、`dataSubType=201`、上传周期/时段和文件信息 | 产品漏洞文件上传任务与回执 |
-| `PasswordDictUploadTask` | 12 | `dataType=1`、`dataSubType=201`、口令字典文件信息 | 口令字典文件上传任务与回执 |
+| `ProductVulUploadTask` | 11 | `orderType=2`、`orderSubType=104`、上传周期/时段和文件信息 | 产品漏洞文件上传任务与回执 |
+| `PasswordDictUploadTask` | 12 | `orderType=2`、`orderSubType=105`、口令字典文件信息 | 口令字典文件上传任务与回执 |
 | `TestDataInteraction` | 17/18/19/21/22 | `dataType=2`、`dataSubType=307`、`tstType=1/2/3/5/6`、文件清单或查询范围 | 部侧文件导入、条件查询、冻结制品和文件上报 |
 | `SituationStatistics` | 26 | `dataType=1`、`dataSubType=202`、统计上下文和时间范围 | 态势统计快照上报 |
 | `SystemVulStatistics` | 27 | `dataType=1`、`dataSubType=203`、统计上下文和时间范围 | 系统漏洞统计快照上报 |

@@ -1,5 +1,20 @@
 # 本地接口模拟测试运行结果
 
+## 2026-07-16 最终验证索引
+
+下方命令1-4保留最初建立本地模拟线时的历史结果；当前代码的最终结论以以下 fresh 结果为准：
+
+| 层次 | 结果 | 证据 |
+| --- | --- | --- |
+| Backend 全量 | `1811 passed, 14 skipped, 29 warnings` | [总证据](../EVIDENCE.md) |
+| Mock 全量 | `373 passed` | [追加接口运行结果](additional-ministry-interfaces/run-results.md) |
+| Acceptance 默认全量 | `345 passed, 49 skipped` | [追加接口运行结果](additional-ministry-interfaces/run-results.md) |
+| 原十接口 managed | `22 passed` | [当前 feature 系统矩阵](current-feature-system-matrix/run-results.md) |
+| 追加接口 managed | `90 passed` | [追加接口系统矩阵](additional-ministry-interfaces/run-results.md) |
+| 历史日志 | `7 passed` 解析，`14 passed` 系统重放 | [历史日志运行结果](historical-order-log-replay/run-results.md) |
+
+以下历史结果用于说明三条测试线如何建立，不作为最终代码基线计数。
+
 ## 命令 1：mock-suite 全量
 
 ```powershell
