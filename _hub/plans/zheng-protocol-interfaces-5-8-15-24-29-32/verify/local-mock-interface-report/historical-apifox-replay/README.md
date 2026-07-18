@@ -53,7 +53,7 @@ historical-apifox-replay checks passed
 ## 口径
 
 - 这条线验证的是“历史 Apifox 数据是否整理完整、能否转换为当前本地 DEBUG receive 信封、当前后端对历史路由的登记状态是什么”。
-- 它不改变生产代码，不替代当前 feature 接口 5/6、7/8、15、24、29/30/31/32 的测试报告。
+- 它不改变生产代码，不替代当前 feature 接口3-8、11-12、15、17-19、21-22、24、26-27、29-32的最终验证结论；最终口径以 [EVIDENCE.md](../../EVIDENCE.md) 为准。
 - `current-ministry-receive-envelopes/` 中的 `reqMsgCnt` 是本地 DEBUG 明文 JSON 字符串；生产/联调环境仍应按 SM2/SM4 流程加密。
 - 原始微信文件和 `source/raw-apifox-export.json` 的 SHA256 均为 `7CD21E3BA9744F34392CB5DBA6FA5ABE85C55907487552B22F0C75337C5C1D9C`。
 - 本机 Code Integrity 事件记录显示被拦截文件为 `D:\Programs\Miniconda3\envs\vul-backend-py311\DLLs\select.pyd`，事件 ID 为 3033/3077。

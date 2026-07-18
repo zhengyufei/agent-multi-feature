@@ -4,7 +4,8 @@
 - 生产服务: `vul/backend`
 - 辅助验收: `cheng-mock-suite`、`cheng-acceptance-tests`
 - 本地证据: [REPORT.md](REPORT.md)
-- 前端资源: [FRONTEND_INTEGRATION_GUIDE.md](FRONTEND_INTEGRATION_GUIDE.md)
+- 前端统一文档: [URL_REQUEST_RESPONSE.md](../../frontend-business-api/URL_REQUEST_RESPONSE.md)
+- 追加接口分项附录: [FRONTEND_INTEGRATION_GUIDE.md](FRONTEND_INTEGRATION_GUIDE.md)
 - 系统矩阵运行汇总: [system-matrix-summary.md](docs/system-matrix-summary.md)
 
 ## 1. 协议 URL 与方向

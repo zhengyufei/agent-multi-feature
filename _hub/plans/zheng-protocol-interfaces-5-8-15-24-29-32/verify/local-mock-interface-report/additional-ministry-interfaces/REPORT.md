@@ -6,11 +6,14 @@
 - 验证日期: 2026-07-17
 - 验证性质: 本地真实 HTTP + 真实加密 + 本地 PostgreSQL + mock 的系统级自证
 - 边界: 本报告不等同于生产环境上线验证，也不等同于工信部真实联合调试
-- 前端文档: [FRONTEND_INTEGRATION_GUIDE.md](FRONTEND_INTEGRATION_GUIDE.md)
+- 前端统一文档: [URL_REQUEST_RESPONSE.md](../../frontend-business-api/URL_REQUEST_RESPONSE.md)
+- 追加接口分项附录: [FRONTEND_INTEGRATION_GUIDE.md](FRONTEND_INTEGRATION_GUIDE.md)
 - 运维文档: [OPS_INTERFACE_GUIDE.md](OPS_INTERFACE_GUIDE.md)
 - 命令与结果: [run-results.md](run-results.md)
 - 协议依据: [工信部接口示例 2025 V2.2 解析稿](docs/ministry-protocol-v2.2-parsed.md)
 - 系统矩阵原始汇总: [system-matrix-summary.md](docs/system-matrix-summary.md)
+- Review 问题摘要: [REVIEW_FINDINGS_SUMMARY.md](REVIEW_FINDINGS_SUMMARY.md)
+- 最终总体验证证据: [EVIDENCE.md](../../EVIDENCE.md)
 
 ## 简说
 

@@ -12,6 +12,7 @@
 | 性质 | 当前合法协议模板的本地真实系统验证，不是历史报文兼容承诺或生产部侧联调 |
 
 - 命令与原始结果：[run-results.md](run-results.md)
+- 最终总体验证证据：[EVIDENCE.md](../../EVIDENCE.md)
 - 验收汇总：[summary.md](evidence/final-20260717-r16/acceptance-report/summary.md)
 - 运行身份：[run-identity.json](evidence/final-20260717-r16/run-identity.json)
 - 逐用例证据：[evidence](evidence/final-20260717-r16/evidence)

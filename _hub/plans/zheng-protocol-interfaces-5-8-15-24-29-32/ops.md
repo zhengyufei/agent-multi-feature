@@ -228,28 +228,11 @@ ORDER BY c.relname;
 |---|---|---|
 | 测试数据交互 worker | 复用应用启动生命周期 | 处理接口17-22文件导入、查询导出和重试，不承担周期性上报 |
 
-## 验证命令
+## 验证命令与最终结果
 
-`vul/backend`：
+可复跑命令、专用数据库约束、最终计数和 run ID 统一以 [verify/EVIDENCE.md](verify/EVIDENCE.md#commands) 为准。所有 Python 测试使用 feature 共享 `.venv`；backend 全量通过 `_hub/scripts/run-feature-backend-pytest.ps1` 注入隔离数据库配置，不再使用早期 conda 环境。
 
-```powershell
-conda run --no-capture-output -n vul-backend-py311 python -m pytest tests -q
-conda run --no-capture-output -n vul-backend-py311 ruff check <changed app/tests files>
-```
-
-`cheng-mock-suite`：
-
-```powershell
-conda run --no-capture-output -n vul-backend-py311 python -m pytest tests -q
-conda run --no-capture-output -n vul-backend-py311 ruff check <changed mock/test files>
-```
-
-`cheng-acceptance-tests`：
-
-```powershell
-conda run --no-capture-output -n vul-backend-py311 python -m pytest --collect-only
-conda run --no-capture-output -n vul-backend-py311 python -m pytest -q
-```
+最终 gate：Backend `1811 passed, 14 skipped`；Mock `373 passed`；Acceptance `345 passed, 49 skipped`；追加/原接口系统矩阵 `90/22 passed`；历史解析/系统重放 `7/14 passed`。
 
 ## 回滚清单
 
@@ -268,7 +251,7 @@ conda run --no-capture-output -n vul-backend-py311 python -m pytest -q
       再在一个事务内替换约束。
 - [ ] 统计索引可按后文 concurrent 命令独立回滚，不回滚字段数据。
 - [ ] 所有执行、验证和回滚结果写入 verify evidence。
-# 接口 26/27 统计索引
+## 接口 26/27 统计索引
 
 接口 26/27 的字段迁移继续使用 `backend/sql/vul.sql` 中
 `OUTBOUND_STATISTICS_26_27` 段。大表索引独立使用

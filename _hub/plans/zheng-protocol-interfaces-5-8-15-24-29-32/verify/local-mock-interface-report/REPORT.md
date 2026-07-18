@@ -1,11 +1,11 @@
 # 本地接口模拟测试报告
 
 - Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
-- 验证日期: 2026-07-16（基础模拟矩阵保留；最终系统证据已刷新）
+- 验证日期: 2026-07-17（基础模拟矩阵保留；最终系统证据已刷新）
 - 验证性质: 本地 mock / contract / fixture 自证，不等同生产部委联调。
-- 当前 feature 完整交付接口: 3-8、11-12、15、17-19、21-22、24、26-32。
+- 当前 feature 完整交付接口: 3-8、11-12、15、17-19、21-22、24、26-27、29-32。
 - 仅重构影响回归接口: 16、20、23、25、28、33；unknown subtype 399 为负向路由用例。
-- 打包说明: 本目录已包含引用文档副本，见 [前后端联调文档](FRONTEND_INTEGRATION_GUIDE.md)、[运维接口说明](OPS_INTERFACE_GUIDE.md)、[本地 Python 测试环境](docs/local-python-env.md)、[Apifox 历史回放线](historical-apifox-replay/README.md)、[第三条线测试验收报告](historical-order-log-replay/ACCEPTANCE_REPORT.md)、[当前协议全接口系统矩阵](current-feature-system-matrix/README.md)、[协议解析文档](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) 和 [acceptance summary](docs/acceptance-summary-20260709_003256.md)。
+- 打包说明: 最终 gate、精确计数和 run ID 见 [EVIDENCE.md](../EVIDENCE.md)。前端统一从 [前后端业务 API 交付件](../frontend-business-api/URL_REQUEST_RESPONSE.md) 对接；运维和部侧协议联调使用 [运维接口说明](OPS_INTERFACE_GUIDE.md)。本目录同时保留 [本地 Python 测试环境](docs/local-python-env.md)、[Apifox 历史回放线](historical-apifox-replay/README.md)、[第三条线测试验收报告](historical-order-log-replay/ACCEPTANCE_REPORT.md)、[当前协议全接口系统矩阵](current-feature-system-matrix/README.md)、[协议解析文档](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) 和 [历史 acceptance 基线（2026-07-09）](docs/acceptance-summary-20260709_003256.md)。
 
 ## 简说
 
@@ -117,7 +117,7 @@
 ### 接口17 - `test_data_307_tst_type_1`
 
 - 协议依据: [基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) line 301，摘录: `### 接口17：测试数据：1-预警资产数据下发`
-- 本地影响原因: `dataSubType=307` 的六类测试数据共享同一路由，纳入重构回归矩阵。
+- 本地影响原因: 当前 feature 交付接口；完整导入闭环由追加接口90项系统矩阵验证，本处 mock case 保留统一路由合同证据。
 - mock 输入: [requests/test_data_307_tst_type_1.json](requests/test_data_307_tst_type_1.json)
 - 输出证据: [responses/test_data_307_tst_type_1.json](responses/test_data_307_tst_type_1.json)
 - 执行命令: 见 [run-results.md](run-results.md) 三组 pytest 命令。
@@ -127,7 +127,7 @@
 ### 接口18 - `test_data_307_tst_type_2`
 
 - 协议依据: [基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) line 312，摘录: `### 接口18：测试数据：2-VPT系统漏洞定级数据下发`
-- 本地影响原因: `dataSubType=307` 的六类测试数据共享同一路由，纳入重构回归矩阵。
+- 本地影响原因: 当前 feature 交付接口；完整导入闭环由追加接口90项系统矩阵验证，本处 mock case 保留统一路由合同证据。
 - mock 输入: [requests/test_data_307_tst_type_2.json](requests/test_data_307_tst_type_2.json)
 - 输出证据: [responses/test_data_307_tst_type_2.json](responses/test_data_307_tst_type_2.json)
 - 执行命令: 见 [run-results.md](run-results.md) 三组 pytest 命令。
@@ -137,7 +137,7 @@
 ### 接口19 - `test_data_307_tst_type_3`
 
 - 协议依据: [基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) line 323，摘录: `### 接口19：测试数据：3-漏管台账日志查询请求`
-- 本地影响原因: `dataSubType=307` 的六类测试数据共享同一路由，纳入重构回归矩阵。
+- 本地影响原因: 当前 feature 交付接口；完整查询导出闭环由追加接口90项系统矩阵验证，本处 mock case 保留统一路由合同证据。
 - mock 输入: [requests/test_data_307_tst_type_3.json](requests/test_data_307_tst_type_3.json)
 - 输出证据: [responses/test_data_307_tst_type_3.json](responses/test_data_307_tst_type_3.json)
 - 执行命令: 见 [run-results.md](run-results.md) 三组 pytest 命令。
@@ -147,7 +147,7 @@
 ### 接口20 - `test_data_307_tst_type_4`
 
 - 协议依据: [基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) line 334，摘录: `### 接口20：测试数据：4-VPT文件下发`
-- 本地影响原因: `dataSubType=307` 的六类测试数据共享同一路由，纳入重构回归矩阵。
+- 本地影响原因: 接口20不在当前交付范围；它与接口17-22共享 `dataSubType=307` 路由，仅作为 L2 ACK 重构回归。
 - mock 输入: [requests/test_data_307_tst_type_4.json](requests/test_data_307_tst_type_4.json)
 - 输出证据: [responses/test_data_307_tst_type_4.json](responses/test_data_307_tst_type_4.json)
 - 执行命令: 见 [run-results.md](run-results.md) 三组 pytest 命令。
@@ -157,7 +157,7 @@
 ### 接口21 - `test_data_307_tst_type_5`
 
 - 协议依据: [基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) line 345，摘录: `### 接口21：测试数据：5-系统漏洞查询`
-- 本地影响原因: `dataSubType=307` 的六类测试数据共享同一路由，纳入重构回归矩阵。
+- 本地影响原因: 当前 feature 交付接口；完整查询导出闭环由追加接口90项系统矩阵验证，本处 mock case 保留统一路由合同证据。
 - mock 输入: [requests/test_data_307_tst_type_5.json](requests/test_data_307_tst_type_5.json)
 - 输出证据: [responses/test_data_307_tst_type_5.json](responses/test_data_307_tst_type_5.json)
 - 执行命令: 见 [run-results.md](run-results.md) 三组 pytest 命令。
@@ -167,7 +167,7 @@
 ### 接口22 - `test_data_307_tst_type_6`
 
 - 协议依据: [基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) line 356，摘录: `### 接口22：测试数据：6-系统漏洞组合查询`
-- 本地影响原因: `dataSubType=307` 的六类测试数据共享同一路由，纳入重构回归矩阵。
+- 本地影响原因: 当前 feature 交付接口；完整查询导出闭环由追加接口90项系统矩阵验证，本处 mock case 保留统一路由合同证据。
 - mock 输入: [requests/test_data_307_tst_type_6.json](requests/test_data_307_tst_type_6.json)
 - 输出证据: [responses/test_data_307_tst_type_6.json](responses/test_data_307_tst_type_6.json)
 - 执行命令: 见 [run-results.md](run-results.md) 三组 pytest 命令。
@@ -197,7 +197,7 @@
 ### 接口25 - `command_stat_201`
 
 - 协议依据: [基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) line 389，摘录: `### 接口25：指令统计表上报`
-- 本地影响原因: `dataType=1` 统计上报路由族受统一入口重构影响，纳入 L2 ACK 回归。
+- 本地影响原因: 接口25不在当前交付范围；它与接口26/27共享 `dataType=1` 统计路由族，仅作为 L2 ACK 重构回归。
 - mock 输入: [requests/command_stat_201.json](requests/command_stat_201.json)
 - 输出证据: [responses/command_stat_201.json](responses/command_stat_201.json)
 - 执行命令: 见 [run-results.md](run-results.md) 三组 pytest 命令。
@@ -207,7 +207,7 @@
 ### 接口26 - `tas_stat_202`
 
 - 协议依据: [基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) line 400，摘录: `### 接口26：台账统计表上报`
-- 本地影响原因: `dataType=1` 统计上报路由族受统一入口重构影响，纳入 L2 ACK 回归。
+- 本地影响原因: 当前 feature 交付接口；统计 CRUD、快照、上报和恢复闭环由追加接口90项系统矩阵验证。
 - mock 输入: [requests/tas_stat_202.json](requests/tas_stat_202.json)
 - 输出证据: [responses/tas_stat_202.json](responses/tas_stat_202.json)
 - 执行命令: 见 [run-results.md](run-results.md) 三组 pytest 命令。
@@ -217,7 +217,7 @@
 ### 接口27 - `sys_vul_stat_203`
 
 - 协议依据: [基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md](docs/基础电信企业安全漏洞管理平台接口示例2025-V2.2.parsed.md) line 411，摘录: `### 接口27：系统漏洞表上报(常态化上报)`
-- 本地影响原因: `dataType=1` 统计上报路由族受统一入口重构影响，纳入 L2 ACK 回归。
+- 本地影响原因: 当前 feature 交付接口；统计 CRUD、快照、文件顺序、上报和恢复闭环由追加接口90项系统矩阵验证。
 - mock 输入: [requests/sys_vul_stat_203.json](requests/sys_vul_stat_203.json)
 - 输出证据: [responses/sys_vul_stat_203.json](responses/sys_vul_stat_203.json)
 - 执行命令: 见 [run-results.md](run-results.md) 三组 pytest 命令。

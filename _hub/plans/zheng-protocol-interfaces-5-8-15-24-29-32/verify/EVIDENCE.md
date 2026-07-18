@@ -114,8 +114,9 @@ Historical `14 passed` means each captured sample matched its frozen success or 
 
 - [Main local verification package](local-mock-interface-report/REPORT.md)
 - [Added-interface report](local-mock-interface-report/additional-ministry-interfaces/REPORT.md)
-- [Frontend integration guide](local-mock-interface-report/additional-ministry-interfaces/FRONTEND_INTEGRATION_GUIDE.md)
-- [Operations interface guide](local-mock-interface-report/additional-ministry-interfaces/OPS_INTERFACE_GUIDE.md)
+- [Unified frontend business API guide](frontend-business-api/URL_REQUEST_RESPONSE.md)
+- [Operations and ministry protocol guide](local-mock-interface-report/OPS_INTERFACE_GUIDE.md)
+- [Added-interface deployment appendix](local-mock-interface-report/additional-ministry-interfaces/OPS_INTERFACE_GUIDE.md)
 - [Fresh run results](local-mock-interface-report/additional-ministry-interfaces/run-results.md)
 
 No ZIP is generated. Local green results are self-certification evidence, not production deployment evidence or ministry joint-test evidence.

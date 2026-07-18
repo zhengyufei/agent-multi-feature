@@ -17,7 +17,7 @@
 ```
 
 ```text
-7 passed in 0.99s
+7 passed in 0.94s
 exit code: 0
 run ID: parse_20260717_041612_35688
 ```

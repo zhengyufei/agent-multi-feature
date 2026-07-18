@@ -3,11 +3,11 @@
 | 项目 | 内容 |
 | --- | --- |
 | Feature | `zheng-protocol-interfaces-5-8-15-24-29-32` |
-| 验证日期 | 2026-07-16 |
+| 验证日期 | 2026-07-17 |
 | 数据源 | 老系统 `_hub/docs/order.txt` 原始加密日志，只读 |
 | 被测入口 | `POST /api/ministry/receive` |
 | 解析结果 | `7 passed` |
-| 系统结果 | `14 passed in 9.54s` |
+| 系统结果 | `14 passed in 5.72s` |
 | 测试线判定 | **PASS：当前行为与固化的成功/严格拒绝预期一致** |
 | 兼容性判定 | **部分兼容：历史接口 5 两类样本和缺少 `reqAct` 的接口24样本被当前严格协议拒绝** |
 | 性质 | 本地历史报文行为自证，不是生产环境部侧联合测试 |
@@ -18,6 +18,7 @@
 - 验收汇总：[summary.md](evidence/final-20260717-r7/acceptance-report/summary.md)
 - 运行身份：[run-identity.json](evidence/final-20260717-r7/run-identity.json)
 - 逐用例证据：[evidence](evidence/final-20260717-r7/evidence)
+- 最终总体验证证据：[EVIDENCE.md](../../EVIDENCE.md)
 
 ## 简说
 
@@ -84,8 +85,8 @@
 - 历史样本缺少当前协议必填的 `registerReqParams.reqAct`。
 - 实测返回 `statusCode=6`、`missing registerReqParams.reqAct`，审计准确记录拒绝，不执行设备动作。
 
-- 历史样本包含设备 Hash/IP，但没有当前显式动作字段。
-- 当前实现按项目既定默认动作处理；测试记录实际 ACK 和审计，不扩大为完整设备管理验收。
+- 历史样本包含设备 Hash/IP，但缺少当前必填动作字段；当前实现保持严格拒绝，不应用默认动作。
+- 本样本只证明拒绝结果和审计记录符合固化预期，不扩大为完整设备管理验收。
 
 <a id="route-307"></a>
 ### 8. 共享路由 307

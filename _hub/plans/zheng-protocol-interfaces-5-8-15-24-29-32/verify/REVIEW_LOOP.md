@@ -2376,7 +2376,7 @@ Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
 ## Round 37 - 2026-07-16 23:20
 
 ### Inputs
-- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`，完整接口3-8、11-12、15、17-19、21-22、24、26-32。
+- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`，完整接口3-8、11-12、15、17-19、21-22、24、26-27、29-32。
 - Services reviewed: `vul`、`cheng-mock-suite`、`cheng-acceptance-tests`、`_hub`交付资料。
 - Review team: 固定 Reviewer A/B/C，全部重读 `verify/REVIEW_CONTEXT.md`，没有新建或替换agent。
 
@@ -2559,7 +2559,7 @@ Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
 ## Round 42 - 2026-07-17 04:20
 
 ### Inputs
-- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`，完整接口 3-8、11-12、15、17-19、21-22、24、26-32。
+- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`，完整接口 3-8、11-12、15、17-19、21-22、24、26-27、29-32。
 - Services reviewed: `vul`、`cheng-mock-suite`、`cheng-acceptance-tests`、`_hub` 交付资料。
 - Review team: 固定 Reviewer A/B/C，均读取 `verify/REVIEW_CONTEXT.md`，未新建或替换 agent。
 
@@ -2660,7 +2660,7 @@ Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
 - 接口6协议模块集中定义最大已处置数9999、最大回传漏洞数99；保存模型限制计数和唯一ID数量；页面上报将历史Pydantic协议错误映射为结构化HTTP 422。
 - 接口32上传改为提交前 `flush()` 获取主键，提交成功后直接返回 `expire_on_commit=False` 的内存对象，不再执行非必要 `refresh()`。
 - 测试数据worker两个竞争分支统一附加 `cleanupError`；失租日志输出完整exception evidence，仍不写终态。
-- 顶层报告完整列出交付接口 `3-8、11-12、15、17-19、21-22、24、26-32`，仅16/20/23/25/28/33保留为重构回归。
+- 顶层报告完整列出交付接口 `3-8、11-12、15、17-19、21-22、24、26-27、29-32`，仅16/20/23/25/28/33保留为重构回归。
 
 ### Verification
 - TDD定向：接口32提交后刷新窗口修复前失败、修复后2项通过；heartbeat先失租修复前缺evidence、修复后2项通过；接口6四个边界/异常映射测试通过。

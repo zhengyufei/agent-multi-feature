@@ -21,7 +21,7 @@
 
 ### 2. 接口5/6：产品漏洞工单
 
-接口号不是 subtype。当前 schema 显示产品漏洞工单请求使用 `orderType=1`、`orderSubType=11/12`，回传使用 `orderType=1`、`orderSubType=21/22`；当前 registry 只显式注册了 `11/21`，需审计并补齐 `12/22`。最小闭环：
+接口号不是 subtype。产品漏洞工单请求使用 `orderType=1`、`orderSubType=11/12`，回传使用 `orderType=1`、`orderSubType=21/22`；最终 registry 已显式注册 `11/12/21/22`，并由路由、未知 subtype 和回归测试固定。最小闭环：
 
 - 接收产品漏洞工单请求，保留 `vulRange`、`vulTktReqParams`、`procTime`、outer envelope。
 - 写入或更新本地 `WorkOrder`/统一任务表示，状态为 pending/processing。
@@ -39,7 +39,7 @@
 
 ### 4. 接口15/24：策略协商与安全设备指令
 
-接口15 对应 `dataType=2,dataSubType=302`。当前实现读取 `policyReqParams`，历史计划指出规范可能是 `polyReqParams`，实现阶段需双读并以合同测试固定规范字段。协商规则最小化为：
+接口15 对应 `dataType=2,dataSubType=302`。最终实现以 `polyReqParams` 为规范字段，同时 dual-read 兼容历史 `policyReqParams`；合同测试固定两种输入及 agreed 参数响应。协商规则最小化为：
 
 - 请求周期不得小于本地最小周期。
 - 请求数量不得大于本地最大数量。
@@ -58,7 +58,7 @@
 - Backend contract 层：`/api/ministry/receive` 能解析、验证、落库并返回规范 ACK，用于本地合同和 mock 回放。
 - 联调 evidence 层：`cheng-mock-suite` 支持省侧向部侧 mock 发送或记录这些 payload，证明出站形态可以被部侧 mock 接收。
 
-接口31 日志必须记录 `logInfo`、`dataFileID`、`hash/chainHash` 口径。若实现阶段选择本地重算 `chainHash`，要在 evidence 中说明；若校验入参 `chainHash`，要补排序规则测试：同时间按 `hash` 首字符排序，数字先于字母。
+接口31要求入站 `hash`/`chainHash` 为64位十六进制字符串，并分别保存为 `protocol_hash`/`protocol_chain_hash` 非权威协议断言。本地 ledger `hash/chainHash` 为权威值，在 PostgreSQL transaction advisory lock 下串行读取前序并重算；合同和并发测试固定该行为。
 
 接口32 文件上传必须与接口33文件通道形成追踪关系：业务报文中的 `data.fileInfoLst` 对应 `FileTransferRecord`，真实文件分片通过 `/api/ministry/file` 的 `fileChunk` 和 `X-Enc-Auth-Tag-File` 验证。
 

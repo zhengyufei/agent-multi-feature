@@ -46,16 +46,16 @@
 
 这些属于环境或测试基础设施问题，不计为生产业务缺陷。Reviewer 必须区分三类问题，并只在存在代码证据时提升为业务 P0-P3。
 
-## 最新验证基线
+## 最新验证基线（Round 49 final）
 
-- Backend：`1246 passed, 14 skipped, 3 warnings in 164.43s`，使用本地 PostgreSQL 实际运行 PG 用例。
-- Mock：`333 passed in 43.44s`。
-- Acceptance 默认矩阵：`298 passed, 47 skipped in 8.71s`；skip 为显式 integration/PG 门，已由下面的真实系统矩阵覆盖。
-- 新增接口真实系统矩阵：`88 passed in 601.95s`，报告目录 `reports/final-additional-20260716-r6/20260716_122250_2400_734128400`。
-- 当前 10 接口真实系统矩阵：`22 passed in 28.07s`，报告目录 `reports/final-current-20260716-r4/20260716_123451_26068_846798500`。
-- 历史日志纯解析：`7 passed in 1.44s`；历史加密报文真实重放：`14 passed in 22.84s`，报告目录 `reports/final-historical-system-20260716-r4/20260716_124135_10256_856523300`。
+- Backend：`1811 passed, 14 skipped, 29 warnings in 479.14s`。
+- Mock：`373 passed in 34.97s`。
+- Acceptance：`345 passed, 49 skipped in 14.27s`。
+- 追加/原接口系统矩阵：`90/22 passed`。
+- 历史解析/系统重放：`7/14 passed`。
+- 最终证据目录：additional `final-20260717-r14`、current `final-20260717-r16`、historical `parse-final-20260717-r7` / `final-20260717-r7`。
 - `codex_zheng_backend_test` 和 `codex_zheng_system_test` 是长期复跑专用库，保留数据库本身；runner 已清理本轮拥有的业务行，不删除共享 `dev_test_vul`。
-- 当前尚未完成：固定 reviewer 最终收敛轮、最终 gate 状态、配置索引刷新和提交/推送。
+- Gate：`PASS`；feature phase：`ready`。精确命令、run ID 和证据链接见 [EVIDENCE.md](EVIDENCE.md)。
 
 ## Round 29 裁定记忆
 
@@ -306,7 +306,7 @@
 - 接口6保存边界与出站协议一致：`prc_vul_num <= 9999`，最多99个唯一 `product_vul_ids`。历史越界记录在页面上报时返回结构化HTTP 422，不得成为500。
 - 接口32上传在 `db.flush()` 后提交；session为 `expire_on_commit=False`，提交成功后直接序列化内存对象，不执行可能把已提交成功响应成失败的 `refresh()`。
 - heartbeat先失租和双方同时结束两个分支都必须把非取消型业务清理异常附加到 `LeaseLostError.evidence.cleanupError`；失租日志必须包含exception evidence，数据库终态仍不得写入。
-- 顶层交付范围为 `3-8、11-12、15、17-19、21-22、24、26-32`；16/20/23/25/28/33只是共享入口重构回归，399为负向用例。
+- 顶层交付范围为 `3-8、11-12、15、17-19、21-22、24、26-27、29-32`；16/20/23/25/28/33只是共享入口重构回归，399为负向用例。
 - Round44最终证据：Backend `1778 passed, 14 skipped`；Mock `371 passed`；Acceptance `343 passed, 49 skipped`；追加/原接口系统 `90/22 passed`；历史解析/系统 `7/14 passed`。
 - 最新交付证据目录为 additional/current `final-20260717-r12`、historical `parse-final-20260717-r7`/`final-20260717-r7`；`EVIDENCE.md` 状态为 `ROUND_45_REVIEW_PENDING`。
 

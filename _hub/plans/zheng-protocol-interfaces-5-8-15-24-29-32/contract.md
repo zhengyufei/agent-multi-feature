@@ -27,11 +27,11 @@
 |---|---|---|---|---|
 | `POST /api/ministry/receive` | `vul` | `cheng-mock-suite`、部侧平台 | 接收加密 envelope，解密后按 `orderType/orderSubType` 或 `dataType/dataSubType` 分发，返回 `rspMsgCnt` envelope | backward，复用 gate 的 envelope 与加密头 |
 | `POST /api/ministry/file` | `vul` | `cheng-mock-suite`、部侧平台 | 接收文件 metadata + `fileChunk`，记录/合并/回执 | backward，复用 gate 的 `X-Enc-Auth-Tag-File` |
-| `protocol-ministry-platform send cases` | `cheng-mock-suite` | `vul` | 发送接口5/7/15/24/29/30/31/32样例到后端，记录 response | backward，新增 case 不破坏旧 case |
-| `protocol-ministry-platform receive cases` | `cheng-mock-suite` | `vul` | 接收接口6/8/29/30/31/32可能的省侧出站 payload，记录 evidence | backward |
+| `protocol-ministry-platform send cases` | `cheng-mock-suite` | `vul` | 发送接口3/5/7/15/17/18/19/21/22/24等部到省样例到后端，记录 response | backward，新增 case 不破坏旧 case |
+| `protocol-ministry-platform receive cases` | `cheng-mock-suite` | `vul` | 接收接口4/6/8/11/12/19/21/22/26/27/29/30/31/32等省到部 payload，记录 evidence | backward |
 | `ministry protocol acceptance suites` | `cheng-acceptance-tests` | `vul`、`cheng-mock-suite` | collect 默认通过；live/backend 依赖用例显式 marker | backward |
 
-追加接口继续复用以上两个协议入口，不新增部侧 URL。接口3/4前端复用 `/api/work-orders` 资源；接口11/12复用上传任务资源；接口17-22使用测试数据交互资源；接口26/27使用统计报告资源。详细 URL、必填字段和完整 Request/Response 见交付目录中的 `FRONTEND_INTEGRATION_GUIDE.md` 与 `OPS_INTERFACE_GUIDE.md`。
+追加接口继续复用以上两个协议入口，不新增部侧 URL。接口3/4前端复用 `/api/work-orders` 资源；接口11/12复用 `/api/tasks` 上传任务资源；接口17-22使用测试数据交互资源；接口26/27使用统计报告资源。前后端业务 URL、必填字段和完整 Request/Response 统一见 [URL_REQUEST_RESPONSE.md](verify/frontend-business-api/URL_REQUEST_RESPONSE.md)；部侧协议方向、配置和部署步骤见 [OPS_INTERFACE_GUIDE.md](verify/local-mock-interface-report/OPS_INTERFACE_GUIDE.md)。
 
 ## Events / Messages
 
@@ -48,7 +48,7 @@
 | `polyReqParams` / `policyReqParams` | interface 15 | 部侧 | `DataTransferService` | implementation 需 dual-read，合同固定规范字段 |
 | `registerReqParams` | interface 24 | 部侧 | `DataTransferService` | 缺少 hash 时返回明确错误 |
 | `data.fileInfoLst` | interfaces 31/32/33 | 业务服务 | file service、mock | 与 `FileTransferRecord` 形成可追踪关系 |
-| `hash/chainHash` | interface 31 | 省侧 | ledger log service、mock | 按规范排序或明确本地重算策略 |
+| `hash/chainHash` | interface 31 | 省侧 | ledger log service、mock | 入站值校验后保存为非权威协议断言；本地权威链在 PostgreSQL advisory lock 下串行重算 |
 
 ## 兼容性备注
 

@@ -1,10 +1,10 @@
-# Zheng Protocol Interfaces 5/6/7/8/15/24/29-32 Implementation Plan
+# Zheng Ministry Interfaces 3-8/11-12/15/17-19/21-22/24/26-27/29-32 Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Complete the minimum verifiable ministry protocol loop for interfaces 3-8, 11-12, 15, 17-19, 21-22, 24, and 26-32 without expanding into full device management or full vulnerability-platform scope.
+**Goal:** Complete the minimum verifiable ministry protocol loop for interfaces 3-8, 11-12, 15, 17-19, 21-22, 24, 26-27, and 29-32 without expanding into full device management or full vulnerability-platform scope.
 
-**Architecture:** Reuse the `gate-ministry-entry-contract` dispatcher, encryption, audit, and file channel. The original plan below covers interfaces5-8、15/24、29-32；追加接口3/4、11/12、17/18/19/21/22、26/27以 [追加实现计划](ministry-interfaces-3-4-11-12-17-19-21-22-26-27-implementation-plan.md) 为执行清单，两份计划共同构成当前完成范围。
+**Architecture:** Reuse the `gate-ministry-entry-contract` dispatcher, encryption, audit, and file channel. The original plan below covers interfaces5-8、15/24、29-32；追加接口3/4、11/12、17/18/19/21/22、26/27以 [追加实现计划](ministry-interfaces-3-4-11-12-17-19-21-22-26-27-implementation-plan.md) 为执行清单，两份计划共同构成当前完成范围。最终命令、结果和交付状态以 [EVIDENCE.md](verify/EVIDENCE.md) 为准，早期 conda 命令仅保留为实施过程记录。
 
 **Tech Stack:** Python, FastAPI-style handlers, SQLModel/SQLAlchemy async sessions, pytest, ruff, `cheng-mock-suite`, `cheng-acceptance-tests`, PowerShell/conda.
 
@@ -18,7 +18,7 @@
 - `features/zheng-protocol-interfaces-5-8-15-24-29-32/vul/backend/app/services/work_order_service.py`：产品漏洞工单字段映射和回传状态。
 - `features/zheng-protocol-interfaces-5-8-15-24-29-32/vul/backend/app/services/task_service.py`：产品漏洞预警任务字段映射和回调状态。
 - `features/zheng-protocol-interfaces-5-8-15-24-29-32/vul/backend/app/services/data_transfer_service.py`：接口15/24/29/30/31/32 最小业务语义。
-- `features/zheng-protocol-interfaces-5-8-15-24-29-32/vul/backend/tests/ministry_contract_templates.py`：十个接口的 backend contract cases。
+- `features/zheng-protocol-interfaces-5-8-15-24-29-32/vul/backend/tests/ministry_contract_templates.py`：原十个接口及追加接口的 backend contract cases。
 - `features/zheng-protocol-interfaces-5-8-15-24-29-32/vul/backend/tests/test_ministry_contract_templates.py`：合同模板断言。
 - `features/zheng-protocol-interfaces-5-8-15-24-29-32/vul/backend/tests/test_ministry_dispatcher_routing.py`：路由和 fallback 保护。
 - `features/zheng-protocol-interfaces-5-8-15-24-29-32/vul/backend/tests/test_ministry_response_payloads.py`：响应结构、service payload、commit 边界。
@@ -46,7 +46,7 @@ git -C features\zheng-protocol-interfaces-5-8-15-24-29-32\cheng-mock-suite statu
 git -C features\zheng-protocol-interfaces-5-8-15-24-29-32\cheng-acceptance-tests status --short --branch
 ```
 
-Expected: all three worktrees are on `zheng/20260705/feature/zheng-protocol-interfaces-5-8-15-24-29-32`.
+Historical T0 expectation: all three worktrees used the original `zheng/20260705/feature/zheng-protocol-interfaces-5-8-15-24-29-32` branch. Final delivery evidence is from `codex/20260713/zheng-ministry-interfaces-3-4-11-12-17-19-21-22-26-27`.
 
 - [x] **Step 2: Run current backend ministry baseline**
 

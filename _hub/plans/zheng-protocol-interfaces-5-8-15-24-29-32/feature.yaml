@@ -1,9 +1,9 @@
 # feature.yaml - 单一事实来源
 id: "zheng-protocol-interfaces-5-8-15-24-29-32"
-title: "郑宇飞工信部接口 3-8/11-12/15/17-19/21-22/24/26-32 闭环"
+title: "郑宇飞工信部接口 3-8/11-12/15/17-19/21-22/24/26-27/29-32 闭环"
 type: C
 status: active
-phase: verify
+phase: ready
 base: "codex/20260709/zheng-protocol-interfaces-test-report"
 branch: "codex/20260713/zheng-ministry-interfaces-3-4-11-12-17-19-21-22-26-27"
 services:
@@ -76,7 +76,7 @@ contract_changes:
     tag: "ministry-runtime-evidence-29-32-v1"
   - service: cheng-mock-suite
     resource: "ProtocolMinistryPlatformFixtures"
-    change: "覆盖接口3-8、11-12、15、17-19、21-22、24、26-32的收发、文件、失败注入和合同校验"
+    change: "覆盖接口3-8、11-12、15、17-19、21-22、24、26-27、29-32的收发、文件、失败注入和合同校验"
     tag: "mock-ministry-interfaces-5-8-15-24-29-32-v1"
   - service: cheng-acceptance-tests
     resource: "MinistryProtocolAcceptance"

@@ -30,8 +30,8 @@ Excel 工作计划中，郑宇飞负责的接口散在多个产品/模块口径�
 
 ## 用户或运维影响
 
-- 用户可见变更：工信部接口3-8、11-12、15、17-19、21-22、24、26-32可通过统一入口、页面资源和 mock suite 联调验证。
-- 内部 / 运维变更：如 implementation 发现模型字段不足，需要同步 `backend/sql/vul.sql`，因为当前项目没有 Alembic migration 目录。
+- 用户可见变更：工信部接口3-8、11-12、15、17-19、21-22、24、26-27、29-32可通过统一入口、页面资源和 mock suite 联调验证。
+- 数据 / 运维变更：空库安装同步 `backend/sql/vul.sql`；旧库升级统一执行 `backend/sql/ops/zheng_protocol_interfaces_feature_upgrade.sql`，随后单独执行 `backend/sql/ops/outbound_statistics_26_27_indexes.sql`，具体顺序见 `ops.md`。
 - 兼容策略：保留 gate 已有 `/api/ministry/receive` 和 `/api/ministry/file` 入口；字段名存在历史差异时优先 dual-read，并在合同测试中固定规范字段。
 
 ## 范围
@@ -45,8 +45,8 @@ Excel 工作计划中，郑宇飞负责的接口散在多个产品/模块口径�
 
 ## 完成标准
 
-- [ ] 接口3-8、11-12、15、17-19、21-22、24、26-32都有 backend contract cases 与对应业务闭环。
-- [ ] `cheng-mock-suite` 至少有每个接口的成功样例、缺参/非法枚举样例、request/response 记录和合同校验结果。
-- [ ] `vul` 后端测试覆盖路由、响应 envelope、业务落库/状态变化、审计幂等、文件32/33关联。
-- [ ] `cheng-acceptance-tests` 默认可 collect；外部 DB/backend 依赖用例显式标记，不阻塞默认骨架。
-- [ ] 真实验证证据写入 `verify/`，并通过 `feature-review-loop` 和 `feature-verify` 后才能进入 ready。
+- [x] 接口3-8、11-12、15、17-19、21-22、24、26-27、29-32都有 backend contract cases 与对应业务闭环。
+- [x] `cheng-mock-suite` 包含成功样例、缺参/非法枚举样例、request/response 记录和合同校验结果。
+- [x] `vul` 后端测试覆盖路由、响应 envelope、业务落库/状态变化、审计幂等、文件32/33关联。
+- [x] `cheng-acceptance-tests` 默认可 collect；外部 DB/backend 依赖用例显式标记，并由 managed system runner 覆盖。
+- [x] 真实验证证据已写入 `verify/`；review loop 第49轮满足停止条件，最终 gate 为 `PASS`，feature phase 已进入 `ready`。

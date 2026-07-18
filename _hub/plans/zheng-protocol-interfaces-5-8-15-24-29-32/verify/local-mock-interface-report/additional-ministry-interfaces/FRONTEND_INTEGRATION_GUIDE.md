@@ -1,5 +1,7 @@
 # 接口 3/4、11/12、17-19、21/22、26/27 前后端联调文档
 
+> 本文件是追加接口分项附录。前端统一对接入口为 [URL_REQUEST_RESPONSE.md](../../frontend-business-api/URL_REQUEST_RESPONSE.md)，其中已经合并原接口和追加接口，并按 `Method + URL` 去重。
+
 - Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
 - 前端只调用本文件的普通业务 REST API。
 - `/api/ministry/receive`、`/api/ministry/file` 和 `UPSTREAM_*` 是后端协议通道，前端不直接调用。

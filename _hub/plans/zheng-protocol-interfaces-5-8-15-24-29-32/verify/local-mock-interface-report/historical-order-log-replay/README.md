@@ -7,7 +7,7 @@
 | 检查项 | 结果 |
 | --- | --- |
 | 原始日志解析 | `7 passed` |
-| 真实 HTTP + PostgreSQL 重放 | `14 passed in 9.54s` |
+| 真实 HTTP + PostgreSQL 重放 | `14 passed in 5.72s` |
 | 接口 7、15、共享 307 | 当前预期通过 |
 | 接口 24 | 缺少 `reqAct`，当前严格预期为 `statusCode=6` |
 | 接口 5 subtype 11/12 | 当前严格预期为 `statusCode=7`，测试准确识别 |
