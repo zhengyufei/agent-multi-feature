@@ -1,0 +1,122 @@
+[
+ {
+  "order_id": "2-101-0909960693428928445",
+  "route_type": 2,
+  "route_sub_type": 101,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "data": {
+    "numTgzs": 1,
+    "numFiles": 1,
+    "fileInfoLst": [
+     {
+      "name": "protocol-12.json",
+      "svcType": 12,
+      "dataType": "json",
+      "objectID": "",
+      "reserved": ""
+     }
+    ]
+   },
+   "sign": "208ac896c9aed423e066d90419cb32599d7e52a69239daa8874a859006554a1d",
+   "orderType": 2,
+   "timeStamp": "1752500000",
+   "vulInfoLst": {
+    "vulNum": 1,
+    "comVulLst": [
+     {
+      "vulID": "MVM-2026070500000000001",
+      "assetNum": 1,
+      "instVulLst": [
+       {
+        "lvRsn": 101,
+        "vulSvc": "nginx",
+        "assetID": "ASSET-2026070500000000001",
+        "vulPort": 443,
+        "isAccess": 0,
+        "logIDLst": "LOG-2026070500000000001",
+        "unitType": "0101",
+        "assetName": "protocol asset",
+        "srcMethod": 1080,
+        "vulInfoID": "ACCEPT-SYS-2026070500000000001",
+        "assetLclId": "LCL-2026070500000000001",
+        "vulInstCpe": "cpe:2.3:a:nginx:nginx:1.24:*:*:*:*:*:*:*",
+        "vulInstVer": "1.24",
+        "vulNetAddr": "https://10.8.100.8:443",
+        "vulAddrType": 1,
+        "vulInfoStat": 7,
+        "vulInstName": "nginx",
+        "vulPriorLvl": 4,
+        "vulPriorMID": "ACCEPT-MODEL-01",
+        "vulPriorVal": 7.5,
+        "transferTime": "1752500000",
+        "vulInstClass": 2,
+        "vulInstOsCpe": "cpe:2.3:o:centos:centos:7:*:*:*:*:*:*:*",
+        "vulInstDevCpe": "cpe:2.3:h:dell:poweredge_r740:*:*:*:*:*:*:*:*",
+        "vulInstOsType": "linux",
+        "vulInstVendor": "nginx",
+        "vulTransProto": "TCP",
+        "assetOwnerinfo": "acceptance,10086",
+        "vulInstFileLoc": "/usr/sbin",
+        "vulInstRunPath": "/usr/sbin/nginx",
+        "vulInstFilePath": "/usr/sbin/nginx",
+        "vulInstOsVendor": "CentOS",
+        "vulInstDevVendor": "Dell EMC",
+        "vulInstOsNameVer": "CentOS 7",
+        "vulInstDevNameVer": "Dell R740"
+       }
+      ]
+     }
+    ]
+   },
+   "orderSubType": 101,
+   "tskRspParams": {
+    "logNum": 1,
+    "exRsnLst": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     99
+    ],
+    "prcPwNum": -1,
+    "prcAstNum": 1,
+    "prcVulNum": -1,
+    "exRsnNumLst": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "toPrcAstNum": 1,
+    "tskProcIndication": 100
+   }
+  },
+  "response_body": {
+   "orderID": "2-101-0909960693428928445",
+   "innerAck": {
+    "sign": "sNgWNXECdyXDWBuPprnGbT/YN94S6G7ADi9Uw34Qw6VTUlYG1Y+6GeafgM3a5vxbj7DBHmRJ1m/n5AS+ok4SLVKAJt9bjV3zOfeqIfikVE4dUIXx2UCKi2YI/I70DArrFNke24LN3GKgayqzWVc+GC9TTbzhm7IqoPb5Oh0INVH13g==",
+    "ackMsg": "accepted",
+    "orderType": 2,
+    "timeStamp": "20260718163547",
+    "orderSubType": 101
+   },
+   "rspMsgCnt": "EKtJdrohdwyHo2LdwpnR4HqZaRMAFu4610JOxLmWGmMG7d0VH7CqTkQex4YA0rbM8hPGHxTQofnB0kPSmibLL6OGn+YufbZKO+yyWiPe0ceNqKqgRhvEXrMunngunaa8HGWaeH3HZVWNYwH5lvyIoIjqxzdj2f21fhk4rsIk1A8H6WXmeZO4B41l2m+F4E5FUcIGB7fqULQUuhTIaEMrmjy1UMNYkHRNfuoqVQoGCX08MdWhRrTZKQCFZVPS37jbsXcqZsxJnzPoEF2sZR/s4uyBKzA9Sx6utFhNterT+OLLO7nsTOiEK6oTKZ5aS//jobfGNHTO5zEisVCTs8a39xDjz+er39MzT23xvRW39l2JFc7eR4A=",
+   "statusCode": 0,
+   "statusText": "success.",
+   "responseHeaders": {
+    "content-type": "application/json",
+    "content-length": "465"
+   }
+  }
+ }
+]

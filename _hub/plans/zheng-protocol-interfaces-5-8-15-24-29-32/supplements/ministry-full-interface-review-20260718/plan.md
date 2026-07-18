@@ -63,7 +63,7 @@ rg -n "interface.?([1-9]|[12][0-9]|3[0-3])|接口 ?([1-9]|[12][0-9]|3[0-3])" tes
 
 Expected: 矩阵不以测试数量冒充业务闭环；缺口明确标为`coverage_gap`。
 
-- [ ] **Step 5: 提交矩阵基线**
+- [x] **Step 5: 提交矩阵基线**
 
 ```powershell
 git add _hub/plans/zheng-protocol-interfaces-5-8-15-24-29-32/supplements/ministry-full-interface-review-20260718
@@ -112,15 +112,15 @@ Expected: `1 passed`。端口、SSL、dotenv或数据库guard错误记录为环�
 
 Reviewer A检查协议与业务；Reviewer B检查事务、并发、幂等和回归；Reviewer C检查安全、运维、测试Oracle和证据。三人每轮先读本目录全部资料，agent ID写入`REVIEW_CONTEXT.md`。
 
-- [ ] **Step 2: 第一轮同时审查接口1-33和共享链路**
+- [x] **Step 2: 第一轮同时审查接口1-33和共享链路**
 
 要求每项发现提供等级、范围、文件行、违反的协议或不变量、最小复现和建议验证。reviewer不得编辑文件。
 
-- [ ] **Step 3: 主agent逐项裁定**
+- [x] **Step 3: 主agent逐项裁定**
 
 使用`ACCEPT_CURRENT_FEATURE`、`DEFER_OUT_OF_SCOPE`、`ESCALATE_OUT_OF_SCOPE_SEVERE`、`REJECT_FALSE_POSITIVE`、`DUPLICATE`。没有代码和协议证据的推测不得触发修改。
 
-- [ ] **Step 4: 记录本轮并共享记忆**
+- [x] **Step 4: 记录本轮并共享记忆**
 
 按feature-review-loop格式写入`REVIEW_LOOP.md`，只把稳定环境事实、协议裁定和已验证根因写入`REVIEW_CONTEXT.md`。
 
@@ -131,19 +131,19 @@ Reviewer A检查协议与业务；Reviewer B检查事务、并发、幂等和回
 - Modify: `REVIEW_LOOP.md`
 - Modify: `INTERFACE_MATRIX.md`
 
-- [ ] **Step 1: 为每项接受的P0/P1/P2建立最小失败测试**
+- [x] **Step 1: 为每项接受的P0/P1/P2建立最小失败测试**
 
 Expected: 修复前失败原因必须直接对应review发现；环境、夹具和测试Oracle错误分别归类。
 
-- [ ] **Step 2: 实施最小修复**
+- [x] **Step 2: 实施最小修复**
 
 遵守`cheng-backend-conventions`：协议数字集中定义、f-string、中文注释、无U16可读字符串、北京时间无时区落库规则。
 
-- [ ] **Step 3: 运行聚焦绿灯和相关模块回归**
+- [x] **Step 3: 运行聚焦绿灯和相关模块回归**
 
 Expected: 新测试通过，相关接口正例、负例、幂等和数据库状态同时通过。
 
-- [ ] **Step 4: 检查改动卫生**
+- [x] **Step 4: 检查改动卫生**
 
 ```powershell
 $changed = @(git diff --name-only 7e705fa...HEAD -- "*.py")
@@ -161,19 +161,19 @@ Expected: 无新增TODO/FIXME、U16可读文本和旧字符串格式化；协议
 - Modify: `cheng-acceptance-tests/tests/**`
 - Modify: `INTERFACE_MATRIX.md`
 
-- [ ] **Step 1: 每个适用接口至少有一个协议正例**
+- [x] **Step 1: 每个适用接口至少有一个协议正例**
 
 接口1/2单独覆盖非加密认证；接口3-32覆盖加密业务报文；接口33覆盖multipart文件分片。
 
-- [ ] **Step 2: 每个路由族至少覆盖必填缺失、路由不一致、非法枚举和签名/加密负例**
+- [x] **Step 2: 每个路由族至少覆盖必填缺失、路由不一致、非法枚举和签名/加密负例**
 
 Expected: Oracle独立表达协议规则，不调用生产校验函数制造循环证明。
 
-- [ ] **Step 3: 为有业务落库的接口增加状态断言**
+- [x] **Step 3: 为有业务落库的接口增加状态断言**
 
 Expected: 不以`statusCode=0`替代工单、任务、文件、统计、设备和日志的数据库闭环。
 
-- [ ] **Step 4: 跑Mock与Acceptance全量**
+- [x] **Step 4: 跑Mock与Acceptance全量**
 
 ```powershell
 & "features/zheng-protocol-interfaces-5-8-15-24-29-32/.venv/Scripts/python.exe" -m pytest tests -q
@@ -190,19 +190,19 @@ Expected: 不以`statusCode=0`替代工单、任务、文件、统计、设备�
 - Modify: `EVIDENCE.md`
 - Modify: `INTERFACE_MATRIX.md`
 
-- [ ] **Step 1: 启动managed backend、mock和专用PG**
+- [x] **Step 1: 启动managed backend、mock和专用PG**
 
 必须使用动态loopback端口、临时或明确profile密钥、`codex_*`数据库、排他锁和finally清理；停止失败保留现场。
 
-- [ ] **Step 2: 执行接口1-33适用场景**
+- [x] **Step 2: 执行接口1-33适用场景**
 
 每个场景保存原始输入、外层信封、解密业务报文、响应、HTTP记录和数据库观察；认证头、Cookie、accessToken及SM2/SM4密钥不得进入证据。
 
-- [ ] **Step 3: 校验共享链路负例**
+- [x] **Step 3: 校验共享链路负例**
 
 覆盖未知路由、外内层路由不一致、重复报文、并发claim、失租、部分文件、损坏压缩包、超限、失败恢复和对账。
 
-- [ ] **Step 4: 记录fresh run ID**
+- [x] **Step 4: 记录fresh run ID**
 
 旧批次run只能作为历史对照，不得作为本轮最终结论。
 
@@ -213,7 +213,7 @@ Expected: 不以`statusCode=0`替代工单、任务、文件、统计、设备�
 - Modify: `REVIEW_CONTEXT.md`
 - Modify: `EVIDENCE.md`
 
-- [ ] **Step 1: Backend全量**
+- [x] **Step 1: Backend全量**
 
 ```powershell
 & "_hub/scripts/run-feature-backend-pytest.ps1" `
@@ -223,7 +223,7 @@ Expected: 不以`statusCode=0`替代工单、任务、文件、统计、设备�
   -- tests -q
 ```
 
-- [ ] **Step 2: Mock、Acceptance全量和Ruff**
+- [x] **Step 2: Mock、Acceptance全量和Ruff**
 
 记录精确命令、退出码、通过、失败、跳过、警告和耗时。
 
@@ -245,11 +245,11 @@ Expected: 不以`statusCode=0`替代工单、任务、文件、统计、设备�
 - Create/Modify: `report/docs/**`
 - Modify: `EVIDENCE.md`
 
-- [ ] **Step 1: 生成含简说和详细解释的全量报告**
+- [x] **Step 1: 生成含简说和详细解释的全量报告**
 
 接口1-33逐项链接协议、请求、响应、系统观察、测试命令和结论。
 
-- [ ] **Step 2: 分离部侧与前后端文档**
+- [x] **Step 2: 分离部侧与前后端文档**
 
 `OPS_INTERFACE_GUIDE.md`包含部侧入口和出站配置；`FRONTEND_BUSINESS_API.md`只包含浏览器业务API，并标记新增、复用和复用调整。
 

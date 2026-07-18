@@ -1,0 +1,60 @@
+[
+ {
+  "order_id": "2-305-0909960693428928445",
+  "route_type": 2,
+  "route_sub_type": 305,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "sign": "c152852e3ce73374ee63747614500a227a7b1b33023e6675847693c0ac19bc2b",
+   "dataType": 2,
+   "procTime": "20260714000000-20260715000000",
+   "orderType": 2,
+   "timeStamp": "1752500000",
+   "dataSubType": 305,
+   "orderSubType": 305,
+   "logInfoReqParams": {
+    "logInfo": [
+     {
+      "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "devIp": "10.8.100.7",
+      "logID": "LOG0909960693428928445",
+      "l2Code": 0,
+      "logLvl": 1,
+      "opCode": 1,
+      "opRslt": 1,
+      "content": "{\"business\":\"retained\"}",
+      "devHash": "platform-0909960693428928445",
+      "logType": 1010,
+      "loginIp": "10.8.100.1",
+      "orderID": "2-305-2026070500000000001",
+      "bkItemID": "BK-1",
+      "chainHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "timeStamp": "1752500000",
+      "loginAccount": "acceptance"
+     }
+    ],
+    "numLogs": 1,
+    "logReqSeq": 1,
+    "logReqNote": "protocol log upload"
+   }
+  },
+  "response_body": {
+   "orderID": "2-305-0909960693428928445",
+   "innerAck": {
+    "sign": "XSQoDQ5Hl3qdgFEhU7qpZzL19GqcK09/mMuVtj7O55YIrTaUWwThTxEHbKdUFGJSpFS4IgDh/XIDZxNEK4zP0r2yKpQsewSquT/oUZKU/Z108o3nm6CSgpFR6Q3d2IWP2bDtpZoH+V71G7IeyyHAAcusHu4+owWVjH60RJ7ID1Kdqw==",
+    "dataType": 2,
+    "timeStamp": "20260718163553",
+    "dataSubType": 305
+   },
+   "rspMsgCnt": "jKY2MH66OKjejQPRTK1YqI5JuiD2Gt+MIYyC/KKXcipd+YjoWdmWCr2eoVitBvvoCMLmJdL4Hp7BYaYht3E8rZzymr2x6hIM+QJvwR8bVEYWTT5JEpZ0fUc2fX6a0W79xQ+crEQaXtrNTsVDXJpkrg+mEdqLQezngWesvO8uFvHFNk3yHO2/8AMZTq6DzWEBPvaoaLuNI4F6zbHmqEbr4SxZg9R+vNeByIQlzNbbWqHc1ODCHO7P6s4gn1rgmeOi+JIa4tvzW08mmH8ATbOEXQRRiqyjJuA2qoOR4FeP5j4XOGGzIopUCLMvq9U9jrSJ5fGOBIB8VxbQ7SaA+Xc=",
+   "statusCode": 0,
+   "statusText": "success.",
+   "responseHeaders": {
+    "content-type": "application/json",
+    "content-length": "433"
+   }
+  }
+ }
+]

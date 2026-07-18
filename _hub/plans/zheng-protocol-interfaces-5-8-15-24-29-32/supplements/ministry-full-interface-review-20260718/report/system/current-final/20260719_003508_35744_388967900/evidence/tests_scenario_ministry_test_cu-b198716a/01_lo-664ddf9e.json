@@ -1,0 +1,46 @@
+{
+ "work_order": {
+  "required": [
+   "exploit_original_payload",
+   "exploit_response_payload",
+   "report_order_id",
+   "report_time"
+  ],
+  "present": [
+   "exploit_original_payload",
+   "exploit_response_payload",
+   "report_order_id",
+   "report_time"
+  ]
+ },
+ "task": {
+  "required": [
+   "dst_tkt_role",
+   "dst_vul_info_stat",
+   "src_tkt_role",
+   "tkt_sla",
+   "vpt_mod_id"
+  ],
+  "present": [
+   "dst_tkt_role",
+   "dst_vul_info_stat",
+   "src_tkt_role",
+   "tkt_sla",
+   "vpt_mod_id"
+  ]
+ },
+ "ledger_log": {
+  "required": [
+   "protocol_chain_hash",
+   "protocol_hash",
+   "report_order_id",
+   "report_time"
+  ],
+  "present": [
+   "protocol_chain_hash",
+   "protocol_hash",
+   "report_order_id",
+   "report_time"
+  ]
+ }
+}

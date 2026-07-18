@@ -216,7 +216,43 @@ ORDER BY c.relname;
 - 接口32/33 文件通道复用 gate 已实现的 `/api/ministry/file` 存储、分片和解包目录。
 - 测试生成的 request/response/evidence 写入 `verify/` 或 mock suite 自有 report 目录；不要提交临时二进制文件。
 
+## 接口 16/28/29/30/31 出站状态机升级
+
+旧库在部署本轮全量复核代码前，需从 `vul` 仓库根目录执行：
+
+```powershell
+psql -v ON_ERROR_STOP=1 -f backend/sql/ops/ministry_outbound_attempt_upgrade.sql
+```
+
+脚本在一个事务中创建 `ministry_outbound_attempt` 和
+`ministry_outbound_attempt_item`，可重复执行。时间字段统一为北京时间无时区；
+`(interface_no, idempotency_key)`、稳定 `order_id` 和活动资源均有唯一约束。
+
+执行后验证：
+
+```sql
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+  AND table_name IN ('ministry_outbound_attempt', 'ministry_outbound_attempt_item')
+ORDER BY table_name;
+
+SELECT indexname, indexdef
+FROM pg_indexes
+WHERE schemaname = 'public'
+  AND tablename IN ('ministry_outbound_attempt', 'ministry_outbound_attempt_item')
+ORDER BY indexname;
+```
+
+回滚应用版本时默认保留这两张证据表。只有确认不存在待发送、结果不确定或待对账记录，
+并完成数据备份后，才允许依次删除 item 表和 attempt 表；不得在应用仍运行时直接删表。
+
+## 生产密钥注入
+
+生产环境必须通过部署平台或受控环境变量注入 `JWT_SECRET_KEY`、`PORTAL_SECRET`、`DB_PASSWORD` 和 `SM2_PRIVATE_KEY`。代码不再提供可用于生产的默认秘密；`APP_ENV=production` 时缺失任一必填项会拒绝启动。`SM2_GROUP_PRIVATE_KEY` 仅在本部署承担集团密文解密且持有对应私钥时配置。禁止把这些值写入仓库、启动命令历史、应用日志或验收证据，上线后按项目密钥托管流程执行轮换。
+
 ## Jobs / Schedules
+
 
 本 feature 不要求新增周期性上报调度。接口29/30/31/32 的周期性上报如果后续需要，应另开运行调度 feature；本期只保留手动触发/fixture/mock-backed evidence。
 

@@ -1,0 +1,77 @@
+[
+ {
+  "order_id": "2-304-0909960693428928445",
+  "route_type": 2,
+  "route_sub_type": 304,
+  "status": "responded",
+  "error_code": null,
+  "error_text": null,
+  "inner_message": {
+   "sign": "d7ded36ad61bf8c54812751edf74523d595d5b84224385b9ea7f506233bec7f2",
+   "dataType": 2,
+   "orderType": 2,
+   "timeStamp": "1752500000",
+   "dataSubType": 304,
+   "orderSubType": 304,
+   "devInfoReqParams": {
+    "devIp": "10.8.100.7",
+    "devHash": "platform-0909960693428928445",
+    "devType": 1,
+    "devInfoObj": {
+     "devHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "devName": "acceptance-device",
+     "product": "TVM",
+     "devModel": "R740",
+     "loginUrl": "https://10.8.100.7",
+     "isVirtual": 0,
+     "curVersion": "2.0",
+     "updateTime": "20260714000000",
+     "installTime": "20260714000000",
+     "versionType": "release",
+     "factoryVersion": "1.0"
+    },
+    "monitDataObj": {
+     "devHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "devType": "security-device",
+     "devStatus": 1,
+     "resourceLoadObj": {
+      "cfInfo": "ok",
+      "cpuInfo": "10%",
+      "memInfo": "20%",
+      "diskInfo": "30%",
+      "flowInfo": "100Mbps",
+      "otherInfo": "ok"
+     }
+    },
+    "netTrafficObj": {
+     "ibps": "20bits",
+     "ipps": "5bits",
+     "name": "eth0",
+     "obps": "10bits",
+     "opps": "4bits",
+     "ibytes": "2000",
+     "obytes": "100",
+     "ipackets": "200",
+     "opackets": "180",
+     "procTime": "20260714000000-20260715000000"
+    }
+   }
+  },
+  "response_body": {
+   "orderID": "2-304-0909960693428928445",
+   "innerAck": {
+    "sign": "5kiFIq2x3eAtoX3eS9JE3Js7S/OUZodbuei4d76OIWNZwXdW8kmDq13eGK17wREtzBim7cmBG33GUNG4uaxH/Es3xROii2GDEjhru2Oap3M9bdbKPiybW6lXLAXyMKWhfT9xc8mnpsWTlD5Mkzk1jDJOpbaRCfRMHCBJvFLMaBGBSQ==",
+    "dataType": 2,
+    "timeStamp": "20260718163552",
+    "dataSubType": 304
+   },
+   "rspMsgCnt": "VkIkhYFHz73GC62sTESzYcsC6e0DqKbkHg8bWFL+EWWhiS9eRj7fL2mHD2+7oStCPoP8hqVPGmA0dFAuBxsHn3Smw0BtBwstQQOxXVAi96GOfYqekKR0zjczCSY4T04kAvEKjml1cuApo22kAcU2jG3eGVr2Gp8UHiIqxoR87wrOirgYyCWMmLz/33tV9smCr6c18HpIl104fCJpZ8MBr363E1G5jRWn5QjkswZx3JCHS9/t19KRK0VPTTCx6z2A/QQ3u2p9iNhXeG36SPZogbjd9DyRXrg5YpRwr2VIV6aG7rsWvT3HTKP2DrzBztApcP+qK/qRqxwV/WgjOt0=",
+   "statusCode": 0,
+   "statusText": "success.",
+   "responseHeaders": {
+    "content-type": "application/json",
+    "content-length": "433"
+   }
+  }
+ }
+]

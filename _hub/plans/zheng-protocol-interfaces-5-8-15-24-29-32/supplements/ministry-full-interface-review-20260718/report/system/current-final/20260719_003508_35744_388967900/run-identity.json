@@ -1,0 +1,11 @@
+{
+  "runID": "20260719_003508_35744_388967900",
+  "suite": "current-feature-system-matrix",
+  "backendURL": "http://127.0.0.1:60208",
+  "databaseHost": "127.0.0.1",
+  "databasePort": "5432",
+  "databaseName": "codex_zheng_full_system",
+  "environmentFile": "D:\\work\\multi-feature_cheng\\features\\zheng-protocol-interfaces-5-8-15-24-29-32\\vul\\backend\\.env.system.full-review.local",
+  "ownershipFile": "D:\\work\\multi-feature_cheng\\features\\zheng-protocol-interfaces-5-8-15-24-29-32\\cheng-acceptance-tests\\reports\\full-review-stop-current-r2-20260719\\20260719_003508_35744_388967900\\database-ownership.txt",
+  "isolation": "managed loopback backend and dedicated local codex_* PostgreSQL database"
+}
