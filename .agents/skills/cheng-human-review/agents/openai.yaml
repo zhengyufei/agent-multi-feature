@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cheng 人工 Review"
+  short_description: "记录并推进 Cheng feature 的人工代码审查"
+  default_prompt: "对当前 Cheng feature 开展人工 review，记录问题、讨论、决策、修复与验证证据。"
