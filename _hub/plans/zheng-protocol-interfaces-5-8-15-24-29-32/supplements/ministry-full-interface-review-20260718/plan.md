@@ -21,7 +21,7 @@
 - Backend基线：`7e705fa`
 - Mock基线：`3e6494b`
 - Acceptance基线：`b7a577d`
-- 本地PG：`127.0.0.1:54321`，仅使用`codex_*`数据库。
+- 本地PG：`127.0.0.1:5432`，仅使用`codex_*`数据库。
 
 ### Task 1: 建立接口与实现覆盖矩阵
 
@@ -29,7 +29,7 @@
 - Modify: `INTERFACE_MATRIX.md`
 - Modify: `REVIEW_CONTEXT.md`
 
-- [ ] **Step 1: 校对协议接口1-33的名称、方向和路由身份**
+- [x] **Step 1: 校对协议接口1-33的名称、方向和路由身份**
 
 Run:
 
@@ -39,7 +39,7 @@ rg -n "^### 接口[0-9]+" "_hub/plans/zheng-protocol-interfaces-5-8-15-24-29-32/
 
 Expected: 接口1至33各出现一次，不缺号、不重号。
 
-- [ ] **Step 2: 为每个接口定位生产入口、handler、service、schema、model和SQL**
+- [x] **Step 2: 为每个接口定位生产入口、handler、service、schema、model和SQL**
 
 Run from `vul`:
 
@@ -49,11 +49,11 @@ rg -n "接口 ?([1-9]|[12][0-9]|3[0-3])|orderSubType|dataSubType|tstType" backen
 
 Expected: 每行矩阵填入实际文件或明确记录“协议接口不需要该层”。
 
-- [ ] **Step 3: 为每个接口定位前后端业务API**
+- [x] **Step 3: 为每个接口定位前后端业务API**
 
 检查`backend/app/api`和`backend/app/api/router.py`。仅记录浏览器调用的读取、详情、编辑、保存、上报和辅助API；部侧统一入口、文件通道和`UPSTREAM_*`不得混入前端URL。
 
-- [ ] **Step 4: 为每个接口定位Mock、Acceptance和系统场景**
+- [x] **Step 4: 为每个接口定位Mock、Acceptance和系统场景**
 
 Run:
 
@@ -76,27 +76,28 @@ git commit -m "docs(ministry): establish full interface review matrix"
 - Modify: `REVIEW_CONTEXT.md`
 - Modify: `EVIDENCE.md`
 
-- [ ] **Step 1: 检查Python、PG端口和数据库身份**
+- [x] **Step 1: 检查Python、PG端口和数据库身份**
 
 ```powershell
 Test-Path "features/zheng-protocol-interfaces-5-8-15-24-29-32/.venv/Scripts/python.exe"
-Test-NetConnection 127.0.0.1 -Port 54321
+Test-NetConnection 127.0.0.1 -Port 5432
 ```
 
 Expected: Python存在，PG端口可达。若Docker未运行，先启动既有本地PG服务，不修改生产代码规避环境错误。
 
-- [ ] **Step 2: 运行一个PG聚焦用例**
+- [x] **Step 2: 运行一个PG聚焦用例**
 
 ```powershell
 & "_hub/scripts/run-feature-backend-pytest.ps1" `
   -FeatureId "zheng-protocol-interfaces-5-8-15-24-29-32" `
   -Database "codex_zheng_full_review" `
+  -Port 5432 `
   -- tests/test_additional_ministry_test_data_pg.py::test_local_pg_for_update_skip_locked_claims_distinct_rows -q
 ```
 
 Expected: `1 passed`。端口、SSL、dotenv或数据库guard错误记录为环境问题，不记为生产缺陷。
 
-- [ ] **Step 3: 固化运行环境事实**
+- [x] **Step 3: 固化运行环境事实**
 
 在`REVIEW_CONTEXT.md`记录Python路径、PG服务启动方式、数据库、环境变量覆盖、密钥profile和进程清理约束。
 
@@ -107,7 +108,7 @@ Expected: `1 passed`。端口、SSL、dotenv或数据库guard错误记录为环�
 - Modify: `REVIEW_LOOP.md`
 - Modify: `INTERFACE_MATRIX.md`
 
-- [ ] **Step 1: 创建三名固定只读reviewer**
+- [x] **Step 1: 创建三名固定只读reviewer**
 
 Reviewer A检查协议与业务；Reviewer B检查事务、并发、幂等和回归；Reviewer C检查安全、运维、测试Oracle和证据。三人每轮先读本目录全部资料，agent ID写入`REVIEW_CONTEXT.md`。
 
@@ -218,6 +219,7 @@ Expected: 不以`statusCode=0`替代工单、任务、文件、统计、设备�
 & "_hub/scripts/run-feature-backend-pytest.ps1" `
   -FeatureId "zheng-protocol-interfaces-5-8-15-24-29-32" `
   -Database "codex_zheng_full_review" `
+  -Port 5432 `
   -- tests -q
 ```
 

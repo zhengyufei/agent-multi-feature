@@ -16,4 +16,12 @@
 
 ## Fresh运行
 
-运行开始后在此记录精确命令、工作目录、Python、数据库、退出码、通过/失败/跳过、耗时、run ID和证据目录。
+### PG预检
+
+- 时间：2026-07-18。
+- Python：`features/zheng-protocol-interfaces-5-8-15-24-29-32/.venv/Scripts/python.exe`。
+- PostgreSQL：`127.0.0.1:5432/codex_zheng_full_review`，PostgreSQL 18.4。
+- 命令：`_hub/scripts/run-feature-backend-pytest.ps1 -FeatureId zheng-protocol-interfaces-5-8-15-24-29-32 -Database codex_zheng_full_review -Port 5432 -- tests/test_additional_ministry_test_data_pg.py::test_local_pg_for_update_skip_locked_claims_distinct_rows -q`。
+- 结果：退出码0，`1 passed, 2 warnings in 3.53s`。
+
+后续在此继续记录精确命令、工作目录、退出码、通过/失败/跳过、耗时、run ID和证据目录。

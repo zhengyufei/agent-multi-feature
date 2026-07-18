@@ -6,39 +6,39 @@
 
 | 接口 | 协议名称 | 方向 | 协议路由 | 生产实现 | 前端业务API | Mock | Acceptance/系统 | 本轮状态 |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 获取省平台认证凭证 | 部到省 | 非加密认证 | not_reviewed | 不需要页面资源 | not_reviewed | not_reviewed | not_reviewed |
-| 2 | 获取部平台认证凭证 | 省到部 | 非加密认证 | not_reviewed | 不需要页面资源 | not_reviewed | not_reviewed | not_reviewed |
-| 3 | 系统漏洞工单请求 | 部到省 | `orderType=1, orderSubType=31..34` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 4 | 系统漏洞工单回传 | 省到部 | `orderType=1, orderSubType=41..44` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 5 | 产品漏洞工单请求 | 部到省 | `orderType=1, orderSubType=11/12` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 6 | 产品漏洞工单回传 | 省到部 | `orderType=1, orderSubType=21/22` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 7 | 产品漏洞预警任务 | 部到省 | `orderType=2, orderSubType=101` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 8 | 预警任务回调 | 省到部 | `orderType=2, orderSubType=101` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 9 | 产品漏洞同步任务 | 部到省 | `orderType=2, orderSubType=102` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 10 | 口令字典同步任务 | 部到省 | `orderType=2, orderSubType=103` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 11 | 产品漏洞上传任务 | 省到部 | `orderType=2, orderSubType=104` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 12 | 口令字典上传任务 | 省到部 | `orderType=2, orderSubType=105` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 13 | 跨级联动任务请求 | 部到省 | `orderType=2, orderSubType=106/1061..1063` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 14 | 跨级联动任务回传 | 省到部 | 与接口13关联 | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 15 | 部侧发起策略协商 | 部到省 | `dataType=2, dataSubType=302` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 16 | 下级平台策略协商 | 省到部 | `dataType=2, dataSubType=302` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 17 | 预警资产测试数据 | 部到省 | `dataSubType=307, tstType=1` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 18 | VPT系统漏洞定级数据 | 部到省 | `dataSubType=307, tstType=2` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 19 | 漏管台账日志查询 | 双向闭环 | `dataSubType=307, tstType=3` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 20 | VPT文件下发 | 部到省 | `dataSubType=307, tstType=4` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 21 | 系统漏洞查询 | 双向闭环 | `dataSubType=307, tstType=5` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 22 | 系统漏洞组合查询 | 双向闭环 | `dataSubType=307, tstType=6` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 23 | 平台安全设备注册 | 省到部 | `dataType=2, dataSubType=308` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 24 | 平台安全设备指令 | 部到省 | `dataType=2, dataSubType=309` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 25 | 指令统计表上报 | 省到部 | `dataType=1, dataSubType=201` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 26 | 台账统计表上报 | 省到部 | `dataType=1, dataSubType=202` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 27 | 系统漏洞表上报 | 省到部 | `dataType=1, dataSubType=203` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 28 | 下级平台注册 | 省到部 | `dataType=2, dataSubType=301` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 29 | 下级平台事件上报 | 省到部 | `dataType=2, dataSubType=303` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 30 | 下级平台状态上报 | 省到部 | `dataType=2, dataSubType=304` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 31 | 下级平台日志上报 | 省到部 | `dataType=2, dataSubType=305` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 32 | 下级平台文件上传 | 省到部 | `dataType=2, dataSubType=306` | not_reviewed | not_reviewed | not_reviewed | not_reviewed | not_reviewed |
-| 33 | 文件传输通道 | 双向 | `dataType=0, dataSubType=0` | not_reviewed | 不需要页面资源 | not_reviewed | not_reviewed | not_reviewed |
+| 1 | 获取省平台认证凭证 | 部到省 | 非加密认证 | `app/api/auth.py`, `token_manager.py` | 不需要页面资源 | 未发现独立fixture | 未发现独立合同场景 | coverage_gap |
+| 2 | 获取部平台认证凭证 | 省到部 | 非加密认证 | `client2.py`, `token_manager.py` | 不需要页面资源 | 未发现独立fixture | 未发现独立合同场景 | coverage_gap |
+| 3 | 系统漏洞工单请求 | 部到省 | `orderType=1, orderSubType=31..34` | `system_work_order_handler.py`, `work_order_crud.py` | `/api/work-orders*` | additional fixture/tests | additional合同/系统矩阵 | mapped; fresh review pending |
+| 4 | 系统漏洞工单回传 | 省到部 | `orderType=1, orderSubType=41..44` | `api/work_order.py`, `work_order_crud.py`, `client2.py` | `/api/work-orders/{id}/report` | additional tests | additional合同/系统矩阵 | mapped; fresh review pending |
+| 5 | 产品漏洞工单请求 | 部到省 | `orderType=1, orderSubType=11/12` | `ticket_handler.py`, `work_order_service.py` | `/api/work-orders*` | `prod_vul_workorder_5_request.json` | current合同/系统矩阵 | mapped; fresh review pending |
+| 6 | 产品漏洞工单回传 | 省到部 | `orderType=1, orderSubType=21/22` | `api/work_order.py`, `ticket_handler.py`, `work_order_service.py` | `/api/work-orders/{id}/report` | `prod_vul_workorder_6_callback.json` | current合同/系统矩阵 | mapped; fresh review pending |
+| 7 | 产品漏洞预警任务 | 部到省 | `orderType=2, orderSubType=101` | `task_handler.py`, `task_service.py` | `/api/tasks*` | `warning_task_7_request.json` | current合同/系统矩阵 | mapped; fresh review pending |
+| 8 | 预警任务回调 | 省到部 | `orderType=2, orderSubType=101` | `api/task.py`, `upload_service.py` | `/api/tasks/{id}/report` | `warning_task_8_callback.json` | current合同/系统矩阵 | mapped; fresh review pending |
+| 9 | 产品漏洞同步任务 | 部到省 | `orderType=2, orderSubType=102` | `vul_sync_handler.py`, `task_service.py` | 复用产品漏洞/任务资源，需核对 | 未发现当前fixture | 仅见backend旧集成脚本 | coverage_gap |
+| 10 | 口令字典同步任务 | 部到省 | `orderType=2, orderSubType=103` | `pwd_dict_sync_handler.py`, `task_service.py` | 复用口令字典/任务资源，需核对 | 未发现当前fixture | 仅历史Apifox KAT和backend旧脚本 | coverage_gap |
+| 11 | 产品漏洞上传任务 | 省到部 | `orderType=2, orderSubType=104` | `api/task.py`, `upload_service.py`, `upload_formatters.py` | `/api/tasks*`及关联/上报 | additional fixture/tests | additional合同/系统矩阵 | mapped; fresh review pending |
+| 12 | 口令字典上传任务 | 省到部 | `orderType=2, orderSubType=105` | `api/task.py`, `upload_service.py`, `upload_formatters.py` | `/api/tasks*`及关联/上报 | additional fixture/tests | additional合同/系统矩阵 | mapped; fresh review pending |
+| 13 | 跨级联动任务请求 | 部到省 | `orderType=2, orderSubType=106/1061..1063` | `task_handler.py`, `task_service.py` | 复用`/api/tasks*`，需核对字段 | 未发现当前fixture | 仅见backend旧集成脚本 | coverage_gap |
+| 14 | 跨级联动任务回传 | 省到部 | 与接口13关联 | `task_service.py`, `client2.py` | 复用`/api/tasks/{id}/report`，需核对 | 未发现当前fixture | 仅见backend旧集成脚本 | coverage_gap |
+| 15 | 部侧发起策略协商 | 部到省 | `dataType=2, dataSubType=302` | `register_handler.py`, `data_transfer_service.py` | `/api/miit-report/device-management/policy*` | `policy_302.json` | current合同/系统矩阵 | mapped; fresh review pending |
+| 16 | 下级平台策略协商 | 省到部 | `dataType=2, dataSubType=302` | `miit_report_device_management_api.py`, `client2.py` | `POST .../policy` | `policy_302_interface_16.json` | current合同矩阵 | mapped; fresh review pending |
+| 17 | 预警资产测试数据 | 部到省 | `dataSubType=307, tstType=1` | `register_handler.py`, `test_data_interaction_service.py` | `/api/test-data-interactions*` | `test_data_307_tst_type_1.json` | additional合同/系统矩阵 | mapped; fresh review pending |
+| 18 | VPT系统漏洞定级数据 | 部到省 | `dataSubType=307, tstType=2` | 同接口17 | `/api/test-data-interactions*` | `test_data_307_tst_type_2.json` | additional合同/系统矩阵 | mapped; fresh review pending |
+| 19 | 漏管台账日志查询 | 双向闭环 | `dataSubType=307, tstType=3` | `test_data_export.py`, `test_data_interaction_service.py` | `/api/test-data-interactions*` | `test_data_307_tst_type_3.json` | additional合同/系统矩阵 | mapped; fresh review pending |
+| 20 | VPT文件下发 | 部到省 | `dataSubType=307, tstType=4` | `test_data_import.py`, `test_data_interaction_service.py` | `/api/test-data-interactions*` | `test_data_307_tst_type_4.json` | current合同矩阵，系统闭环需核对 | mapped; fresh review pending |
+| 21 | 系统漏洞查询 | 双向闭环 | `dataSubType=307, tstType=5` | `test_data_export.py`, `test_data_interaction_service.py` | `/api/test-data-interactions*` | `test_data_307_tst_type_5.json` | additional合同/系统矩阵 | mapped; fresh review pending |
+| 22 | 系统漏洞组合查询 | 双向闭环 | `dataSubType=307, tstType=6` | `test_data_export.py`, `test_data_interaction_service.py` | `/api/test-data-interactions*` | `test_data_307_tst_type_6.json` | additional合同/系统矩阵 | mapped; fresh review pending |
+| 23 | 平台安全设备注册 | 省到部 | `dataType=2, dataSubType=308` | `routers/outbound.py`, `register_service.py` | 检测工具资源，URL需核对 | `device_register_308.json` | current合同矩阵 | mapped; fresh review pending |
+| 24 | 平台安全设备指令 | 部到省 | `dataType=2, dataSubType=309` | `register_handler.py`, `data_transfer_service.py` | `/api/detection-tools/registered-search` | `device_cmd_309.json` | current合同/系统矩阵 | mapped; fresh review pending |
+| 25 | 指令统计表上报 | 省到部 | `dataType=1, dataSubType=201` | `routers/outbound.py`, `statistics_report_service.py` | 未发现独立可编辑资源 | `command_stat_201.json` | current合同矩阵 | mapped; frontend applicability pending |
+| 26 | 台账统计表上报 | 省到部 | `dataType=1, dataSubType=202` | `api/statistics_report.py`, `statistics_report_resource_service.py` | `/api/miit-report/statistics*` | additional tests | additional合同/系统矩阵 | mapped; fresh review pending |
+| 27 | 系统漏洞表上报 | 省到部 | `dataType=1, dataSubType=203` | 同接口26及`statistics_report_archive.py` | `/api/miit-report/statistics*` | additional tests | additional合同/系统矩阵 | mapped; fresh review pending |
+| 28 | 下级平台注册 | 省到部 | `dataType=2, dataSubType=301` | `routers/outbound.py`, `register_service.py` | 未发现独立页面资源 | `platform_register_301.json` | current合同矩阵 | mapped; frontend applicability pending |
+| 29 | 下级平台事件上报 | 省到部 | `dataType=2, dataSubType=303` | `miit_report_device_management_api.py`, `client2.py` | `/api/miit-report/device-management/platform-event*` | `platform_event_303.json` | current合同/系统矩阵 | mapped; fresh review pending |
+| 30 | 下级平台状态上报 | 省到部 | `dataType=2, dataSubType=304` | 同接口29 | `/api/miit-report/device-management/monitor-data` | `platform_status_304.json` | current合同/系统矩阵 | mapped; fresh review pending |
+| 31 | 下级平台日志上报 | 省到部 | `dataType=2, dataSubType=305` | `platform_log_report_service.py`, `miit_report_device_management_api.py` | `/api/miit-report/device-management/platform-logs*` | `platform_log_305.json` | current合同/系统矩阵 | mapped; fresh review pending |
+| 32 | 下级平台文件上传 | 省到部 | `dataType=2, dataSubType=306` | `miit_report_device_management_api.py`, `oss_service.py`, `client2.py` | `/api/miit-report/device-management/report-files*` | `platform_file_306.json` | current合同/系统矩阵 | mapped; fresh review pending |
+| 33 | 文件传输通道 | 双向 | `dataType=0, dataSubType=0` | `routers/inbound.py`, `file_services.py` | 不需要页面资源 | manifest file case | file合同/系统矩阵 | mapped; fresh review pending |
 
 ## 共享链路矩阵
 

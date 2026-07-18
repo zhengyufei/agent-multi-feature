@@ -13,13 +13,17 @@
 - Reviewer A：协议、方向、字段、业务闭环、前后端契约。
 - Reviewer B：事务、并发、持久化、幂等、租约、重试和回归。
 - Reviewer C：安全、运维、可观测性、资源限制、测试Oracle和证据。
-- Reviewer agent ID：在第一轮创建后写入，不在轮次间替换。
+- Reviewer A：`019f73ff-97ea-7f03-97e4-774c58666955`（Lovelace）。
+- Reviewer B：`019f73ff-ab8b-7360-82b9-13eb4be688e0`（Feynman）。
+- Reviewer C：`019f73ff-d0e8-7f23-b626-4c0d78ffdb38`（Avicenna）。
+- 上述三名reviewer在轮次间复用，不重新创建；只有agent不可用时才替换。
 
 ## 已知环境事实
 
 - Python：`features/zheng-protocol-interfaces-5-8-15-24-29-32/.venv/Scripts/python.exe`。
-- PG目标：`127.0.0.1:54321`，只允许`codex_*`数据库。
-- 2026-07-18合并后全量测试前313项通过，随后PG先拒绝SSL upgrade再停止监听；这是本批次开始前的环境前置问题，尚未形成生产缺陷结论。
+- PG目标：`127.0.0.1:5432`，数据库`codex_zheng_full_review`；只允许loopback和`codex_*`数据库。
+- 2026-07-18合并后全量测试前313项通过，随后Docker承载的`54321`先拒绝SSL upgrade再停止监听。根因是`com.docker.service`停止且当前终端不能控制该服务，不是生产断言失败。
+- 本机原生PostgreSQL 18.4在`5432`可用；已创建专用库并用统一runner验证PG聚焦用例`1 passed, 2 warnings in 3.53s`。
 - 长测试前必须先跑单个PG用例；不得依赖ambient `DB_*`或`.env.dev`。
 - 不为Windows长路径、密钥profile、Docker停止或测试等待窗口修改生产协议兼容逻辑。
 
