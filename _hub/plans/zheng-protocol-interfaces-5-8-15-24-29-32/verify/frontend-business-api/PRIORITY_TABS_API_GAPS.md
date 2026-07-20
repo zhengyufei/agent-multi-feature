@@ -100,7 +100,7 @@ GET /api/miit-report/device-management/platform-logs
 | 21 | 5 | 系统漏洞查询 | `svcType=10` |
 | 22 | 6 | 系统漏洞组合查询 | `svcType=10+11` |
 
-协议依据：`backend/docs/接口示例-字段注释.md:662-687`。现有设计曾明确排除 `tstType=4`：`_hub/plans/zheng-protocol-interfaces-5-8-15-24-29-32/design.md:86`；这与当前完整页面联调目标冲突，因此本轮页面合同必须把接口 20 纳入，不能继续沿用旧排除范围。
+协议依据：`backend/docs/接口示例-字段注释.md:662-687`。本轮页面合同必须把接口 20 纳入，不能继续沿用旧版只列五种测试类型的范围。
 
 ### 3.4 缺口
 
@@ -108,11 +108,11 @@ GET /api/miit-report/device-management/platform-logs
 - API 返回 snake_case 协议记录，未提供页面字段和中文枚举。
 - “下发文件、上报文件、请求、响应”均无页面资源接口。
 - 详情中的系统漏洞列表、刷新、关联、删除关联、上报没有与该 interaction 绑定的明确合同。
-- 接口 20 缺少当前 feature 的合同、fixture 和联调入口证明。
+- 接口 20 已有协议接收合同与本地 PostgreSQL 路由测试，但页面业务 API、文件下载动作和前端接线仍未形成可联调链路。
 
 ### 3.5 建议契约
 
-扩展列表 query：`tst_type`、`log_type`、`op_code`、`order_id`、`received_start`、`received_end`、`status`、`page`、`page_size`。
+扩展列表 query：`tst_type`、`log_type`、`op_code`、`order_id_lst`、`received_start`、`received_end`、`status`、`page`、`page_size`。其中 `order_id_lst` 查询页面“上级事务编号”；若还需按当前交互报文编号查询，应另保留 `order_id`，两者不能混用。
 
 列表和详情除保留原协议字段外，增加页面字段：
 
@@ -121,7 +121,7 @@ GET /api/miit-report/device-management/platform-logs
 | 测试类型 | `testType`、`testTypeName`，覆盖 1 至 6 |
 | 日志类型 | `logType`、`logTypeName` |
 | 执行动作 | `execAction`、`execActionName`，来源为 `opCode` |
-| 上级事务编号 | `parentTxnId`，来源为 `order_id` |
+| 上级事务编号 | `parentTxnId`，来源为 `order_id_lst`；`order_id` 是当前交互自身编号 |
 | 接收时间 | `receiveTime`，来源为 `create_time` |
 | 状态与按钮 | `status`、`statusName`、`canRetry`、`canDownloadFile`、`canReportFile` |
 
@@ -139,8 +139,8 @@ GET /api/miit-report/device-management/platform-logs
 
 ### 4.1 产品与前端硬约束
 
-- 产品入口是“漏洞上报管理 / 常态化上报”，主动作是“统计上报”。产品定义了本地系统漏洞数、本地资产数、本地通用漏洞数等统计口径。证据：`_hub/docs/tmp/vul-design_offline/常态化上报.html:1070-1099`。
-- 产品列表要求上报时间、上报编号、本地系统漏洞数量、本地资产数量、本地通用漏洞数量、字典弱口令数量、排查处置资产数量、未排查原因及资产数量分布、上报人、下载文件。证据：同文件 `:1110-1182`。
+- 产品入口是“漏洞上报管理 → 数据交互 → 业务统计上报”，主动作是“统计上报”。Axure 的业务统计上报状态位于 `_hub/docs/tmp/vul-design_offline/数据交互.html:29355` 附近；统计口径还可在 `常态化上报.html:1070-1099` 交叉核对。
+- 产品列表要求上报时间、上报编号、本地系统漏洞数量、本地资产数量、本地通用漏洞数量、字典弱口令数量、排查处置资产数量、未排查原因及资产数量分布、上报人、下载文件。列字段证据：`常态化上报.html:1110-1182`；下载动作见同文件 `:1262` 附近。
 - 前端增加“指令统计表上报”和“台账统计表上报”两个内层 Tab，并提供一个“统计上报”按钮。证据：`frontend/src/views/vulnreport/components/DeviceManagement/BusinessStatisticsReport.vue:49-85`。
 - 查询条件是上报时间、上报编号、未排查原因；上报弹窗只要求选择时间段。证据：同文件 `:7-45`、`:104-134`。
 
@@ -173,7 +173,7 @@ GET /api/miit-report/device-management/platform-logs
 
 ### 4.5 建议契约
 
-保留现有 25/26/27 技术资源族供详情和运维使用，同时新增面向页面的一次性业务批次接口：
+先把当前 26/27 技术资源族扩展为 25/26/27，继续供详情和运维使用；同时可新增面向页面的一次性业务批次接口：
 
 ```text
 POST /api/miit-report/statistics/report-runs
