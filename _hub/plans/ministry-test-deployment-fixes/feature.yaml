@@ -1,0 +1,39 @@
+﻿# feature.yaml - 单一事实来源
+id: "ministry-test-deployment-fixes"
+title: "工信部功能测试环境问题修复"
+type: A
+status: active
+phase: propose
+base: "master"
+branch: "zheng/20260722/feature/ministry-test-deployment-fixes"
+services:
+  - vul
+
+# 可选：带编号的资源范围，例如 database migrations。
+# migration_range:
+#   service: vul
+#   range: "V001 .. V005"
+
+api_changes: []
+# api_changes:
+#   - service: vul
+#     endpoint: "POST /example"
+#     kind: new
+#     compat: backward
+
+contract_changes: []
+# contract_changes:
+#   - service: vul
+#     resource: ExampleResource
+#     change: modify
+#     tag: example-v1
+
+risk: "问题来自已部署测试环境；具体影响接口、配置或数据库范围待逐项复现后回填，修复时需避免扩大到前端和无关存量功能。"
+created: "2026-07-22"
+links:
+  proposal: _hub/plans/ministry-test-deployment-fixes/proposal.md
+  design: _hub/plans/ministry-test-deployment-fixes/design.md
+  contract: _hub/plans/ministry-test-deployment-fixes/contract.md
+  ops: _hub/plans/ministry-test-deployment-fixes/ops.md
+  tasks: _hub/plans/ministry-test-deployment-fixes/tasks.md
+
