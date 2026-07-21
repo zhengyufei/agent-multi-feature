@@ -134,8 +134,8 @@ JSON 请求使用 `Content-Type: application/json`。文件下载直接返回文
 2. **展开或收起更多筛选条件** — 无需后端接口；只切换前端筛选区域的显示状态。
 3. **点击“查询”** — 需要后端；复用日志查询接口，提交当前全部筛选条件并将 `page` 重置为 `1`。
 4. **点击“重置”** — 需要后端；前端先清空筛选条件，再复用日志查询接口加载第一页；不新增重置接口。
-5. **勾选、取消勾选或全选日志** — 无需后端接口；只在前端维护待上报的 `logIds`。
-6. **点击“上报”** — 需要后端；调用 `POST /api/miit-report/device-management/platform-logs/report`，一次提交已勾选的 `logIds`。
+5. **选择上报时间范围** — 无需新增后端接口；前端维护必填的开始时间和结束时间，开始时间必须早于结束时间。
+6. **点击“上报”** — 需要后端；调用 `POST /api/miit-report/device-management/platform-logs/report`，提交 `startTime`、`endTime`，上报发生时间位于闭区间内的全部可上报且未成功上报日志。
 7. **点击某行“详情”** — 需要后端；调用 `GET /api/miit-report/device-management/platform-logs/{log_record_id}`。列表只提供详情入口，详情接口根据该条 `ledger_log` 及其协议内容生成平台日志 JSON，并返回可展示原文。
 8. **切换列表页码** — 需要后端；复用日志查询接口，只改变 `page`。
 9. **修改每页数量** — 需要后端；复用日志查询接口，改变 `page_size` 并将 `page` 重置为 `1`。
@@ -245,7 +245,7 @@ GET /api/miit-report/device-management/platform-logs?platform_ip=10.10.0.8&log_t
 | 日志内容 | `id` | integer | 日志记录ID，用于请求详情接口 |
 | 日志内容 | `canViewDetail` | boolean | 为 `true` 时前端显示可点击的“详情”；列表不直接返回完整日志内容 |
 | 下载文件 | `downloadable` | boolean | 为 `true` 时详情弹窗允许调用下载接口 |
-| 上报 | `canReport` | boolean | 为 `true` 时该记录可被勾选上报；已成功上报或当前不可上报时为 `false` |
+| 上报 | `canReport` | boolean | 为 `true` 时该记录当前可上报，时间范围命中后可进入上报批次；已成功上报或当前不可上报时为 `false` |
 
 **分页响应字段**
 
@@ -383,7 +383,7 @@ Content-Length: 10240
 
 前端携带登录令牌并按 Blob 接收响应，从 `Content-Disposition` 取得文件名后触发浏览器保存，不解析文件内容。日志不存在返回 404；除 `logType=1010` 外协议内容缺失、或内容无法生成合法 JSON 返回 409；无权限返回 403。
 
-### 6、批量上报日志【修改】
+### 6、按发生时间范围上报日志【修改】
 
 **POST** `/api/miit-report/device-management/platform-logs/report`
 
@@ -391,16 +391,17 @@ Content-Length: 10240
 
 | 中文名称 | 请求参数 | 类型 | 必填 | 说明 |
 |------|------|------|------|------|
-| 日志记录ID列表 | `logIds` | integer[] | 是 | 页面勾选的日志主键，1 至 100 条 |
-| 上报说明 | `logReqNote` | string | 否 | 页面当前没有输入框，可不传 |
+| 发生时间起点 | `startTime` | datetime | 是 | 选择范围的开始时间，包含该时刻 |
+| 发生时间终点 | `endTime` | datetime | 是 | 选择范围的结束时间，包含该时刻；必须晚于 `startTime` |
 
-`logIds` 是本地 `ledger_log` 的数据库主键，不是协议日志编号 `logID`。该接口不上传新日志或附件，而是读取已存在的日志记录，组装工信部接口 31 报文并发送给上级平台。
+两个时间必须同时使用“带时区”或“不带时区”的同一种格式。后端按 `ledger_log.time_stamp >= startTime AND ledger_log.time_stamp <= endTime` 选择未成功上报、未删除且当前允许上报的日志，不再接收 `logIds`、`logReqNote`，也不设置条数上限。该接口不上传新日志或附件，而是读取已存在的日志记录，组装工信部接口 31 报文并发送给上级平台。
 
 **请求示例**
 
 ```json
 {
-  "logIds": [101, 102]
+  "startTime": "2026-07-20T00:00:00",
+  "endTime": "2026-07-20T23:59:59"
 }
 ```
 
@@ -409,8 +410,8 @@ Content-Length: 10240
 | 中文名称 | 响应字段 | 类型 | 说明 |
 |------|------|------|------|
 | 批量上报状态 | `status` | string | `completed`、`partially_succeeded`、`uncertain` 或 `failed` |
-| 逐条上报结果 | `items` | object[] | 按去重后的请求顺序返回每条日志的处理结果 |
-| 日志记录ID | `items[].id` | integer | 对应请求中的日志主键 |
+| 逐条上报结果 | `items` | object[] | 按发生时间、日志记录ID升序返回本次选中的日志处理结果 |
+| 日志记录ID | `items[].id` | integer | 本次时间范围内被选中的日志数据库主键 |
 | 单条上报状态 | `items[].status` | string | `completed`、`uncertain` 或 `failed` |
 | 上报编码 | `items[].reportCode` | string/null | 成功上报后得到的上报指令编号 |
 | 失败原因 | `items[].lastError` | string/null | 失败或待确认原因；成功时为 `null` |
@@ -431,7 +432,7 @@ Content-Length: 10240
 }
 ```
 
-本轮已改为逐条返回成功、失败或待确认，响应顺序与去重后的请求顺序一致。不存在或协议内容缺失的记录按单条 `failed` 返回，不影响同批有效日志上报；已经成功上报的日志直接返回原 `reportCode`，不会再次发送。有效日志使用按资源快照生成的稳定批次身份，重复或并发提交最多发送一次；并发中的另一请求返回同一结果或明确冲突。有效日志的 `procTime` 使用整批发生时间的最小值和最大值，不能受页面勾选顺序影响。只有上级接收成功且本地成功投影 `reportCode/reportTime` 的记录才返回 `completed`。
+本轮改为逐条返回成功、失败或待确认。协议内容缺失的记录按单条 `failed` 返回，不影响同批有效日志上报；已成功上报、已删除、正在上报或结果待确认的日志不会进入新批次。有效日志使用按时间范围和资源快照生成的稳定批次身份，重复或并发提交最多发送一次；并发中的另一请求返回同一结果或明确冲突。工信部报文 `procTime` 使用请求的 `startTime` 和 `endTime`，不再根据勾选记录推导。范围内没有可上报日志时返回业务码 `400` 和明确说明；只有上级接收成功且本地成功投影 `reportCode/reportTime` 的记录才返回 `completed`。
 
 ---
 

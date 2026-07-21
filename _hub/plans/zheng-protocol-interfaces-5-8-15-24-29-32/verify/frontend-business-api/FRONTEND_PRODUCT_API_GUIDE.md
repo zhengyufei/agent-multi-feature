@@ -66,7 +66,7 @@
 - 产品位置：`漏洞上报管理 → 数据交互 → 下级平台日志上报`
 - 前端组件：`frontend/src/views/vulnreport/components/DeviceManagement/SubPlatformLogReport.vue`
 - 部委接口：接口 31；文件类日志关联接口 32/33
-- 页面目标：查询下级平台日志、查看详情和报文、下载关联文件，并勾选日志批量上报。
+- 页面目标：查询下级平台日志、查看详情和报文、下载关联文件，并按所选发生时间范围批量上报。
 
 ### 3.2 页面区域与动作
 
@@ -74,7 +74,7 @@
 |---|---|---|---|
 | 查询区 | 发生时间、平台 IP、上报编号、日志类型、执行动作、日志等级、日志结果、上级事务编号、上报时间 | `GET /api/miit-report/device-management/platform-logs` | `需扩展` |
 | 列表区 | 日志编号、平台 Hash/IP、上级事务编号、类型/等级/动作/结果、上报时间/编码、日志内容 | 同上 | `需扩展` |
-| 操作区 | 勾选一条或多条日志后上报 | `POST /api/miit-report/device-management/platform-logs/report` | `可联调`，但需明确部分失败 |
+| 操作区 | 选择发生时间开始、结束时间后上报范围内全部可上报日志 | `POST /api/miit-report/device-management/platform-logs/report` | `可联调`，需处理部分失败、并发占用和结果待确认 |
 | 详情区 | 查看日志详情 | 无独立前端业务接口 | `缺少接口` |
 | 详情区 | 查看原始请求、原始响应 | 无独立前端业务接口 | `缺少接口` |
 | 详情区 | 下载文件型日志 | 无页面可直接调用的下载接口 | `缺少接口` |
@@ -89,13 +89,13 @@
 | 2 | 打开日志详情 | 当前无接口 | `缺少接口` |
 | 3 | 查看原始请求/响应 | 当前无接口 | `缺少接口` |
 | 4 | 下载文件型日志 | 当前无接口 | `缺少接口` |
-| 5 | 勾选列表记录并批量上报 | `POST /api/miit-report/device-management/platform-logs/report` | `可联调`；当前为整批成功或整批失败 |
+| 5 | 选择发生时间范围并批量上报 | `POST /api/miit-report/device-management/platform-logs/report` | `可联调`；逐条返回成功、失败或待确认 |
 
 ### 3.3 页面字段映射
 
 | 中文名称 | 前端字段 | 当前后端字段 | 当前类型 / 枚举 | 是否满足 | 说明 |
 |---|---|---|---|---|---|
-| 数据库主键 | `id` | `id` | integer | 否 | 批量上报必须由列表返回此字段 |
+| 数据库主键 | `id` | `id` | integer | 是 | 仅用于详情、下载等行级操作，不作为批量上报入参 |
 | 发生时间 | `occurrenceTime` | `time_stamp` | string | 部分 | 命名不同，且当前无时间筛选 |
 | 日志编号 | `logId` | `log_id` | string | 部分 | 需固定映射 |
 | 平台 Hash | `platformHash` | `dev_hash` | string | 部分 | 需固定映射 |
@@ -140,7 +140,7 @@ GET /api/miit-report/device-management/platform-logs?order_id=TX-20260720-001&lo
   "data": {
     "items": [
       {
-        "id": 101,             // 数据库主键；批量上报使用
+        "id": 101,             // 数据库主键；详情、下载等行级操作使用
         "log_id": "LOG-001",  // 日志编号
         "time_stamp": "2026-07-20 10:15:00",
         "dev_hash": "sha256...",
@@ -166,28 +166,28 @@ GET /api/miit-report/device-management/platform-logs?order_id=TX-20260720-001&lo
 {"code":200,"msg":"success","data":{"items":[{"id":101,"log_id":"LOG-001","time_stamp":"2026-07-20 10:15:00","dev_hash":"sha256...","dev_ip":"10.10.0.8","order_id":"TX-20260720-001","log_type":1000,"log_lvl":1,"op_code":1,"op_rslt":1,"report_order_id":"RPT-001"}],"total":1,"page_no":1,"page_size":20}}
 ```
 
-### 3.5 当前接口：批量上报平台日志
+### 3.5 当前接口：按发生时间范围上报平台日志
 
 **POST** `/api/miit-report/device-management/platform-logs/report`　`可联调`
 
 | 请求字段 | 类型 | 必填 | 中文说明 |
 |---|---|---|---|
-| `log_ids` | integer[] | 是 | 列表记录主键，1–100 条；不是日志编号字符串 |
-| `log_req_note` | string | 否 | 本次上报备注，最大 256 字符 |
+| `startTime` | datetime | 是 | 日志发生时间起点，包含该时刻 |
+| `endTime` | datetime | 是 | 日志发生时间终点，包含该时刻；必须晚于 `startTime` |
 
 带注释请求：
 
 ```jsonc
 {
-  "log_ids": [101, 102],       // 页面勾选行的数据库主键
-  "log_req_note": "人工补报"   // 可省略
+  "startTime": "2026-07-20T00:00:00", // 发生时间起点，闭区间
+  "endTime": "2026-07-20T23:59:59"    // 发生时间终点，闭区间
 }
 ```
 
 合法 JSON：
 
 ```json
-{"log_ids":[101,102],"log_req_note":"人工补报"}
+{"startTime":"2026-07-20T00:00:00","endTime":"2026-07-20T23:59:59"}
 ```
 
 响应示例：
@@ -197,11 +197,15 @@ GET /api/miit-report/device-management/platform-logs?order_id=TX-20260720-001&lo
   "code": 200,
   "msg": "平台日志上报成功",
   "data": {
-    "order_id": "2-306-202607200001", // 本次部委上报事务编号
-    "log_ids": [101, 102],              // 已上报的数据库主键
-    "report_time": "2026-07-20T10:30:00", // 本次成功上报时间
-    "ministry_status_code": 0,          // 部委业务状态码
-    "ministry_status_text": "success" // 部委业务状态说明
+    "status": "completed", // 整批处理状态
+    "items": [
+      {
+        "id": 101, // 本次范围内的日志记录主键
+        "status": "completed", // 单条处理状态
+        "reportCode": "2-305-202607200001", // 上报编号
+        "lastError": null // 失败或待确认原因
+      }
+    ]
   }
 }
 ```
@@ -209,10 +213,10 @@ GET /api/miit-report/device-management/platform-logs?order_id=TX-20260720-001&lo
 合法 JSON：
 
 ```json
-{"code":200,"msg":"平台日志上报成功","data":{"order_id":"2-306-202607200001","log_ids":[101,102],"report_time":"2026-07-20T10:30:00","ministry_status_code":0,"ministry_status_text":"success"}}
+{"code":200,"msg":"平台日志上报成功","data":{"status":"completed","items":[{"id":101,"status":"completed","reportCode":"2-305-202607200001","lastError":null}]}}
 ```
 
-当前实现不返回逐行 `reported/failed` 明细：记录不存在或部委拒绝时整批返回业务 `code=400`，成功时返回上述事务编号和部委状态。页面不能只根据弹窗文字判断成功，应同时检查 `code` 和 `ministry_status_code`。
+两个时间必须使用相同的时区形式，且 `startTime` 必须早于 `endTime`。后端按 `ledger_log.time_stamp` 闭区间选择未成功上报、未删除且当前允许上报的全部日志；不接收 `logIds`、`logReqNote`，不设置条数上限。响应逐条返回 `completed`、`uncertain` 或 `failed`，页面不能只根据 HTTP 状态或弹窗文字判断成功。范围内没有可上报日志时返回业务码 `400`；并发占用返回 409，网络结果待确认返回 202。
 
 ### 3.6 建议补齐的页面契约
 
@@ -224,7 +228,7 @@ GET /api/miit-report/device-management/platform-logs?order_id=TX-20260720-001&lo
 | 查看请求 | `GET /api/miit-report/device-management/platform-logs/{id}/request` | 已脱敏的请求头和请求体 |
 | 查看响应 | `GET /api/miit-report/device-management/platform-logs/{id}/response` | 已脱敏的状态码、响应头和响应体 |
 | 下载文件 | `GET /api/miit-report/device-management/platform-logs/{id}/file` | 文件流及标准下载响应头 |
-| 逐行结果与部分失败 | 保持当前批量 URL，扩展响应契约 | 建议返回 `reportedIds`、`failedItems[{id,code,message}]` 和 `outcome=all_succeeded/partially_succeeded/all_failed`；该结构当前未实现 |
+| 逐行结果与部分失败 | 已由当前上报 URL 实现 | 返回 `status` 与 `items[{id,status,reportCode,lastError}]` |
 
 ---
 

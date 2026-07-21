@@ -44,7 +44,7 @@
 | 平台状态 | 30 | `POST` | [`/api/miit-report/device-management/monitor-data?is_report=0`](#api-16) | 保存状态 |
 | 平台状态 | 30 | `POST` | [`/api/miit-report/device-management/monitor-data?is_report=1`](#api-17) | 上报状态 |
 | 平台日志 | 31 | `GET` | [`/api/miit-report/device-management/platform-logs`](#api-18) | 日志列表和详情数据 |
-| 平台日志 | 31 | `POST` | [`/api/miit-report/device-management/platform-logs/report`](#api-19) | 批量上报日志 |
+| 平台日志 | 31 | `POST` | [`/api/miit-report/device-management/platform-logs/report`](#api-19) | 按发生时间范围上报日志 |
 | 平台文件 | 32 | `GET` | [`/api/miit-report/device-management/report-files`](#api-20) | 文件列表 |
 | 平台文件 | 32 | `POST` | [`/api/miit-report/device-management/report-files/upload`](#api-21) | 上传并保存文件 |
 | 平台文件 | 32 | `DELETE` | [`/api/miit-report/device-management/report-files/{report_file_id}`](#api-22) | 删除未上报文件 |
@@ -251,7 +251,7 @@ GET /api/work-orders?order_sub_type=31&page=1&page_size=20
 |---|---|---|
 | `code` | integer | 业务状态码，200 表示当前业务调用成功 |
 | `msg` | string | 响应说明 |
-| `data` | object / array / null | 当前接口业务数据 |
+| `data` | object / null | 当前接口业务数据 |
 
 #### 产品漏洞工单（接口 5）
 
@@ -3940,13 +3940,13 @@ GET /api/miit-report/device-management/platform-logs?log_id=20260711&order_id=2-
 ```
 
 <a id="api-19"></a>
-### 2、批量上报日志
+### 2、按发生时间范围上报日志
 
 **POST** `/api/miit-report/device-management/platform-logs/report`
 
 **功能说明**
 
-当前用于批量上报日志，对应部委接口 31。
+当前按用户选择的发生时间闭区间，上报范围内全部可上报且未成功上报的日志，对应部委接口 31。
 
 **响应字段**
 
@@ -3954,7 +3954,13 @@ GET /api/miit-report/device-management/platform-logs?log_id=20260711&order_id=2-
 |---|---|---|
 | `code` | integer | 业务状态码，200 表示当前业务调用成功 |
 | `msg` | string | 响应说明 |
-| `data` | object / array / null | 当前接口业务数据 |
+| `data` | object / null | 当前接口业务数据 |
+| `data.status` | string | 整批状态：`completed`、`partially_succeeded`、`uncertain` 或 `failed` |
+| `data.items` | object[] | 按发生时间、日志记录 ID 升序排列的逐条结果 |
+| `data.items[].id` | integer | 日志记录数据库主键 |
+| `data.items[].status` | string | 单条状态：`completed`、`uncertain` 或 `failed` |
+| `data.items[].reportCode` | string/null | 上报编号；未取得时为 `null` |
+| `data.items[].lastError` | string/null | 失败或待确认原因；成功时为 `null` |
 
 
 **请求头**
@@ -3967,8 +3973,8 @@ GET /api/miit-report/device-management/platform-logs?log_id=20260711&order_id=2-
 
 | 参数 | 类型 | 必填 | 说明 |
 |------|------|------|------|
-| `log_ids` | `integer[]`，长度 `1..100` | 是 | 日志数据库主键列表；后端去重 |
-| `log_req_note` | `string/null`，最大256 | 否 | 本次日志请求说明 |
+| `startTime` | `datetime` | 是 | 日志发生时间起点，包含该时刻 |
+| `endTime` | `datetime` | 是 | 日志发生时间终点，包含该时刻；必须晚于 `startTime` |
 
 
 **请求示例**
@@ -3977,7 +3983,7 @@ GET /api/miit-report/device-management/platform-logs?log_id=20260711&order_id=2-
 POST /api/miit-report/device-management/platform-logs/report
 Content-Type: application/json
 
-{"log_ids":[31,32],"log_req_note":"manual report"}
+{"startTime":"2026-07-20T00:00:00","endTime":"2026-07-20T23:59:59"}
 ```
 
 **响应示例（HTTP 200）**
@@ -3987,11 +3993,15 @@ Content-Type: application/json
   "code": 200, // 业务状态码
   "msg": "平台日志上报成功", // 响应说明
   "data": { // 业务数据
-    "order_id": "2-305-2026071100000000001", // 业务事务编号
-    "log_ids": [31,32], // 日志记录主键列表
-    "report_time": "2026-07-11T19:33:00", // 上报时间
-    "ministry_status_code": 0, // 部侧业务结果码
-    "ministry_status_text": "success" // 部侧业务结果说明
+    "status": "completed", // 整批处理状态
+    "items": [
+      {
+        "id": 31, // 日志记录主键
+        "status": "completed", // 单条处理状态
+        "reportCode": "2-305-2026071100000000001", // 上报编号
+        "lastError": null // 失败或待确认原因
+      }
+    ]
   }
 }
 ```
@@ -4003,14 +4013,20 @@ Content-Type: application/json
   "code": 200,
   "msg": "平台日志上报成功",
   "data": {
-    "order_id": "2-305-2026071100000000001",
-    "log_ids": [31,32],
-    "report_time": "2026-07-11T19:33:00",
-    "ministry_status_code": 0,
-    "ministry_status_text": "success"
+    "status": "completed",
+    "items": [
+      {
+        "id": 31,
+        "status": "completed",
+        "reportCode": "2-305-2026071100000000001",
+        "lastError": null
+      }
+    ]
   }
 }
 ```
+
+`startTime`、`endTime` 必须使用相同的时区形式，且 `startTime` 必须早于 `endTime`。后端按发生时间闭区间选择未成功上报且当前允许上报的全部日志，不接收 `logIds`、`logReqNote`，也不设置条数上限。范围内没有可上报日志时返回业务码 `400`；并发占用返回 409，网络结果待确认返回 202。
 
 ---
 

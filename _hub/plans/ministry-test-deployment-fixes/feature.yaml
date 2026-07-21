@@ -3,7 +3,7 @@ id: "ministry-test-deployment-fixes"
 title: "工信部功能测试环境问题修复"
 type: A
 status: active
-phase: propose
+phase: implement
 base: "master"
 branch: "zheng/20260722/feature/ministry-test-deployment-fixes"
 services:
@@ -14,21 +14,19 @@ services:
 #   service: vul
 #   range: "V001 .. V005"
 
-api_changes: []
-# api_changes:
-#   - service: vul
-#     endpoint: "POST /example"
-#     kind: new
-#     compat: backward
+api_changes:
+  - service: vul
+    endpoint: "POST /api/miit-report/device-management/platform-logs/report"
+    kind: modify
+    compat: breaking
 
-contract_changes: []
-# contract_changes:
-#   - service: vul
-#     resource: ExampleResource
-#     change: modify
-#     tag: example-v1
+contract_changes:
+  - service: vul
+    resource: PlatformLogTimeRangeReport
+    change: "删除 logIds/logReqNote，改为 startTime/endTime 发生时间闭区间"
+    tag: ministry-platform-log-time-range-v1
 
-risk: "问题来自已部署测试环境；具体影响接口、配置或数据库范围待逐项复现后回填，修复时需避免扩大到前端和无关存量功能。"
+risk: "平台日志上报请求为破坏性契约变更；模拟 SQL 必须只操作固定标识记录；枚举文档必须以测试库实值为准。"
 created: "2026-07-22"
 links:
   proposal: _hub/plans/ministry-test-deployment-fixes/proposal.md

@@ -214,3 +214,6 @@ GET  /api/miit-report/statistics/report-runs/{run_id}/download
 ## 5. 文档交付要求
 
 新版对接文档必须按“产品页面 → Tab → 页面动作 → API”组织，而不是从接口号开始。每个动作都要同时提供：中文功能说明、字段中文释义、带注释示例、可直接复制的合法 JSON、成功/失败响应、按钮状态和枚举表。接口 20、25 在总目录和对应 Tab 中都要显式出现，不能再沿用旧版五类测试数据和 26/27 两类统计的范围。
+# 历史缺口说明
+
+> 本文件记录最初缺口分析，已被 `PRIORITY_TABS_TARGET_API_GUIDE.md` 和后续 feature `ministry-test-deployment-fixes` 的接口定义取代。平台日志上报现按 `startTime`、`endTime` 发生时间闭区间选择日志；本文中的 `logIds`、`logReqNote` 和勾选批量上报方案不再有效。

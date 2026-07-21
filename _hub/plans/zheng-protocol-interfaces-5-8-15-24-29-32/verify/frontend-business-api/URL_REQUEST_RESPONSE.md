@@ -31,7 +31,7 @@
 | 30 | `POST` | [`/api/miit-report/device-management/monitor-data?is_report=0`](#api-monitor-data-save) | **已有复用，不改URL** | 保存状态 |
 | 30 | `POST` | [`/api/miit-report/device-management/monitor-data?is_report=1`](#api-monitor-data-report) | **已有复用，不改URL** | 上报状态 |
 | 31 | `GET` | [`/api/miit-report/device-management/platform-logs`](#api-platform-logs-list) | **新增** | 日志列表和详情数据 |
-| 31 | `POST` | [`/api/miit-report/device-management/platform-logs/report`](#api-platform-logs-report) | **新增** | 批量上报日志 |
+| 31 | `POST` | [`/api/miit-report/device-management/platform-logs/report`](#api-platform-logs-report) | **修改** | 按发生时间范围上报日志 |
 | 32 | `GET` | [`/api/miit-report/device-management/report-files`](#api-report-files-list) | **已有复用，不改URL** | 文件列表 |
 | 32 | `POST` | [`/api/miit-report/device-management/report-files/upload`](#api-report-files-upload) | **已有复用，不改URL** | 上传并保存文件 |
 | 32 | `DELETE` | [`/api/miit-report/device-management/report-files/{report_file_id}`](#api-report-files-delete) | **已有复用，不改URL** | 删除未上报文件 |
@@ -1249,8 +1249,8 @@ Authorization: Bearer <token>
 | --- | --- | --- | --- | --- |
 | Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
 | Header | `Content-Type` | 是 | `application/json` | 请求体类型 |
-| Body | `log_ids` | 是 | `integer[]`，长度 `1..100` | 日志数据库主键列表；后端去重 |
-| Body | `log_req_note` | 否 | `string/null`，最大256 | 本次日志请求说明 |
+| Body | `startTime` | 是 | `datetime` | 日志发生时间起点，闭区间 |
+| Body | `endTime` | 是 | `datetime` | 日志发生时间终点，闭区间；必须晚于 `startTime` |
 
 **Request**
 
@@ -1259,8 +1259,19 @@ POST /api/miit-report/device-management/platform-logs/report
 Authorization: Bearer <token>
 Content-Type: application/json
 
-{"log_ids":[31,32],"log_req_note":"manual report"}
+{"startTime":"2026-07-20T00:00:00","endTime":"2026-07-20T23:59:59"}
 ```
+
+**响应字段**
+
+| 中文名称 | 响应字段 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| 整批状态 | `data.status` | string | `completed`、`partially_succeeded`、`uncertain` 或 `failed` |
+| 逐条结果 | `data.items` | object[] | 按发生时间、日志记录ID升序排列 |
+| 日志记录ID | `data.items[].id` | integer | 本地 `ledger_log.id` |
+| 单条状态 | `data.items[].status` | string | `completed`、`uncertain` 或 `failed` |
+| 上报编号 | `data.items[].reportCode` | string/null | 成功或待确认时可能返回 |
+| 失败原因 | `data.items[].lastError` | string/null | 成功时为 `null` |
 
 **Response 200**
 
@@ -1269,14 +1280,20 @@ Content-Type: application/json
   "code": 200,
   "msg": "平台日志上报成功",
   "data": {
-    "order_id": "2-305-2026071100000000001",
-    "log_ids": [31,32],
-    "report_time": "2026-07-11T19:33:00",
-    "ministry_status_code": 0,
-    "ministry_status_text": "success"
+    "status": "completed",
+    "items": [
+      {
+        "id": 31,
+        "status": "completed",
+        "reportCode": "2-305-2026071100000000001",
+        "lastError": null
+      }
+    ]
   }
 }
 ```
+
+`startTime`、`endTime` 必须使用相同的时区形式，且 `startTime` 必须早于 `endTime`。后端选择发生时间位于该闭区间内、未成功上报且当前允许上报的全部日志，不接收 `logIds`、`logReqNote`，不设置条数上限。范围内没有可上报日志时 HTTP 仍为 200，响应业务码为 `400`；并发占用返回 409，网络结果待确认返回 202。
 
 ## 9. 接口32：平台文件
 

@@ -9,7 +9,7 @@ _从 `_hub/plans/*/feature.yaml` 生成；更新时间：2026-07-22 +0800_
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | draft-feature | 草稿 feature（范围待定） | A | active | propose | vul | zheng/20260701/feature/draft-feature | 范围待定 |
 | gate-ministry-entry-contract | 工信部统一入口与合同测试前置 gate | C | active | ready | vul, cheng-acceptance-tests, cheng-mock-suite | zheng/20260702/feature/gate-ministry-entry-contract | P0 前置 gate；若不先修，郑宇飞接口类 feature 的联调与验收不可信。主要风险包括 dataSubType 分发、加密 key 语义、fallback 误路由、文件入口和合同测试覆盖。 |
-| ministry-test-deployment-fixes | 工信部功能测试环境问题修复 | A | active | propose | vul | zheng/20260722/feature/ministry-test-deployment-fixes | 问题来自已部署测试环境；具体影响接口、配置或数据库范围待逐项复现后回填，修复时需避免扩大到前端和无关存量功能。 |
+| ministry-test-deployment-fixes | 工信部功能测试环境问题修复 | A | active | implement | vul | zheng/20260722/feature/ministry-test-deployment-fixes | 平台日志上报请求为破坏性契约变更；模拟 SQL 必须只操作固定标识记录；枚举文档必须以测试库实值为准。 |
 | ministry-interfaces-post-merge-review | 工信部接口合入后代码 Review 与修正 | A | active | propose | vul | zheng/20260718/feature/ministry-interfaces-post-merge-review | Review 范围较大，覆盖已快进合入 master 的工信部接口实现。主要风险是审查中发现的修正再次触碰统一入口、文件通道、幂等、SQL 或既有 API 合同；任何实际资源变更必须先回填本 manifest，再进入实现。 |
 | zheng-device-management | 设备管理与 307 测试数据交互闭环 | B | active | ready | vul, cheng-mock-suite, cheng-acceptance-tests | zheng/20260705/feature/zheng-device-management | 范围被用户合并为设备管理 + dataSubType=307，必须防止扩张成全部工信部接口联调。主要风险包括 307 只 ACK 无业务语义、文件通道追踪不足、设备字段 engHash/devHash 混用、本地数据库事实表不足、以及和前置 gate 的统一入口基础能力耦合。 |
 | zheng-protocol-interfaces-5-8-15-24-29-32 | 郑宇飞工信部接口 3-8/11-12/15/17-19/21-22/24/26-27/29-32 闭环 | C | active | ready | vul, cheng-acceptance-tests, cheng-mock-suite | codex/20260713/zheng-ministry-interfaces-3-4-11-12-17-19-21-22-26-27 | P0 聚合型协议 feature，覆盖工单、任务、测试数据、统计、策略/指令和运行证据。主要风险是接口号与子类型混淆、文件先行业务顺序、ACK后延迟任务丢失、重复上报、统计快照陈旧、旧库迁移不完整，以及接口21/22文档示例与文件映射表冲突。 |
@@ -32,6 +32,7 @@ _从 `_hub/plans/*/feature.yaml` 生成；更新时间：2026-07-22 +0800_
 | --- | --- | --- | --- | --- |
 | gate-ministry-entry-contract | vul | POST /api/ministry/receive | modify | backward |
 | gate-ministry-entry-contract | vul | POST /api/ministry/file | modify | backward |
+| ministry-test-deployment-fixes | vul | POST /api/miit-report/device-management/platform-logs/report | modify | breaking |
 | zheng-device-management | vul | POST /api/ministry/receive#dataSubType=307 | modify | backward |
 | zheng-device-management | vul | POST /api/ministry/receive#device-management-303-309 | modify | backward |
 | zheng-device-management | vul | POST /api/ministry/file#307-file-linkage | modify | backward |
@@ -52,6 +53,7 @@ _从 `_hub/plans/*/feature.yaml` 生成；更新时间：2026-07-22 +0800_
 | gate-ministry-entry-contract | vul | MinistryEnvelope | 规范化 reqMsgCnt/rspMsgCnt、加密响应头、错误 envelope | ministry-envelope-v1 |
 | gate-ministry-entry-contract | vul | MinistryRouting | 同时支持 orderType/orderSubType 与 dataType/dataSubType 分发 | ministry-routing-v1 |
 | gate-ministry-entry-contract | vul | MinistryFileTransfer | 规范化 multipart 文件入口、X-Enc-Key-G、分片回执 | ministry-file-v1 |
+| ministry-test-deployment-fixes | vul | PlatformLogTimeRangeReport | 删除 logIds/logReqNote，改为 startTime/endTime 发生时间闭区间 | ministry-platform-log-time-range-v1 |
 | zheng-device-management | vul | MinistryTestData307 | dataSubType=307 按 tstType=1..6 固化请求、响应与错误语义 | ministry-test-data-307-v1 |
 | zheng-device-management | vul | DeviceManagementLocalModel | 梳理设备、平台、状态、事件、日志、文件证据与本地模型映射 | device-management-local-v1 |
 | zheng-device-management | cheng-mock-suite | ProtocolMinistryPlatformFixtures | 扩展 307 六类测试数据交互 fixture 与 contract runner 校验 | mock-307-fixtures-v1 |
