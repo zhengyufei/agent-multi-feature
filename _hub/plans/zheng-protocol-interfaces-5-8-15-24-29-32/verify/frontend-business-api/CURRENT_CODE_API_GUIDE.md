@@ -82,25 +82,24 @@
 
 #### 产品漏洞工单（接口 5）
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型/默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Query | `order_id` | 否 | `string` | 指令ID，模糊查询 |
-| Query | `order_sub_type` | 否 | `integer` | `11` 产品漏洞验证，`12` 产品漏洞修复 |
-| Query | `priority` | 否 | `integer` | 工单优先级 |
-| Query | `status` | 否 | `integer` | `0`待处理、`1`处理中、`2`已完成、`3`已驳回 |
-| Query | `handle_method` | 否 | `integer` | 处置方式编码 |
-| Query | `page` | 否 | `integer`，默认 `1`，最小 `1` | 页码 |
-| Query | `page_size` | 否 | `integer`，默认 `20`，范围 `1..500` | 每页数量 |
-| Body | - | - | - | GET 无请求体 |
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `order_id` | `string` | 否 | 指令ID，模糊查询 |
+| `order_sub_type` | `integer` | 否 | `11` 产品漏洞验证，`12` 产品漏洞修复 |
+| `priority` | `integer` | 否 | 工单优先级 |
+| `status` | `integer` | 否 | `0`待处理、`1`处理中、`2`已完成、`3`已驳回 |
+| `handle_method` | `integer` | 否 | 处置方式编码 |
+| `page` | `integer`，默认 `1`，最小 `1` | 否 | 页码 |
+| `page_size` | `integer`，默认 `20`，范围 `1..500` | 否 | 每页数量 |
+
 
 **请求示例**
 
 ```http
 GET /api/work-orders?order_id=1-11-&order_sub_type=11&priority=1&status=0&handle_method=1&page=1&page_size=20
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -256,20 +255,24 @@ GET /api/work-orders?order_sub_type=31&page=1&page_size=20
 
 #### 产品漏洞工单（接口 5）
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `work_order_id` | 是 | `integer` | 工单数据库主键 |
-| Query | - | - | - | 无 Query 参数 |
-| Body | - | - | - | GET 无请求体 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `work_order_id` | `integer` | 是 | 工单数据库主键 |
+
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| - | - | - | 无 Query 参数 |
+
 
 **请求示例**
 
 ```http
 GET /api/work-orders/9
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -456,11 +459,11 @@ Authorization: Bearer <token>
 
 #### 系统漏洞工单（接口 3）
 
-**请求参数**
+**路径参数**
 
-| 参数 | 位置 | 类型 | 必填 |
-| --- | --- | --- | --- |
-| `work_order_id` | path | integer | 是 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `work_order_id` | integer | 是 | 工单数据库主键 |
 
 **请求示例**
 
@@ -579,26 +582,37 @@ GET /api/work-orders/106
 
 #### 产品漏洞工单（接口 5/6）
 
+
+**请求头**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `Content-Type` | `application/json` | 是 | 请求体类型 |
+
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `work_order_id` | `integer` | 是 | 工单数据库主键 |
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型/约束 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Header | `Content-Type` | 是 | `application/json` | 请求体类型 |
-| Path | `work_order_id` | 是 | `integer` | 工单数据库主键 |
-| Body | `handler_user_id` | 否 | `string/null` | 处置人用户ID |
-| Body | `src_tkt_procer` | 否 | `string/null` | 处置人信息 |
-| Body | `src_tkt_procer_dept` | 否 | `string/null` | 处置部门 |
-| Body | `handle_result` | 否 | `integer/null`，范围 `0..2` | 处置结果 |
-| Body | `order_desc` | 否 | `string/null`，最大2048 | 工单说明 |
-| Body | `prc_vul_num` | 否；接口6上报前必填 | `integer/null`，范围 `0..9999` | 已处置产品漏洞数量 |
-| Body | `dst_vul_stat` | 否；接口6上报前必填 | `integer[11]/null` | 固定对应状态码 `0..10` 的11个槽位；目标状态槽填该状态码，未使用槽填 `-1` |
-| Body | `suc_vul_num` | 否；接口6上报前必填 | `integer[11]/null` | 每槽 `-1..9999`；与 `dst_vul_stat` 同序，目标状态槽填成功数量，未使用槽填 `-1` |
-| Body | `attack_interaction_count` | 否 | `integer/null`，范围 `1..10` | 攻击交互次数 |
-| Body | `exploit_original_payload` | 否 | `string/null` | 漏洞利用原始消息 |
-| Body | `exploit_response_payload` | 否 | `string/null` | 漏洞利用返回消息 |
-| Body | `exp_custom_keywords` | 否 | `string/null`，最大4096 | EXP可变关键字 |
-| Body | `product_vul_ids` | 否 | `integer[]/null`，最多99个唯一ID | 关联产品漏洞数据库主键；传入时整体替换关联 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `handler_user_id` | `string/null` | 否 | 处置人用户ID |
+| `src_tkt_procer` | `string/null` | 否 | 处置人信息 |
+| `src_tkt_procer_dept` | `string/null` | 否 | 处置部门 |
+| `handle_result` | `integer/null`，范围 `0..2` | 否 | 处置结果 |
+| `order_desc` | `string/null`，最大2048 | 否 | 工单说明 |
+| `prc_vul_num` | `integer/null`，范围 `0..9999` | 否；接口6上报前必填 | 已处置产品漏洞数量 |
+| `dst_vul_stat` | `integer[11]/null` | 否；接口6上报前必填 | 固定对应状态码 `0..10` 的11个槽位；目标状态槽填该状态码，未使用槽填 `-1` |
+| `suc_vul_num` | `integer[11]/null` | 否；接口6上报前必填 | 每槽 `-1..9999`；与 `dst_vul_stat` 同序，目标状态槽填成功数量，未使用槽填 `-1` |
+| `attack_interaction_count` | `integer/null`，范围 `1..10` | 否 | 攻击交互次数 |
+| `exploit_original_payload` | `string/null` | 否 | 漏洞利用原始消息 |
+| `exploit_response_payload` | `string/null` | 否 | 漏洞利用返回消息 |
+| `exp_custom_keywords` | `string/null`，最大4096 | 否 | EXP可变关键字 |
+| `product_vul_ids` | `integer[]/null`，最多99个唯一ID | 否 | 关联产品漏洞数据库主键；传入时整体替换关联 |
+
 
 所有 Body 字段均可选，但至少应提交一个实际需要修改的字段。
 
@@ -606,7 +620,6 @@ GET /api/work-orders/106
 
 ```http
 PUT /api/work-orders/9
-Authorization: Bearer <token>
 Content-Type: application/json
 
 {
@@ -806,20 +819,24 @@ Body 字段均可选，但页面保存时至少发送一个实际变更字段；
 
 #### 产品漏洞工单回传（接口 6）
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `work_order_id` | 是 | `integer` | 已完成页面保存的工单主键 |
-| Query | - | - | - | 无 Query 参数 |
-| Body | - | - | - | POST 无请求体 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `work_order_id` | `integer` | 是 | 已完成页面保存的工单主键 |
+
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| - | - | - | 无 Query 参数 |
+
 
 **请求示例**
 
 ```http
 POST /api/work-orders/9/report
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -858,12 +875,13 @@ Authorization: Bearer <token>
 
 #### 系统漏洞工单回传（接口 4）
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `work_order_id` | 是 | integer | 路径中的记录主键或接口号 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `work_order_id` | integer | 是 | 路径中的记录主键或接口号 |
+
 
 无 Request body。
 
@@ -871,7 +889,6 @@ Authorization: Bearer <token>
 
 ```http
 POST /api/work-orders/1/report
-Authorization: Bearer <token>
 ```
 
 **响应示例**
@@ -926,14 +943,19 @@ Authorization: Bearer <token>
 接口 4 有附件时，前端必须先上传文件，再把返回的 `file_id` 作为 `ossFileId`
 提交给工单保存接口。请求为 `multipart/form-data`：
 
-**请求参数**
+**查询参数**
 
-| 参数 | 位置 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- | --- |
-| `files` | form-data | file[] | 是 | 一个或多个实际附件 |
-| `business_type` | query | string | 是 | 固定为 `report_workorder` |
-| `business_id` | query | string | 是 | 当前 `work_order_id` 的十进制字符串 |
-| `description` | query | string | 是 | 文件用途说明 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `business_type` | string | 是 | 固定为 `report_workorder` |
+| `business_id` | string | 是 | 当前 `work_order_id` 的十进制字符串 |
+| `description` | string | 是 | 文件用途说明 |
+
+**表单参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `files` | file[] | 是 | 一个或多个实际附件 |
 
 **请求示例**
 
@@ -1254,32 +1276,31 @@ Business-stage success **响应示例**
 
 #### 产品漏洞预警任务（接口 7）
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型/默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Query | `order_id` | 否 | `string` | 指令ID，模糊查询 |
-| Query | `tsk_priority` | 否 | `string` | 任务优先级 |
-| Query | `order_sub_type` | 否 | `string` | 本场景使用 `101` |
-| Query | `tsk_scn` | 否 | `string` | 任务场景 |
-| Query | `task_source` | 否 | `string` | 任务来源 |
-| Query | `reported` | 否 | `boolean` | `true`已上报，`false`未上报 |
-| Query | `status` | 否 | `string` | `0`未上报，`2`已上报 |
-| Query | `dispatch_time_start` | 否 | `string`，ISO时间 | 下发开始时间 |
-| Query | `dispatch_time_end` | 否 | `string`，ISO时间 | 下发结束时间 |
-| Query | `report_time_start` | 否 | `string`，ISO时间 | 上报开始时间 |
-| Query | `report_time_end` | 否 | `string`，ISO时间 | 上报结束时间 |
-| Query | `proc_method` | 否 | `string` | 处置方式 |
-| Query | `page` | 否 | `integer`，默认 `1` | 页码 |
-| Query | `page_size` | 否 | `integer`，默认 `20`，范围 `1..500` | 每页数量 |
-| Body | - | - | - | GET 无请求体 |
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `order_id` | `string` | 否 | 指令ID，模糊查询 |
+| `tsk_priority` | `string` | 否 | 任务优先级 |
+| `order_sub_type` | `string` | 否 | 本场景使用 `101` |
+| `tsk_scn` | `string` | 否 | 任务场景 |
+| `task_source` | `string` | 否 | 任务来源 |
+| `reported` | `boolean` | 否 | `true`已上报，`false`未上报 |
+| `status` | `string` | 否 | `0`未上报，`2`已上报 |
+| `dispatch_time_start` | `string`，ISO时间 | 否 | 下发开始时间 |
+| `dispatch_time_end` | `string`，ISO时间 | 否 | 下发结束时间 |
+| `report_time_start` | `string`，ISO时间 | 否 | 上报开始时间 |
+| `report_time_end` | `string`，ISO时间 | 否 | 上报结束时间 |
+| `proc_method` | `string` | 否 | 处置方式 |
+| `page` | `integer`，默认 `1` | 否 | 页码 |
+| `page_size` | `integer`，默认 `20`，范围 `1..500` | 否 | 每页数量 |
+
 
 **请求示例**
 
 ```http
 GET /api/tasks?order_sub_type=101&reported=false&status=0&page=1&page_size=20
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -1426,12 +1447,7 @@ Authorization: Bearer <token>
 
 #### 上传任务（接口 11/12）
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Body | - | - | - | GET 无请求体 |
 
 查询参数全部可选：`order_id`、`tsk_priority`、`order_sub_type`、`tsk_scn`、`task_source`、`reported`、`status`、`dispatch_time_start/end`、`report_time_start/end`、`proc_method`、`page`、`page_size`。接口 11 使用 `order_sub_type=104`，接口 12 使用 `105`。
 
@@ -1514,20 +1530,24 @@ GET /api/tasks?order_sub_type=104&page=1&page_size=20
 
 #### 产品漏洞预警任务（接口 7）
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `task_id` | 是 | `integer` | 任务数据库主键 |
-| Query | - | - | - | 无 Query 参数 |
-| Body | - | - | - | GET 无请求体 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | `integer` | 是 | 任务数据库主键 |
+
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| - | - | - | 无 Query 参数 |
+
 
 **请求示例**
 
 ```http
 GET /api/tasks/8
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -1666,13 +1686,13 @@ Authorization: Bearer <token>
 
 #### 上传任务（接口 11/12）
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `task_id` | 是 | integer | 路径中的记录主键或接口号 |
-| Body | - | - | - | GET 无请求体 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | integer | 是 | 路径中的记录主键或接口号 |
+
 
 路径参数 `task_id` 必填。
 
@@ -1680,7 +1700,6 @@ Authorization: Bearer <token>
 
 ```http
 GET /api/tasks/1
-Authorization: Bearer <token>
 ```
 
 **响应示例**
@@ -1748,38 +1767,48 @@ Authorization: Bearer <token>
 
 #### 产品漏洞预警任务（接口 7/8）
 
+
+**请求头**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `Content-Type` | `application/json` | 是 | 请求体类型 |
+
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | `integer` | 是 | 任务数据库主键 |
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Header | `Content-Type` | 是 | `application/json` | 请求体类型 |
-| Path | `task_id` | 是 | `integer` | 任务数据库主键 |
-| Body | `order_sub_type` | 否 | `string/null` | 任务类型 |
-| Body | `source_platform` / `target_platform` | 否 | `string/null` | 来源/目标平台 |
-| Body | `org_code` / `isp_code` / `ctx_code` | 否 | `string/null` | 组织、运营商、业务编码 |
-| Body | `tsk_scn` / `rng` / `tsk_priority` | 否 | `string/null` | 场景、范围、优先级 |
-| Body | `seq` | 否 | `integer/null` | 序列号 |
-| Body | `tsk_info` / `trans_id` / `proc_method` | 否 | `string/null` | 任务说明、传输ID、处置方式 |
-| Body | `ast_unit_num` | 否 | `integer/null` | 资产单元数 |
-| Body | `task_source` | 否 | `string/null` | 任务来源 |
-| Body | `file_data` | 否 | `object/null` | 文件信息 |
-| Body | `sign` / `api_time_stamp` | 否 | `string/null` | 签名、时间戳 |
-| Body | `status` / `status_text` | 否 | `string/null` | 状态、响应文本 |
-| Body | `status_code` | 否 | `integer/null` | 响应状态码 |
-| Body | `tsk_proc_indication` | 否 | `integer/null` | 任务处理指示 |
-| Body | `prc_vul_num` / `prc_pw_num` | 否 | `integer/null` | 已处置漏洞/弱口令数 |
-| Body | `to_prc_ast_num` / `prc_ast_num` | 否 | `integer/null` | 待处置/已处置资产数 |
-| Body | `ex_rsn_lst` / `ex_rsn_num_lst` | 否 | `object/null` | 未排查原因及数量 |
-| Body | `log_num` | 否 | `integer/null` | 日志数量 |
-| Body | `vul_lst` / `vul_info_lst` | 否 | `object/null` | 产品/系统漏洞数据快照 |
-| Body | `report_time` | 否 | `string/null`，ISO时间 | 上报时间 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `order_sub_type` | `string/null` | 否 | 任务类型 |
+| `source_platform` / `target_platform` | `string/null` | 否 | 来源/目标平台 |
+| `org_code` / `isp_code` / `ctx_code` | `string/null` | 否 | 组织、运营商、业务编码 |
+| `tsk_scn` / `rng` / `tsk_priority` | `string/null` | 否 | 场景、范围、优先级 |
+| `seq` | `integer/null` | 否 | 序列号 |
+| `tsk_info` / `trans_id` / `proc_method` | `string/null` | 否 | 任务说明、传输ID、处置方式 |
+| `ast_unit_num` | `integer/null` | 否 | 资产单元数 |
+| `task_source` | `string/null` | 否 | 任务来源 |
+| `file_data` | `object/null` | 否 | 文件信息 |
+| `sign` / `api_time_stamp` | `string/null` | 否 | 签名、时间戳 |
+| `status` / `status_text` | `string/null` | 否 | 状态、响应文本 |
+| `status_code` | `integer/null` | 否 | 响应状态码 |
+| `tsk_proc_indication` | `integer/null` | 否 | 任务处理指示 |
+| `prc_vul_num` / `prc_pw_num` | `integer/null` | 否 | 已处置漏洞/弱口令数 |
+| `to_prc_ast_num` / `prc_ast_num` | `integer/null` | 否 | 待处置/已处置资产数 |
+| `ex_rsn_lst` / `ex_rsn_num_lst` | `object/null` | 否 | 未排查原因及数量 |
+| `log_num` | `integer/null` | 否 | 日志数量 |
+| `vul_lst` / `vul_info_lst` | `object/null` | 否 | 产品/系统漏洞数据快照 |
+| `report_time` | `string/null`，ISO时间 | 否 | 上报时间 |
+
 
 **请求示例**
 
 ```http
 PUT /api/tasks/8
-Authorization: Bearer <token>
 Content-Type: application/json
 
 {
@@ -1966,20 +1995,24 @@ Body 字段均可选，但仅允许保存人工处置结果；未知字段返回
 
 #### 产品漏洞预警结果（接口 8）
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `task_id` | 是 | `integer` | `order_sub_type=101` 的任务主键 |
-| Query | - | - | - | 无 Query 参数 |
-| Body | - | - | - | POST 无请求体 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | `integer` | 是 | `order_sub_type=101` 的任务主键 |
+
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| - | - | - | 无 Query 参数 |
+
 
 **请求示例**
 
 ```http
 POST /api/tasks/8/report
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -2018,13 +2051,13 @@ Authorization: Bearer <token>
 
 #### 上传任务上报（接口 11/12）
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `task_id` | 是 | integer | 路径中的记录主键或接口号 |
-| Body | - | - | - | POST 无请求体 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | integer | 是 | 路径中的记录主键或接口号 |
+
 
 无请求体。后端按任务 subtype 选择接口 11 或 12。
 
@@ -2032,7 +2065,6 @@ Authorization: Bearer <token>
 
 ```http
 POST /api/tasks/1/report
-Authorization: Bearer <token>
 ```
 
 **响应示例**
@@ -2088,13 +2120,19 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
+
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `source_work_order_id` | `integer` | 否 | 来源工单主键；提供时复用来源工单的 19 位序列 |
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Query | `source_work_order_id` | 否 | `integer` | 来源工单主键；提供时复用来源工单的 19 位序列 |
-| Body | `-` | - | `-` | POST 无请求体 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `-` | `-` | - | POST 无请求体 |
+
 
 无请求体。可选 query `source_work_order_id`，用于复用来源工单 19 位序列。
 
@@ -2151,12 +2189,13 @@ POST /api/tasks/report/product-vul?source_work_order_id=106
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Body | `-` | - | `-` | POST 无请求体 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `-` | `-` | - | POST 无请求体 |
+
 
 无查询参数、无请求体。
 
@@ -2164,7 +2203,6 @@ POST /api/tasks/report/product-vul?source_work_order_id=106
 
 ```http
 POST /api/tasks/report/pwd-dict
-Authorization: Bearer <token>
 ```
 
 **响应示例**
@@ -2214,16 +2252,21 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
+**路径参数**
 
-| 参数 | 位置 | 类型 | 必填 | 约束/说明 |
-| --- | --- | --- | --- | --- |
-| `task_id` | path | integer | 是 | 任务主键 |
-| `page` | query | integer | 否 | 默认 `1`，最小 `1` |
-| `page_size` | query | integer | 否 | 默认 `20`，范围 `1..100` |
-| `vul_name` | query | string | 否 | 产品漏洞名称 `LIKE` 模糊匹配 |
-| `vul_id` | query | string | 否 | 产品漏洞编号 `LIKE` 模糊匹配 |
-| `vul_stat` | query | integer enum | 否 | 产品漏洞状态码，取值 `0..10` |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | integer | 是 | 任务主键 |
+
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `page` | integer | 否 | 默认 `1`，最小 `1` |
+| `page_size` | integer | 否 | 默认 `20`，范围 `1..100` |
+| `vul_name` | string | 否 | 产品漏洞名称 `LIKE` 模糊匹配 |
+| `vul_id` | string | 否 | 产品漏洞编号 `LIKE` 模糊匹配 |
+| `vul_stat` | integer enum | 否 | 产品漏洞状态码，取值 `0..10` |
 
 **请求示例**
 
@@ -2308,13 +2351,18 @@ GET /api/tasks/268/associated-product-vuls?page=1&page_size=20&vul_id=ACCEPT-&vu
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
+**路径参数**
 
-| 参数 | 位置 | 类型 | 必填 | 约束/说明 |
-| --- | --- | --- | --- | --- |
-| `task_id` | path | integer | 是 | 任务主键 |
-| `page` | query | integer | 否 | 默认 `1`，最小 `1` |
-| `page_size` | query | integer | 否 | 默认 `20`，范围 `1..100` |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | integer | 是 | 任务主键 |
+
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `page` | integer | 否 | 默认 `1`，最小 `1` |
+| `page_size` | integer | 否 | 默认 `20`，范围 `1..100` |
 
 该路由没有名称、类型或状态筛选参数，按 `weak_password_dict.id DESC` 排序。
 
@@ -2405,12 +2453,13 @@ GET /api/tasks/269/associated-pwd-dicts?page=1&page_size=20
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `task_id` | 是 | integer | 路径中的记录主键或接口号 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | integer | 是 | 路径中的记录主键或接口号 |
+
 
 **请求示例**
 
@@ -2471,12 +2520,13 @@ Response 计数语义示例（请求中的一条已关联、一条新关联；�
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `task_id` | 是 | integer | 路径中的记录主键或接口号 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | integer | 是 | 路径中的记录主键或接口号 |
+
 
 **请求示例**
 
@@ -2539,14 +2589,14 @@ Response 计数语义示例（请求中的一条已关联、一条新关联；�
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `task_id` | 是 | integer | 路径中的记录主键或接口号 |
-| Path | `vul_id` | 是 | integer | 路径中的记录主键或接口号 |
-| Body | - | - | - | DELETE 无请求体 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | integer | 是 | 路径中的记录主键或接口号 |
+| `vul_id` | integer | 是 | 路径中的记录主键或接口号 |
+
 
 无请求体。关联存在或已经不存在都返回相同的幂等成功结构：
 
@@ -2572,7 +2622,6 @@ Response 计数语义示例（请求中的一条已关联、一条新关联；�
 
 ```http
 DELETE /api/tasks/1/associate/product-vul/1
-Authorization: Bearer <token>
 ```
 
 <a id="api-33"></a>
@@ -2592,14 +2641,14 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `task_id` | 是 | integer | 路径中的记录主键或接口号 |
-| Path | `dict_id` | 是 | integer | 路径中的记录主键或接口号 |
-| Body | - | - | - | DELETE 无请求体 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | integer | 是 | 路径中的记录主键或接口号 |
+| `dict_id` | integer | 是 | 路径中的记录主键或接口号 |
+
 
 无请求体。关联存在或已经不存在都返回相同的幂等成功结构：
 
@@ -2625,7 +2674,6 @@ Authorization: Bearer <token>
 
 ```http
 DELETE /api/tasks/1/associate/pwd-dict/1
-Authorization: Bearer <token>
 ```
 
 <a id="api-34"></a>
@@ -2741,18 +2789,18 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `task_id` | 是 | integer | 任务数据库主键 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | integer | 是 | 任务数据库主键 |
+
 
 **请求示例**
 
 ```http
 GET /api/tasks/268/request-payload
-Authorization: Bearer <token>
 ```
 
 **响应示例（带注释）**
@@ -2796,18 +2844,18 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `task_id` | 是 | integer | 任务数据库主键 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | integer | 是 | 任务数据库主键 |
+
 
 **请求示例**
 
 ```http
 GET /api/tasks/268/response-payload
-Authorization: Bearer <token>
 ```
 
 **响应示例（带注释）**
@@ -2855,19 +2903,18 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Query | - | - | - | 无 Query 参数 |
-| Body | - | - | - | GET 无请求体 |
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| - | - | - | 无 Query 参数 |
+
 
 **请求示例**
 
 ```http
 GET /api/miit-report/device-management/policy
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -2921,24 +2968,29 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
+
+**请求头**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `Content-Type` | `application/json` | 是 | 请求体类型 |
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型/约束 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Header | `Content-Type` | 是 | `application/json` | 请求体类型 |
-| Body | `perd_type` | 是 | `integer` | 协商业务类型；码表 `SyncCycleType` |
-| Body | `syc_perd` | 是 | `integer`，范围 `0..7200` | 同步周期；`0`表示不限制 |
-| Body | `syc_num` | 是 | `integer`，最小 `0` | 每周期同步数量上限 |
-| Body | `rept_perd` | 是 | `integer`，范围 `0..3600` | 上报周期；`0`表示不限制 |
-| Body | `rept_num` | 是 | `integer`，最小 `0` | 每周期上报数量上限 |
-| Body | `last_negociation_time` | 否 | `string/null`，ISO时间 | 后端会覆盖为本次协商时间，前端通常不传 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `perd_type` | `integer` | 是 | 协商业务类型；码表 `SyncCycleType` |
+| `syc_perd` | `integer`，范围 `0..7200` | 是 | 同步周期；`0`表示不限制 |
+| `syc_num` | `integer`，最小 `0` | 是 | 每周期同步数量上限 |
+| `rept_perd` | `integer`，范围 `0..3600` | 是 | 上报周期；`0`表示不限制 |
+| `rept_num` | `integer`，最小 `0` | 是 | 每周期上报数量上限 |
+| `last_negociation_time` | `string/null`，ISO时间 | 否 | 后端会覆盖为本次协商时间，前端通常不传 |
+
 
 **请求示例**
 
 ```http
 POST /api/miit-report/device-management/policy
-Authorization: Bearer <token>
 Content-Type: application/json
 
 {"perd_type":1,"syc_perd":60,"syc_num":100,"rept_perd":30,"rept_num":50}
@@ -2995,24 +3047,23 @@ Content-Type: application/json
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型/默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Query | `type_filter` | 否 | `integer` | `1`接收、`2`上报 |
-| Query | `category` | 否 | `integer` | 协商业务类型 `SyncCycleType` |
-| Query | `start_time` | 否 | `string`，ISO时间 | 协商开始时间 |
-| Query | `end_time` | 否 | `string`，ISO时间 | 协商结束时间 |
-| Query | `page` | 否 | `integer`，默认 `1` | 页码 |
-| Query | `page_size` | 否 | `integer`，默认 `10` | 每页数量 |
-| Body | - | - | - | GET 无请求体 |
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `type_filter` | `integer` | 否 | `1`接收、`2`上报 |
+| `category` | `integer` | 否 | 协商业务类型 `SyncCycleType` |
+| `start_time` | `string`，ISO时间 | 否 | 协商开始时间 |
+| `end_time` | `string`，ISO时间 | 否 | 协商结束时间 |
+| `page` | `integer`，默认 `1` | 否 | 页码 |
+| `page_size` | `integer`，默认 `10` | 否 | 每页数量 |
+
 
 **请求示例**
 
 ```http
 GET /api/miit-report/device-management/policy/history?type_filter=2&category=1&start_time=2026-07-01T00:00:00&end_time=2026-07-31T23:59:59&page=1&page_size=10
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -3088,24 +3139,23 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型/默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Query | `device_hash` | 否 | `string` | 设备Hash，模糊查询 |
-| Query | `is_registered` | 否 | `string` | `yes/1/true/True`查已注册；其他非空值查未注册 |
-| Query | `register_time_start` | 否 | `string`，ISO时间 | 注册开始时间 |
-| Query | `register_time_end` | 否 | `string`，ISO时间 | 注册结束时间 |
-| Query | `page` | 否 | `integer`，默认 `1` | 页码 |
-| Query | `page_size` | 否 | `integer`，默认 `20` | 每页数量 |
-| Body | - | - | - | GET 无请求体 |
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `device_hash` | `string` | 否 | 设备Hash，模糊查询 |
+| `is_registered` | `string` | 否 | `yes/1/true/True`查已注册；其他非空值查未注册 |
+| `register_time_start` | `string`，ISO时间 | 否 | 注册开始时间 |
+| `register_time_end` | `string`，ISO时间 | 否 | 注册结束时间 |
+| `page` | `integer`，默认 `1` | 否 | 页码 |
+| `page_size` | `integer`，默认 `20` | 否 | 每页数量 |
+
 
 **请求示例**
 
 ```http
 GET /api/detection-tools/registered-search?device_hash=device-hash&is_registered=yes&register_time_start=2026-07-01T00:00:00&register_time_end=2026-07-31T23:59:59&page=1&page_size=20
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -3257,24 +3307,23 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型/默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Query | `order_id` | 否 | `string` | 上报编码，模糊查询 |
-| Query | `event_type` | 否 | `integer` | 事件类型 |
-| Query | `start_time` | 否 | `string`，ISO时间 | 创建开始时间 |
-| Query | `end_time` | 否 | `string`，ISO时间 | 创建结束时间 |
-| Query | `page` | 否 | `integer`，默认 `1` | 页码 |
-| Query | `page_size` | 否 | `integer`，默认 `10`，范围 `1..50` | 每页数量 |
-| Body | - | - | - | GET 无请求体 |
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `order_id` | `string` | 否 | 上报编码，模糊查询 |
+| `event_type` | `integer` | 否 | 事件类型 |
+| `start_time` | `string`，ISO时间 | 否 | 创建开始时间 |
+| `end_time` | `string`，ISO时间 | 否 | 创建结束时间 |
+| `page` | `integer`，默认 `1` | 否 | 页码 |
+| `page_size` | `integer`，默认 `10`，范围 `1..50` | 否 | 每页数量 |
+
 
 **请求示例**
 
 ```http
 GET /api/miit-report/device-management/platform-events?order_id=2-303-&event_type=1&start_time=2026-07-01T00:00:00&end_time=2026-07-31T23:59:59&page=1&page_size=10
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -3352,23 +3401,28 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
+
+**请求头**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `Content-Type` | `application/json` | 是 | 请求体类型 |
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型/约束 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌；用于记录上报人 |
-| Header | `Content-Type` | 是 | `application/json` | 请求体类型 |
-| Body | `dev_hash` | 是 | `string`，长度 `1..64` | 设备Hash |
-| Body | `event_id` | 是 | `integer` | 事件类型码 |
-| Body | `event_source` | 是 | `string`，长度 `1..255` | 事件标识 |
-| Body | `event_description` | 是 | `string`，长度 `1..255` | 事件描述 |
-| Body | `event_args` | 否 | `string/null`，最大255 | 事件参数；JSON内容也按字符串传递 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `dev_hash` | `string`，长度 `1..64` | 是 | 设备Hash |
+| `event_id` | `integer` | 是 | 事件类型码 |
+| `event_source` | `string`，长度 `1..255` | 是 | 事件标识 |
+| `event_description` | `string`，长度 `1..255` | 是 | 事件描述 |
+| `event_args` | `string/null`，最大255 | 否 | 事件参数；JSON内容也按字符串传递 |
+
 
 **请求示例**
 
 ```http
 POST /api/miit-report/device-management/platform-event
-Authorization: Bearer <token>
 Content-Type: application/json
 
 {
@@ -3449,19 +3503,18 @@ Content-Type: application/json
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Query | - | - | - | 无 Query 参数 |
-| Body | - | - | - | GET 无请求体 |
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| - | - | - | 无 Query 参数 |
+
 
 **请求示例**
 
 ```http
 GET /api/miit-report/device-management/monitor-data
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -3585,39 +3638,49 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
+
+**请求头**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `Content-Type` | `application/json` | 是 | 请求体类型 |
+
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `is_report` | `integer`，默认 `0`，仅 `0/1` | 否 | 本节传 `0`，只保存不上报 |
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型/约束 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Header | `Content-Type` | 是 | `application/json` | 请求体类型 |
-| Query | `is_report` | 否 | `integer`，默认 `0`，仅 `0/1` | 本节传 `0`，只保存不上报 |
-| Body | `monitor_data` | 是 | `object` | 监控数据对象 |
-| Body | `monitor_data.device_status` | 是 | `integer` | 设备运行状态码 |
-| Body | `monitor_data.cpu_info` | 是 | `number`，范围 `0..100` | CPU占用率 |
-| Body | `monitor_data.cf_card_info` | 是 | `number`，范围 `0..100` | CF卡占用率 |
-| Body | `monitor_data.flow_info` | 是 | `number`，最小 `0` | 流量，bps |
-| Body | `monitor_data.device_type` | 是 | `string`，最大64 | 设备类型 |
-| Body | `monitor_data.memory_info` | 是 | `number`，范围 `0..100` | 内存占用率 |
-| Body | `monitor_data.disk_info` | 是 | `number`，范围 `0..100` | 磁盘占用率 |
-| Body | `monitor_data.other_info` | 否 | `string/null`，最大512 | 其他信息 |
-| Body | `interface_flows` | 是 | `array` | 网卡流量列表；可传空数组 |
-| Body | `interface_flows[].nic_name` | 是 | `string`，长度 `1..128` | 网卡名称 |
-| Body | `interface_flows[].avg_rx_packets` | 是 | `number >= 0` | 平均每秒收包数 |
-| Body | `interface_flows[].avg_tx_packets` | 是 | `number >= 0` | 平均每秒发包数 |
-| Body | `interface_flows[].stat_time_period` | 否 | `string/null`，最大64 | 统计时间段 |
-| Body | `interface_flows[].interval_rx_bytes` | 是 | `number >= 0` | 间隔内总接收字节数 |
-| Body | `interface_flows[].interval_tx_bytes` | 是 | `number >= 0` | 间隔内总发送字节数 |
-| Body | `interface_flows[].interval_rx_packets` | 是 | `number >= 0` | 间隔内总接收包数 |
-| Body | `interface_flows[].interval_tx_packets` | 是 | `number >= 0` | 间隔内总发送包数 |
-| Body | `interface_flows[].avg_rx_bits` | 是 | `number >= 0` | 平均每秒接收bit数 |
-| Body | `interface_flows[].avg_tx_bits` | 是 | `number >= 0` | 平均每秒发送bit数 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `monitor_data` | `object` | 是 | 监控数据对象 |
+| `monitor_data.device_status` | `integer` | 是 | 设备运行状态码 |
+| `monitor_data.cpu_info` | `number`，范围 `0..100` | 是 | CPU占用率 |
+| `monitor_data.cf_card_info` | `number`，范围 `0..100` | 是 | CF卡占用率 |
+| `monitor_data.flow_info` | `number`，最小 `0` | 是 | 流量，bps |
+| `monitor_data.device_type` | `string`，最大64 | 是 | 设备类型 |
+| `monitor_data.memory_info` | `number`，范围 `0..100` | 是 | 内存占用率 |
+| `monitor_data.disk_info` | `number`，范围 `0..100` | 是 | 磁盘占用率 |
+| `monitor_data.other_info` | `string/null`，最大512 | 否 | 其他信息 |
+| `interface_flows` | `array` | 是 | 网卡流量列表；可传空数组 |
+| `interface_flows[].nic_name` | `string`，长度 `1..128` | 是 | 网卡名称 |
+| `interface_flows[].avg_rx_packets` | `number >= 0` | 是 | 平均每秒收包数 |
+| `interface_flows[].avg_tx_packets` | `number >= 0` | 是 | 平均每秒发包数 |
+| `interface_flows[].stat_time_period` | `string/null`，最大64 | 否 | 统计时间段 |
+| `interface_flows[].interval_rx_bytes` | `number >= 0` | 是 | 间隔内总接收字节数 |
+| `interface_flows[].interval_tx_bytes` | `number >= 0` | 是 | 间隔内总发送字节数 |
+| `interface_flows[].interval_rx_packets` | `number >= 0` | 是 | 间隔内总接收包数 |
+| `interface_flows[].interval_tx_packets` | `number >= 0` | 是 | 间隔内总发送包数 |
+| `interface_flows[].avg_rx_bits` | `number >= 0` | 是 | 平均每秒接收bit数 |
+| `interface_flows[].avg_tx_bits` | `number >= 0` | 是 | 平均每秒发送bit数 |
+
 
 **请求示例**
 
 ```http
 POST /api/miit-report/device-management/monitor-data?is_report=0
-Authorization: Bearer <token>
 Content-Type: application/json
 
 {
@@ -3693,32 +3756,42 @@ Content-Type: application/json
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
+
+**请求头**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `Content-Type` | `application/json` | 是 | 请求体类型 |
+
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `is_report` | `integer`，固定 `1` | 是 | 保存并触发接口30上报 |
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型/约束 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Header | `Content-Type` | 是 | `application/json` | 请求体类型 |
-| Query | `is_report` | 是 | `integer`，固定 `1` | 保存并触发接口30上报 |
-| Body | `monitor_data` | 是 | `object` | 完整监控数据对象 |
-| Body | `monitor_data.device_status` | 是 | `integer` | 设备运行状态码 |
-| Body | `monitor_data.cpu_info` / `cf_card_info` / `memory_info` / `disk_info` | 是 | `number`，范围 `0..100` | 资源占用率 |
-| Body | `monitor_data.flow_info` | 是 | `number >= 0` | 流量，bps |
-| Body | `monitor_data.device_type` | 是 | `string`，最大64 | 设备类型 |
-| Body | `monitor_data.other_info` | 否 | `string/null`，最大512 | 其他信息 |
-| Body | `interface_flows` | 是 | `array` | 至少应包含一个网卡；上报使用首项 |
-| Body | `interface_flows[].nic_name` | 是 | `string`，长度 `1..128` | 网卡名称 |
-| Body | `interface_flows[].avg_rx_packets` / `avg_tx_packets` | 是 | `number >= 0` | 平均收发包数 |
-| Body | `interface_flows[].stat_time_period` | 否 | `string/null`，最大64 | 统计时间段 |
-| Body | `interface_flows[].interval_rx_bytes` / `interval_tx_bytes` | 是 | `number >= 0` | 间隔收发字节数 |
-| Body | `interface_flows[].interval_rx_packets` / `interval_tx_packets` | 是 | `number >= 0` | 间隔收发包数 |
-| Body | `interface_flows[].avg_rx_bits` / `avg_tx_bits` | 是 | `number >= 0` | 平均收发bit数 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `monitor_data` | `object` | 是 | 完整监控数据对象 |
+| `monitor_data.device_status` | `integer` | 是 | 设备运行状态码 |
+| `monitor_data.cpu_info` / `cf_card_info` / `memory_info` / `disk_info` | `number`，范围 `0..100` | 是 | 资源占用率 |
+| `monitor_data.flow_info` | `number >= 0` | 是 | 流量，bps |
+| `monitor_data.device_type` | `string`，最大64 | 是 | 设备类型 |
+| `monitor_data.other_info` | `string/null`，最大512 | 否 | 其他信息 |
+| `interface_flows` | `array` | 是 | 至少应包含一个网卡；上报使用首项 |
+| `interface_flows[].nic_name` | `string`，长度 `1..128` | 是 | 网卡名称 |
+| `interface_flows[].avg_rx_packets` / `avg_tx_packets` | `number >= 0` | 是 | 平均收发包数 |
+| `interface_flows[].stat_time_period` | `string/null`，最大64 | 否 | 统计时间段 |
+| `interface_flows[].interval_rx_bytes` / `interval_tx_bytes` | `number >= 0` | 是 | 间隔收发字节数 |
+| `interface_flows[].interval_rx_packets` / `interval_tx_packets` | `number >= 0` | 是 | 间隔收发包数 |
+| `interface_flows[].avg_rx_bits` / `avg_tx_bits` | `number >= 0` | 是 | 平均收发bit数 |
+
 
 **请求示例**
 
 ```http
 POST /api/miit-report/device-management/monitor-data?is_report=1
-Authorization: Bearer <token>
 Content-Type: application/json
 
 {
@@ -3778,23 +3851,22 @@ Content-Type: application/json
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型/默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Query | `log_id` | 否 | `string` | 协议日志ID，模糊查询 |
-| Query | `order_id` | 否 | `string` | 已上报的指令ID，模糊查询 |
-| Query | `log_type` | 否 | `integer` | 日志类型码 |
-| Query | `page` | 否 | `integer`，默认 `1` | 页码 |
-| Query | `page_size` | 否 | `integer`，默认 `20`，范围 `1..100` | 每页数量 |
-| Body | - | - | - | GET 无请求体 |
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `log_id` | `string` | 否 | 协议日志ID，模糊查询 |
+| `order_id` | `string` | 否 | 已上报的指令ID，模糊查询 |
+| `log_type` | `integer` | 否 | 日志类型码 |
+| `page` | `integer`，默认 `1` | 否 | 页码 |
+| `page_size` | `integer`，默认 `20`，范围 `1..100` | 否 | 每页数量 |
+
 
 **请求示例**
 
 ```http
 GET /api/miit-report/device-management/platform-logs?log_id=20260711&order_id=2-305-&log_type=1020&page=1&page_size=20
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -3884,20 +3956,25 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
+
+**请求头**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `Content-Type` | `application/json` | 是 | 请求体类型 |
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型/约束 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Header | `Content-Type` | 是 | `application/json` | 请求体类型 |
-| Body | `log_ids` | 是 | `integer[]`，长度 `1..100` | 日志数据库主键列表；后端去重 |
-| Body | `log_req_note` | 否 | `string/null`，最大256 | 本次日志请求说明 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `log_ids` | `integer[]`，长度 `1..100` | 是 | 日志数据库主键列表；后端去重 |
+| `log_req_note` | `string/null`，最大256 | 否 | 本次日志请求说明 |
+
 
 **请求示例**
 
 ```http
 POST /api/miit-report/device-management/platform-logs/report
-Authorization: Bearer <token>
 Content-Type: application/json
 
 {"log_ids":[31,32],"log_req_note":"manual report"}
@@ -3956,25 +4033,24 @@ Content-Type: application/json
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型/默认值 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Query | `object_id` | 否 | `string` | 关联对象ID，模糊查询 |
-| Query | `svc_type` | 否 | `integer` | 文件业务类型 `FileType` |
-| Query | `order_id` | 否 | `string` | 上报ID，模糊查询 |
-| Query | `start_time` | 否 | `string`，ISO时间 | 上传开始时间 |
-| Query | `end_time` | 否 | `string`，ISO时间 | 上传结束时间 |
-| Query | `page` | 否 | `integer`，默认 `1` | 页码 |
-| Query | `page_size` | 否 | `integer`，默认 `10`，范围 `1..50` | 每页数量 |
-| Body | - | - | - | GET 无请求体 |
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `object_id` | `string` | 否 | 关联对象ID，模糊查询 |
+| `svc_type` | `integer` | 否 | 文件业务类型 `FileType` |
+| `order_id` | `string` | 否 | 上报ID，模糊查询 |
+| `start_time` | `string`，ISO时间 | 否 | 上传开始时间 |
+| `end_time` | `string`，ISO时间 | 否 | 上传结束时间 |
+| `page` | `integer`，默认 `1` | 否 | 页码 |
+| `page_size` | `integer`，默认 `10`，范围 `1..50` | 否 | 每页数量 |
+
 
 **请求示例**
 
 ```http
 GET /api/miit-report/device-management/report-files?object_id=TASK-001&svc_type=1&order_id=2-306-&start_time=2026-07-01T00:00:00&end_time=2026-07-31T23:59:59&page=1&page_size=10
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -4078,17 +4154,23 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌；用于记录上传人 |
-| Header | `Content-Type` | 是 | `multipart/form-data` | 由浏览器自动附带 boundary |
-| Form | `svc_type` | 是 | `integer` | 文件业务类型 `FileType` |
-| Form | `file` | 是 | `binary` | 要上传的文件 |
-| Form | `reserved` | 条件必填 | `string/null` | `svc_type=-1` 时必填；其他类型必须为空，最长8字符 |
-| Form | `data_type` | 否 | `json/xml/txt/file` | 省略时按扩展名推导；填写时必须匹配扩展名 |
-| Form | `object_id` | 条件必填 | `string/null` | 类型1、3、4、5、6、8、9、11、12、13必填；类型2、7、10可省略；`reserved=bsxx`时必须为`2-306-19位序列` |
+**请求头**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `Content-Type` | `multipart/form-data` | 是 | 由浏览器自动附带 boundary |
+
+**表单参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `svc_type` | `integer` | 是 | 文件业务类型 `FileType` |
+| `file` | `binary` | 是 | 要上传的文件 |
+| `reserved` | `string/null` | 条件必填 | `svc_type=-1` 时必填；其他类型必须为空，最长8字符 |
+| `data_type` | `json/xml/txt/file` | 否 | 省略时按扩展名推导；填写时必须匹配扩展名 |
+| `object_id` | `string/null` | 条件必填 | 类型1、3、4、5、6、8、9、11、12、13必填；类型2、7、10可省略；`reserved=bsxx`时必须为`2-306-19位序列` |
+
 
 单文件默认上限为 **100 MiB**，由后端配置 `MINISTRY_FILE_MAX_EXTRACTED_ENTRY_BYTES` 控制。超过上限时在 OSS 和业务表写入前返回 HTTP 413：
 
@@ -4106,7 +4188,6 @@ Authorization: Bearer <token>
 
 ```http
 POST /api/miit-report/device-management/report-files/upload
-Authorization: Bearer <token>
 Content-Type: multipart/form-data; boundary=<browser-generated>
 
 svc_type=-1
@@ -4206,20 +4287,24 @@ file=@result.json;type=application/json
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `report_file_id` | 是 | `integer` | 文件记录数据库主键 |
-| Query | - | - | - | 无 Query 参数 |
-| Body | - | - | - | DELETE 无请求体 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `report_file_id` | `integer` | 是 | 文件记录数据库主键 |
+
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| - | - | - | 无 Query 参数 |
+
 
 **请求示例**
 
 ```http
 DELETE /api/miit-report/device-management/report-files/18
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -4265,20 +4350,24 @@ Authorization: Bearer <token>
 | `msg` | string | 响应说明 |
 | `data` | object / array / null | 当前接口业务数据 |
 
-**请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 说明 |
-| --- | --- | --- | --- | --- |
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌；用于记录上报人 |
-| Path | `report_file_id` | 是 | `integer` | 已上传且尚未上报的文件记录主键 |
-| Query | - | - | - | 无 Query 参数 |
-| Body | - | - | - | POST 无请求体 |
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `report_file_id` | `integer` | 是 | 已上传且尚未上报的文件记录主键 |
+
+**查询参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| - | - | - | 无 Query 参数 |
+
 
 **请求示例**
 
 ```http
 POST /api/miit-report/device-management/report-files/18/report
-Authorization: Bearer <token>
 ```
 
 **响应示例（HTTP 200）**
@@ -4350,7 +4439,6 @@ Authorization: Bearer <token>
 
 ```http
 GET /api/test-data-interactions
-Authorization: Bearer <token>
 ```
 
 **响应示例**
@@ -4439,13 +4527,19 @@ Authorization: Bearer <token>
 | `status / last_error` | integer / string / null | 处理状态和最近错误 |
 | `file_data / data_content / result_data` | object / null | 文件、请求内容和处理结果 |
 
+
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `interaction_id` | `integer` | 是 | 测试数据交互记录主键 |
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `interaction_id` | 是 | `integer` | 测试数据交互记录主键 |
-| Body | `-` | - | `-` | GET 无请求体 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `-` | `-` | - | GET 无请求体 |
+
 
 路径参数 `interaction_id` 必填，无请求体。响应为列表 `items[0]` 的完整结构，不省略 `file_data/data_content/result_data`。
 
@@ -4453,7 +4547,6 @@ Authorization: Bearer <token>
 
 ```http
 GET /api/test-data-interactions/1
-Authorization: Bearer <token>
 ```
 
 **响应示例（带注释）**
@@ -4528,13 +4621,19 @@ Authorization: Bearer <token>
 | `status / last_error` | integer / string / null | 处理状态和最近错误 |
 | `file_data / data_content / result_data` | object / null | 文件、请求内容和处理结果 |
 
+
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `interaction_id` | `integer` | 是 | 测试数据交互记录主键 |
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `interaction_id` | 是 | `integer` | 测试数据交互记录主键 |
-| Body | `-` | - | `-` | POST 无请求体 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `-` | `-` | - | POST 无请求体 |
+
 
 路径参数 `interaction_id` 必填，无请求体。
 
@@ -4542,7 +4641,6 @@ Authorization: Bearer <token>
 
 ```http
 POST /api/test-data-interactions/1/retry
-Authorization: Bearer <token>
 ```
 
 **响应示例**
@@ -4630,14 +4728,19 @@ Authorization: Bearer <token>
 | `status / statusCode / statusText` | string / integer / null | 统计上报状态 |
 | `snapshot` | object / null | 创建资源时固化的统计快照 |
 
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `interface_no` | 26 或 27 | 是 | 接口号 |
+
 **请求参数**
 
-| 字段 | 位置 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- | --- |
-| `interface_no` | path | 26 或 27 | 是 | 接口号 |
-| `procTime` | body | 29 字符串 | 是 | `yyyyMMddHHmmss-yyyyMMddHHmmss` |
-| `ctxCode` | body | integer >= 0 | 是 | 接口 26 为 0；接口 27 支持 0/1/2/5/6 |
-| `interfaceNo` | body | 26 或 27 | 否 | 若提供必须与 path 一致 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `procTime` | 29 字符串 | 是 | `yyyyMMddHHmmss-yyyyMMddHHmmss` |
+| `ctxCode` | integer >= 0 | 是 | 接口 26 为 0；接口 27 支持 0/1/2/5/6 |
+| `interfaceNo` | 26 或 27 | 否 | 若提供必须与路径参数一致 |
 
 **请求示例**
 
@@ -4743,7 +4846,6 @@ Authorization: Bearer <token>
 
 ```http
 GET /api/miit-report/statistics
-Authorization: Bearer <token>
 ```
 
 **响应示例**
@@ -4834,14 +4936,20 @@ Authorization: Bearer <token>
 | `status / statusCode / statusText` | string / integer / null | 统计上报状态 |
 | `snapshot` | object / null | 创建资源时固化的统计快照 |
 
+
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `interface_no` | `26 或 27` | 是 | 统计接口号 |
+| `record_id` | `integer` | 是 | 统计资源主键 |
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `interface_no` | 是 | `26 或 27` | 统计接口号 |
-| Path | `record_id` | 是 | `integer` | 统计资源主键 |
-| Body | `-` | - | `-` | GET 无请求体 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `-` | `-` | - | GET 无请求体 |
+
 
 `interface_no` 和 `record_id` 均为必填 path。Response 为 [统计创建](#api-40) 的完整资源结构。
 
@@ -4849,7 +4957,6 @@ Authorization: Bearer <token>
 
 ```http
 GET /api/miit-report/statistics/26/1
-Authorization: Bearer <token>
 ```
 
 **响应示例（带注释）**
@@ -4926,15 +5033,21 @@ Authorization: Bearer <token>
 | `status / statusCode / statusText` | string / integer / null | 统计上报状态 |
 | `snapshot` | object / null | 创建资源时固化的统计快照 |
 
+
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `interface_no` | `26 或 27` | 是 | 统计接口号 |
+| `record_id` | `integer` | 是 | 统计资源主键 |
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `interface_no` | 是 | `26 或 27` | 统计接口号 |
-| Path | `record_id` | 是 | `integer` | 统计资源主键 |
-| Body | `procTime` | 二选一 | `29 字符串` | 新的统计时间范围 |
-| Body | `ctxCode` | 二选一 | `integer >= 0` | 新的统计上下文编码 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `procTime` | `29 字符串` | 二选一 | 新的统计时间范围 |
+| `ctxCode` | `integer >= 0` | 二选一 | 新的统计上下文编码 |
+
 
 `procTime`、`ctxCode` 均可选，但至少提供一个；显式 `null` 被拒绝。
 
@@ -4976,14 +5089,20 @@ Response 为更新后的完整资源结构。
 | `status / statusCode / statusText` | string / integer / null | 统计上报状态 |
 | `snapshot` | object / null | 创建资源时固化的统计快照 |
 
+
+**路径参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `interface_no` | `26 或 27` | 是 | 统计接口号 |
+| `record_id` | `integer` | 是 | 统计资源主键 |
+
 **请求参数**
 
-| 位置 | 参数 | 必填 | 类型 | 中文说明 |
-|---|---|---|---|---|
-| Header | `Authorization` | 是 | `Bearer <token>` | 登录令牌 |
-| Path | `interface_no` | 是 | `26 或 27` | 统计接口号 |
-| Path | `record_id` | 是 | `integer` | 统计资源主键 |
-| Body | `-` | - | `-` | POST 无请求体 |
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `-` | `-` | - | POST 无请求体 |
+
 
 无请求体。
 
@@ -4991,7 +5110,6 @@ Response 为更新后的完整资源结构。
 
 ```http
 POST /api/miit-report/statistics/26/1/report
-Authorization: Bearer <token>
 ```
 
 **响应示例**

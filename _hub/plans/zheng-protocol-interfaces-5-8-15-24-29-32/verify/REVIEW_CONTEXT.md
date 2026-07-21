@@ -349,3 +349,61 @@
 - 两项P3非阻断观察已记录：原始共享5/6 fixture的直接配对语义、前端详情示例的完整可上报性。managed r16系统builder与完整保存/上报章节不受影响。
 - 最终证据：Backend `1811 passed, 14 skipped`；Mock `373 passed`；Acceptance `345 passed, 49 skipped`；追加/原接口系统 `90/22 passed`；历史解析/系统 `7/14 passed`。
 - 最终证据目录为 additional `final-20260717-r14`、current `final-20260717-r16`、historical `parse-final-20260717-r7`/`final-20260717-r7`；`EVIDENCE.md` 状态为 `PASS`。
+
+## Round 50 scope - 下级平台日志页面业务接口
+
+- 本轮是用户在既有 feature 上追加的窄范围 review，只审查接口31页面侧的四个业务接口：查询、详情、下载、批量上报。
+- 目标契约：`verify/frontend-business-api/PRIORITY_TABS_TARGET_API_GUIDE.md` 的“二、下级平台日志上报”；实施清单：`implementation/2026-07-20-platform-log-business-api.md`。
+- 代码范围仅包括：
+  - `vul/backend/app/api/miit_report_device_management_api.py`
+  - `vul/backend/app/services/platform_log_report_service.py`
+  - `vul/backend/app/schemas/device_management/platform_log.py`
+  - `vul/backend/app/tests/api/miit_report_device_management/test_platform_log_business_api.py`
+- feature worktree 还有其他既有未提交修改，均不属于本轮，不得修改或据此扩大审查。
+- 当前分支：`codex/20260719/vul-full-review-high-reasoning`。
+- 验证环境：Windows PowerShell；解释器 `vul/backend/.venv/Scripts/python.exe`；数据库 `127.0.0.1:5432/codex_zheng_full_system`，为本 feature 本地专用测试库；环境从 `.env.system.full-review.local` 注入。
+- 设计决定：四类枚举直接使用工信部数字值；详情和下载由同一序列化路径从 `ledger_log` 及协议内容生成；不把 `log_content_file` 当平台日志主文件；批量上报一次发送有效记录并逐条投影结果。
+- 已验证：新增业务接口用例 `20 passed`；既有平台日志上报兼容用例 `4 passed`；相关 Ruff 和 `git diff --check` 通过。
+- 已知非生产问题：测试总 conftest 在会话收尾尝试 `drop_all` 时可能因既有外键顺序打印警告；本轮聚焦用例退出码和断言均正常，不作为生产缺陷。
+
+## Round 50 fixes
+
+- Reviewer A/B/C 共报告 10 项，其中缺内容问题重复 3 次，合并后为 7 个独立 P1/P2；全部为本轮有效问题并已修复。
+- 查询、详情、下载统一要求 `ministry_outbound:view`；同发生时间按 `id DESC` 稳定分页。
+- 列表 `reportCode` 优先读取 latest outbound attempt；`reportTime` 仍只表示成功上报时间。
+- 除 `logType=1010` 外，缺少协议内容的详情/下载返回 409，批量上报按单条失败且不阻断有效日志。
+- 用户可见日志制品使用新的严格展示脱敏；协议重放和审计使用的既有 `sanitize_ministry_value` 行为未改变。
+- 批量 `procTime` 由有效日志时间 min/max 生成；已成功日志不再次发送；上级成功回执后只有本地成功投影的记录才返回 `completed`。
+- 代码范围新增共享安全依赖 `vul/backend/app/integrations/ministry_conn/sanitization.py`，用于集中实现严格展示脱敏。
+- 修复后验证：新增业务接口 `31 passed`；既有平台日志兼容 `4 passed`；相关 Ruff 通过。
+
+## Round 51 and user-requested pause
+
+- Reviewer A/B found two unique issues: visible `reportCode` filtering did not follow the latest outbound attempt, and concurrent identical report requests could still use different upstream identities.
+- Both were fixed with a correlated latest-attempt filter and a canonical stable idempotency identity; regression coverage now includes concurrent independent HTTP sessions.
+- Final focused verification: `108 passed, 2 warnings in 17.32s`; scoped Ruff and `git diff --check` passed.
+- The user explicitly paused further review looping because other interfaces still need adjustment. Reviewer C's fresh Round 51 re-review was therefore interrupted, and this round is not recorded as formal feature-review-loop convergence.
+
+## Rounds 52-54 scoped review cycle (three priority Tabs)
+
+- User-requested bounded cycle: run exactly three fresh rounds (52, 53, 54) with the same three reviewers; stop after Round 54 unless a P0 remains.
+- Scope is limited to the approved target guide and implementation files explicitly named by these plans:
+  - `implementation/2026-07-20-platform-log-business-api.md`
+  - `superpowers/plans/2026-07-20-test-data-task-refresh-adapter.md`
+  - `superpowers/plans/2026-07-21-test-data-interaction-business-api.md`
+  - `superpowers/plans/2026-07-21-business-statistics-tab-backend.md`
+  - `verify/frontend-business-api/PRIORITY_TABS_TARGET_API_GUIDE.md`
+- Product scope: lower-platform log reporting, test-data interaction, and business-statistics reporting. Other dirty worktree changes are not part of this review cycle.
+- Current branch: `codex/20260719/vul-full-review-high-reasoning`.
+- Preflight on 2026-07-21 used the managed feature runner and loopback project PostgreSQL environment: 357 passed, 5 skipped, 2 existing Pydantic deprecation warnings in 49.60s.
+- Reviewers may inspect direct dependencies to validate behavior, but must not expand findings into unrelated historical feature work without concrete P0 evidence.
+
+## Round 52 durable facts
+
+- Platform-log capability flags now require valid protocol content, except maintenance log type 1010 which permits empty content. `canReport` follows the outbound claim state machine: draft and explicit `failed/sent=false/retryable=true` are allowed; rejected, uncertain, reporting, completed and non-retryable failures are not.
+- Platform-log success, partial, uncertain and failed responses expose only the approved `status/items` data shape.
+- Test-data interaction list filters use the protocol log-type and A.25 action enums. System-vulnerability list/mutation operations are limited to test types 5/6.
+- A single association request accepts at most 100 strict positive vulnerability IDs. Candidate source fields return Chinese display labels; unknown codes return null.
+- Multi-file ZIP construction is offloaded from the event loop. Interface 27 retains its no-parameter legacy list behavior; explicit page/page_size remains invalid for 27.
+- The fine-grained RBAC gap on historical `/retry` and statistics resource CRUD/detail endpoints is an out-of-scope P1 escalation. Do not change those permissions inside this three-Tab cycle without an explicit compatibility decision.
+- Round 52 final scoped evidence: `368 passed, 5 skipped`; scoped Ruff, diff check, and target Markdown checks passed.

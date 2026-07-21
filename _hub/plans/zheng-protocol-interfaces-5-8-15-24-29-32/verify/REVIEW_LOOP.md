@@ -2857,3 +2857,136 @@ Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
 
 ### Next Step
 - STOP. Round49 has no new or unresolved P0/P1/P2. Review-loop stop condition is satisfied.
+
+## Round 50 - 2026-07-20 20:13
+
+### Inputs
+- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`
+- Services reviewed: `vul`，仅接口31“下级平台日志上报”页面业务接口
+- Diff range: 当前工作树中 `REVIEW_CONTEXT.md` 指定的四个后端文件；排除其他既有脏改动
+- Plan docs read: `feature.yaml`、`proposal.md`、`design.md`、`tasks.md`、`contract.md`、`ops.md`、目标 API 文档和本轮 implementation plan
+
+### Reviewer Findings
+- Reviewer A: 4（1 P1、3 P2）：`procTime` 可能反向、缺内容误当合法、列表丢失 latest attempt 编号、同时间分页不稳定。
+- Reviewer B: 3（1 P1、2 P2）：成功日志会重复发送、缺内容误上报、上级成功但本地投影失败仍误报完成。
+- Reviewer C: 3 P2：查询缺查看权限、展示制品脱敏不足、缺内容不返回 409。
+
+### Main-Agent Adjudication
+
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| `procTime` 使用请求顺序首末值 | A | P1 | ACCEPT_CURRENT_FEATURE | 会生成反向或不覆盖全集的协议时间范围 |
+| 已成功日志可被再次发送 | B | P1 | ACCEPT_CURRENT_FEATURE | UI 的 `canReport=false` 不能替代服务端幂等保护 |
+| 非维护日志缺内容仍生成空 JSON | A | P2 | ACCEPT_CURRENT_FEATURE | 违反详情/下载 409 与逐条失败契约 |
+| 同一缺内容问题 | B/C | P2 | DUPLICATE | 与 Reviewer A 的主 finding 相同 |
+| 列表未使用 latest attempt 的 order ID | A | P2 | ACCEPT_CURRENT_FEATURE | uncertain/failed 刷新后无法关联对账编号 |
+| 同时间分页无唯一排序键 | A | P2 | ACCEPT_CURRENT_FEATURE | PostgreSQL 跨页可能重复或遗漏 |
+| 上级完成但本地投影失败仍返回 completed | B | P2 | ACCEPT_CURRENT_FEATURE | 响应和持久化状态不一致 |
+| 查询接口缺 `ministry_outbound:view` | C | P2 | ACCEPT_CURRENT_FEATURE | 任意登录用户可枚举平台和事务信息 |
+| 展示/下载沿用重放 sanitizer | C | P2 | ACCEPT_CURRENT_FEATURE | 重放策略有意保留业务口令，不适合用户可见制品 |
+
+### Code Changes
+- 查询、详情、下载统一查看权限；分页增加 `id DESC`，列表优先展示 latest attempt order ID。
+- 新增独立严格展示脱敏，移除认证材料、口令、secret、密钥和本地绝对路径，不改变审计重放 sanitizer 行为。
+- 非维护日志缺内容返回 409/逐条失败；维护日志 `1010` 继续允许空 content。
+- 批量时间范围改为 min/max；成功日志幂等返回原编号；上级完成后核对本地投影再判定逐条完成。
+- 目标文档和 implementation plan 同步为完成后的真实行为。
+
+### Verification
+- Pre-review: new contract tests `20 passed`; compatibility tests `4 passed`; Ruff and scoped `git diff --check` passed.
+- TDD red: 首轮新增 review 用例因 `maxfail=5` 停在 5 个预期失败；实现后扩大为 `31 passed`。
+- Compatibility: `tests/test_frontend_ministry_business_api.py -k platform_log_report` 为 `4 passed`。
+- Static: 相关五个生产/测试文件 Ruff 通过。
+
+### Deferred / Rejected
+- Deferred: none.
+- Rejected: none.
+- Duplicate: Reviewer B/C 的缺内容 finding 合并到 Reviewer A 主项。
+- Escalated: none.
+
+### Next Step
+- Continue to Round 51 with the same Reviewer A/B/C for a fresh full review of the updated diff.
+
+## Round 51 - 2026-07-20 20:42
+
+### Inputs
+- Same narrow feature scope and Reviewer A/B/C as Round 50.
+- Review the full updated diff after all Round 50 accepted fixes; read updated `REVIEW_CONTEXT.md` first.
+
+### Reviewer Findings
+- Reviewer A: 1 P2. `report_code` filtering used only the ledger value, while the list displayed the latest outbound-attempt code.
+- Reviewer B: 1 P1. Concurrent requests could still send the same logs twice because the request sequence/idempotency identity changed between calls. Reviewer B also reported the same `report_code` mismatch as Reviewer A.
+- Reviewer C: fresh re-review was interrupted when the user explicitly asked to pause after this review round. All security findings from Round 50 were already fixed and covered by tests.
+
+### Main-Agent Adjudication
+- Latest visible `reportCode` filtering mismatch: `ACCEPT_CURRENT_FEATURE`.
+- Concurrent duplicate delivery: `ACCEPT_CURRENT_FEATURE`.
+- Reviewer B's `report_code` item: `DUPLICATE` of Reviewer A.
+- No claim of formal review-loop convergence is made because the user stopped further looping.
+
+### Code Changes
+- Query filtering now uses the latest correlated outbound-attempt `order_id`, with ledger fallback, matching the value shown in the list.
+- Batch reporting now canonicalizes record order and derives a stable request sequence and explicit idempotency key from the selected records, so concurrent identical requests share one upstream identity.
+- Added regressions for old/latest report-code filtering and concurrent identical HTTP requests.
+
+### Verification
+- Final focused suite: `108 passed, 2 warnings in 17.32s`.
+- The suite includes `32` platform-log business API tests, frontend-business compatibility coverage, and ministry-client logging coverage.
+- Scoped Ruff and `git diff --check` passed.
+- HTTP-level mock coverage verifies query, detail, byte-identical download, batch/partial results, idempotent replay, and concurrent identical requests without contacting the real ministry platform.
+
+### Deferred / Rejected
+- Deferred: fresh Reviewer C re-review and any further loop rounds, by explicit user direction.
+- Rejected: none.
+- Duplicate: Reviewer B's report-code-filter finding.
+
+### Next Step
+- STOP by user direction. Continue only after the user selects the next interface to adjust; do not enter another review loop yet.
+
+## Round 52 - 2026-07-21
+
+### Inputs
+- Feature: `zheng-protocol-interfaces-5-8-15-24-29-32`.
+- Scope: the approved target guide plus the implementation files named by the platform-log, test-data-interaction, task-refresh-adapter, and business-statistics plans. Other dirty worktree changes were excluded.
+- Stable reviewers: A requirements/domain/acceptance; B regression/concurrency/persistence/integration; C security/operations/data safety.
+- Managed PostgreSQL preflight: `357 passed, 5 skipped`.
+
+### Reviewer Findings
+- Reviewer A: 5 P2. Platform-log capability flags ignored missing content; non-success report responses leaked internal attempt fields; test-data filters accepted invalid protocol enum values; non-5/6 interactions could mutate system-vulnerability relations; source-name fields returned internal codes.
+- Reviewer B: 2 P1. Platform-log `canReport` contradicted the retry state machine; interface 27 lost its legacy no-pagination default call.
+- Reviewer C: 1 P1 and 2 P2. Historical operations/resource endpoints lacked fine-grained RBAC; association requests were unbounded; multi-file ZIP creation blocked the async event loop.
+- No P0.
+
+### Main-Agent Adjudication
+
+| Finding | Reviewer | Severity | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Missing-content logs expose unusable actions | A | P2 | ACCEPT_CURRENT_FEATURE | Capability fields must match the actual detail/download/report preconditions |
+| Non-success report responses expose raw attempt data | A | P2 | ACCEPT_CURRENT_FEATURE | Violates the approved page response and leaks internal evidence |
+| Test-data query accepts invalid A.25/log-type values | A | P2 | ACCEPT_CURRENT_FEATURE | Invalid protocol filters must return 422 rather than an empty page |
+| Non-5/6 interactions can alter vulnerability relations | A | P2 | ACCEPT_CURRENT_FEATURE | Can corrupt task-vulnerability relations outside the approved product action |
+| Source name/method return internal codes | A | P2 | ACCEPT_CURRENT_FEATURE | Target fields are directly displayable Chinese names |
+| `canReport` reverses rejected and retryable-failed states | B | P1 | ACCEPT_CURRENT_FEATURE | UI must allow only states the actual claim path can execute |
+| Interface 27 no-parameter legacy call returns 422 | B | P1 | ACCEPT_CURRENT_FEATURE | Interface 27 remains a legacy resource API; explicit page parameters still reject target mode |
+| 25/26 no-parameter calls should remain legacy | B | P1 | REJECT_FALSE_POSITIVE | Approved target contract intentionally makes 25/26 default to the new page response; old mode is selected by explicit offset/limit |
+| Historical retry/create/detail/update endpoints lack fine RBAC | C | P1 | ESCALATE_OUT_OF_SCOPE_SEVERE | These are explicitly moved out of the three product Tabs and predate this scoped cycle; changing their authorization may break operations clients |
+| Association ID list has no bound | C | P2 | ACCEPT_CURRENT_FEATURE | Unbounded task × vulnerability writes are avoidable request amplification |
+| ZIP creation blocks the event loop | C | P2 | ACCEPT_CURRENT_FEATURE | Authorized large downloads can stall unrelated requests |
+| Add a new global archive concurrency/rate limiter | C | P2 | DEFER_OUT_OF_SCOPE | Event-loop blocking was fixed; a system-wide rate-limit policy needs deployment-wide capacity requirements |
+
+### Code and Document Changes
+- Platform-log lists now batch-check required content and align `canViewDetail`, `downloadable`, and `canReport` with the real state machine. Rejected/uncertain/reporting records are not retryable; explicit unsent retryable failures are.
+- Every platform-log report branch projects the same `status/items` page schema before returning; internal attempt and transport fields are no longer exposed.
+- Test-data query filters use protocol enums; system-vulnerability operations require test type 5/6; association IDs are strict positive integers with a maximum of 100.
+- Candidate source/source-method values are converted to Chinese labels; unknown historical codes return null rather than leaking an internal code.
+- Multi-file ZIP creation runs in a worker thread. Interface 27 keeps its old no-pagination default while explicit target paging remains invalid.
+- Target API guide records the capability rules, Chinese-label behavior, and the 100-ID request limit.
+
+### Verification
+- First post-fix run: `367 passed, 5 skipped`, with one expected fixture failure because a contract sample claimed detail capability without creating its required content row.
+- Fixture corrected to represent a valid log; focused platform-log suite: `35 passed`.
+- Final managed PostgreSQL suite: `368 passed, 5 skipped, 2 existing Pydantic deprecation warnings in 50.07s`.
+- Scoped Ruff, scoped `git diff --check`, Markdown fences and trailing-whitespace checks passed.
+
+### Next Step
+- Continue to Round 53 with the same three reviewers. The out-of-scope P1 RBAC item remains escalated, not silently fixed.

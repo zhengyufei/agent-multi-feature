@@ -106,6 +106,148 @@ concurrent index 阶段。
    行号回填；新建/更新系统漏洞的 API schema 要求关联项提交该字段且长度不超过 64。
    字段迁移成功后，再按本文件后半部分单独执行 concurrent 索引脚本。
 
+### 三个高优先级 Tab 枚举数据升级
+
+“下级平台日志上报、测试数据交互、业务统计上报”三个 Tab 的数字枚举由现有
+`GET /api/enum-options` 统一提供。该接口读取 `enum_category` 和 `enum_option`，按分类
+`code` 返回选项；前端启动后获取一次并按分类 `code` 缓存。通用选项字段 `code` 的响应
+类型是字符串，例如 `"1020"`、`"25"`，前端向业务接口提交 `log_type`、`test_type`、
+`interface_no` 等 integer 参数时必须转换为 number。
+
+本 feature 使用独立的旧库增量脚本：
+
+`backend/sql/ops/priority_tabs_enum_options_upgrade.sql`
+
+脚本覆盖以下十个分类：
+
+| 分类 code | 页面用途 | 目标码值 |
+|---|---|---|
+| `platform_log_type` | 平台日志类型、测试数据查询日志类型 | `1000..1090`，步长 `10` |
+| `audit_action` | 日志执行动作、测试数据查询执行动作 | `1..15`、`101`、`102`、`201` |
+| `platform_log_level` | 平台日志等级 | `1`、`2`、`3`、`255` |
+| `platform_log_result` | 平台日志执行结果 | `0`、`1` |
+| `tst_type` | 测试类型 | `1..6` |
+| `test_data_status` | 测试数据处理状态 | `0..3` |
+| `sys_vuln_status` | 系统漏洞状态 A.8 | `0`、`1`、`2`、`3`、`5`、`6`、`7`、`8`、`9`、`10` |
+| `product_vuln_level` | 脆弱性级别 A.7 | `0..5` |
+| `unscreened_reason` | 未排查原因 A.22 | `0..6`、`99` |
+| `business_statistics_interface` | 业务统计子 Tab | `25`、`26` |
+
+其中 `audit_action`、`tst_type`、`sys_vuln_status`、`product_vuln_level`、
+`unscreened_reason` 是复用分类；其余五个是本页面新增分类。脚本只 UPSERT 目标码值，
+不删除 `tst_type=99` 等其他页面可能使用的历史扩展选项。页面工作流字符串
+`availableActions`、`completed`、`uncertain`、`failed` 不属于部委数字协议枚举，本次不入库。
+
+日志等级的中文名称以本 feature 已确认的前后端目标文档为准：`1=监测告警`、
+`2=运行事件`、`3=漏洞管理`、`255=其他/未知`。
+
+#### 执行顺序
+
+1. 先完成 `zheng_protocol_interfaces_feature_upgrade.sql` 并确认最终 `COMMIT`。
+2. 按本文件后文要求完成必要的 concurrent index，并确认索引有效。
+3. 在部署新后端代码前执行枚举升级：
+
+```powershell
+psql -v ON_ERROR_STOP=1 -f backend/sql/ops/priority_tabs_enum_options_upgrade.sql
+```
+
+4. 看到枚举脚本最终 `COMMIT` 后再更新代码并重启后端。
+5. 携带正常登录态调用 `GET /api/enum-options`，确认响应中存在上述十个分类和中文选项。
+
+`backend/sql/enum_data.sql` 和 `backend/sql/enum_data_1.sql` 是全量初始化资料，不是本 feature
+的旧库升级入口；测试环境和生产环境都不得用它们替代上述独立增量脚本。
+
+枚举脚本使用显式事务、表锁和唯一约束做幂等 UPSERT，并在提交前检查 10 个分类、70 个
+目标选项及全部中文名称和排序。脚本还会兼容历史初始化脚本显式写入 ID 后序列未前移的情况，
+但只允许向前推进序列，不会降低现有序列值。
+
+#### 验证 SQL
+
+先查看目标分类和选项；允许存在脚本未删除的历史扩展选项：
+
+```sql
+SELECT
+    category.code AS category_code,
+    category.name AS category_name,
+    option.code AS option_code,
+    option.name AS option_name,
+    option.sort_order
+FROM enum_category AS category
+JOIN enum_option AS option ON option.category_id = category.id
+WHERE category.code IN (
+    'platform_log_type',
+    'audit_action',
+    'platform_log_level',
+    'platform_log_result',
+    'tst_type',
+    'test_data_status',
+    'sys_vuln_status',
+    'product_vuln_level',
+    'unscreened_reason',
+    'business_statistics_interface'
+)
+ORDER BY category.code, option.sort_order, option.code;
+```
+
+确认没有重复分类或重复选项；以下两条查询都必须返回 0 行：
+
+```sql
+SELECT code, COUNT(*)
+FROM enum_category
+GROUP BY code
+HAVING COUNT(*) > 1;
+
+SELECT category_id, code, COUNT(*)
+FROM enum_option
+GROUP BY category_id, code
+HAVING COUNT(*) > 1;
+```
+
+同一目标库连续执行两遍枚举升级脚本。每次执行后运行以下摘要查询，两次 `enum_digest`
+必须一致：
+
+```sql
+SELECT md5(string_agg(
+    concat_ws('|', category.code, category.name, option.code, option.name, option.sort_order),
+    E'\n' ORDER BY category.code, option.sort_order, option.code
+)) AS enum_digest
+FROM enum_category AS category
+JOIN enum_option AS option ON option.category_id = category.id
+WHERE category.code IN (
+    'platform_log_type',
+    'audit_action',
+    'platform_log_level',
+    'platform_log_result',
+    'tst_type',
+    'test_data_status',
+    'sys_vuln_status',
+    'product_vuln_level',
+    'unscreened_reason',
+    'business_statistics_interface'
+);
+```
+
+任一步报错、事务未提交、分类缺失、中文名称不一致或两次摘要不同，都必须停止代码部署。
+保留数据库错误和验证结果，修复缺失约束、历史冲突或权限问题后从头重跑；不得手工跳过脚本
+内部断言后继续上线。
+
+#### 本地演练证据
+
+2026-07-21 在本地 PostgreSQL 18.4 的 `dev_test_vul` 执行验证。执行前
+`enum_category`、`enum_option` 均为空，但主键、分类 code 唯一约束、分类内选项 code
+唯一约束和外键完整。枚举脚本连续执行两遍均提交成功；两次目标数据摘要均为
+`dcdab24e5e2163073bbdd918ced6e02a`，最终为 10 个目标分类、70 个目标选项，重复分类和
+重复选项均为 0。使用真实异步数据库 session 直接调用现有枚举服务函数后返回
+`code=200`，十个分类全部存在，选项字段为 `id/category_id/code/name`，其中 `code` 为字符串。
+验证只使用当前进程的本地配置覆盖，没有修改或写入任何密钥配置文件。
+
+#### 回滚
+
+应用回滚时默认保留这些枚举数据，因为它们是兼容性字典，且可能已经被其他页面缓存或引用。
+五个复用分类不得整类删除。只有在前端和后端均已回滚、完成 `enum_category` 和 `enum_option`
+备份、确认没有其他消费者后，才能对五个新增分类的删除操作另行评审；本 feature 不提供默认
+破坏性删除脚本。
+
 ### 接口 32 原子唯一约束迁移
 
 不同 orderID 可以复用同一个协议 `fileID`，唯一范围必须是

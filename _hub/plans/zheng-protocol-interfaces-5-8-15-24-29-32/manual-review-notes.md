@@ -2294,3 +2294,114 @@ VPN 测试库证据：
 
 - 不能因为 VPN 测试库的查询 session 是 UTC，便直接把接口 31 的北京时间转换判定为错误；该转换的依据是生产脱库存量与协议时间戳的交叉证据。
 - 但环境之间没有统一时间语义，是真实的上线风险。上线前应在 VPN 测试环境发送一条可追踪的接口 31 报文，核对 `ledger_log.time_stamp` 与输入 Unix 秒的双向还原。
+
+## R1 后两个 Tab 的响应字段文档化
+
+- Target / range: `verify/frontend-business-api/PRIORITY_TABS_TARGET_API_GUIDE.md` 中“测试数据交互”和“业务统计上报”。
+- Status: fixed
+- Evidence: 产品页面列表列名、当前前端操作，以及已确认的接口动作清单。
+- Human decision and rationale: 列表响应必须与页面展示列对应；后两个 Tab 也要采用“下级平台日志上报”的格式，明确响应字段、类型和用途。
+- Scope / ownership: 仅调整本 feature 的前后端接口契约文档；不修改前端或后端代码。
+- Action: 测试数据交互列表补充 `logTypeName/execActionName`，统一使用 `availableActions` 表示操作；两个 Tab 的列表、详情、业务写入及文件流接口均补充响应字段表。
+- Verification: Markdown 结构、代码围栏和 scoped `git diff --check` 检查。
+
+## R2 协议枚举响应统一使用数字类型
+
+- Target / range: `verify/frontend-business-api/PRIORITY_TABS_TARGET_API_GUIDE.md` 中后两个 Tab 的请求和响应字段类型。
+- Status: fixed; supersedes R1 中新增 `logTypeName/execActionName` 的决定
+- Evidence: `integer、string` 原为两个字段合并描述，容易被理解成单字段联合类型；协议已定义数字枚举。
+- Human decision and rationale: 一个接口字段必须只有一个明确业务类型；协议枚举统一返回数字，由前端按码表显示中文。
+- Scope / ownership: 仅调整接口契约文档；不修改代码。
+- Action: 删除测试列表和详情中的协议名称字段；将系统漏洞状态、脆弱性级别、未排查原因等枚举声明为 `integer`；将合并字段拆清或改为单一字段。`availableActions` 保留 `string[]`，因为它是页面动作标识，不是协议枚举。
+- Verification: 联合类型扫描为 0；15 个 JSON 示例全部可解析；38 个代码围栏成对；尾随空格为 0。
+
+## R3 为数字枚举补充权威码表
+
+- Target / range: `verify/frontend-business-api/PRIORITY_TABS_TARGET_API_GUIDE.md` 中三个 Tab 共用约定、测试数据交互和业务统计上报。
+- Status: fixed
+- Evidence: `app/core/constants.py` 的 `TestType/TestDataStatus`，以及 `app/enums/assessment.py` 的 `SysVulnStatus/ProductVulnLevel/UnscreenedReason`。
+- Human decision and rationale: 既然接口使用数字枚举，文档必须同时给出允许值和中文含义，前端才能正确筛选和展示。
+- Scope / ownership: 仅更新接口契约文档；不修改前后端代码。
+- Action: 补充测试类型、测试处理状态、系统漏洞状态、脆弱性级别和未排查原因码表；明确数值 `4` 不是合法系统漏洞状态；将页面上报结果字符串状态单独标记为非部委数字协议枚举。
+- Verification: 通过运行时导入核对五组枚举值，并检查文档 JSON、代码围栏、联合类型和尾随空格。
+
+## R4 精简测试数据交互详情响应
+
+- Target / range: `GET /api/test-data-interactions/{interaction_id}` 的响应契约。
+- Status: fixed
+- Evidence: 产品详情页只展示资产范围、产品漏洞范围、系统漏洞状态、下发参数详情和最后上报成功时间；系统漏洞列表由独立分页区域加载。
+- Human decision and rationale: 不向前端返回页面不需要的数据库字段，避免增加联调理解和维护成本。
+- Scope / ownership: 仅更新接口契约文档；不修改前后端代码。
+- Action: 删除详情响应中的 `id/orderId/parentTxnId/testType/status/lastError`；将 `vulnerabilityScope` 更名为 `productVulnerabilityScope`；明确下发参数状态 `-1` 表示未限定；明确系统漏洞列表使用独立接口。
+- Verification: 15 个 JSON 示例全部可解析；38 个代码围栏成对；尾随空格为 0；旧字段 `parameters.vulnerabilityScope` 残留为 0。
+
+## R5 合并测试数据交互的请求/响应接口
+
+- Target / range: 测试数据交互的“请求/响应”页面动作及接口数量。
+- Status: fixed
+- Evidence: 产品将“请求/响应”表现为一个组合动作；当前前端详情也在一次加载中同时展示 `data_content` 和 `result_data`。
+- Human decision and rationale: 一次页面操作应通过一个接口同时取得请求和响应，避免无意义的两次联调调用。
+- Scope / ownership: 仅更新接口契约文档；不修改前后端代码。
+- Action: 将 `/request` 和 `/response` 合并为 `GET /request-response`；响应改为 `request/response` 两个对象；动作标识合并为 `requestResponse`；前端操作数由 29 改为 28，测试接口数由 12 改为 11，总页面接口数由 19 改为 18。
+- Verification: 旧拆分端点残留为 0；操作编号 `1..28` 连续；15 个 JSON 示例全部可解析；38 个代码围栏成对；尾随空格为 0。
+
+## R6 明确“更新系统漏洞”为任务管理适配接口
+
+- Target / range: `POST /api/test-data-interactions/{interaction_id}/system-vulnerabilities/refresh`。
+- Status: implemented and verified; supersedes“更新本地漏洞库”或“按钮直接调用漏扫工具”的早期理解。
+- Evidence: 产品详情页存在“更新系统漏洞”动作；业务方补充说明为“收到任务指令后对接任务管理，任务管理再对接漏扫工具，更新是获取任务的更新”。
+- Human decision and rationale: 页面接口应保持稳定，但后端只做薄适配：使用交互记录中保存的 `orderIDLst` 定位 `Task.order_id` 或 `DetectionTask.ministry_order_id`，读取现有 `TaskSysVul` 任务结果。扫描器调度继续由存量任务管理负责，避免页面动作复制检测任务、工具管理和扫描执行逻辑。
+- Scope / ownership: 新增后端只读适配服务、页面接口、响应模型及测试；不修改前端、不新增数据库字段或迁移、不直接调用扫描器、不修改系统漏洞主数据。
+- Action: 仅允许测试类型 `5/6`；上级任务不存在、已软删除或尚未进入任务管理时返回 `409`；任务存在但尚无漏洞结果时成功返回 `total=0`；成功后前端复用已关联系统漏洞查询接口刷新页面。
+- Verification: 单元/路由测试、真实 PostgreSQL 关联查询、代码规范检查及独立规格/质量审查。
+
+## R7 合并测试数据交互的“上报文件”和详情“上报”
+
+- Target / range: 测试数据交互主列表“上报文件”、详情底部“上报”及目标接口数量。
+- Status: fixed; supersedes R5 中“测试接口数 11、页面接口总数 18”的数量结论，以及独立 `/report` 接口设计。
+- Evidence: 两个按钮都针对当前 `interaction_id` 的查询结果；现有测试数据处理按 `testType=3/5/6` 生成并上传冻结结果文件。协议 `tstProcRslt` 是接收接口 307 时立即返回的处理 ACK，不是详情页稍后上报的独立对象。
+- Human decision and rationale: 同一交互、同一冻结制品不应提供两个语义重叠的上报接口。测试类型由交互记录确定，前端无需再次提交；类型 `3` 上报日志及附件，类型 `5` 上报系统漏洞，类型 `6` 上报组合结果。
+- Scope / ownership: 仅调整目标接口契约和人工 review 记录；不修改前端或后端代码。
+- Action: 删除 `POST /api/test-data-interactions/{interaction_id}/report`；主列表和详情统一复用 `POST /api/test-data-interactions/{interaction_id}/files/report`；测试接口数由 11 改为 10，页面接口总数由 18 改为 17。
+- Verification: 检查旧端点和 `reportedVulnerabilityCount` 残留、接口数量、Markdown 代码围栏与 scoped `git diff --check`。
+
+## R8 对齐“关联存量漏洞”候选查询字段
+
+- Target / range: `GET /api/test-data-interactions/{interaction_id}/system-vulnerabilities/candidates` 的查询参数和列表响应。
+- Status: fixed。
+- Evidence: 产品弹窗的筛选项为系统漏洞名称、漏洞地址、归属部门、影响资产、系统漏洞状态、产品漏洞编码；列表处置人展示格式为 `账号/姓名`。
+- Human decision and rationale: 页面支持按资产名称模糊搜索，不能把影响资产限定为数据库整数ID；产品漏洞编码是业务编号 `ProductVulnerability.vul_id`，不能用容易误解为数据库主键的 `product_vul_id`；处置人必须给前端可直接展示的组合文本。
+- Scope / ownership: 仅调整目标接口契约和人工 review 记录；候选查询及确认关联的后端实现仍待开发。
+- Action: `impact_asset: integer` 改为 `asset_name: string`；`product_vul_id` 改为 `product_vul_no: string`；`handlerName` 明确返回 `账号/姓名`，姓名为空时回退为账号。
+- Verification: 第二个 Tab 章节旧字段扫描、接口数量、JSON 示例、代码围栏及尾随空格检查。
+
+## R9 对齐指令统计列表展示字段
+
+- Target / range: `GET /api/miit-report/statistics?interface_no=25` 的列表响应契约。
+- Status: superseded by R10
+- Evidence: 产品页面展示列为上报时间、上报编号、指令对象、四类本地数量、排查处置资产数量、未排查原因及资产数量分布、上报人和操作。
+- Human decision and rationale: 响应字段名和说明必须与产品页面逐列对应；“操作”是前端按钮，不是业务响应字段。
+- Scope / ownership: 仅调整目标接口契约和人工 review 记录；不修改前端或后端代码。
+- Action: 接口 25 将 `statisticsObject` 改为 `instructionObject`，接口 26 使用 `ledgerObject`，并修正三个页面列名；删除逐行 `interfaceNo/downloadable`，仅保留技术字段 `id` 供下载接口使用，并明确前端复用当前子 Tab 的 `interface_no`。
+- Verification: JSON 示例解析、旧字段残留和 Markdown 结构检查。
+
+## R10 统一指令和台账对象的页面响应字段
+
+- Target / range: `GET /api/miit-report/statistics` 的接口 25/26 列表响应契约。
+- Status: fixed
+- Evidence: 产品两个子 Tab 的对象列虽然分别命名为“指令对象”和“台账对象”，但都展示后端生成的汇总文本；查询参数 `interface_no` 已能确定当前类型。
+- Human decision and rationale: 页面无需为相同用途维护 `instructionObject/ledgerObject` 两套取值逻辑，统一字段能降低前后端联调复杂度。
+- Scope / ownership: 仅调整目标接口契约和人工 review 记录；协议内部的指令对象、台账对象结构保持不变。
+- Action: 两个子 Tab 统一返回字符串字段 `statisticsObject`；前端根据当前 `interface_no` 决定列标题，后端分别从接口 25/26 的协议快照生成对应展示文本。
+- Verification: JSON 示例解析、旧字段残留和 Markdown 结构检查。
+
+## R11 实现业务统计上报第三个 Tab 后端
+
+- Target / range: `GET /api/miit-report/statistics`、`POST /api/miit-report/statistics/{interface_no}/report`、`GET /api/miit-report/statistics/{interface_no}/{record_id}/download`，仅覆盖页面接口 25/26。
+- Status: implemented and verified；已完成一轮独立代码 Review，未进入 review loop。
+- Evidence: 产品与前端只有指令统计、台账统计两个子 Tab；目标文档已确认统一 `statisticsObject`、产品分页、页面一次上报及冻结文件下载。
+- Human decision and rationale: 新增页面适配层复用存量统计资源服务的快照、租约、传输和对账能力；显式 `offset/limit` 继续走旧资源列表以兼容当前调用；接口 27 保持在独立页面。
+- Scope / ownership: 新增统计页面服务、请求响应模型、三个页面行为及测试；接口 26 复用同周期任务公共统计；不修改前端、不新增数据库字段或迁移。
+- Review fixes: 未排查原因筛选同时校验协议码及对应数量大于 0；列表和下载增加 `ministry_outbound:view`；列表不读取无关的请求、响应和阶段证据大 JSON；A.22 聚合拒绝小数并限制最多读取 10001 行用于硬上限检测；部侧明确拒绝保持 422。
+- Deferred decisions: 相同统计周期的跨请求幂等规则需产品定义后再做；传输预检继续保持在记录 claim 前；新增生产索引需结合实际数据量与 `EXPLAIN` 单独形成部署迁移。
+- Verification: scoped Ruff 通过；最终业务契约组合测试 `276 passed, 5 skipped`；最终 PostgreSQL 项目入口验证 `212 passed, 5 skipped`；仅有既有 SQLModel/Pydantic 弃用警告。
